@@ -26,6 +26,13 @@ from .. import config
 from ..db import connect
 
 
+class InputTooLong(Exception):
+    """The endpoint reported a token count at its input limit: the text was (or may have been) cut off."""
+    def __init__(self, tokens: int, limit: int):
+        super().__init__(f"input reached the {limit}-token limit")
+        self.tokens, self.limit = tokens, limit
+
+
 class Param2Unavailable(RuntimeError):
     """Raised when the API key is missing, expired, rate-limited past retries or down."""
 
@@ -110,7 +117,8 @@ class Param2Client:
             raise Param2Unavailable("Zero-norm embedding")
         return arr / norms
 
-    def _embed_batch(self, texts: list[str], purpose: str, max_retries: int = 5, **fields) -> np.ndarray:
+    def _embed_batch(self, texts: list[str], purpose: str, max_retries: int = 5, with_usage: bool = False,
+                     **fields):
         extra = {k: v for k, v in fields.items() if v is not None}
         if any(k not in self.DOCUMENTED_FIELDS for k in extra):
             raise ValueError(f"undocumented request field(s): {sorted(set(extra) - set(self.DOCUMENTED_FIELDS))}")
@@ -139,7 +147,7 @@ class Param2Client:
                 arr = self._validate([d["embedding"] for d in data], len(texts), extra.get("dimensions"))
                 tokens = (body.get("usage") or {}).get("prompt_tokens") or 0
                 self._log(purpose, len(texts), tokens, latency, "ok")
-                return arr
+                return (arr, tokens) if with_usage else arr
             last_err = f"HTTP {r.status_code}: {r.text[:160]}"
             if r.status_code in (401, 403):
                 self._log(purpose, len(texts), 0, latency, "auth_error", last_err)
@@ -182,6 +190,17 @@ class Param2Client:
         `instruction` is the documented query instruction field (None = production behaviour, no instruction)."""
         with self._lock:
             return self._embed_batch([text], purpose, instruction=instruction)[0]
+
+    def embed_query_checked(self, text: str, purpose: str, instruction: str | None = None,
+                            limit: int | None = None) -> tuple[np.ndarray, int]:
+        """Like embed_query, but returns the API-reported token count and refuses (InputTooLong) instead of
+        silently using a vector of a truncated text: the endpoint caps usage at the limit when it truncates."""
+        limit = limit or config.PARAM2_MAX_INPUT_TOKENS
+        with self._lock:
+            arr, tokens = self._embed_batch([text], purpose, with_usage=True, instruction=instruction)
+        if tokens >= limit:
+            raise InputTooLong(tokens, limit)
+        return arr[0], tokens
 
     def probe(self, texts: list[str], purpose: str, **fields) -> dict:
         """ONE request, no retries, for experiments: reports status, usage, dims and norms instead of raising,

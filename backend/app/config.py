@@ -45,6 +45,12 @@ FEATURES = {
 }
 
 MAX_QUERY_CHARS = 1000
+# Long Memory Search (Recall): Param 2 Embedding's documented and verified input limit is 2048 tokens (query
+# instruction included); beyond it the endpoint silently truncates (evaluation/context_length_results.json).
+# Measured chars/token: en 3.36, hi 3.43, mr 3.53, ta 3.54, romanised Hinglish 2.52 -> 5000 chars stays under the
+# limit for every measured script; the API-reported token count is checked as well (never silently truncated).
+PARAM2_MAX_INPUT_TOKENS = 2048
+MAX_RECALL_CHARS = 5000
 MAX_TOP_K = 50
 
 for d in (RAW_DIR, PROCESSED_DIR, INDEX_DIR, CACHE_DIR):

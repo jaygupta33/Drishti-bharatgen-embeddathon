@@ -242,3 +242,53 @@ def test_unknown_api_route_is_404():
     from fastapi.testclient import TestClient
     from backend.app import main
     assert TestClient(main.app).get("/api/nonexistent").status_code == 404
+
+
+from backend.app import config  # noqa: E402
+
+
+def _mock_client(tmp_path, prompt_tokens, seen):
+    import httpx
+    from backend.app.services.param2 import Param2Client
+
+    def handler(req):
+        body = json.loads(req.content)
+        seen.append(body)
+        n = len(body["input"])
+        return httpx.Response(200, json={"data": [{"index": i, "embedding": [1.0] + [0.0] * (config.PARAM2_EXPECTED_DIM - 1)} for i in range(n)],
+                                         "usage": {"prompt_tokens": prompt_tokens}})
+    c = Param2Client(base_url="http://param2.test", api_key="k", db_path=tmp_path / "t.sqlite")
+    c._http = httpx.Client(transport=httpx.MockTransport(handler))
+    return c
+
+
+def test_adapter_sends_only_documented_fields_and_instruction(tmp_path):
+    seen = []
+    c = _mock_client(tmp_path, 20, seen)
+    c.embed_query("lake temple", purpose="t", instruction=config.PARAM2_QUERY_INSTRUCTION)
+    assert seen[-1]["instruction"] == config.PARAM2_QUERY_INSTRUCTION and set(seen[-1]) == {"model", "input", "instruction"}
+    c.embed_query("lake temple", purpose="t", instruction=None)
+    assert "instruction" not in seen[-1]
+    import pytest
+    with pytest.raises(ValueError):
+        c._embed_batch(["x"], "t", temperature=0.1)
+
+
+def test_long_memory_never_silently_truncated(tmp_path):
+    from backend.app.services.param2 import InputTooLong
+    import pytest
+    v, n = _mock_client(tmp_path, 1500, []).embed_query_checked("a long memory", purpose="t")
+    assert n == 1500 and v.shape[0] == config.PARAM2_EXPECTED_DIM
+    with pytest.raises(InputTooLong):  # the endpoint caps usage at the limit when it truncates
+        _mock_client(tmp_path, config.PARAM2_MAX_INPUT_TOKENS, []).embed_query_checked("x" * 9000, purpose="t")
+
+
+def test_recall_accepts_multi_paragraph_memory_and_rejects_over_limit():
+    from backend.app import main
+    long_ok = ("We drove up a ghat road with many hairpin bends. " * 80).strip()  # ~4000 chars, several paragraphs
+    assert len(long_ok) <= config.MAX_RECALL_CHARS
+    main.RecallIn(query=long_ok)
+    with __import__("pytest").raises(Exception):
+        main.RecallIn(query="x" * (config.MAX_RECALL_CHARS + 1))
+    with __import__("pytest").raises(Exception):
+        main.QueryIn(query="x" * (config.MAX_QUERY_CHARS + 1))  # Discover keeps the short limit

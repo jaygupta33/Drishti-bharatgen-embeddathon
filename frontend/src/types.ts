@@ -22,6 +22,7 @@ export type RecallResponse = SearchResponse & {
   session_id: string; view: 'global' | 'region'; pool_size: number; remaining: number
   removed_by_strict_clues: number; region: string | null; region_certainty: string | null
   region_indexed_count: number | null; next_questions: Question[]
+  input_tokens?: { used: number; limit: number }
 }
 export type Answer = { key: string; answer: 'yes' | 'no' | 'unknown'; strict: boolean; text: string }
 export type Source = { source_id: string; kind: string; url: string; title: string; section: string; license: string; attribution: string; revision: string; retrieved_at: string; excerpt: string }

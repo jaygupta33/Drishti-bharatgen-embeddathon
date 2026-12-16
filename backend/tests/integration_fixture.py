@@ -38,8 +38,11 @@ class Stub:
     model = "stub"
     last_status = {}
 
-    def embed_query(self, text, purpose="query"):
+    def embed_query(self, text, purpose="query", instruction=None):
         return stub_vec(text)
+
+    def embed_query_checked(self, text, purpose="query", instruction=None, limit=None):
+        return stub_vec(text), len(text) // 3 + 7
 
 
 param2._client = Stub()

@@ -5,6 +5,16 @@ import Results, { DetectedChips, StateBanner } from '../components/Results'
 import { EXAMPLES, t, type Lang } from '../i18n'
 import type { Answer, BBox, Coverage, DetectedLocation, RecallResponse } from '../types'
 
+// Long Memory Search: Param 2 Embedding reads at most 2048 tokens (instruction included). 5000 characters stays
+// under that for every script measured on the endpoint (romanised Hinglish is densest: ~2.5 chars/token); the server
+// also checks the API-reported token count and asks the user to shorten instead of silently truncating.
+const MAX_RECALL_CHARS = 5000
+const estTokens = (s: string) => {
+  if (!s) return 0
+  const latin = (s.match(/[A-Za-z]/g) ?? []).length / s.length
+  return Math.ceil(s.length / (latin > 0.5 ? 2.5 : 3.4)) + 8 // conservative estimate; the server reports the exact count
+}
+
 export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; coverage: Coverage | null; onOpen: (id: string) => void; gate: () => boolean }) {
   const [q, setQ] = useState('')
   const [f, setF] = useState<FilterState>(emptyFilters)
@@ -58,10 +68,16 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
       <form className="searchbox" onSubmit={e => { e.preventDefault(); setHideDetected(false); run() }}>
         <label htmlFor="rq" className="big-label">{t('recallHint', lang)}</label>
         <div className="row">
-          <textarea id="rq" rows={3} maxLength={1000} value={q} onChange={e => setQ(e.target.value)}
+          <textarea id="rq" rows={q.length > 300 ? 8 : 3} maxLength={MAX_RECALL_CHARS} value={q} onChange={e => setQ(e.target.value)}
+            aria-describedby="rq-len"
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); setHideDetected(false); run() } }} />
           <button type="submit" disabled={busy}>{busy ? t('searching', lang) : t('search', lang)}</button>
         </div>
+        <p id="rq-len" className={`muted small len-meter${q.length > MAX_RECALL_CHARS * 0.9 ? ' warn' : ''}`} aria-live="polite">
+          {q.length} / {MAX_RECALL_CHARS} {t('chars', lang)} · {t('aboutTokens', lang)} {estTokens(q)} / 2048 {t('tokens', lang)}
+          {res?.input_tokens && <> · {t('lastSearchUsed', lang)} {res.input_tokens.used}</>}
+          {q.length >= MAX_RECALL_CHARS && <> · {t('shortenMemory', lang)}</>}
+        </p>
         <div className="examples"><span className="muted small">{t('examples', lang)}:</span>
           {EXAMPLES.recall.map(x => <button type="button" key={x.text} onClick={() => { setQ(x.text); setHideDetected(false); run(x.text) }}><small>{x.lang}{x.missing ? ` · ${t('missingExample', lang)}` : ''}</small> {x.text}</button>)}
         </div>

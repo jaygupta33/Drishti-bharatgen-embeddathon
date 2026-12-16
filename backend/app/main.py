@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from . import config
 from .services import locations, places, refinement, sessions
-from .services.param2 import Param2Unavailable, get_client
+from .services.param2 import InputTooLong, Param2Unavailable, get_client
 from .services.retrieval import INDEX, Filters, IndexUnavailable, calibration, result_state
 from .services.taxonomy import CATEGORY_LABELS, QUESTIONS
 
@@ -41,6 +41,14 @@ def rate_limit(request: Request, per_min: int = 30):
 async def _p2(_, e: Param2Unavailable):
     return JSONResponse(status_code=503, content={"detail": {"code": "param2_unavailable", "message": str(e) +
                         " Semantic search needs live Param 2 access; no other model is used as a fallback."}})
+
+
+@app.exception_handler(InputTooLong)
+async def _too_long(_, e: InputTooLong):
+    return JSONResponse(status_code=413, content={"detail": {
+        "code": "input_too_long", "tokens": e.tokens, "limit": e.limit,
+        "message": f"This description reaches Param 2's {e.limit}-token input limit, so part of it would be ignored. "
+                   "Please shorten it (keep the most distinctive details) and search again."}})
 
 
 @app.exception_handler(IndexUnavailable)
@@ -99,6 +107,7 @@ class Answer(BaseModel):
 
 
 class RecallIn(QueryIn):
+    query: str = Field(min_length=2, max_length=config.MAX_RECALL_CHARS)  # Long Memory Search
     pool_size: Literal[50, 100, 200] | None = None
     region: str | None = None
     region_certainty: Literal["sure", "unsure"] = "unsure"
@@ -165,6 +174,7 @@ def health():
             "param2": {"configured": c.configured, "model": c.model, "last_call": c.last_status},
             "calibrated": bool((calibration() or {}).get("reliable")),
             "features": config.FEATURES,
+            "recall_limits": {"max_chars": config.MAX_RECALL_CHARS, "max_tokens": config.PARAM2_MAX_INPUT_TOKENS},
             "time": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 
@@ -277,7 +287,8 @@ def recall(body: RecallIn, request: Request):
     rate_limit(request)
     INDEX.require()
     f = to_filters(body.filters)
-    q = get_client().embed_query(body.query, purpose="query_recall", instruction=config.PARAM2_QUERY_INSTRUCTION)
+    q, n_tokens = get_client().embed_query_checked(body.query, purpose="query_recall",
+                                                   instruction=config.PARAM2_QUERY_INSTRUCTION)
     meta = {"origin": f.origin, "radius_km": f.radius_km, "categories": f.categories, "states": f.states,
             "kinds": f.kinds, "bbox": f.bbox, "pool_size": body.pool_size,
             "region": body.region, "region_certainty": body.region_certainty}
@@ -287,6 +298,7 @@ def recall(body: RecallIn, request: Request):
     view = "region" if (body.region and body.region_certainty == "sure") else "global"
     out = _recall_view(sess, [], view, body.top_k, body.lang)
     out["session_id"] = sid
+    out["input_tokens"] = {"used": n_tokens, "limit": config.PARAM2_MAX_INPUT_TOKENS}
     out["detected_locations"] = locations.detect(body.query) if config.FEATURES["location_detection"] else []
     return out
 
