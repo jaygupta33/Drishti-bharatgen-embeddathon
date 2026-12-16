@@ -1,0 +1,271 @@
+{
+ "created_at": "2026-12-16T16:44:09+00:00",
+ "index_version": "v20261216T164408Z",
+ "indexed_places": 1260,
+ "queries_total": 57,
+ "in_corpus": 24,
+ "out_of_corpus": 33,
+ "query_origins": {
+  "web_sourced": 57
+ },
+ "note": "Team-written or simulated queries are NOT independent user observations; see per-origin breakdown.",
+ "overall": {
+  "param2": {
+   "n": 24,
+   "hit@1": 0.125,
+   "hit@5": 0.292,
+   "hit@10": 0.333,
+   "mrr": 0.21
+  },
+  "keyword": {
+   "n": 24,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "mrr": 0.0
+  }
+ },
+ "by_language": {
+  "en": {
+   "param2": {
+    "n": 1,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.056
+   },
+   "keyword": {
+    "n": 1,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "hi": {
+   "param2": {
+    "n": 11,
+    "hit@1": 0.091,
+    "hit@5": 0.182,
+    "hit@10": 0.182,
+    "mrr": 0.13
+   },
+   "keyword": {
+    "n": 11,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "mr": {
+   "param2": {
+    "n": 12,
+    "hit@1": 0.167,
+    "hit@5": 0.417,
+    "hit@10": 0.5,
+    "mrr": 0.296
+   },
+   "keyword": {
+    "n": 12,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_origin": {
+  "web_sourced": {
+   "param2": {
+    "n": 24,
+    "hit@1": 0.125,
+    "hit@5": 0.292,
+    "hit@10": 0.333,
+    "mrr": 0.21
+   },
+   "keyword": {
+    "n": 24,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_split": {
+  "dev": {
+   "param2": {
+    "n": 10,
+    "hit@1": 0.0,
+    "hit@5": 0.3,
+    "hit@10": 0.3,
+    "mrr": 0.153
+   },
+   "keyword": {
+    "n": 10,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "test": {
+   "param2": {
+    "n": 11,
+    "hit@1": 0.273,
+    "hit@5": 0.364,
+    "hit@10": 0.455,
+    "mrr": 0.317
+   },
+   "keyword": {
+    "n": 11,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "validation": {
+   "param2": {
+    "n": 3,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.008
+   },
+   "keyword": {
+    "n": 3,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_mode": {
+  "discover": {
+   "param2": {
+    "n": 6,
+    "hit@1": 0.0,
+    "hit@5": 0.333,
+    "hit@10": 0.5,
+    "mrr": 0.199
+   },
+   "keyword": {
+    "n": 6,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "recall": {
+   "param2": {
+    "n": 14,
+    "hit@1": 0.071,
+    "hit@5": 0.143,
+    "hit@10": 0.143,
+    "mrr": 0.104
+   },
+   "keyword": {
+    "n": 14,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "twin": {
+   "param2": {
+    "n": 4,
+    "hit@1": 0.5,
+    "hit@5": 0.75,
+    "hit@10": 0.75,
+    "mrr": 0.597
+   },
+   "keyword": {
+    "n": 4,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_mode_split": {
+  "discover/dev": {
+   "n": 3,
+   "hit@1": 0.0,
+   "hit@5": 0.667,
+   "hit@10": 0.667,
+   "mrr": 0.354
+  },
+  "discover/test": {
+   "n": 3,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.333,
+   "mrr": 0.044
+  },
+  "discover/validation": {
+   "n": 0
+  },
+  "recall/dev": {
+   "n": 6,
+   "hit@1": 0.0,
+   "hit@5": 0.167,
+   "hit@10": 0.167,
+   "mrr": 0.068
+  },
+  "recall/test": {
+   "n": 5,
+   "hit@1": 0.2,
+   "hit@5": 0.2,
+   "hit@10": 0.2,
+   "mrr": 0.204
+  },
+  "recall/validation": {
+   "n": 3,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "mrr": 0.008
+  },
+  "twin/dev": {
+   "n": 1,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "mrr": 0.056
+  },
+  "twin/test": {
+   "n": 3,
+   "hit@1": 0.667,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "mrr": 0.778
+  },
+  "twin/validation": {
+   "n": 0
+  }
+ },
+ "skipped": [
+  {
+   "id": "web_tw_057",
+   "reason": "reference place not searchable"
+  }
+ ],
+ "no_match_cases": {
+  "absent": 26,
+  "browse_only": 2,
+  "searchable": 2,
+  "out_of_coverage": 2,
+  "no_valid_answer": 1
+ },
+ "calibration": {
+  "status": "insufficient dev data",
+  "dev_in_correct": 0,
+  "dev_out": 9
+ }
+}
