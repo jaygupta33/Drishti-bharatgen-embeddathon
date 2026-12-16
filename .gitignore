@@ -17,3 +17,4 @@ data/processed/wv_pages.jsonl
 data/processed/osm_features.jsonl
 data/baseline/
 data/processed/.osm_build.lock
+data/*_env/
