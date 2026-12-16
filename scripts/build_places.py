@@ -25,7 +25,7 @@ from backend.app import config  # noqa: E402
 from backend.app.db import connect  # noqa: E402
 from backend.app.services.geography import distance_to_geom_m, haversine_m, in_india_bbox  # noqa: E402
 from backend.app.services.taxonomy import (CATEGORY_LABELS, DEST_CATEGORY, GEO_THRESHOLDS_M,  # noqa: E402
-                                           WORSHIP, classify)
+                                           WORSHIP, classify, NEGATIVE_FACTS, record_kind)
 from common import read_jsonl, write_jsonl  # noqa: E402
 
 P = config.PROCESSED_DIR
@@ -188,8 +188,9 @@ def enrich(r, feats, flats, flons):
             continue  # untyped-threshold features only matter for alias matching very close by
         d, method = distance_to_geom_m(r["lat"], r["lon"], f["geom"])
         # alias matching: same QID tag, or same normalized name very close by
-        nm = f["names"].get("name", "")
-        if (r["qid"] and f["tags"].get("wikidata") == r["qid"]) or (nm and d < 200 and norm_name(nm) == norm_name(r["name"])):
+        own = {norm_name(r["name"])} | {norm_name(a) for a in r.get("self_names", ())}
+        same_name = d < 200 and any(norm_name(v) in own for v in f["names"].values() if v)
+        if (r["qid"] and f["tags"].get("wikidata") == r["qid"]) or same_name:
             alias_hits.append(f)
             continue  # this OSM feature IS the place; never list a place as its own nearby landmark
         if thr is None or d > thr:
@@ -202,19 +203,49 @@ def enrich(r, feats, flats, flons):
     return landmarks, best, alias_hits
 
 
+SURROUND_LABEL = {"coastline": "the sea coast", "beach": "beach", "bay": "bay", "lake": "lake", "water": "water body",
+                  "river": "river", "waterfall": "waterfall", "peak": "hill or peak", "cliff": "cliff",
+                  "forest": "forest", "protected_area": "protected nature area", "cave": "cave", "fort": "fort or palace",
+                  "viewpoint": "viewpoint", "park": "park or garden"}
+_TYPE_WORDS = {"lake", "tank", "talav", "talao", "sagar", "river", "nadi", "falls", "fall", "waterfall", "dhabdhaba",
+               "peak", "hill", "point", "fort", "killa", "qila", "gad", "garh", "durg", "palace", "mahal", "beach",
+               "cave", "caves", "forest", "park", "garden", "viewpoint", "sanctuary", "reserve", "national", "bay"}
+
+
 def surroundings_sentence(landmarks) -> str:
+    """Short factual sentence from OSM geometry (straight-line distances). Only feature types that describe
+    the landscape or a landmark; no stations, generic attractions or worship sites."""
     parts = []
     for lm in landmarks:
-        if lm["feature_type"] in ("place_of_worship", "attraction", "museum", "monument", "railway_station", "coastline"):
+        label = SURROUND_LABEL.get(lm["feature_type"])
+        if not label:
             continue
-        label = CATEGORY_LABELS.get(lm["feature_type"], lm["feature_type"].replace("_", " "))
-        dist = f"{lm['distance_m']} m" if lm["distance_m"] < 1000 else f"{lm['distance_m'] / 1000:.1f} km"
-        if lm["distance_m"] == 0:
-            dist = "inside its mapped area"
-        parts.append(f"{lm['name'] + ' (' + label + ')' if lm['name'] else 'a mapped ' + label}, {dist}")
+        d = lm["distance_m"]
+        dist = "inside it" if d == 0 else (f"{d} m" if d < 1000 else f"{d / 1000:.1f} km")
+        if lm["feature_type"] == "coastline":
+            parts.append("on the sea coast" if d == 0 else f"{label} {dist}")
+        elif lm["name"]:
+            named_type = bool(set(re.findall(r"[a-z]+", lm["name"].lower())) & _TYPE_WORDS)
+            parts.append(f"{lm['name']}{'' if named_type else ' (' + label + ')'} {dist}")
+        else:
+            parts.append(f"a {label} {dist}")
     if not parts:
         return ""
-    return "Mapped features nearby (OpenStreetMap, straight-line): " + "; ".join(parts[:5]) + "."
+    return "Nearby on the map: " + "; ".join(parts[:5]) + "."
+
+
+_LOGISTICS = re.compile(
+    r"(₹|\bRs\.?\s?\d|\bINR\b|\b\d{1,2}(:\d\d)?\s?(AM|PM|am|pm)\b|\bopen(s|ing)?\s+(daily|from|\d|on|everyday)|"
+    r"\btimings?\b|\bentry fee\b|\btickets?\s+(cost|are|is|price)|\bphone\b|\+91|https?://|www\.)")
+
+
+def clean_for_embedding(text: str) -> str:
+    """Drop sentences that are only logistics (prices, hours, phone, URLs). The full text stays in the
+    evidence shown to users; this only affects what is embedded. Deterministic."""
+    sents = re.split(r"(?<=[.!?])\s+", text or "")
+    kept = [x for x in sents if not _LOGISTICS.search(x)]
+    out = " ".join(kept).strip()
+    return out if len(out) >= 40 else (text or "")  # never empty a record by cleaning
 
 
 def attributes_for(r, category, cat_method, best, elevation):
@@ -224,16 +255,13 @@ def attributes_for(r, category, cat_method, best, elevation):
         A[k] = {"value": v, "method": method, "evidence": ev}
 
     determined = cat_method in ("wikidata_P31", "name_keyword")
-    # category questions: Yes/No only when the category is determined from a source
-    if category in WORSHIP:
-        setv("worship", 1, cat_method, {"category": category})
-    elif determined and category != DEST_CATEGORY:
-        setv("worship", 0, cat_method, {"category": category})
-    for key, cats in (("fort", {"fort", "palace"}), ("museum", {"museum"}), ("cave", {"cave"})):
+    # category questions: Yes from the record's own category; No ONLY where taxonomy.NEGATIVE_FACTS says the
+    # category makes the feature implausible (categories are not mutually exclusive: cave temples, shrines in forts)
+    for key, cats in (("worship", WORSHIP), ("fort", {"fort", "palace"}), ("museum", {"museum"}), ("cave", {"cave"})):
         if category in cats:
             setv(key, 1, cat_method, {"category": category})
-        elif determined and category != DEST_CATEGORY:
-            setv(key, 0, cat_method, {"category": category})
+        elif determined and category in NEGATIVE_FACTS.get(key, ()):
+            setv(key, 0, cat_method + "_category_excludes", {"category": category})
 
     # geography questions: Yes with evidence, otherwise Unknown (sparse OSM is not evidence of absence)
     def geo_yes(key, types, cats=()):
@@ -287,6 +315,8 @@ def main(points_only=False):
         p31 = [class_labels.get(c, "") for c in e.get("p31", [])]
         category, cat_method = classify(r["name"], p31, r["listing_type"], r["kind"] == "destination")
         approx = r["coord_source"].startswith("approx")
+        r["self_names"] = list(e.get("labels", {}).values()) + [a for al in e.get("aliases", {}).values() for a in al] + \
+            [a.strip() for a in re.split(r"[;,/]| or ", r["alt"] or "") if a.strip()]
         landmarks, best, alias_hits = ([], {}, []) if approx else enrich(r, feats, flats, flons)
 
         # ---- sources & text ----
@@ -320,27 +350,33 @@ def main(points_only=False):
         if r["kind"] == "destination":
             lead = next((t for k, t in used_texts if k == "wikivoyage_lead"), "")
             und = next((t for k, t in used_texts if k == "wikivoyage_understand"), "")
-            body += [cap(lead, 600), cap(und, 500)]
+            body += [cap(clean_for_embedding(lead), 600), cap(clean_for_embedding(und), 500)]
             extra = [t for k, t in used_texts if k == "wikivoyage_listing"]
             if extra:
-                body.append(cap(extra[0], 300))
+                body.append(cap(clean_for_embedding(extra[0]), 300))
         else:
-            lst = [t for k, t in used_texts if k == "wikivoyage_listing"]
+            lst = [clean_for_embedding(t) for k, t in used_texts if k == "wikivoyage_listing"]
             body += [cap(lst[0], 600)] if lst else []
             body += [cap(t, 200) for t in lst[1:2]]
         if wp:
             body.append(cap(wp["extract"], 450 if len(" ".join(body)) > 200 else 700))
+        elev = e.get("elevation_m")
+        if elev is not None and elev >= 300:
+            body.append(f"Elevation about {int(round(elev, -1))} m.")
+        body_no_osm = [b for b in body if b]
         sur = surroundings_sentence(landmarks)
         if sur:
             body.append(sur)
         body = [b for b in body if b]
         # ablation variant: same head + Wikivoyage text only (no Wikipedia intro, no OSM surroundings)
-        orig_body = [b for b in body if b and b != sur and not (wp and b.startswith(wp["extract"][:40]))]
+        orig_body = [b for b in body if b and b != sur and not b.startswith("Elevation about") and not (wp and b.startswith(wp["extract"][:40]))]
         orig_text = (head + " " + " ".join(orig_body)).strip()
         rich_chars = sum(len(t) for k, t in used_texts) + (len(wp["extract"]) if wp else 0)
         # Thin records (<160 chars of source text) crowded out real matches on the DEV split (hubness of short
         # generic texts; see docs/limitations.md). They stay as browse/lookup-only "basic" records.
         tier = "rich" if rich_chars >= RICH_MIN_SOURCE_CHARS else "basic"
+        rkind = record_kind(r["name"], category, r["listing_type"], r["kind"] == "destination")
+        elig_note = None if tier == "rich" else f"under {RICH_MIN_SOURCE_CHARS} chars of source text"
         embed_text = (head + " " + " ".join(body)).strip() if tier == "rich" else None
         tiers[tier] += 1
 
@@ -376,11 +412,11 @@ def main(points_only=False):
         attrs = attributes_for(r, category, cat_method, best, e.get("elevation_m"))
         completeness = round(np.mean([bool(embed_text), bool(img), cat_method != "wikivoyage_listing_type",
                                       bool(landmarks), len(alias_rows) > 1, bool(wp)]), 2)
-        conn.execute("""INSERT INTO places VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
+        conn.execute("""INSERT INTO places VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
             pid, r["name"], category, cat_method, r["listing_type"], r["state"], r["destination"],
             r["lat"], r["lon"], r["coord_source"], r["qid"] if e else None, osm_id, r["page"],
             e.get("enwiki"), e.get("elevation_m"), tier, embed_text,
-            hashlib.sha256(embed_text.encode()).hexdigest() if embed_text else None, completeness, now))
+            hashlib.sha256(embed_text.encode()).hexdigest() if embed_text else None, completeness, now, rkind, elig_note))
         conn.executemany("INSERT OR REPLACE INTO sources VALUES (?,?,?,?,?,?,?,?,?,?,?)", src_rows)
         conn.executemany("INSERT OR IGNORE INTO aliases VALUES (?,?,?,?,?)", sorted(alias_rows))
         conn.executemany("INSERT INTO landmarks VALUES (?,?,?,?,?,?)",
@@ -389,6 +425,9 @@ def main(points_only=False):
                          [(pid, k, v["value"], v["method"], json.dumps(v["evidence"], ensure_ascii=False)) for k, v in attrs.items()])
         if embed_text:
             conn.execute("INSERT OR REPLACE INTO ablation_texts VALUES (?,?,?)", (pid, "original_sources_only", orig_text))
+            if sur:  # same improved text without the OSM sentence (experiment B vs C); only differs when sur exists
+                conn.execute("INSERT OR REPLACE INTO ablation_texts VALUES (?,?,?)",
+                             (pid, "improved_no_osm", (head + " " + " ".join(body_no_osm)).strip()))
         if img:
             conn.execute("INSERT INTO images VALUES (?,?,?,?,?,?,?)",
                          (pid, img["file_page"], img["thumb_url"], img["author"], img["license"], img["license_url"], "Wikimedia Commons"))

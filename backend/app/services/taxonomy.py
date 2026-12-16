@@ -96,3 +96,46 @@ QUESTIONS = [
     {"key": "museum", "text": {"en": "Was it a museum?", "hi": "क्या वह कोई संग्रहालय था?", "mr": "ते संग्रहालय होते का?"}},
 ]
 QUESTION_KEYS = [q["key"] for q in QUESTIONS]
+
+
+# ---- record kind: what the record IS (a town, a physical place, or an activity/experience) ----
+RECORD_KINDS = ("destination", "place", "activity")
+_ACTIVITY_NAME = re.compile(
+    r"^(take|stay|walk|watch|climb(ing)?|jog|go|visit|explore|ride|hike|trek|cycle|cycling|boat(ing)?|cruise|"
+    r"kayak(ing)?|rafting|paragliding|swim(ming)?|enjoy|try|learn|see the|do a|join|attend|shop(ping)?)\b"
+    r"|\b(walk|tour|cruise|ride|safari|trek|trail|hike|rafting|kayaking|paragliding|course|class|workshop|"
+    r"festival|show|camping|stay)s?\b(?!.*\b(fort|temple|lake|falls?|palace|beach|cave|museum)\b)", re.I)
+_VENUE_NAME = re.compile(r"\b(stadium|maidan|ground|sports complex|club|gymkhana)\b", re.I)
+PHYSICAL_CATEGORIES = {"waterfall", "beach", "dam", "lake", "stepwell", "fort", "palace", "gurudwara", "mosque",
+                       "dargah", "church", "monastery", "temple", "cave", "museum", "tomb", "wildlife", "viewpoint",
+                       "peak", "island", "river", "park", "market", "monument"}
+
+
+def record_kind(name: str, category: str, listing_type: str, is_destination: bool) -> str:
+    """Deterministic: Wikivoyage destination pages are towns/areas; activity listings, treks and names that
+    describe doing something are activities; everything else is a physical place."""
+    if is_destination:
+        return "destination"
+    if _VENUE_NAME.search(name or ""):
+        return "place"  # stadiums, grounds, complexes: physical venues even when listed under "Do"
+    if category == "trek" or category == "activity":
+        return "activity"
+    if listing_type == "do" and category not in PHYSICAL_CATEGORIES:
+        return "activity"
+    if _ACTIVITY_NAME.search(name or "") and category not in PHYSICAL_CATEGORIES:
+        return "activity"
+    return "place"
+
+
+# ---- conservative "No" facts ----
+# Categories are NOT mutually exclusive in reality (cave temples, temples inside forts, palace museums,
+# shrines on hilltops). A "No" is asserted only where the record's own category makes the feature
+# implausible for the record itself. Everything else stays Unknown. Audited 2026-12-16.
+NATURAL_UNBUILT = {"waterfall", "beach", "lake", "dam", "river", "island", "wildlife", "viewpoint", "peak"}
+NEGATIVE_FACTS = {
+    # question key: categories for which the answer is "No" for the record itself
+    "museum": NATURAL_UNBUILT | {"temple", "mosque", "dargah", "church", "gurudwara", "market", "stepwell"},
+    "cave": {"lake", "dam", "museum", "church", "mosque", "gurudwara", "palace", "market", "stepwell"},
+    "fort": {"waterfall", "dam", "wildlife", "market", "stepwell"},
+    "worship": {"waterfall", "beach", "dam", "wildlife", "museum", "market", "viewpoint"},
+}

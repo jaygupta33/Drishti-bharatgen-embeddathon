@@ -27,7 +27,9 @@ CREATE TABLE IF NOT EXISTS places (
   embed_text TEXT,
   embed_text_hash TEXT,
   data_completeness REAL,
-  updated_at TEXT
+  updated_at TEXT,
+  record_kind TEXT,
+  eligibility_note TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_places_qid ON places(wikidata_id);
 CREATE INDEX IF NOT EXISTS idx_places_state ON places(state);
@@ -73,6 +75,10 @@ def connect(path: Path | str = DB_PATH) -> sqlite3.Connection:
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")
     conn.executescript(SCHEMA)
+    cols = {r[1] for r in conn.execute("PRAGMA table_info(places)")}
+    for col in ("record_kind", "eligibility_note"):  # additive migration for databases built before 2026-12-16 22:00 IST
+        if col not in cols:
+            conn.execute(f"ALTER TABLE places ADD COLUMN {col} TEXT")
     return conn
 
 
