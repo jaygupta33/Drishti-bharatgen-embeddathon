@@ -78,6 +78,7 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
           {res?.input_tokens && <> · {t('lastSearchUsed', lang)} {res.input_tokens.used}</>}
           {q.length >= MAX_RECALL_CHARS && <> · {t('shortenMemory', lang)}</>}
         </p>
+        {q.length > 400 && <p className="muted small long-tip">{t('longMemoryTip', lang)}</p>}
         <div className="examples"><span className="muted small">{t('examples', lang)}:</span>
           {EXAMPLES.recall.map(x => <button type="button" key={x.text} onClick={() => { setQ(x.text); setHideDetected(false); run(x.text) }}><small>{x.lang}{x.missing ? ` · ${t('missingExample', lang)}` : ''}</small> {x.text}</button>)}
         </div>

@@ -8,6 +8,7 @@ const S = {
   about: { en: 'About & coverage', hi: 'जानकारी व कवरेज', mr: 'माहिती व व्याप्ती' },
   discoverHint: { en: 'What kind of place do you want to experience?', hi: 'आप किस तरह की जगह का अनुभव करना चाहते हैं?', mr: 'तुम्हाला कोणत्या प्रकारचे ठिकाण अनुभवायचे आहे?' },
   recallHint: { en: 'Describe what you remember, in as much detail as you like (several paragraphs are fine). No name needed.', hi: 'जो याद है वह लिखिए — जितना विस्तार चाहें (कई अनुच्छेद भी चलेंगे)। नाम ज़रूरी नहीं।', mr: 'जे आठवते ते लिहा — हवे तितके सविस्तर (अनेक परिच्छेदही चालतील). नाव आवश्यक नाही.' },
+  longMemoryTip: { en: 'Tip from our tests: details about the place itself (what it looked like, how you got there, what was nearby) help; who you went with, food and feelings do not, and long stretches of them made results much worse. Put the most distinctive details first.', hi: 'हमारे परीक्षणों से सुझाव: जगह के बारे में बातें (कैसी दिखती थी, कैसे पहुँचे, आसपास क्या था) मदद करती हैं; किसके साथ गए, खाना या भावनाएँ नहीं — और इनका लंबा वर्णन नतीजों को काफ़ी खराब करता है। सबसे खास बातें पहले लिखें।', mr: 'आमच्या चाचण्यांमधून सूचना: ठिकाणाबद्दलचे तपशील (कसे दिसत होते, कसे पोहोचलात, जवळ काय होते) मदत करतात; कोणासोबत गेलात, जेवण किंवा भावना नाही — आणि त्यांचे लांब वर्णन निकाल बरेच बिघडवते. सर्वात वेगळे तपशील आधी लिहा.' },
   chars: { en: 'characters', hi: 'अक्षर', mr: 'अक्षरे' },
   aboutTokens: { en: 'about', hi: 'लगभग', mr: 'सुमारे' },
   tokens: { en: 'tokens (Param 2 limit)', hi: 'टोकन (Param 2 सीमा)', mr: 'टोकन (Param 2 मर्यादा)' },
