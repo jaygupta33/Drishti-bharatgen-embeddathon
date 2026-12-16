@@ -5,7 +5,7 @@ import type { Detail } from '../types'
 
 const LICENSE_NOTE: Record<string, string> = {
   wikivoyage_listing: 'Wikivoyage listing', wikivoyage_lead: 'Wikivoyage introduction', wikivoyage_understand: 'Wikivoyage “Understand”',
-  wikipedia_intro: 'Wikipedia introduction', wikidata: 'Wikidata (structured)', openstreetmap: 'OpenStreetMap (computed distances)',
+  wikipedia_intro: 'Wikipedia introduction', wikipedia_native_intro: 'Wikipedia (Hindi / Marathi / Tamil) introduction', wikipedia_sections: 'Wikipedia description sections', wikidata: 'Wikidata (structured)', openstreetmap: 'OpenStreetMap (computed distances)',
 }
 
 export default function PlaceDetail({ id, lang, onClose, onSimilar }: { id: string; lang: Lang; onClose: () => void; onSimilar?: (id: string) => void }) {

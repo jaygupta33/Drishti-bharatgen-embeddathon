@@ -124,6 +124,7 @@ def main():
         if mode == "recall":
             ids = {i for i in r.get("ids", []) if i in places} | resolve(r.get("match"), state)
             container = {i for i in r.get("accept_container", []) if i in places}
+            container |= resolve(r.get("accept_container_match"), state)  # the town/complex containing the target
             out["target_place_id"] = sorted(ids)[0] if ids else None
             out["acceptable_place_ids"] = sorted(ids | container)
             out["acceptable_container_ids"] = sorted(container)
@@ -198,9 +199,24 @@ def main():
     for r in recs:
         groups[find("S:" + r["_src_key"])].append(r)
     order = sorted(groups, key=lambda g: hashlib.sha256(g.encode()).hexdigest())
+    # Splits of v1 records are FROZEN (decisions were already made on dev): records added later never move an
+    # existing record. A new record that shares a source page or destination with a frozen group joins its split.
+    frozen_path = HERE / "splits_frozen_v1.json"
+    frozen = json.loads(frozen_path.read_text()) if frozen_path.exists() else {}
     have = Counter()
     total = len(recs)
     for g in order:
+        fs = {frozen[r["query_id"]] for r in groups[g] if r["query_id"] in frozen}
+        if fs:
+            if len(fs) > 1:
+                raise SystemExit(f"frozen splits disagree inside group {g}: {fs}")
+            sp = fs.pop()
+            for r in groups[g]:
+                r["split"] = sp
+            have[sp] += len(groups[g])
+    for g in order:
+        if groups[g][0].get("split"):
+            continue
         n = len(groups[g])
         # assign to the split with the largest remaining deficit
         split = max(SPLIT_TARGET, key=lambda s: SPLIT_TARGET[s] * total - have[s])

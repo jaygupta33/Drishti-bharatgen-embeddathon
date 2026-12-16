@@ -33,6 +33,15 @@ APPROX_MAX_KM = 15
 RICH_MIN_SOURCE_CHARS = 160  # chosen on the dev split only (2026-12-16)
 EMBED_OSM_SENTENCE = False  # see decision note where embed_text is built
 ELIGIBILITY_D1 = True  # see decision note where the tier is set
+# Embedded-text variant (decided on DEV splits only; see evaluation/results/experiments_*):
+#   B          standardized text (Wikivoyage + English Wikipedia lead), no OSM sentence
+#   E_native   B + lead of the Hindi / state-language (Marathi, Tamil) Wikipedia article, original language, no translation
+#   F_sections B + English Wikipedia sections that describe the place physically (fixed heading allow-list)
+#   G_both     B + F's sections + E's native leads
+TEXT_VARIANT = "B"
+VARIANTS = ("B", "E_native", "F_sections", "G_both")
+STATE_LANG = {"Maharashtra": "mr", "Tamil Nadu": "ta"}  # plus Hindi for every state
+NATIVE_CAP, SECTION_CAP, SECTIONS_TOTAL = 350, 350, 700
 MAX_DEST_KM = 150  # listing coordinates farther than this from their destination page are suspicious
 
 
@@ -330,6 +339,10 @@ def main(points_only=False):
         print(f"{len(recs)} candidate points written; {dict(stats)}")
         return
     intros = {w["title"]: w for w in read_jsonl(P / "wikipedia_intros.jsonl")}
+    native = defaultdict(dict)
+    for w in read_jsonl(P / "wikipedia_native_intros.jsonl"):
+        native[w["qid"]][w["lang"]] = w
+    wsections = {w["title"]: w for w in read_jsonl(P / "wikipedia_sections.jsonl")}
     images = {i["file"].replace("_", " "): i for i in read_jsonl(P / "commons_images.jsonl")}
     feats, flats, flons = load_osm()
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -398,6 +411,31 @@ def main(points_only=False):
         if elev is not None and elev >= 300:
             body.append(f"Elevation about {int(round(elev, -1))} m.")
         body_no_osm = [b for b in body if b]
+        # ---- extra source text (variants E/F/G); provenance always recorded ----
+        nat_txt, sec_txt = [], []
+        if r["qid"] and e:
+            for lang in dict.fromkeys([STATE_LANG.get(r["state"]), "hi"]):
+                nr = native.get(r["qid"], {}).get(lang) if lang else None
+                if nr:
+                    nat_txt.append(cap(nr["extract"], NATIVE_CAP))
+                    src_rows.append((f"{pid}:wikipedia_{lang}", pid, "wikipedia_native_intro", nr["url"], nr["title"],
+                                     f"Introduction ({lang})", "CC BY-SA 4.0", "Wikipedia contributors", str(nr["revid"]),
+                                     nr["retrieved_at"], cap(nr["extract"], 1200)))
+            ws = wsections.get(e.get("enwiki") or "")
+            if ws:
+                tot = 0
+                for sec in ws["sections"]:
+                    t = cap(clean_for_embedding(sec["text"]), SECTION_CAP)
+                    if not t or tot + len(t) > SECTIONS_TOTAL:
+                        break
+                    sec_txt.append(t)
+                    tot += len(t)
+                if sec_txt:
+                    src_rows.append((f"{pid}:wikipedia_sections", pid, "wikipedia_sections", ws["url"], ws["resolved_title"],
+                                     "; ".join(x["heading"] for x in ws["sections"][:len(sec_txt)]), "CC BY-SA 4.0",
+                                     "Wikipedia contributors", str(ws["revid"]), ws["retrieved_at"], " ".join(sec_txt)))
+        variant_bodies = {"B": body_no_osm, "E_native": body_no_osm + nat_txt, "F_sections": body_no_osm + sec_txt,
+                          "G_both": body_no_osm + sec_txt + nat_txt}
         sur = surroundings_sentence(landmarks)
         if sur:
             body.append(sur)
@@ -422,7 +460,7 @@ def main(points_only=False):
         # Decision (web-sourced + seed DEV splits, evaluation/results/experiments_dev_*): the OSM "Nearby on the map"
         # sentence did not improve retrieval (B >= C on both dev sets) and would force re-embedding on every OSM update.
         # OSM evidence still drives clue facts, landmarks and display; it is not part of the embedded text.
-        text_body = body if EMBED_OSM_SENTENCE else body_no_osm
+        text_body = body if EMBED_OSM_SENTENCE else variant_bodies[TEXT_VARIANT]
         embed_text = (head + " " + " ".join(text_body)).strip() if tier == "rich" else None
         tiers[tier] += 1
 
@@ -471,6 +509,9 @@ def main(points_only=False):
                          [(pid, k, v["value"], v["method"], json.dumps(v["evidence"], ensure_ascii=False)) for k, v in attrs.items()])
         if embed_text:
             conn.execute("INSERT OR REPLACE INTO ablation_texts VALUES (?,?,?)", (pid, "original_sources_only", orig_text))
+            for vn, vb in variant_bodies.items():  # text-variant experiments (only rows that differ from B)
+                if vn != "B" and vb != body_no_osm:
+                    conn.execute("INSERT OR REPLACE INTO ablation_texts VALUES (?,?,?)", (pid, vn, (head + " " + " ".join(vb)).strip()))
             if sur:  # B vs C ablation texts; they only differ when an OSM sentence exists
                 conn.execute("INSERT OR REPLACE INTO ablation_texts VALUES (?,?,?)",
                              (pid, "improved_no_osm", (head + " " + " ".join(body_no_osm)).strip()))

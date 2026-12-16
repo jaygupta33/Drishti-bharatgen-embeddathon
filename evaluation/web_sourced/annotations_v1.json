@@ -1,102 +1,1822 @@
 {
-  "dataset_version": "web_v1",
-  "access_date": "2026-12-16",
-  "notes": "Hand-curated from public web pages. query_text is NEVER the source author's wording: an AI coding assistant read the page and wrote a short same-language paraphrase that keeps only details the author wrote and removes the place name, town names and other revealing proper names (transformation_type=assistant_paraphrase_name_masked). Discover/Twin requests are paraphrases of the original poster's request. Relevance labels are PROVISIONAL (assistant-annotated) until a human reviews them. 'match' lists names used by build_web_eval.py to resolve target ids against the CURRENT index; 'ids' are ids confirmed by the assistant by name lookup.",
-  "sources": {
-    "G-jivdani-arnala": {"url": "https://www.ghumakkar.com/%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A6%E0%A4%BE%E0%A4%A8%E0%A5%80-%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE-%E0%A4%95%E0%A4%BE-%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0-%E0%A4%94%E0%A4%B0-%E0%A4%85/", "site": "ghumakkar.com", "source_date": "2016 (earliest comment 2016-11-03)", "language": "hi", "type": "travelogue"},
-    "G-vipassana": {"url": "https://www.ghumakkar.com/%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%B5-%E0%A4%B5%E0%A4%BF%E0%A4%AA%E0%A4%BE%E0%A4%B8%E0%A4%A8%E0%A4%BE-%E0%A4%AA%E0%A5%88%E0%A4%97%E0%A5%8B%E0%A4%A1%E0%A4%BE-%E0%A4%AE%E0%A5%81%E0%A4%82/", "site": "ghumakkar.com", "source_date": "2016 (trip 2016-06-04)", "language": "hi", "type": "travelogue"},
-    "G-goa-newyear": {"url": "https://www.ghumakkar.com/%E0%A4%A8%E0%A4%B5-%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7-%E0%A4%94%E0%A4%B0-%E0%A4%97%E0%A5%8B%E0%A4%B5%E0%A4%BE/", "site": "ghumakkar.com", "source_date": "2016 (trip 2015-12-29..2016-01-04)", "language": "hi", "type": "travelogue"},
-    "G-amer": {"url": "https://www.ghumakkar.com/%E0%A4%86%E0%A4%AE%E0%A5%87%E0%A4%B0-%E0%A4%A6%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%97-%E0%A4%9A%E0%A4%B2-%E0%A4%96%E0%A5%81%E0%A4%B8%E0%A4%B0%E0%A5%8B-%E0%A4%98%E0%A4%B0-%E0%A4%86%E0%A4%AA%E0%A4%A8/", "site": "ghumakkar.com", "source_date": "2013 (earliest comment 2013-12-04)", "language": "hi", "type": "travelogue"},
-    "G-udaipur": {"url": "https://www.ghumakkar.com/udaipur-the-city-of-joy/", "site": "ghumakkar.com", "source_date": "2013 (earliest comment 2013-09-24)", "language": "hi", "type": "travelogue"},
-    "G-jaisalmer": {"url": "https://www.ghumakkar.com/%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80-%E0%A4%9C%E0%A5%88%E0%A4%B8%E0%A4%B2%E0%A4%AE%E0%A5%87%E0%A4%B0-%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE-%E0%A4%AF%E0%A5%82%E0%A4%A5-%E0%A4%B9/", "site": "ghumakkar.com", "source_date": "2016 (earliest comment 2016-12-31)", "language": "hi", "type": "travelogue"},
-    "G-ramnagar": {"url": "https://www.ghumakkar.com/%E0%A4%B0%E0%A4%BE%E0%A4%AE-%E0%A4%A8%E0%A4%97%E0%A4%B0-%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%82%E0%A4%A1-%E0%A4%95%E0%A5%80-%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D/", "site": "ghumakkar.com", "source_date": "2019 (trip 2019-04-17)", "language": "hi", "type": "travelogue"},
-    "G-renuka": {"url": "https://www.ghumakkar.com/%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%B2-%E0%A4%A1%E0%A4%BE%E0%A4%AF%E0%A4%B0%E0%A5%80-%E0%A4%B0%E0%A5%87%E0%A4%A3%E0%A5%81%E0%A4%95%E0%A4%BE-%E0%A4%9C%E0%A5%80-%E0%A4%9D%E0%A5%80/", "site": "ghumakkar.com", "source_date": "2014 (earliest comment 2014-10-27)", "language": "hi", "type": "travelogue"},
-    "G-chail": {"url": "https://www.ghumakkar.com/%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B8%E0%A5%82%E0%A4%A8-%E0%A4%95%E0%A4%BE-%E0%A4%86%E0%A4%A8%E0%A4%82%E0%A4%A6-%E0%A4%9A%E0%A4%BE%E0%A4%AF%E0%A4%B2-%E0%A4%95%E0%A5%87-%E0%A4%9C%E0%A4%82%E0%A4%97/", "site": "ghumakkar.com", "source_date": "2013-10-08", "language": "hi", "type": "travelogue"},
-    "G-anjaneri": {"url": "https://www.ghumakkar.com/%E0%A4%85%E0%A4%82%E0%A4%9C%E0%A4%A8%E0%A5%87%E0%A4%B0%E0%A5%80-%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%A4-%E0%A4%95%E0%A5%80-%E0%A4%AA%E0%A4%A6%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0/", "site": "ghumakkar.com", "source_date": "2016 (trip 2016-07-31)", "language": "hi", "type": "travelogue"},
-    "G-corbett-nainital": {"url": "https://www.ghumakkar.com/%E0%A4%95%E0%A5%89%E0%A4%B0%E0%A5%8D%E0%A4%AC%E0%A5%87%E0%A4%9F-%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AF-%E0%A4%89%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8/", "site": "ghumakkar.com", "source_date": "2018 (earliest comment 2018-01-21)", "language": "hi", "type": "travelogue"},
-    "G-marayur": {"url": "https://www.ghumakkar.com/the-road-less-travelled-to-marayur/", "site": "ghumakkar.com", "source_date": "2010 (earliest comment 2010-10-30)", "language": "en", "type": "travelogue"},
-    "M-rajmachi": {"url": "https://www.maayboli.com/node/60981", "site": "maayboli.com", "source_date": "2016-12-01", "language": "mr", "type": "travelogue"},
-    "M-amboli": {"url": "https://www.maayboli.com/node/3587", "site": "maayboli.com", "source_date": "2008-09-15", "language": "mr", "type": "travelogue"},
-    "M-dang": {"url": "https://www.maayboli.com/node/82618", "site": "maayboli.com", "source_date": "2022-11-08", "language": "mr", "type": "travelogue"},
-    "M-khed": {"url": "https://www.maayboli.com/node/64258", "site": "maayboli.com", "source_date": "2017-10-23", "language": "mr", "type": "travelogue"},
-    "M-mumbaiforts": {"url": "https://www.maayboli.com/node/61998", "site": "maayboli.com", "source_date": "2017-03-15", "language": "mr", "type": "travelogue"},
-    "M-chiplun": {"url": "https://www.maayboli.com/node/44715", "site": "maayboli.com", "source_date": "2013-08-19", "language": "mr", "type": "travelogue"},
-    "M-diveagar": {"url": "https://www.maayboli.com/node/7110", "site": "maayboli.com", "source_date": "2009-04 (trip 2008-01)", "language": "mr", "type": "travelogue"},
-    "M-belgaum": {"url": "https://www.maayboli.com/node/30538", "site": "maayboli.com", "source_date": "2011-11-14", "language": "mr", "type": "travelogue"},
-    "M-picnic": {"url": "https://www.maayboli.com/node/16690", "site": "maayboli.com", "source_date": "2010-06-25", "language": "mr", "type": "advice_thread"},
-    "M-picnic-p6": {"url": "https://www.maayboli.com/node/16690?page=6", "site": "maayboli.com", "source_date": "2012-03-28", "language": "mr", "type": "advice_thread"},
-    "M-picnic-p12": {"url": "https://www.maayboli.com/node/16690?page=12", "site": "maayboli.com", "source_date": "2013-08", "language": "mr", "type": "advice_thread"},
-    "M-picnic-p17": {"url": "https://www.maayboli.com/node/16690?page=17", "site": "maayboli.com", "source_date": "2014-06-05", "language": "mr", "type": "advice_thread"},
-    "M-picnic-p22": {"url": "https://www.maayboli.com/node/16690?page=22", "site": "maayboli.com", "source_date": "2015-04-02", "language": "mr", "type": "advice_thread"},
-    "M-picnic-p29": {"url": "https://www.maayboli.com/node/16690?page=29", "site": "maayboli.com", "source_date": "2017-06-16", "language": "mr", "type": "advice_thread"},
-    "M-konkan8": {"url": "https://www.maayboli.com/node/54459", "site": "maayboli.com", "source_date": "2015-06-29", "language": "mr", "type": "advice_thread"},
-    "M-konkan-nashik": {"url": "https://www.maayboli.com/node/82962", "site": "maayboli.com", "source_date": "2023-02-05", "language": "mr", "type": "advice_thread"},
-    "M-matheran-mahabaleshwar": {"url": "https://www.maayboli.com/node/56435", "site": "maayboli.com", "source_date": "2015-11-18", "language": "mr", "type": "advice_thread"},
-    "T-bodhamalai": {"url": "https://www.goodreads.com/author_blog_posts/14575159", "site": "goodreads.com (author blog repost)", "source_date": "2008-12-10", "language": "ta", "type": "travelogue"},
-    "B-parvathamalai": {"url": "https://veludharan.blogspot.com/2016/03/a-trek-to-parvatha-malai-darshan-of-sri.html", "site": "blogspot (personal blog)", "source_date": "2016-03-29", "language": "en", "type": "travelogue"},
-    "SE-gurgaon": {"url": "https://travel.stackexchange.com/questions/61113", "site": "travel.stackexchange.com", "source_date": "2016-01-09", "language": "en", "type": "qa", "license": "CC BY-SA"},
-    "SE-ski-bangalore": {"url": "https://travel.stackexchange.com/questions/13097", "site": "travel.stackexchange.com", "source_date": "2013-01-28", "language": "en", "type": "qa", "license": "CC BY-SA"}
+ "dataset_version": "web_v1.1",
+ "access_date": "2026-12-16",
+ "notes": [
+  "Hand-curated from public web pages. query_text is NEVER the source author's wording: an AI coding assistant read the page and wrote a short same-language paraphrase that keeps only details the author wrote and removes the place name, town names and other revealing proper names (transformation_type=assistant_paraphrase_name_masked). Discover/Twin requests are paraphrases of the original poster's request. Relevance labels are PROVISIONAL (assistant-annotated) until a human reviews them. 'match' lists names used by build_web_eval.py to resolve target ids against the CURRENT index; 'ids' are ids confirmed by the assistant by name lookup.",
+  "web_v1.1 (16-17 Dec 2026): +14 Tamil Recall records from Jeyamohan's 'அருகர்களின் பாதை' travel series (parts 1-5, read from jeyamohan.in and a Goodreads mirror). Splits of the v1 records are frozen (splits_frozen_v1.json). No natural Hinglish travel text was found on readable sites."
+ ],
+ "sources": {
+  "G-jivdani-arnala": {
+   "url": "https://www.ghumakkar.com/%E0%A4%9C%E0%A5%80%E0%A4%B5%E0%A4%A6%E0%A4%BE%E0%A4%A8%E0%A5%80-%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE-%E0%A4%95%E0%A4%BE-%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0-%E0%A4%94%E0%A4%B0-%E0%A4%85/",
+   "site": "ghumakkar.com",
+   "source_date": "2016 (earliest comment 2016-11-03)",
+   "language": "hi",
+   "type": "travelogue"
   },
-  "records": [
-    {"mode": "recall", "src": "G-jivdani-arnala", "lang": "hi", "text": "दोपहर की तेज़ धूप में मैं पहाड़ी की सीढ़ियाँ चढ़ा था, हर सौ सीढ़ियों पर रुककर साँस लेनी पड़ी; रास्ते में कच्चे आम, खीरे और जंगली बेर बिक रहे थे, ऊपर माता का मंदिर था।", "target": "Jivdani Mata temple", "state": "Maharashtra", "match": ["Jivdani", "Jivdani Mata Temple", "Jeevdani"], "semantic": ["hilltop temple", "many steps", "goddess temple"], "geo": {"state_hint": null}},
-    {"mode": "recall", "src": "G-jivdani-arnala", "lang": "hi", "text": "एक द्वीप पर बने किले की दीवारों पर मैं चढ़ा था; अंदर अष्टकोणीय तालाब का पानी गंदा था पर उसमें कछुए तैर रहे थे, लौटते समय नारियल के पेड़ों के पीछे सूरज डूबता देखा।", "target": "Arnala Fort", "state": "Maharashtra", "match": ["Arnala Fort", "Arnala", "Janjire Arnala"], "semantic": ["island fort", "octagonal tank", "coconut trees"]},
-    {"mode": "recall", "src": "G-vipassana", "lang": "hi", "text": "नाव से खाड़ी पार करते हुए मैं खिड़की के पास खड़ा होकर सुनहरे शिखर की तस्वीरें लेता रहा और ठंडी हवा का मज़ा लिया; सामने का प्रवेश द्वार सुनहरे-लाल रंग का था और दोनों ओर सफ़ेद सिंह थे।", "target": "Global Vipassana Pagoda", "state": "Maharashtra", "ids": ["wd-Q768339"], "semantic": ["golden dome/spire", "reached by boat across creek", "meditation"]},
-    {"mode": "recall", "src": "G-goa-newyear", "lang": "hi", "text": "हम लाइफ जैकेट पहनकर ठंडे पानी में उतरे थे; ऊपर से ट्रेन गुज़र रही थी और नीचे बने छोटे कुंड में रंग-बिरंगी मछलियाँ पैरों से टकरा रही थीं।", "target": "Dudhsagar Falls", "state": "Goa", "ids": ["wd-Q37545"], "semantic": ["waterfall", "railway line above", "pool with fish"]},
-    {"mode": "recall", "src": "G-goa-newyear", "lang": "hi", "text": "हम लगभग एक किलोमीटर पैदल चढ़कर ऊँची पहाड़ी पर बने पुराने किले तक पहुँचे थे, वहाँ से दूर-दूर तक समुद्र तटों का नज़ारा दिखता था।", "target": "Chapora Fort", "state": "Goa", "match": ["Chapora Fort", "Chapora"], "semantic": ["hilltop fort", "sea view", "beaches below"]},
-    {"mode": "recall", "src": "G-goa-newyear", "lang": "hi", "text": "पूरा दिन हमने समुद्र में पैरासेलिंग, वाटर स्कूटर और बनाना राइड की, शाम को अपने कैंप लौट आए।", "target": "Colva Beach", "state": "Goa", "ids": ["wd-Q3440760"], "match": ["Colva Beach", "Colva"], "semantic": ["beach", "water sports"], "ambiguity": "low_specificity: many Goa beaches offer the same water sports; Hit@k on this record is not informative about identification"},
-    {"mode": "recall", "src": "G-amer", "lang": "hi", "text": "तंग सीढ़ियों से होकर हम महल के उस हिस्से में पहुँचे जहाँ मोटी दीवारें और ऊँचे मेहराब थे और जालीदार झरोखों से ठंडी हवा आती थी; एक कक्ष की दीवारों और छत पर अनगिनत शीशे के टुकड़े जड़े थे।", "target": "Amber Fort", "state": "Rajasthan", "ids": ["wd-Q456817"], "semantic": ["hill fort-palace", "mirror-work hall", "lattice windows"]},
-    {"mode": "recall", "src": "G-amer", "lang": "hi", "text": "लौटते हुए सड़क किनारे से एक महल देखा जिसका निचला हिस्सा पानी में डूबा था, वह पानी पर तैरता-सा लगता था, पर वहाँ तक जाने का कोई रास्ता नहीं दिखा।", "target": "Jal Mahal", "state": "Rajasthan", "ids": ["wd-Q2757538"], "semantic": ["palace in a lake", "seen from road", "no access"]},
-    {"mode": "recall", "src": "G-udaipur", "lang": "hi", "text": "दोपहर की तेज़ गर्मी में हम एक बाग़ के फव्वारों में भीगे थे, बहुत राहत मिली; पास में कमल का तालाब और हरे-भरे बगीचे थे।", "target": "Saheliyon ki Bari", "state": "Rajasthan", "ids": ["wd-Q7399592"], "semantic": ["garden", "fountains", "lotus pool"]},
-    {"mode": "recall", "src": "G-udaipur", "lang": "hi", "text": "भव्य द्वार से महल परिसर में घुसे; आगे एक चौक की दीवारों पर नीले काँच के टुकड़े सजे थे और सामने झील का सुंदर नज़ारा था।", "target": "City Palace, Udaipur", "state": "Rajasthan", "ids": ["wd-Q2723521"], "semantic": ["palace complex", "blue glass inlay", "lake view"]},
-    {"mode": "recall", "src": "G-udaipur", "lang": "hi", "text": "एक संग्रहालय में अलग-अलग राज्यों की लोककला की झाँकियाँ देखीं और फिर दस मिनट का कठपुतली का खेल देखकर खूब मज़ा आया।", "target": "Bharatiya Lok Kala Mandal", "state": "Rajasthan", "ids": ["wv-5246a2bd5c09"], "match": ["Bharatiya Lok Kala Mandal", "Bhartiya Lok Kala Museum"], "semantic": ["folk art museum", "puppet show"]},
-    {"mode": "recall", "src": "G-jaisalmer", "lang": "hi", "text": "पहली बार रेत के टीले देखे थे, जहाँ तक नज़र जाती रेत ही रेत थी; मन एकदम खाली-सा हो गया, ऊँट-गाड़ी की सवारी भी की।", "target": "Sam Sand Dunes", "state": "Rajasthan", "ids": ["wv-ac596dbf3893"], "semantic": ["sand dunes", "camel cart"]},
-    {"mode": "recall", "src": "G-jaisalmer", "lang": "hi", "text": "हम एक उजड़े गाँव की टूटी-फूटी इमारतों के बीच घूमे जहाँ अब कोई नहीं रहता; चारों तरफ़ इतना सन्नाटा था कि सच में डर लगने लगा।", "target": "Kuldhara", "state": "Rajasthan", "match": ["Kuldhara", "Kuldhara village"], "semantic": ["abandoned village", "ruins", "eerie silence"]},
-    {"mode": "recall", "src": "G-jaisalmer", "lang": "hi", "text": "रेगिस्तान में एक युद्ध स्मारक पर श्रद्धांजलि दी और वहाँ पकड़े गए टैंक भी देखे; मन देशभक्ति से भर गया।", "target": "Longewala", "state": "Rajasthan", "match": ["Longewala", "Longewala War Memorial", "Laungewala"], "semantic": ["war memorial", "captured tanks", "desert"]},
-    {"mode": "recall", "src": "G-ramnagar", "lang": "hi", "text": "मंदिर तक सीधी सीढ़ियाँ चढ़ते हुए दम फूल गया; मंदिर नदी के बीच एक टीले पर था, ऊपर दर्शन किए और फिर कुछ देर नदी में आनंद लिया।", "target": "Garjiya Devi Temple", "state": "Uttarakhand", "match": ["Garjiya Devi Temple", "Garjia Devi Temple", "Girija Devi Temple", "Garjiya"], "semantic": ["temple on a rock in a river", "steep steps"]},
-    {"mode": "recall", "src": "G-ramnagar", "lang": "hi", "text": "एक छोटा-सा संग्रहालय देखा जिसमें एक जानवर की खाल में भूसा भरकर रखा था, फिर वहाँ की छोटी दुकान से कुछ खरीदारी की।", "target": "Jim Corbett Museum, Kaladhungi", "state": "Uttarakhand", "match": ["Jim Corbett Museum", "Corbett Museum"], "semantic": ["small museum", "stuffed animal", "shop"]},
-    {"mode": "recall", "src": "G-ramnagar", "lang": "hi", "text": "घने जंगल के बीच एक प्राचीन मंदिर के दर्शन किए थे; शाम की ठंडी हवा चल रही थी और एक अलग ही शांति महसूस हुई।", "target": "Sitabani Temple", "state": "Uttarakhand", "match": ["Sitabani", "Sitabani Temple", "Sitabani Forest"], "semantic": ["ancient temple", "dense forest"]},
-    {"mode": "recall", "src": "G-renuka", "lang": "hi", "text": "पहाड़ों में एक झील देखी थी जिसकी सतह के कई हिस्से कमल के फूलों से ढके थे; उसकी परिक्रमा करीब ढाई किलोमीटर लंबी थी और सामने के ताल में मछलियाँ, कछुए और बतखें थीं।", "target": "Renuka Lake", "state": "Himachal Pradesh", "match": ["Renuka Lake", "Renuka ji", "Renukaji", "Renuka"], "semantic": ["lake with lotus", "circumambulation path", "temple tank with turtles"]},
-    {"mode": "recall", "src": "G-chail", "lang": "hi", "text": "बारिश के मौसम में हम एक पहाड़ी की चोटी पर बने मंदिर तक गए, बादल हमसे नीचे दिख रहे थे और मंदिर के आसपास का माहौल शांत और पवित्र लगा।", "target": "Kali ka Tibba", "state": "Himachal Pradesh", "ids": ["wv-a282dcf2ba65"], "match": ["Kali Tibba Temple", "Kali ka Tibba"], "semantic": ["summit temple", "clouds below"]},
-    {"mode": "recall", "src": "G-anjaneri", "lang": "hi", "text": "बरसात में एक पहाड़ पर चढ़ते हुए हर थोड़ी दूरी पर छोटे झरने सीढ़ियों को धो रहे थे; कोहरे से ढकी चोटी पर ठंडी तेज़ हवा के बीच एक माता के मंदिर में दर्शन किए।", "target": "Anjaneri", "state": "Maharashtra", "match": ["Anjaneri", "Anjaneri Hill", "Anjaneri fort", "Anjaneri Parvat"], "semantic": ["monsoon hill climb", "small waterfalls on steps", "summit temple in fog"]},
-    {"mode": "recall", "src": "G-corbett-nainital", "lang": "hi", "text": "जीप में जंगल के अंदर गए तो अजीब-सा सन्नाटा था, बीच-बीच में किसी पक्षी की आवाज़ उसे तोड़ देती थी; बाघ नहीं दिखा।", "target": "Jim Corbett National Park", "state": "Uttarakhand", "ids": ["wd-Q949297"], "semantic": ["jungle jeep safari", "silence", "tiger reserve"]},
-    {"mode": "recall", "src": "G-corbett-nainital", "lang": "hi", "text": "नाव में घूमते हुए चारों ओर पहाड़ियों से घिरी झील ऐसी लगी जैसे किसी बड़े कटोरे में पानी भरा हो।", "target": "Naini Lake", "state": "Uttarakhand", "match": ["Naini Lake", "Nainital Lake", "Naini Tal"], "accept_container": ["wd-Q773213"], "semantic": ["boating", "lake ringed by hills"]},
-    {"mode": "recall", "src": "G-corbett-nainital", "lang": "hi", "text": "रोपवे से ऊपर पहुँचे, फिर थोड़ी पैदल चढ़ाई के बाद दूर बर्फ़ से ढकी चोटियाँ साफ़ दिखीं क्योंकि बादल नहीं थे।", "target": "Snow View, Nainital", "state": "Uttarakhand", "ids": ["wv-939e44abdc16"], "semantic": ["ropeway", "view of snow peaks"]},
-    {"mode": "recall", "src": "M-rajmachi", "lang": "mr", "text": "दाट झाडीतून चार किलोमीटर चालल्यावर अखंड कातळात कोरलेली लेणी दिसली; नंतर आम्ही वरून कोसळणाऱ्या धबधब्याखाली मनसोक्त भिजलो.", "target": "Kondhane Caves", "state": "Maharashtra", "match": ["Kondhane Caves", "Kondana Caves", "Kondivite"], "semantic": ["rock-cut caves", "forest walk", "waterfall"]},
-    {"mode": "recall", "src": "M-rajmachi", "lang": "mr", "text": "दगडी वाटेने गेल्यावर पूर्ण दगडात बांधलेले प्राचीन शिवमंदिर दिसले; समोरच्या छोट्या तळ्यात गोमुखातून सतत पाणी वाहत होते.", "target": "Godhaneshwar temple, Udhewadi (Rajmachi)", "state": "Maharashtra", "match": ["Godhaneshwar", "Godhaneshwar Temple"], "semantic": ["ancient stone Shiva temple", "tank with spout"]},
-    {"mode": "recall", "src": "M-amboli", "lang": "mr", "text": "पावसाळ्यात आम्ही धबधब्याखाली उभे राहिलो, पाणी अक्षरशः बर्फासारखे थंड होते आणि झोंबणाऱ्या गार वाऱ्याने कान बधिर झाल्यासारखे वाटले.", "target": "Amboli waterfall", "state": "Maharashtra", "ids": ["wv-a9465b05af30"], "accept_container": ["wd-Q4716000"], "semantic": ["roadside waterfall", "icy water", "cold wind"]},
-    {"mode": "recall", "src": "M-amboli", "lang": "mr", "text": "खोल घळीत कोसळणारा धबधबा पाहताना छातीत धडकी भरली; गॅलरीत उभे राहून तुषारांचा आनंद घेतला.", "target": "Nangartas Falls", "state": "Maharashtra", "ids": ["wv-a74f709cda37"], "semantic": ["waterfall into deep gorge", "viewing gallery"]},
-    {"mode": "recall", "src": "M-amboli", "lang": "mr", "text": "दरीच्या टोकाला पाईपचे रेलिंग धरून उभे राहिलो; वारा इतका जोरात होता की रेलिंग घट्ट धरून ठेवावे लागले.", "target": "Kavleshet Point", "state": "Maharashtra", "ids": ["wv-31a17c17a541"], "semantic": ["valley-edge viewpoint", "strong wind", "railing"]},
-    {"mode": "recall", "src": "M-khed", "lang": "mr", "text": "धबधब्याला समांतर अशा उभ्या उतारावरून आम्ही खाली उतरत होतो आणि त्याचा आवाज मधूनमधून कानावर येत होता.", "target": "Khadshi waterfall", "state": "Maharashtra", "match": ["Khadshi waterfall", "Khadshi"], "semantic": ["waterfall", "steep descent"]},
-    {"mode": "recall", "src": "M-mumbaiforts", "lang": "mr", "text": "शहरातल्या एका जुन्या किल्ल्याच्या उरलेल्या इमारतीत दारुगोळ्याच्या कोठाराचे तळघर पाहिले; भरतीच्या वेळी समुद्राचे पाणी तिथे शिरते असे कळले.", "target": "Fort George, Mumbai", "state": "Maharashtra", "ids": ["wd-Q5471207"], "semantic": ["fort remnant in city", "underground magazine", "tidal flooding"]},
-    {"mode": "recall", "src": "M-mumbaiforts", "lang": "mr", "text": "शहरातल्या एका छोट्या किल्ल्यावर धूळ खात पडलेली तोफ, मातीने भरलेले पाण्याचे टाके आणि टवके उडालेल्या भिंती दिसल्या.", "target": "Sion Fort", "state": "Maharashtra", "match": ["Sion Fort", "Sion Hillock Fort", "Shiv Fort"], "semantic": ["small hill fort in city", "old cannon", "cistern"]},
-    {"mode": "recall", "src": "M-mumbaiforts", "lang": "mr", "text": "एका महाविद्यालयाच्या बागेतल्या झाडीतून वाट शोधत एकाकी बुरुजापाशी पोहोचलो; तिथे इतका गचपा होता की सणासुदीशिवाय कोणी येत नसावे.", "target": "Riwa Fort (Dharavi/Sion)", "state": "Maharashtra", "match": ["Riwa Fort", "Riva Fort", "Dharavi Fort", "Kala Qilla"], "semantic": ["lone bastion", "overgrown", "inside institutional garden"]},
-    {"mode": "recall", "src": "M-chiplun", "lang": "mr", "text": "दर्शनानंतर आम्ही मंदिराच्या शांत परिसरात बराच वेळ रेंगाळलो; उंचावरून खाली मोठ्या नदीपात्राचे दृश्य दिसत होते.", "target": "Parshuram temple, Chiplun", "state": "Maharashtra", "match": ["Parshuram Temple", "Parashuram Temple", "Shri Parshuram"], "semantic": ["hill temple", "view of wide river"]},
-    {"mode": "recall", "src": "M-belgaum", "lang": "mr", "text": "एका जैन मंदिरात आम्ही मुख्य मंडपाच्या छतावर कोरलेलं मोठं देखणं फूल बराच वेळ पाहत राहिलो; तिथे फोटो काढायला मनाई होती.", "target": "Kamal Basadi, Belgaum Fort", "state": "Karnataka", "ids": ["wd-Q97096042"], "semantic": ["Jain temple", "carved lotus ceiling", "no photography"]},
-    {"mode": "recall", "src": "M-belgaum", "lang": "mr", "text": "टेकडीवरच्या शिवमंदिराकडे निघालो पण वर मधमाश्यांची भरपूर पोळी असल्याने पहारेकऱ्याने वर जाऊ दिले नाही; त्याने तीन फांद्या फुटलेला नारळ दाखवला.", "target": "Kanbargi Mahadev temple", "state": "Karnataka", "match": ["Kanbargi", "Kanabargi"], "semantic": ["hilltop Shiva temple", "beehives"]},
-    {"mode": "recall", "src": "M-diveagar", "lang": "mr", "text": "समुद्रकिनारी गावात संध्याकाळच्या आरतीला गणपतीच्या देवळात गेलो, तिथली खास आरती फार श्रवणीय वाटली, पण फोटो काढायला परवानगी नव्हती.", "target": "Diveagar Ganpati temple", "state": "Maharashtra", "match": ["Diveagar", "Dive Agar", "Suvarna Ganesh Temple", "Suvarnaganesh"], "semantic": ["Ganesh temple in coastal village", "evening aarti", "no photography"]},
-    {"mode": "recall", "src": "M-dang", "lang": "mr", "text": "जंगलातल्या एका आश्रमात पोहोचलो तेव्हा वातावरण अतिशय शांत होते; पक्ष्यांचा किलबिलाट, संध्याकाळचा वारा, आणि मागे पश्चिमेकडे जाऊन सूर्यास्त पाहिला.", "target": "Anjani Dham, Dang (Gujarat)", "state": "Gujarat", "match": [], "semantic": ["forest ashram", "sunset"], "out_of_coverage": true},
-    {"mode": "recall", "src": "T-bodhamalai", "lang": "ta", "text": "மலை மேல் இருந்த ஒரு சிறிய கிராமத்தில் இரவு தங்கினோம்; நள்ளிரவில் வெளியே வந்தபோது கடுங்குளிர் மலைக்காற்று மரங்களை ஆட்டியது, நட்சத்திரங்கள் கை நீட்டினால் தொடலாம் போல அருகில் தெரிந்தன.", "target": "Bodhamalai", "state": "Tamil Nadu", "match": ["Bodhamalai", "Bodha Malai"], "semantic": ["hill village", "cold night wind", "stars"]},
-    {"mode": "recall", "src": "B-parvathamalai", "lang": "en", "text": "We climbed a hill at night to a small temple on the summit; moonlight fell on its tower, lights glowed far below, and the inner shrine had no doors so anyone could pray at any hour.", "target": "Parvathamalai", "state": "Tamil Nadu", "match": ["Parvathamalai", "Parvatha Malai", "Parvatamalai"], "semantic": ["night summit trek", "hilltop Shiva temple", "doorless sanctum"]},
-    {"mode": "recall", "src": "G-marayur", "lang": "en", "text": "Beyond the usual hill-station circuit we drove to a dry valley with sandalwood forest fenced off against poaching and old stone dolmens lying unprotected, many slabs carried away.", "target": "Marayoor", "state": "Kerala", "match": ["Marayoor", "Marayur", "Marayoor Dolmens", "Marayoor Sandalwood Forest"], "semantic": ["sandalwood forest", "dolmens"]},
-
-    {"mode": "discover", "src": "M-picnic", "lang": "mr", "text": "मुंबईजवळ लहान मुलांसोबत एक रात्र किंवा एका दिवसासाठी जाता येईल असे डोंगराळ भागातील निवांत ठिकाण सुचवा, समुद्रकिनारा नको.", "geo": {"near": "Mumbai", "state": "Maharashtra"}, "community": ["Karjat (farm stay)"], "match_any": ["Karjat", "Matheran"], "semantic": ["hills", "not beach", "family with small children", "short trip"], "label_basis": "replies recommended a Karjat farm stay; Matheran is NOT a reply recommendation and is excluded from acceptable ids", "match_any_strict": ["Karjat"]},
-    {"mode": "discover", "src": "M-picnic", "lang": "mr", "text": "ठोसेघर धबधब्याजवळ मुक्काम करता येईल अशी जवळची जागा किंवा गाव सुचवा, आसपास पाहण्यासारखे काय आहे?", "geo": {"near": "Thoseghar waterfall", "state": "Maharashtra"}, "community": ["Satara", "Sajjangad", "Chalkewadi windmills"], "match_any_strict": ["Satara", "Sajjangad", "Chalkewadi", "Thoseghar"], "semantic": ["base near a waterfall", "monsoon"]},
-    {"mode": "discover", "src": "M-picnic-p6", "lang": "mr", "text": "नवी मुंबईजवळ एका दिवसात पाहता येईल असा एखादा किल्ला किंवा पाहण्यासारखे ठिकाण सुचवा.", "geo": {"near": "Navi Mumbai", "state": "Maharashtra"}, "community": ["Malanggad", "Prabalgad", "Kalavantin Durg", "Karnala", "Irshalgad", "Chanderi", "Kolaba Fort", "Khanderi-Underi"], "match_any_strict": ["Malanggad", "Malang gad", "Haji Malang", "Prabalgad", "Kalavantin Durg", "Kalavantin", "Karnala Fort", "Karnala", "Karnala Bird Sanctuary", "Irshalgad", "Chanderi", "Kolaba Fort", "Colaba Fort", "Khanderi", "Underi"], "semantic": ["fort", "day trip"]},
-    {"mode": "discover", "src": "M-picnic-p12", "lang": "mr", "text": "नवी मुंबईतून सहज जाता येईल अशी जागा सुचवा जिथे एक वर्षाच्या मुलीला वेगवेगळे पक्षी आणि प्राणी दाखवता येतील.", "geo": {"near": "Navi Mumbai", "state": "Maharashtra"}, "community": ["Jijamata Udyan (Rani Baug), Byculla"], "match_any_strict": ["Jijamata Udyan", "Veermata Jijabai Bhosale Udyan", "Byculla Zoo", "Rani Baug", "Rani Bagh"], "semantic": ["zoo / birds and animals", "toddler friendly"]},
-    {"mode": "discover", "src": "M-picnic-p17", "lang": "mr", "text": "गोव्याला जाताना घाटातल्या थंड हवेच्या गावात एक संध्याकाळ थांबणार आहोत; पावसाळ्याच्या सुरुवातीला तिथे पाहण्यासारखी ठिकाणे सुचवा.", "geo": {"near": "Amboli", "state": "Maharashtra"}, "community": ["Kavlesad point", "Hiranyakeshi origin", "Sunset point", "Mahadevgad", "Nangarta falls", "Raghaveshwar"], "match_any_strict": ["Kavleshet Point", "Kavlesad Point", "Hiranyakeshi", "Sunset Point", "Mahadevgad", "Nangarta Falls", "Raghaveshwar"], "restrict_destination": "Amboli", "semantic": ["viewpoints", "waterfalls", "monsoon"], "transformation_note": "the original request named the hill station; the paraphrase keeps it as a location constraint in geo.near (the product's location filter), not in the text"},
-    {"mode": "discover", "src": "M-picnic-p22", "lang": "mr", "text": "अलिबाग-मुरुडच्या किनाऱ्यावर दोन दिवस पिकनिकला जाणार आहोत, जवळ पाहण्यासारखे किल्ले किंवा मंदिरे सुचवा.", "geo": {"near": "Kashid", "state": "Maharashtra"}, "community": ["Murud-Janjira fort", "Murud Datta temple", "Birla temple Alibag"], "match_any_strict": ["Murud-Janjira", "Janjira", "Murud Janjira Fort", "Datta Mandir, Murud", "Birla Mandir", "Vikram Vinayak Temple"], "semantic": ["sea fort", "temples", "beach area"], "transformation_note": "original asked whether Kashid suits a 2-day picnic; replies named sights; reframed as a sights request"},
-    {"mode": "discover", "src": "M-picnic-p22", "lang": "mr", "text": "मे महिन्याच्या सुरुवातीला पैठणजवळ दोन ते चार दिवसांत फिरता येतील अशी ठिकाणे सुचवा.", "geo": {"near": "Paithan", "state": "Maharashtra"}, "community": ["Paithan garden", "Aurangabad", "Daulatabad", "Ellora", "Mhaismal"], "match_any_strict": ["Ellora Caves", "Ellora", "Daulatabad Fort", "Daulatabad", "Aurangabad", "Mhaismal", "Sant Dnyaneshwar Udyan", "Paithan"], "semantic": ["sightseeing", "summer"]},
-    {"mode": "discover", "src": "M-picnic-p29", "lang": "mr", "text": "ट्रेनने जाऊन एका रात्रीच्या मुक्कामात जेजुरीच्या गडाबरोबर जवळपास आणखी कोणती देवस्थाने पाहता येतील ते सुचवा.", "geo": {"near": "Jejuri", "state": "Maharashtra"}, "community": ["Jejuri old and new gad", "Morgaon", "Narayanpur", "Prati Balaji Ketkavale"], "match_any_strict": ["Jejuri", "Khandoba Temple, Jejuri", "Morgaon", "Mayureshwar Temple", "Morgaon Ganpati", "Narayanpur", "Ketkavale", "Prati Balaji"], "semantic": ["temples", "short trip"]},
-    {"mode": "discover", "src": "M-konkan8", "lang": "mr", "text": "पुण्याहून आठ दिवस कोकण फिरायचे आहे; घरगुती राहण्याची सोय असलेली शांत समुद्रकिनाऱ्याची गावे आणि पाहण्यासारखे किल्ले सुचवा.", "geo": {"near": "Konkan coast", "state": "Maharashtra"}, "community": ["Tarkarli", "Dapoli coast (Ladghar, Murud, Karde, Harnai, Asud, Anjarle, Kelshi)", "Ganpatipule", "Sindhudurg Fort", "Vijaydurg", "Amboli", "Murud-Janjira", "Guhagar"], "match_any_strict": ["Tarkarli", "Dapoli", "Ladghar", "Murud", "Karde", "Harnai Beach", "Harnai", "Asud", "Anjarle", "Kelshi", "Ganpatipule", "Sindhudurg Fort", "Sindhudurg", "Vijaydurg", "Vijaydurg Fort", "Amboli", "Murud-Janjira", "Janjira", "Guhagar", "Velneshwar"], "semantic": ["quiet beach villages", "home-stays", "forts"]},
-    {"mode": "discover", "src": "M-konkan-nashik", "lang": "mr", "text": "ज्येष्ठ नागरिकांसोबत पाच-सहा दिवसांची निवांत कोकण सहल करायची आहे; गर्दी नसलेले शांत समुद्रकिनारे आणि मंदिरे सुचवा.", "geo": {"near": "Konkan coast", "state": "Maharashtra"}, "community": ["Diveagar", "Dapoli coast", "Guhagar", "Velneshwar", "Hedvi", "Harihareshwar", "Shrivardhan", "Ganpatipule", "Shiroda"], "match_any_strict": ["Diveagar", "Dive Agar", "Dapoli", "Ladghar", "Karde", "Harnai Beach", "Murud", "Anjarle", "Guhagar", "Velneshwar", "Hedvi", "Harihareshwar", "Shrivardhan", "Ganpatipule", "Malgund", "Shiroda", "Shiroda Beach"], "semantic": ["quiet beaches", "relaxed pace", "seniors"], "transformation_note": "original asked for a tour operator; replies recommended places; reframed as a place request"},
-    {"mode": "discover", "src": "SE-gurgaon", "lang": "en", "text": "Recently moved to Gurgaon; looking for scenic nature and landscape spots nearby for weekend outings, not malls.", "geo": {"near": "Gurgaon", "state": "Haryana"}, "community": ["Sultanpur National Park", "Asola Bhatti Wildlife Sanctuary", "Damdama Lake"], "match_any_strict": [], "out_of_coverage": true, "semantic": ["nature", "near Gurgaon"]},
-    {"mode": "discover", "src": "SE-ski-bangalore", "lang": "en", "text": "Is there anywhere within reach of Bangalore where I could go skiing, or do I have to travel all the way to the Himalayas?", "geo": {"near": "Bangalore", "state": "Karnataka"}, "community": ["none near Bangalore; answers point to Auli, Kufri, Solang, Manali, Gulmarg"], "match_any_strict": [], "no_valid_answer_under_constraint": true, "constraint_free_acceptable": ["Auli", "Kufri", "Solang Valley", "Manali"], "semantic": ["skiing", "near Bangalore"]},
-    {"mode": "discover", "src": "M-matheran-mahabaleshwar", "lang": "mr", "text": "हिवाळ्यात पुण्याहून घरातल्या ज्येष्ठ मंडळींसोबत जाता येईल असे थंड हवेचे ठिकाण सुचवा, जिथे फार चालावे लागणार नाही आणि चांगली हॉटेल्स असतील.", "geo": {"near": "Pune", "state": "Maharashtra"}, "community": ["Mahabaleshwar", "Panchgani"], "ids_any": ["wd-Q463273", "wd-Q463437"], "semantic": ["hill station", "winter", "elderly", "little walking"]},
-
-    {"mode": "twin", "src": "M-matheran-mahabaleshwar", "lang": "mr", "text": "माथेरानसारखेच थंड हवेचे ठिकाण हवे, पण वयस्कर नातेवाईकांसाठी कमी दगदगीचे आणि जास्त सोयींचे.", "reference": "Matheran", "reference_ids": ["wd-Q463526"], "community": ["Mahabaleshwar", "Panchgani"], "ids_any": ["wd-Q463273", "wd-Q463437"], "semantic": ["hill station", "less walking", "better facilities"]},
-    {"mode": "twin", "src": "M-matheran-mahabaleshwar", "lang": "mr", "text": "महाबळेश्वरसारखे डोंगरावरचे ठिकाण हवे, पण कमी गर्दीचे आणि शांत, जिथे गाड्यांची वर्दळ नसेल.", "reference": "Mahabaleshwar", "reference_ids": ["wd-Q463273"], "community": ["Matheran"], "ids_any": ["wd-Q463526"], "semantic": ["hill station", "quiet", "car-free"]},
-    {"mode": "twin", "src": "M-matheran-mahabaleshwar", "lang": "mr", "text": "महाबळेश्वरसारखेच पण राहायला स्वस्त पडेल असे जवळचे ठिकाण, जिथून तीच प्रेक्षणीय स्थळे पाहता येतील.", "reference": "Mahabaleshwar", "reference_ids": ["wd-Q463273"], "community": ["Panchgani", "Wai"], "ids_any": ["wd-Q463437"], "match_any_strict": ["Wai", "Panchgani"], "semantic": ["nearby cheaper base"]},
-    {"mode": "twin", "src": "M-konkan8", "lang": "mr", "text": "गणपतीपुळ्यासारखी घरगुती राहण्याची सोय असलेली कोकणातील दुसरी समुद्रकिनाऱ्याची गावे सुचवा.", "reference": "Ganpatipule", "reference_match": ["Ganpatipule", "Ganapatipule"], "community": ["Ladghar", "Karde", "Murud (Dapoli)", "Harnai", "Asud", "Anjarle", "Kelshi", "Guhagar", "Velneshwar"], "match_any_strict": ["Ladghar", "Karde", "Murud", "Harnai Beach", "Harnai", "Asud", "Anjarle", "Kelshi", "Guhagar", "Velneshwar", "Dapoli"], "semantic": ["beach village", "home-stays"]},
-    {"mode": "twin", "src": "G-marayur", "lang": "en", "text": "Somewhere like Munnar but off the usual lakes-waterfalls-tea-museum circuit, with far fewer tourists, as an extension of a Kerala trip.", "reference": "Munnar", "reference_match": ["Munnar"], "community": ["Marayoor", "Chinnar Wildlife Sanctuary"], "match_any_strict": ["Marayoor", "Marayur", "Chinnar Wildlife Sanctuary"], "semantic": ["quieter", "near Munnar", "hills/forest"]}
-  ]
+  "G-vipassana": {
+   "url": "https://www.ghumakkar.com/%E0%A4%B5%E0%A4%BF%E0%A4%B6%E0%A5%8D%E0%A4%B5-%E0%A4%B5%E0%A4%BF%E0%A4%AA%E0%A4%BE%E0%A4%B8%E0%A4%A8%E0%A4%BE-%E0%A4%AA%E0%A5%88%E0%A4%97%E0%A5%8B%E0%A4%A1%E0%A4%BE-%E0%A4%AE%E0%A5%81%E0%A4%82/",
+   "site": "ghumakkar.com",
+   "source_date": "2016 (trip 2016-06-04)",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-goa-newyear": {
+   "url": "https://www.ghumakkar.com/%E0%A4%A8%E0%A4%B5-%E0%A4%B5%E0%A4%B0%E0%A5%8D%E0%A4%B7-%E0%A4%94%E0%A4%B0-%E0%A4%97%E0%A5%8B%E0%A4%B5%E0%A4%BE/",
+   "site": "ghumakkar.com",
+   "source_date": "2016 (trip 2015-12-29..2016-01-04)",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-amer": {
+   "url": "https://www.ghumakkar.com/%E0%A4%86%E0%A4%AE%E0%A5%87%E0%A4%B0-%E0%A4%A6%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%97-%E0%A4%9A%E0%A4%B2-%E0%A4%96%E0%A5%81%E0%A4%B8%E0%A4%B0%E0%A5%8B-%E0%A4%98%E0%A4%B0-%E0%A4%86%E0%A4%AA%E0%A4%A8/",
+   "site": "ghumakkar.com",
+   "source_date": "2013 (earliest comment 2013-12-04)",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-udaipur": {
+   "url": "https://www.ghumakkar.com/udaipur-the-city-of-joy/",
+   "site": "ghumakkar.com",
+   "source_date": "2013 (earliest comment 2013-09-24)",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-jaisalmer": {
+   "url": "https://www.ghumakkar.com/%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A5%80-%E0%A4%9C%E0%A5%88%E0%A4%B8%E0%A4%B2%E0%A4%AE%E0%A5%87%E0%A4%B0-%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BE-%E0%A4%AF%E0%A5%82%E0%A4%A5-%E0%A4%B9/",
+   "site": "ghumakkar.com",
+   "source_date": "2016 (earliest comment 2016-12-31)",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-ramnagar": {
+   "url": "https://www.ghumakkar.com/%E0%A4%B0%E0%A4%BE%E0%A4%AE-%E0%A4%A8%E0%A4%97%E0%A4%B0-%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%82%E0%A4%A1-%E0%A4%95%E0%A5%80-%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D/",
+   "site": "ghumakkar.com",
+   "source_date": "2019 (trip 2019-04-17)",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-renuka": {
+   "url": "https://www.ghumakkar.com/%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%B2-%E0%A4%A1%E0%A4%BE%E0%A4%AF%E0%A4%B0%E0%A5%80-%E0%A4%B0%E0%A5%87%E0%A4%A3%E0%A5%81%E0%A4%95%E0%A4%BE-%E0%A4%9C%E0%A5%80-%E0%A4%9D%E0%A5%80/",
+   "site": "ghumakkar.com",
+   "source_date": "2014 (earliest comment 2014-10-27)",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-chail": {
+   "url": "https://www.ghumakkar.com/%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%B8%E0%A5%82%E0%A4%A8-%E0%A4%95%E0%A4%BE-%E0%A4%86%E0%A4%A8%E0%A4%82%E0%A4%A6-%E0%A4%9A%E0%A4%BE%E0%A4%AF%E0%A4%B2-%E0%A4%95%E0%A5%87-%E0%A4%9C%E0%A4%82%E0%A4%97/",
+   "site": "ghumakkar.com",
+   "source_date": "2013-10-08",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-anjaneri": {
+   "url": "https://www.ghumakkar.com/%E0%A4%85%E0%A4%82%E0%A4%9C%E0%A4%A8%E0%A5%87%E0%A4%B0%E0%A5%80-%E0%A4%AA%E0%A4%B0%E0%A5%8D%E0%A4%B5%E0%A4%A4-%E0%A4%95%E0%A5%80-%E0%A4%AA%E0%A4%A6%E0%A4%AF%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%B0/",
+   "site": "ghumakkar.com",
+   "source_date": "2016 (trip 2016-07-31)",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-corbett-nainital": {
+   "url": "https://www.ghumakkar.com/%E0%A4%95%E0%A5%89%E0%A4%B0%E0%A5%8D%E0%A4%AC%E0%A5%87%E0%A4%9F-%E0%A4%B0%E0%A4%BE%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%AF-%E0%A4%89%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%A8/",
+   "site": "ghumakkar.com",
+   "source_date": "2018 (earliest comment 2018-01-21)",
+   "language": "hi",
+   "type": "travelogue"
+  },
+  "G-marayur": {
+   "url": "https://www.ghumakkar.com/the-road-less-travelled-to-marayur/",
+   "site": "ghumakkar.com",
+   "source_date": "2010 (earliest comment 2010-10-30)",
+   "language": "en",
+   "type": "travelogue"
+  },
+  "M-rajmachi": {
+   "url": "https://www.maayboli.com/node/60981",
+   "site": "maayboli.com",
+   "source_date": "2016-12-01",
+   "language": "mr",
+   "type": "travelogue"
+  },
+  "M-amboli": {
+   "url": "https://www.maayboli.com/node/3587",
+   "site": "maayboli.com",
+   "source_date": "2008-09-15",
+   "language": "mr",
+   "type": "travelogue"
+  },
+  "M-dang": {
+   "url": "https://www.maayboli.com/node/82618",
+   "site": "maayboli.com",
+   "source_date": "2022-11-08",
+   "language": "mr",
+   "type": "travelogue"
+  },
+  "M-khed": {
+   "url": "https://www.maayboli.com/node/64258",
+   "site": "maayboli.com",
+   "source_date": "2017-10-23",
+   "language": "mr",
+   "type": "travelogue"
+  },
+  "M-mumbaiforts": {
+   "url": "https://www.maayboli.com/node/61998",
+   "site": "maayboli.com",
+   "source_date": "2017-03-15",
+   "language": "mr",
+   "type": "travelogue"
+  },
+  "M-chiplun": {
+   "url": "https://www.maayboli.com/node/44715",
+   "site": "maayboli.com",
+   "source_date": "2013-08-19",
+   "language": "mr",
+   "type": "travelogue"
+  },
+  "M-diveagar": {
+   "url": "https://www.maayboli.com/node/7110",
+   "site": "maayboli.com",
+   "source_date": "2009-04 (trip 2008-01)",
+   "language": "mr",
+   "type": "travelogue"
+  },
+  "M-belgaum": {
+   "url": "https://www.maayboli.com/node/30538",
+   "site": "maayboli.com",
+   "source_date": "2011-11-14",
+   "language": "mr",
+   "type": "travelogue"
+  },
+  "M-picnic": {
+   "url": "https://www.maayboli.com/node/16690",
+   "site": "maayboli.com",
+   "source_date": "2010-06-25",
+   "language": "mr",
+   "type": "advice_thread"
+  },
+  "M-picnic-p6": {
+   "url": "https://www.maayboli.com/node/16690?page=6",
+   "site": "maayboli.com",
+   "source_date": "2012-03-28",
+   "language": "mr",
+   "type": "advice_thread"
+  },
+  "M-picnic-p12": {
+   "url": "https://www.maayboli.com/node/16690?page=12",
+   "site": "maayboli.com",
+   "source_date": "2013-08",
+   "language": "mr",
+   "type": "advice_thread"
+  },
+  "M-picnic-p17": {
+   "url": "https://www.maayboli.com/node/16690?page=17",
+   "site": "maayboli.com",
+   "source_date": "2014-06-05",
+   "language": "mr",
+   "type": "advice_thread"
+  },
+  "M-picnic-p22": {
+   "url": "https://www.maayboli.com/node/16690?page=22",
+   "site": "maayboli.com",
+   "source_date": "2015-04-02",
+   "language": "mr",
+   "type": "advice_thread"
+  },
+  "M-picnic-p29": {
+   "url": "https://www.maayboli.com/node/16690?page=29",
+   "site": "maayboli.com",
+   "source_date": "2017-06-16",
+   "language": "mr",
+   "type": "advice_thread"
+  },
+  "M-konkan8": {
+   "url": "https://www.maayboli.com/node/54459",
+   "site": "maayboli.com",
+   "source_date": "2015-06-29",
+   "language": "mr",
+   "type": "advice_thread"
+  },
+  "M-konkan-nashik": {
+   "url": "https://www.maayboli.com/node/82962",
+   "site": "maayboli.com",
+   "source_date": "2023-02-05",
+   "language": "mr",
+   "type": "advice_thread"
+  },
+  "M-matheran-mahabaleshwar": {
+   "url": "https://www.maayboli.com/node/56435",
+   "site": "maayboli.com",
+   "source_date": "2015-11-18",
+   "language": "mr",
+   "type": "advice_thread"
+  },
+  "T-bodhamalai": {
+   "url": "https://www.goodreads.com/author_blog_posts/14575159",
+   "site": "goodreads.com (author blog repost)",
+   "source_date": "2008-12-10",
+   "language": "ta",
+   "type": "travelogue"
+  },
+  "B-parvathamalai": {
+   "url": "https://veludharan.blogspot.com/2016/03/a-trek-to-parvatha-malai-darshan-of-sri.html",
+   "site": "blogspot (personal blog)",
+   "source_date": "2016-03-29",
+   "language": "en",
+   "type": "travelogue"
+  },
+  "SE-gurgaon": {
+   "url": "https://travel.stackexchange.com/questions/61113",
+   "site": "travel.stackexchange.com",
+   "source_date": "2016-01-09",
+   "language": "en",
+   "type": "qa",
+   "license": "CC BY-SA"
+  },
+  "SE-ski-bangalore": {
+   "url": "https://travel.stackexchange.com/questions/13097",
+   "site": "travel.stackexchange.com",
+   "source_date": "2013-01-28",
+   "language": "en",
+   "type": "qa",
+   "license": "CC BY-SA"
+  },
+  "J-arugar-1": {
+   "site": "jeyamohan.in",
+   "language": "ta",
+   "type": "travelogue",
+   "url": "http://www.jeyamohan.in/?p=23969",
+   "source_date": "2012-01-15"
+  },
+  "J-arugar-2": {
+   "site": "goodreads.com (mirror of jeyamohan.in/?p=24008)",
+   "language": "ta",
+   "type": "travelogue",
+   "url": "https://www.goodreads.com/author_blog_posts/1984755-2",
+   "source_date": "2012-01-15"
+  },
+  "J-arugar-3": {
+   "site": "jeyamohan.in",
+   "language": "ta",
+   "type": "travelogue",
+   "url": "http://www.jeyamohan.in/?p=24073",
+   "source_date": "2012 (page metadata 2013-12-04)"
+  },
+  "J-arugar-4": {
+   "site": "jeyamohan.in",
+   "language": "ta",
+   "type": "travelogue",
+   "url": "http://www.jeyamohan.in/?p=24098",
+   "source_date": "2012-01-18"
+  },
+  "J-arugar-5": {
+   "site": "jeyamohan.in",
+   "language": "ta",
+   "type": "travelogue",
+   "url": "http://www.jeyamohan.in/?p=24126",
+   "source_date": "2012-01-19"
+  }
+ },
+ "records": [
+  {
+   "mode": "recall",
+   "src": "G-jivdani-arnala",
+   "lang": "hi",
+   "text": "दोपहर की तेज़ धूप में मैं पहाड़ी की सीढ़ियाँ चढ़ा था, हर सौ सीढ़ियों पर रुककर साँस लेनी पड़ी; रास्ते में कच्चे आम, खीरे और जंगली बेर बिक रहे थे, ऊपर माता का मंदिर था।",
+   "target": "Jivdani Mata temple",
+   "state": "Maharashtra",
+   "match": [
+    "Jivdani",
+    "Jivdani Mata Temple",
+    "Jeevdani"
+   ],
+   "semantic": [
+    "hilltop temple",
+    "many steps",
+    "goddess temple"
+   ],
+   "geo": {
+    "state_hint": null
+   }
+  },
+  {
+   "mode": "recall",
+   "src": "G-jivdani-arnala",
+   "lang": "hi",
+   "text": "एक द्वीप पर बने किले की दीवारों पर मैं चढ़ा था; अंदर अष्टकोणीय तालाब का पानी गंदा था पर उसमें कछुए तैर रहे थे, लौटते समय नारियल के पेड़ों के पीछे सूरज डूबता देखा।",
+   "target": "Arnala Fort",
+   "state": "Maharashtra",
+   "match": [
+    "Arnala Fort",
+    "Arnala",
+    "Janjire Arnala"
+   ],
+   "semantic": [
+    "island fort",
+    "octagonal tank",
+    "coconut trees"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-vipassana",
+   "lang": "hi",
+   "text": "नाव से खाड़ी पार करते हुए मैं खिड़की के पास खड़ा होकर सुनहरे शिखर की तस्वीरें लेता रहा और ठंडी हवा का मज़ा लिया; सामने का प्रवेश द्वार सुनहरे-लाल रंग का था और दोनों ओर सफ़ेद सिंह थे।",
+   "target": "Global Vipassana Pagoda",
+   "state": "Maharashtra",
+   "ids": [
+    "wd-Q768339"
+   ],
+   "semantic": [
+    "golden dome/spire",
+    "reached by boat across creek",
+    "meditation"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-goa-newyear",
+   "lang": "hi",
+   "text": "हम लाइफ जैकेट पहनकर ठंडे पानी में उतरे थे; ऊपर से ट्रेन गुज़र रही थी और नीचे बने छोटे कुंड में रंग-बिरंगी मछलियाँ पैरों से टकरा रही थीं।",
+   "target": "Dudhsagar Falls",
+   "state": "Goa",
+   "ids": [
+    "wd-Q37545"
+   ],
+   "semantic": [
+    "waterfall",
+    "railway line above",
+    "pool with fish"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-goa-newyear",
+   "lang": "hi",
+   "text": "हम लगभग एक किलोमीटर पैदल चढ़कर ऊँची पहाड़ी पर बने पुराने किले तक पहुँचे थे, वहाँ से दूर-दूर तक समुद्र तटों का नज़ारा दिखता था।",
+   "target": "Chapora Fort",
+   "state": "Goa",
+   "match": [
+    "Chapora Fort",
+    "Chapora"
+   ],
+   "semantic": [
+    "hilltop fort",
+    "sea view",
+    "beaches below"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-goa-newyear",
+   "lang": "hi",
+   "text": "पूरा दिन हमने समुद्र में पैरासेलिंग, वाटर स्कूटर और बनाना राइड की, शाम को अपने कैंप लौट आए।",
+   "target": "Colva Beach",
+   "state": "Goa",
+   "ids": [
+    "wd-Q3440760"
+   ],
+   "match": [
+    "Colva Beach",
+    "Colva"
+   ],
+   "semantic": [
+    "beach",
+    "water sports"
+   ],
+   "ambiguity": "low_specificity: many Goa beaches offer the same water sports; Hit@k on this record is not informative about identification"
+  },
+  {
+   "mode": "recall",
+   "src": "G-amer",
+   "lang": "hi",
+   "text": "तंग सीढ़ियों से होकर हम महल के उस हिस्से में पहुँचे जहाँ मोटी दीवारें और ऊँचे मेहराब थे और जालीदार झरोखों से ठंडी हवा आती थी; एक कक्ष की दीवारों और छत पर अनगिनत शीशे के टुकड़े जड़े थे।",
+   "target": "Amber Fort",
+   "state": "Rajasthan",
+   "ids": [
+    "wd-Q456817"
+   ],
+   "semantic": [
+    "hill fort-palace",
+    "mirror-work hall",
+    "lattice windows"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-amer",
+   "lang": "hi",
+   "text": "लौटते हुए सड़क किनारे से एक महल देखा जिसका निचला हिस्सा पानी में डूबा था, वह पानी पर तैरता-सा लगता था, पर वहाँ तक जाने का कोई रास्ता नहीं दिखा।",
+   "target": "Jal Mahal",
+   "state": "Rajasthan",
+   "ids": [
+    "wd-Q2757538"
+   ],
+   "semantic": [
+    "palace in a lake",
+    "seen from road",
+    "no access"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-udaipur",
+   "lang": "hi",
+   "text": "दोपहर की तेज़ गर्मी में हम एक बाग़ के फव्वारों में भीगे थे, बहुत राहत मिली; पास में कमल का तालाब और हरे-भरे बगीचे थे।",
+   "target": "Saheliyon ki Bari",
+   "state": "Rajasthan",
+   "ids": [
+    "wd-Q7399592"
+   ],
+   "semantic": [
+    "garden",
+    "fountains",
+    "lotus pool"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-udaipur",
+   "lang": "hi",
+   "text": "भव्य द्वार से महल परिसर में घुसे; आगे एक चौक की दीवारों पर नीले काँच के टुकड़े सजे थे और सामने झील का सुंदर नज़ारा था।",
+   "target": "City Palace, Udaipur",
+   "state": "Rajasthan",
+   "ids": [
+    "wd-Q2723521"
+   ],
+   "semantic": [
+    "palace complex",
+    "blue glass inlay",
+    "lake view"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-udaipur",
+   "lang": "hi",
+   "text": "एक संग्रहालय में अलग-अलग राज्यों की लोककला की झाँकियाँ देखीं और फिर दस मिनट का कठपुतली का खेल देखकर खूब मज़ा आया।",
+   "target": "Bharatiya Lok Kala Mandal",
+   "state": "Rajasthan",
+   "ids": [
+    "wv-5246a2bd5c09"
+   ],
+   "match": [
+    "Bharatiya Lok Kala Mandal",
+    "Bhartiya Lok Kala Museum"
+   ],
+   "semantic": [
+    "folk art museum",
+    "puppet show"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-jaisalmer",
+   "lang": "hi",
+   "text": "पहली बार रेत के टीले देखे थे, जहाँ तक नज़र जाती रेत ही रेत थी; मन एकदम खाली-सा हो गया, ऊँट-गाड़ी की सवारी भी की।",
+   "target": "Sam Sand Dunes",
+   "state": "Rajasthan",
+   "ids": [
+    "wv-ac596dbf3893"
+   ],
+   "semantic": [
+    "sand dunes",
+    "camel cart"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-jaisalmer",
+   "lang": "hi",
+   "text": "हम एक उजड़े गाँव की टूटी-फूटी इमारतों के बीच घूमे जहाँ अब कोई नहीं रहता; चारों तरफ़ इतना सन्नाटा था कि सच में डर लगने लगा।",
+   "target": "Kuldhara",
+   "state": "Rajasthan",
+   "match": [
+    "Kuldhara",
+    "Kuldhara village"
+   ],
+   "semantic": [
+    "abandoned village",
+    "ruins",
+    "eerie silence"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-jaisalmer",
+   "lang": "hi",
+   "text": "रेगिस्तान में एक युद्ध स्मारक पर श्रद्धांजलि दी और वहाँ पकड़े गए टैंक भी देखे; मन देशभक्ति से भर गया।",
+   "target": "Longewala",
+   "state": "Rajasthan",
+   "match": [
+    "Longewala",
+    "Longewala War Memorial",
+    "Laungewala"
+   ],
+   "semantic": [
+    "war memorial",
+    "captured tanks",
+    "desert"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-ramnagar",
+   "lang": "hi",
+   "text": "मंदिर तक सीधी सीढ़ियाँ चढ़ते हुए दम फूल गया; मंदिर नदी के बीच एक टीले पर था, ऊपर दर्शन किए और फिर कुछ देर नदी में आनंद लिया।",
+   "target": "Garjiya Devi Temple",
+   "state": "Uttarakhand",
+   "match": [
+    "Garjiya Devi Temple",
+    "Garjia Devi Temple",
+    "Girija Devi Temple",
+    "Garjiya"
+   ],
+   "semantic": [
+    "temple on a rock in a river",
+    "steep steps"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-ramnagar",
+   "lang": "hi",
+   "text": "एक छोटा-सा संग्रहालय देखा जिसमें एक जानवर की खाल में भूसा भरकर रखा था, फिर वहाँ की छोटी दुकान से कुछ खरीदारी की।",
+   "target": "Jim Corbett Museum, Kaladhungi",
+   "state": "Uttarakhand",
+   "match": [
+    "Jim Corbett Museum",
+    "Corbett Museum"
+   ],
+   "semantic": [
+    "small museum",
+    "stuffed animal",
+    "shop"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-ramnagar",
+   "lang": "hi",
+   "text": "घने जंगल के बीच एक प्राचीन मंदिर के दर्शन किए थे; शाम की ठंडी हवा चल रही थी और एक अलग ही शांति महसूस हुई।",
+   "target": "Sitabani Temple",
+   "state": "Uttarakhand",
+   "match": [
+    "Sitabani",
+    "Sitabani Temple",
+    "Sitabani Forest"
+   ],
+   "semantic": [
+    "ancient temple",
+    "dense forest"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-renuka",
+   "lang": "hi",
+   "text": "पहाड़ों में एक झील देखी थी जिसकी सतह के कई हिस्से कमल के फूलों से ढके थे; उसकी परिक्रमा करीब ढाई किलोमीटर लंबी थी और सामने के ताल में मछलियाँ, कछुए और बतखें थीं।",
+   "target": "Renuka Lake",
+   "state": "Himachal Pradesh",
+   "match": [
+    "Renuka Lake",
+    "Renuka ji",
+    "Renukaji",
+    "Renuka"
+   ],
+   "semantic": [
+    "lake with lotus",
+    "circumambulation path",
+    "temple tank with turtles"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-chail",
+   "lang": "hi",
+   "text": "बारिश के मौसम में हम एक पहाड़ी की चोटी पर बने मंदिर तक गए, बादल हमसे नीचे दिख रहे थे और मंदिर के आसपास का माहौल शांत और पवित्र लगा।",
+   "target": "Kali ka Tibba",
+   "state": "Himachal Pradesh",
+   "ids": [
+    "wv-a282dcf2ba65"
+   ],
+   "match": [
+    "Kali Tibba Temple",
+    "Kali ka Tibba"
+   ],
+   "semantic": [
+    "summit temple",
+    "clouds below"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-anjaneri",
+   "lang": "hi",
+   "text": "बरसात में एक पहाड़ पर चढ़ते हुए हर थोड़ी दूरी पर छोटे झरने सीढ़ियों को धो रहे थे; कोहरे से ढकी चोटी पर ठंडी तेज़ हवा के बीच एक माता के मंदिर में दर्शन किए।",
+   "target": "Anjaneri",
+   "state": "Maharashtra",
+   "match": [
+    "Anjaneri",
+    "Anjaneri Hill",
+    "Anjaneri fort",
+    "Anjaneri Parvat"
+   ],
+   "semantic": [
+    "monsoon hill climb",
+    "small waterfalls on steps",
+    "summit temple in fog"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-corbett-nainital",
+   "lang": "hi",
+   "text": "जीप में जंगल के अंदर गए तो अजीब-सा सन्नाटा था, बीच-बीच में किसी पक्षी की आवाज़ उसे तोड़ देती थी; बाघ नहीं दिखा।",
+   "target": "Jim Corbett National Park",
+   "state": "Uttarakhand",
+   "ids": [
+    "wd-Q949297"
+   ],
+   "semantic": [
+    "jungle jeep safari",
+    "silence",
+    "tiger reserve"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-corbett-nainital",
+   "lang": "hi",
+   "text": "नाव में घूमते हुए चारों ओर पहाड़ियों से घिरी झील ऐसी लगी जैसे किसी बड़े कटोरे में पानी भरा हो।",
+   "target": "Naini Lake",
+   "state": "Uttarakhand",
+   "match": [
+    "Naini Lake",
+    "Nainital Lake",
+    "Naini Tal"
+   ],
+   "accept_container": [
+    "wd-Q773213"
+   ],
+   "semantic": [
+    "boating",
+    "lake ringed by hills"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-corbett-nainital",
+   "lang": "hi",
+   "text": "रोपवे से ऊपर पहुँचे, फिर थोड़ी पैदल चढ़ाई के बाद दूर बर्फ़ से ढकी चोटियाँ साफ़ दिखीं क्योंकि बादल नहीं थे।",
+   "target": "Snow View, Nainital",
+   "state": "Uttarakhand",
+   "ids": [
+    "wv-939e44abdc16"
+   ],
+   "semantic": [
+    "ropeway",
+    "view of snow peaks"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-rajmachi",
+   "lang": "mr",
+   "text": "दाट झाडीतून चार किलोमीटर चालल्यावर अखंड कातळात कोरलेली लेणी दिसली; नंतर आम्ही वरून कोसळणाऱ्या धबधब्याखाली मनसोक्त भिजलो.",
+   "target": "Kondhane Caves",
+   "state": "Maharashtra",
+   "match": [
+    "Kondhane Caves",
+    "Kondana Caves",
+    "Kondivite"
+   ],
+   "semantic": [
+    "rock-cut caves",
+    "forest walk",
+    "waterfall"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-rajmachi",
+   "lang": "mr",
+   "text": "दगडी वाटेने गेल्यावर पूर्ण दगडात बांधलेले प्राचीन शिवमंदिर दिसले; समोरच्या छोट्या तळ्यात गोमुखातून सतत पाणी वाहत होते.",
+   "target": "Godhaneshwar temple, Udhewadi (Rajmachi)",
+   "state": "Maharashtra",
+   "match": [
+    "Godhaneshwar",
+    "Godhaneshwar Temple"
+   ],
+   "semantic": [
+    "ancient stone Shiva temple",
+    "tank with spout"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-amboli",
+   "lang": "mr",
+   "text": "पावसाळ्यात आम्ही धबधब्याखाली उभे राहिलो, पाणी अक्षरशः बर्फासारखे थंड होते आणि झोंबणाऱ्या गार वाऱ्याने कान बधिर झाल्यासारखे वाटले.",
+   "target": "Amboli waterfall",
+   "state": "Maharashtra",
+   "ids": [
+    "wv-a9465b05af30"
+   ],
+   "accept_container": [
+    "wd-Q4716000"
+   ],
+   "semantic": [
+    "roadside waterfall",
+    "icy water",
+    "cold wind"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-amboli",
+   "lang": "mr",
+   "text": "खोल घळीत कोसळणारा धबधबा पाहताना छातीत धडकी भरली; गॅलरीत उभे राहून तुषारांचा आनंद घेतला.",
+   "target": "Nangartas Falls",
+   "state": "Maharashtra",
+   "ids": [
+    "wv-a74f709cda37"
+   ],
+   "semantic": [
+    "waterfall into deep gorge",
+    "viewing gallery"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-amboli",
+   "lang": "mr",
+   "text": "दरीच्या टोकाला पाईपचे रेलिंग धरून उभे राहिलो; वारा इतका जोरात होता की रेलिंग घट्ट धरून ठेवावे लागले.",
+   "target": "Kavleshet Point",
+   "state": "Maharashtra",
+   "ids": [
+    "wv-31a17c17a541"
+   ],
+   "semantic": [
+    "valley-edge viewpoint",
+    "strong wind",
+    "railing"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-khed",
+   "lang": "mr",
+   "text": "धबधब्याला समांतर अशा उभ्या उतारावरून आम्ही खाली उतरत होतो आणि त्याचा आवाज मधूनमधून कानावर येत होता.",
+   "target": "Khadshi waterfall",
+   "state": "Maharashtra",
+   "match": [
+    "Khadshi waterfall",
+    "Khadshi"
+   ],
+   "semantic": [
+    "waterfall",
+    "steep descent"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-mumbaiforts",
+   "lang": "mr",
+   "text": "शहरातल्या एका जुन्या किल्ल्याच्या उरलेल्या इमारतीत दारुगोळ्याच्या कोठाराचे तळघर पाहिले; भरतीच्या वेळी समुद्राचे पाणी तिथे शिरते असे कळले.",
+   "target": "Fort George, Mumbai",
+   "state": "Maharashtra",
+   "ids": [
+    "wd-Q5471207"
+   ],
+   "semantic": [
+    "fort remnant in city",
+    "underground magazine",
+    "tidal flooding"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-mumbaiforts",
+   "lang": "mr",
+   "text": "शहरातल्या एका छोट्या किल्ल्यावर धूळ खात पडलेली तोफ, मातीने भरलेले पाण्याचे टाके आणि टवके उडालेल्या भिंती दिसल्या.",
+   "target": "Sion Fort",
+   "state": "Maharashtra",
+   "match": [
+    "Sion Fort",
+    "Sion Hillock Fort",
+    "Shiv Fort"
+   ],
+   "semantic": [
+    "small hill fort in city",
+    "old cannon",
+    "cistern"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-mumbaiforts",
+   "lang": "mr",
+   "text": "एका महाविद्यालयाच्या बागेतल्या झाडीतून वाट शोधत एकाकी बुरुजापाशी पोहोचलो; तिथे इतका गचपा होता की सणासुदीशिवाय कोणी येत नसावे.",
+   "target": "Riwa Fort (Dharavi/Sion)",
+   "state": "Maharashtra",
+   "match": [
+    "Riwa Fort",
+    "Riva Fort",
+    "Dharavi Fort",
+    "Kala Qilla"
+   ],
+   "semantic": [
+    "lone bastion",
+    "overgrown",
+    "inside institutional garden"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-chiplun",
+   "lang": "mr",
+   "text": "दर्शनानंतर आम्ही मंदिराच्या शांत परिसरात बराच वेळ रेंगाळलो; उंचावरून खाली मोठ्या नदीपात्राचे दृश्य दिसत होते.",
+   "target": "Parshuram temple, Chiplun",
+   "state": "Maharashtra",
+   "match": [
+    "Parshuram Temple",
+    "Parashuram Temple",
+    "Shri Parshuram"
+   ],
+   "semantic": [
+    "hill temple",
+    "view of wide river"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-belgaum",
+   "lang": "mr",
+   "text": "एका जैन मंदिरात आम्ही मुख्य मंडपाच्या छतावर कोरलेलं मोठं देखणं फूल बराच वेळ पाहत राहिलो; तिथे फोटो काढायला मनाई होती.",
+   "target": "Kamal Basadi, Belgaum Fort",
+   "state": "Karnataka",
+   "ids": [
+    "wd-Q97096042"
+   ],
+   "semantic": [
+    "Jain temple",
+    "carved lotus ceiling",
+    "no photography"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-belgaum",
+   "lang": "mr",
+   "text": "टेकडीवरच्या शिवमंदिराकडे निघालो पण वर मधमाश्यांची भरपूर पोळी असल्याने पहारेकऱ्याने वर जाऊ दिले नाही; त्याने तीन फांद्या फुटलेला नारळ दाखवला.",
+   "target": "Kanbargi Mahadev temple",
+   "state": "Karnataka",
+   "match": [
+    "Kanbargi",
+    "Kanabargi"
+   ],
+   "semantic": [
+    "hilltop Shiva temple",
+    "beehives"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-diveagar",
+   "lang": "mr",
+   "text": "समुद्रकिनारी गावात संध्याकाळच्या आरतीला गणपतीच्या देवळात गेलो, तिथली खास आरती फार श्रवणीय वाटली, पण फोटो काढायला परवानगी नव्हती.",
+   "target": "Diveagar Ganpati temple",
+   "state": "Maharashtra",
+   "match": [
+    "Diveagar",
+    "Dive Agar",
+    "Suvarna Ganesh Temple",
+    "Suvarnaganesh"
+   ],
+   "semantic": [
+    "Ganesh temple in coastal village",
+    "evening aarti",
+    "no photography"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "M-dang",
+   "lang": "mr",
+   "text": "जंगलातल्या एका आश्रमात पोहोचलो तेव्हा वातावरण अतिशय शांत होते; पक्ष्यांचा किलबिलाट, संध्याकाळचा वारा, आणि मागे पश्चिमेकडे जाऊन सूर्यास्त पाहिला.",
+   "target": "Anjani Dham, Dang (Gujarat)",
+   "state": "Gujarat",
+   "match": [],
+   "semantic": [
+    "forest ashram",
+    "sunset"
+   ],
+   "out_of_coverage": true
+  },
+  {
+   "mode": "recall",
+   "src": "T-bodhamalai",
+   "lang": "ta",
+   "text": "மலை மேல் இருந்த ஒரு சிறிய கிராமத்தில் இரவு தங்கினோம்; நள்ளிரவில் வெளியே வந்தபோது கடுங்குளிர் மலைக்காற்று மரங்களை ஆட்டியது, நட்சத்திரங்கள் கை நீட்டினால் தொடலாம் போல அருகில் தெரிந்தன.",
+   "target": "Bodhamalai",
+   "state": "Tamil Nadu",
+   "match": [
+    "Bodhamalai",
+    "Bodha Malai"
+   ],
+   "semantic": [
+    "hill village",
+    "cold night wind",
+    "stars"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "B-parvathamalai",
+   "lang": "en",
+   "text": "We climbed a hill at night to a small temple on the summit; moonlight fell on its tower, lights glowed far below, and the inner shrine had no doors so anyone could pray at any hour.",
+   "target": "Parvathamalai",
+   "state": "Tamil Nadu",
+   "match": [
+    "Parvathamalai",
+    "Parvatha Malai",
+    "Parvatamalai"
+   ],
+   "semantic": [
+    "night summit trek",
+    "hilltop Shiva temple",
+    "doorless sanctum"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "G-marayur",
+   "lang": "en",
+   "text": "Beyond the usual hill-station circuit we drove to a dry valley with sandalwood forest fenced off against poaching and old stone dolmens lying unprotected, many slabs carried away.",
+   "target": "Marayoor",
+   "state": "Kerala",
+   "match": [
+    "Marayoor",
+    "Marayur",
+    "Marayoor Dolmens",
+    "Marayoor Sandalwood Forest"
+   ],
+   "semantic": [
+    "sandalwood forest",
+    "dolmens"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "M-picnic",
+   "lang": "mr",
+   "text": "मुंबईजवळ लहान मुलांसोबत एक रात्र किंवा एका दिवसासाठी जाता येईल असे डोंगराळ भागातील निवांत ठिकाण सुचवा, समुद्रकिनारा नको.",
+   "geo": {
+    "near": "Mumbai",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Karjat (farm stay)"
+   ],
+   "match_any": [
+    "Karjat",
+    "Matheran"
+   ],
+   "semantic": [
+    "hills",
+    "not beach",
+    "family with small children",
+    "short trip"
+   ],
+   "label_basis": "replies recommended a Karjat farm stay; Matheran is NOT a reply recommendation and is excluded from acceptable ids",
+   "match_any_strict": [
+    "Karjat"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "M-picnic",
+   "lang": "mr",
+   "text": "ठोसेघर धबधब्याजवळ मुक्काम करता येईल अशी जवळची जागा किंवा गाव सुचवा, आसपास पाहण्यासारखे काय आहे?",
+   "geo": {
+    "near": "Thoseghar waterfall",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Satara",
+    "Sajjangad",
+    "Chalkewadi windmills"
+   ],
+   "match_any_strict": [
+    "Satara",
+    "Sajjangad",
+    "Chalkewadi",
+    "Thoseghar"
+   ],
+   "semantic": [
+    "base near a waterfall",
+    "monsoon"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "M-picnic-p6",
+   "lang": "mr",
+   "text": "नवी मुंबईजवळ एका दिवसात पाहता येईल असा एखादा किल्ला किंवा पाहण्यासारखे ठिकाण सुचवा.",
+   "geo": {
+    "near": "Navi Mumbai",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Malanggad",
+    "Prabalgad",
+    "Kalavantin Durg",
+    "Karnala",
+    "Irshalgad",
+    "Chanderi",
+    "Kolaba Fort",
+    "Khanderi-Underi"
+   ],
+   "match_any_strict": [
+    "Malanggad",
+    "Malang gad",
+    "Haji Malang",
+    "Prabalgad",
+    "Kalavantin Durg",
+    "Kalavantin",
+    "Karnala Fort",
+    "Karnala",
+    "Karnala Bird Sanctuary",
+    "Irshalgad",
+    "Chanderi",
+    "Kolaba Fort",
+    "Colaba Fort",
+    "Khanderi",
+    "Underi"
+   ],
+   "semantic": [
+    "fort",
+    "day trip"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "M-picnic-p12",
+   "lang": "mr",
+   "text": "नवी मुंबईतून सहज जाता येईल अशी जागा सुचवा जिथे एक वर्षाच्या मुलीला वेगवेगळे पक्षी आणि प्राणी दाखवता येतील.",
+   "geo": {
+    "near": "Navi Mumbai",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Jijamata Udyan (Rani Baug), Byculla"
+   ],
+   "match_any_strict": [
+    "Jijamata Udyan",
+    "Veermata Jijabai Bhosale Udyan",
+    "Byculla Zoo",
+    "Rani Baug",
+    "Rani Bagh"
+   ],
+   "semantic": [
+    "zoo / birds and animals",
+    "toddler friendly"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "M-picnic-p17",
+   "lang": "mr",
+   "text": "गोव्याला जाताना घाटातल्या थंड हवेच्या गावात एक संध्याकाळ थांबणार आहोत; पावसाळ्याच्या सुरुवातीला तिथे पाहण्यासारखी ठिकाणे सुचवा.",
+   "geo": {
+    "near": "Amboli",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Kavlesad point",
+    "Hiranyakeshi origin",
+    "Sunset point",
+    "Mahadevgad",
+    "Nangarta falls",
+    "Raghaveshwar"
+   ],
+   "match_any_strict": [
+    "Kavleshet Point",
+    "Kavlesad Point",
+    "Hiranyakeshi",
+    "Sunset Point",
+    "Mahadevgad",
+    "Nangarta Falls",
+    "Raghaveshwar"
+   ],
+   "restrict_destination": "Amboli",
+   "semantic": [
+    "viewpoints",
+    "waterfalls",
+    "monsoon"
+   ],
+   "transformation_note": "the original request named the hill station; the paraphrase keeps it as a location constraint in geo.near (the product's location filter), not in the text"
+  },
+  {
+   "mode": "discover",
+   "src": "M-picnic-p22",
+   "lang": "mr",
+   "text": "अलिबाग-मुरुडच्या किनाऱ्यावर दोन दिवस पिकनिकला जाणार आहोत, जवळ पाहण्यासारखे किल्ले किंवा मंदिरे सुचवा.",
+   "geo": {
+    "near": "Kashid",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Murud-Janjira fort",
+    "Murud Datta temple",
+    "Birla temple Alibag"
+   ],
+   "match_any_strict": [
+    "Murud-Janjira",
+    "Janjira",
+    "Murud Janjira Fort",
+    "Datta Mandir, Murud",
+    "Birla Mandir",
+    "Vikram Vinayak Temple"
+   ],
+   "semantic": [
+    "sea fort",
+    "temples",
+    "beach area"
+   ],
+   "transformation_note": "original asked whether Kashid suits a 2-day picnic; replies named sights; reframed as a sights request"
+  },
+  {
+   "mode": "discover",
+   "src": "M-picnic-p22",
+   "lang": "mr",
+   "text": "मे महिन्याच्या सुरुवातीला पैठणजवळ दोन ते चार दिवसांत फिरता येतील अशी ठिकाणे सुचवा.",
+   "geo": {
+    "near": "Paithan",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Paithan garden",
+    "Aurangabad",
+    "Daulatabad",
+    "Ellora",
+    "Mhaismal"
+   ],
+   "match_any_strict": [
+    "Ellora Caves",
+    "Ellora",
+    "Daulatabad Fort",
+    "Daulatabad",
+    "Aurangabad",
+    "Mhaismal",
+    "Sant Dnyaneshwar Udyan",
+    "Paithan"
+   ],
+   "semantic": [
+    "sightseeing",
+    "summer"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "M-picnic-p29",
+   "lang": "mr",
+   "text": "ट्रेनने जाऊन एका रात्रीच्या मुक्कामात जेजुरीच्या गडाबरोबर जवळपास आणखी कोणती देवस्थाने पाहता येतील ते सुचवा.",
+   "geo": {
+    "near": "Jejuri",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Jejuri old and new gad",
+    "Morgaon",
+    "Narayanpur",
+    "Prati Balaji Ketkavale"
+   ],
+   "match_any_strict": [
+    "Jejuri",
+    "Khandoba Temple, Jejuri",
+    "Morgaon",
+    "Mayureshwar Temple",
+    "Morgaon Ganpati",
+    "Narayanpur",
+    "Ketkavale",
+    "Prati Balaji"
+   ],
+   "semantic": [
+    "temples",
+    "short trip"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "M-konkan8",
+   "lang": "mr",
+   "text": "पुण्याहून आठ दिवस कोकण फिरायचे आहे; घरगुती राहण्याची सोय असलेली शांत समुद्रकिनाऱ्याची गावे आणि पाहण्यासारखे किल्ले सुचवा.",
+   "geo": {
+    "near": "Konkan coast",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Tarkarli",
+    "Dapoli coast (Ladghar, Murud, Karde, Harnai, Asud, Anjarle, Kelshi)",
+    "Ganpatipule",
+    "Sindhudurg Fort",
+    "Vijaydurg",
+    "Amboli",
+    "Murud-Janjira",
+    "Guhagar"
+   ],
+   "match_any_strict": [
+    "Tarkarli",
+    "Dapoli",
+    "Ladghar",
+    "Murud",
+    "Karde",
+    "Harnai Beach",
+    "Harnai",
+    "Asud",
+    "Anjarle",
+    "Kelshi",
+    "Ganpatipule",
+    "Sindhudurg Fort",
+    "Sindhudurg",
+    "Vijaydurg",
+    "Vijaydurg Fort",
+    "Amboli",
+    "Murud-Janjira",
+    "Janjira",
+    "Guhagar",
+    "Velneshwar"
+   ],
+   "semantic": [
+    "quiet beach villages",
+    "home-stays",
+    "forts"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "M-konkan-nashik",
+   "lang": "mr",
+   "text": "ज्येष्ठ नागरिकांसोबत पाच-सहा दिवसांची निवांत कोकण सहल करायची आहे; गर्दी नसलेले शांत समुद्रकिनारे आणि मंदिरे सुचवा.",
+   "geo": {
+    "near": "Konkan coast",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Diveagar",
+    "Dapoli coast",
+    "Guhagar",
+    "Velneshwar",
+    "Hedvi",
+    "Harihareshwar",
+    "Shrivardhan",
+    "Ganpatipule",
+    "Shiroda"
+   ],
+   "match_any_strict": [
+    "Diveagar",
+    "Dive Agar",
+    "Dapoli",
+    "Ladghar",
+    "Karde",
+    "Harnai Beach",
+    "Murud",
+    "Anjarle",
+    "Guhagar",
+    "Velneshwar",
+    "Hedvi",
+    "Harihareshwar",
+    "Shrivardhan",
+    "Ganpatipule",
+    "Malgund",
+    "Shiroda",
+    "Shiroda Beach"
+   ],
+   "semantic": [
+    "quiet beaches",
+    "relaxed pace",
+    "seniors"
+   ],
+   "transformation_note": "original asked for a tour operator; replies recommended places; reframed as a place request"
+  },
+  {
+   "mode": "discover",
+   "src": "SE-gurgaon",
+   "lang": "en",
+   "text": "Recently moved to Gurgaon; looking for scenic nature and landscape spots nearby for weekend outings, not malls.",
+   "geo": {
+    "near": "Gurgaon",
+    "state": "Haryana"
+   },
+   "community": [
+    "Sultanpur National Park",
+    "Asola Bhatti Wildlife Sanctuary",
+    "Damdama Lake"
+   ],
+   "match_any_strict": [],
+   "out_of_coverage": true,
+   "semantic": [
+    "nature",
+    "near Gurgaon"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "SE-ski-bangalore",
+   "lang": "en",
+   "text": "Is there anywhere within reach of Bangalore where I could go skiing, or do I have to travel all the way to the Himalayas?",
+   "geo": {
+    "near": "Bangalore",
+    "state": "Karnataka"
+   },
+   "community": [
+    "none near Bangalore; answers point to Auli, Kufri, Solang, Manali, Gulmarg"
+   ],
+   "match_any_strict": [],
+   "no_valid_answer_under_constraint": true,
+   "constraint_free_acceptable": [
+    "Auli",
+    "Kufri",
+    "Solang Valley",
+    "Manali"
+   ],
+   "semantic": [
+    "skiing",
+    "near Bangalore"
+   ]
+  },
+  {
+   "mode": "discover",
+   "src": "M-matheran-mahabaleshwar",
+   "lang": "mr",
+   "text": "हिवाळ्यात पुण्याहून घरातल्या ज्येष्ठ मंडळींसोबत जाता येईल असे थंड हवेचे ठिकाण सुचवा, जिथे फार चालावे लागणार नाही आणि चांगली हॉटेल्स असतील.",
+   "geo": {
+    "near": "Pune",
+    "state": "Maharashtra"
+   },
+   "community": [
+    "Mahabaleshwar",
+    "Panchgani"
+   ],
+   "ids_any": [
+    "wd-Q463273",
+    "wd-Q463437"
+   ],
+   "semantic": [
+    "hill station",
+    "winter",
+    "elderly",
+    "little walking"
+   ]
+  },
+  {
+   "mode": "twin",
+   "src": "M-matheran-mahabaleshwar",
+   "lang": "mr",
+   "text": "माथेरानसारखेच थंड हवेचे ठिकाण हवे, पण वयस्कर नातेवाईकांसाठी कमी दगदगीचे आणि जास्त सोयींचे.",
+   "reference": "Matheran",
+   "reference_ids": [
+    "wd-Q463526"
+   ],
+   "community": [
+    "Mahabaleshwar",
+    "Panchgani"
+   ],
+   "ids_any": [
+    "wd-Q463273",
+    "wd-Q463437"
+   ],
+   "semantic": [
+    "hill station",
+    "less walking",
+    "better facilities"
+   ]
+  },
+  {
+   "mode": "twin",
+   "src": "M-matheran-mahabaleshwar",
+   "lang": "mr",
+   "text": "महाबळेश्वरसारखे डोंगरावरचे ठिकाण हवे, पण कमी गर्दीचे आणि शांत, जिथे गाड्यांची वर्दळ नसेल.",
+   "reference": "Mahabaleshwar",
+   "reference_ids": [
+    "wd-Q463273"
+   ],
+   "community": [
+    "Matheran"
+   ],
+   "ids_any": [
+    "wd-Q463526"
+   ],
+   "semantic": [
+    "hill station",
+    "quiet",
+    "car-free"
+   ]
+  },
+  {
+   "mode": "twin",
+   "src": "M-matheran-mahabaleshwar",
+   "lang": "mr",
+   "text": "महाबळेश्वरसारखेच पण राहायला स्वस्त पडेल असे जवळचे ठिकाण, जिथून तीच प्रेक्षणीय स्थळे पाहता येतील.",
+   "reference": "Mahabaleshwar",
+   "reference_ids": [
+    "wd-Q463273"
+   ],
+   "community": [
+    "Panchgani",
+    "Wai"
+   ],
+   "ids_any": [
+    "wd-Q463437"
+   ],
+   "match_any_strict": [
+    "Wai",
+    "Panchgani"
+   ],
+   "semantic": [
+    "nearby cheaper base"
+   ]
+  },
+  {
+   "mode": "twin",
+   "src": "M-konkan8",
+   "lang": "mr",
+   "text": "गणपतीपुळ्यासारखी घरगुती राहण्याची सोय असलेली कोकणातील दुसरी समुद्रकिनाऱ्याची गावे सुचवा.",
+   "reference": "Ganpatipule",
+   "reference_match": [
+    "Ganpatipule",
+    "Ganapatipule"
+   ],
+   "community": [
+    "Ladghar",
+    "Karde",
+    "Murud (Dapoli)",
+    "Harnai",
+    "Asud",
+    "Anjarle",
+    "Kelshi",
+    "Guhagar",
+    "Velneshwar"
+   ],
+   "match_any_strict": [
+    "Ladghar",
+    "Karde",
+    "Murud",
+    "Harnai Beach",
+    "Harnai",
+    "Asud",
+    "Anjarle",
+    "Kelshi",
+    "Guhagar",
+    "Velneshwar",
+    "Dapoli"
+   ],
+   "semantic": [
+    "beach village",
+    "home-stays"
+   ]
+  },
+  {
+   "mode": "twin",
+   "src": "G-marayur",
+   "lang": "en",
+   "text": "Somewhere like Munnar but off the usual lakes-waterfalls-tea-museum circuit, with far fewer tourists, as an extension of a Kerala trip.",
+   "reference": "Munnar",
+   "reference_match": [
+    "Munnar"
+   ],
+   "community": [
+    "Marayoor",
+    "Chinnar Wildlife Sanctuary"
+   ],
+   "match_any_strict": [
+    "Marayoor",
+    "Marayur",
+    "Chinnar Wildlife Sanctuary"
+   ],
+   "semantic": [
+    "quieter",
+    "near Munnar",
+    "hills/forest"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-1",
+   "lang": "ta",
+   "text": "ஒரு வெறிச்சோடிய கிராமத்தருகே மொட்டை மலை மேல் ஏறியபோது சமணப் படுக்கைகளும் கால்தடங்களும் இருந்தன; அந்த இடம் இவ்வளவு பெரியதாக இருக்கும் என்று யாருமே எதிர்பார்க்கவில்லை.",
+   "target": "Kanakagiri (Malaiyur)",
+   "state": "Karnataka",
+   "match": [
+    "Kanakagiri",
+    "Kanakagiri Jain temple",
+    "Malaiyur"
+   ],
+   "semantic": [
+    "bare hill",
+    "Jain beds and footprints",
+    "remote village"
+   ],
+   "ambiguity": "medium",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1"
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-1",
+   "lang": "ta",
+   "text": "செங்குத்தான ஒற்றைப் பாறையில் வெட்டிய படிகள் வழியாக ஏறிச் சென்றோம்; மேலிருந்து பார்த்தால் சுற்றிலும் தக்காணப் பீடபூமி திறந்து விரிந்து கிடந்தது.",
+   "target": "Gommatagiri",
+   "state": "Karnataka",
+   "match": [
+    "Gommatagiri",
+    "Gommatagiri Bahubali"
+   ],
+   "semantic": [
+    "monolithic rock",
+    "rock-cut steps",
+    "plateau view"
+   ],
+   "ambiguity": "medium",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1"
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-1",
+   "lang": "ta",
+   "text": "ஐநூறுக்கும் மேற்பட்ட பாறைப் படிகளில் ஏறி, மலை உச்சியில் நின்ற பெரிய சிலையின் முன் இருட்டும் வரை அமர்ந்திருந்தோம்; கீழே இருந்த ஊர் மிக அமைதியாக இருந்தது.",
+   "target": "Gommateshwara statue, Vindhyagiri (Shravanabelagola)",
+   "state": "Karnataka",
+   "match": [
+    "Gommateshwara statue",
+    "Gomateshwara statue",
+    "Bahubali statue",
+    "Vindhyagiri"
+   ],
+   "semantic": [
+    "500+ rock steps",
+    "hilltop colossal statue",
+    "quiet town"
+   ],
+   "ambiguity": "low",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1",
+   "accept_container_match": [
+    "Shravanabelagola",
+    "Shravanabelgola"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-2",
+   "lang": "ta",
+   "text": "அதிகாலை இருட்டில் பாறையில் வெட்டிய பழைய படிக்கட்டுகளில் ஏறினோம்; உச்சியில் கருமையாகப் பளபளக்கும் பெரிய சிலை நிற்கும் கருவறையும், சுற்றிலும் பொன்னிறமாக விரிந்த நிலவெளியும் இருந்தன.",
+   "target": "Chandragiri hill (Shravanabelagola)",
+   "state": "Karnataka",
+   "match": [
+    "Chandragiri",
+    "Chandragiri Hill",
+    "Chandragiri hill Shravanabelagola"
+   ],
+   "semantic": [
+    "dawn climb",
+    "rock-cut steps",
+    "black polished statue",
+    "golden plains view"
+   ],
+   "ambiguity": "medium",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1",
+   "accept_container_match": [
+    "Shravanabelagola",
+    "Shravanabelgola"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-2",
+   "lang": "ta",
+   "text": "கூட்டமும் சத்தமும் நிறைந்த ஒரு புனித ஊருக்கு மேலே உள்ள குன்றில், எழுபதுகளில் செதுக்கி முடிக்கப்பட்ட மிகப் பெரிய நிற்கும் சிலையைப் பார்த்தோம்; அந்த ஊர் முன்பு அமைதியான மலைப்பகுதியாக இருந்ததாம்.",
+   "target": "Ratnagiri Bahubali statue (Dharmasthala)",
+   "state": "Karnataka",
+   "match": [
+    "Ratnagiri",
+    "Dharmasthala Bahubali",
+    "Bahubali statue Dharmasthala"
+   ],
+   "semantic": [
+    "crowded pilgrimage town",
+    "hill statue",
+    "modern colossus"
+   ],
+   "ambiguity": "medium",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1",
+   "accept_container_match": [
+    "Dharmasthala"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-3",
+   "lang": "ta",
+   "text": "ஒரு சமண நகரத்தில் எண்ணற்ற தூண்கள் கொண்ட பழைய கருங்கல் கோயிலுக்குச் சென்றோம்; ஒவ்வொரு தூணின் செதுக்கலும் கல்லில் செய்யக்கூடியதின் உச்சம் போலத் தோன்றியது.",
+   "target": "Saavira Kambada Basadi (Moodabidri)",
+   "state": "Karnataka",
+   "match": [
+    "Saavira Kambada Basadi",
+    "Thousand Pillar Temple Moodabidri",
+    "Saavira Kambada",
+    "Tribhuvana Tilaka Chudamani Basadi",
+    "Chandranatha Basadi"
+   ],
+   "semantic": [
+    "granite temple",
+    "many carved pillars",
+    "Jain town"
+   ],
+   "ambiguity": "low",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1",
+   "accept_container_match": [
+    "Moodabidri",
+    "Mudabidri",
+    "Moodbidri"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-3",
+   "lang": "ta",
+   "text": "அமைதியான ஒரு சிற்றூரின் நடுவே இருந்த சமணக் கோயில் வளாகத்தில், சுமார் முப்பத்தெட்டு அடி உயரமான நிற்கும் சிலையைப் பார்த்தோம்.",
+   "target": "Venur Bahubali (Gommateshwara) statue",
+   "state": "Karnataka",
+   "match": [
+    "Venur",
+    "Venoor",
+    "Venur Gommateshwara",
+    "Venur Bahubali"
+   ],
+   "semantic": [
+    "small quiet village",
+    "38 ft standing statue"
+   ],
+   "ambiguity": "low",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1"
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-3",
+   "lang": "ta",
+   "text": "வழியில் அல்லி மலர்ந்த பெரிய குளத்தின் மேல் கொக்குகள் பறந்தன; பிறகு குன்றின் மேல் நாற்பதடிக்கு மேல் உயர்ந்த சிலையையும், இன்னொரு பாறைக் குன்றில் நான்கு பக்கமும் வாசல் கொண்ட கோயிலின் கருங்கல் சிலைகளில் ஒளி பிரதிபலிப்பதையும் பார்த்தோம்.",
+   "target": "Karkala (Gommateshwara statue / Chaturmukha Basadi)",
+   "state": "Karnataka",
+   "match": [
+    "Karkala Bahubali",
+    "Gommateshwara statue Karkala",
+    "Chaturmukha Basadi",
+    "Karkala Gomateshwara"
+   ],
+   "semantic": [
+    "lily pond with egrets",
+    "42 ft hill statue",
+    "four-doored temple on rock"
+   ],
+   "ambiguity": "low",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1",
+   "accept_container_match": [
+    "Karkala"
+   ]
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-3",
+   "lang": "ta",
+   "text": "ஏரியின் நடுவே இருந்த ஒரு சிறிய கோயிலுக்குப் படகில் சென்றோம்; பாசி இருந்தாலும் தண்ணீர் தெளிவாக இருந்தது, மீன்கள் கொதிப்பது போலக் கூட்டமாகத் துள்ளின.",
+   "target": "Kere Basadi (Varanga)",
+   "state": "Karnataka",
+   "match": [
+    "Varanga",
+    "Kere Basadi",
+    "Varanga Kere Basadi",
+    "Varanga Jain temple"
+   ],
+   "semantic": [
+    "temple in lake",
+    "boat",
+    "clear water",
+    "many fish"
+   ],
+   "ambiguity": "low",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1"
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-4",
+   "lang": "ta",
+   "text": "ஒரு சிறிய குன்றின் உச்சியில் இருந்த சமணக் கோயிலில் இருந்து, கீழே விரிந்து கிடந்த மிகப் பெரிய பச்சை வெளியைப் பார்த்துக்கொண்டிருந்தோம்.",
+   "target": "Kundadri",
+   "state": "Karnataka",
+   "match": [
+    "Kundadri",
+    "Kunthadri",
+    "Kundadri Hill"
+   ],
+   "semantic": [
+    "hilltop Jain temple",
+    "vast green view"
+   ],
+   "ambiguity": "medium",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1"
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-4",
+   "lang": "ta",
+   "text": "மிகப் பெரிய ஒரு நீர்த்தேக்கத்தின் கரையில் இறங்கி நின்று, விரிந்த நீர்வெளிக்கு அப்பால் உயரம் குறைந்த மலைகளில் சூரியன் மறைவதைப் பார்த்தோம்.",
+   "target": "Linganamakki reservoir",
+   "state": "Karnataka",
+   "match": [
+    "Linganamakki Dam",
+    "Linganamakki",
+    "Linganamakki reservoir"
+   ],
+   "semantic": [
+    "huge reservoir",
+    "sunset over low hills"
+   ],
+   "ambiguity": "high",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1"
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-5",
+   "lang": "ta",
+   "text": "இந்தப் பயணத்திலேயே மிகச் சிறந்த கலைப்படைப்பு என்று தோன்றிய ஒரு பழைய கோயில்; உயரம் குறைந்த அழகிய கோபுரத்துடன் கருவறை இருந்தது.",
+   "target": "Tarakeshwara Temple, Hangal",
+   "state": "Karnataka",
+   "match": [
+    "Tarakeshwara Temple",
+    "Tarakeshwara Temple Hangal",
+    "Hangal"
+   ],
+   "semantic": [
+    "finest sculpture",
+    "low ornate tower"
+   ],
+   "ambiguity": "high",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1"
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-5",
+   "lang": "ta",
+   "text": "நீர் குறைந்த ஆற்றைக் கடந்து சென்ற ஊரில், உள்ளே நுழைந்ததும் மூச்சுத் திணறும் அளவுக்குப் பெரிய கோயில், எருமை மேல் அமர்ந்த எமனின் பெரிய சிலை, மண் பூசிய பழைய வீடுகள் வரிசையாக இருந்த தெரு ஆகியவற்றைக் கண்டோம்.",
+   "target": "Banavasi (Madhukeshwara Temple)",
+   "state": "Karnataka",
+   "match": [
+    "Banavasi",
+    "Madhukeshwara Temple",
+    "Madhukeshwara Temple Banavasi"
+   ],
+   "semantic": [
+    "river crossing",
+    "huge temple",
+    "Yama on buffalo",
+    "mud houses street"
+   ],
+   "ambiguity": "medium",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1"
+  },
+  {
+   "mode": "recall",
+   "src": "J-arugar-5",
+   "lang": "ta",
+   "text": "பாழடைந்த கோயில் இடிபாடுகளுக்கு நடுவே அந்தி வரை இருந்தோம்; அருகே பல அடுக்குக் கற்படிகளுடன் மிக ஆழமான பழைய கிணறும், முழுக்கக் கல்லால் ஆன மசூதியும் இருந்தன; உடைந்த சிற்பத்தை ஸ்டம்பாக வைத்துச் சிறுவர்கள் கிரிக்கெட் ஆடினர்.",
+   "target": "Lakshmeshwar (Someshwara temple)",
+   "state": "Karnataka",
+   "match": [
+    "Lakshmeshwar",
+    "Lakshmeshwara",
+    "Someshwara Temple Lakshmeshwar"
+   ],
+   "semantic": [
+    "ruined temple at dusk",
+    "deep stepped well",
+    "stone mosque",
+    "kids playing cricket"
+   ],
+   "ambiguity": "medium",
+   "transformation_note": "assistant-written Tamil paraphrase of the author's first-person account; place names masked; details limited to what the author wrote",
+   "added_in": "web_v1.1"
+  }
+ ]
 }

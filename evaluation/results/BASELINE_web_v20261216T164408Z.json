@@ -1,0 +1,624 @@
+{
+ "created_at": "2026-12-16T17:11:30+00:00",
+ "index_version": "v20261216T164408Z",
+ "indexed_places": 1260,
+ "queries_total": 57,
+ "in_corpus": 24,
+ "out_of_corpus": 33,
+ "query_origins": {
+  "web_sourced": 57
+ },
+ "note": "Team-written or simulated queries are NOT independent user observations; see per-origin breakdown.",
+ "overall": {
+  "param2": {
+   "n": 24,
+   "hit@1": 0.125,
+   "hit@5": 0.292,
+   "hit@10": 0.333,
+   "hit@20": 0.417,
+   "mrr": 0.21
+  },
+  "keyword": {
+   "n": 24,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "hit@20": 0.0,
+   "mrr": 0.0
+  }
+ },
+ "by_language": {
+  "en": {
+   "param2": {
+    "n": 1,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 1.0,
+    "mrr": 0.056
+   },
+   "keyword": {
+    "n": 1,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "hi": {
+   "param2": {
+    "n": 11,
+    "hit@1": 0.091,
+    "hit@5": 0.182,
+    "hit@10": 0.182,
+    "hit@20": 0.182,
+    "mrr": 0.13
+   },
+   "keyword": {
+    "n": 11,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "mr": {
+   "param2": {
+    "n": 12,
+    "hit@1": 0.167,
+    "hit@5": 0.417,
+    "hit@10": 0.5,
+    "hit@20": 0.583,
+    "mrr": 0.296
+   },
+   "keyword": {
+    "n": 12,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_origin": {
+  "web_sourced": {
+   "param2": {
+    "n": 24,
+    "hit@1": 0.125,
+    "hit@5": 0.292,
+    "hit@10": 0.333,
+    "hit@20": 0.417,
+    "mrr": 0.21
+   },
+   "keyword": {
+    "n": 24,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_split": {
+  "dev": {
+   "param2": {
+    "n": 10,
+    "hit@1": 0.0,
+    "hit@5": 0.3,
+    "hit@10": 0.3,
+    "hit@20": 0.5,
+    "mrr": 0.153
+   },
+   "keyword": {
+    "n": 10,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "test": {
+   "param2": {
+    "n": 11,
+    "hit@1": 0.273,
+    "hit@5": 0.364,
+    "hit@10": 0.455,
+    "hit@20": 0.455,
+    "mrr": 0.317
+   },
+   "keyword": {
+    "n": 11,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "validation": {
+   "param2": {
+    "n": 3,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.008
+   },
+   "keyword": {
+    "n": 3,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_mode": {
+  "discover": {
+   "param2": {
+    "n": 6,
+    "hit@1": 0.0,
+    "hit@5": 0.333,
+    "hit@10": 0.5,
+    "hit@20": 0.667,
+    "mrr": 0.199
+   },
+   "keyword": {
+    "n": 6,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "recall": {
+   "param2": {
+    "n": 14,
+    "hit@1": 0.071,
+    "hit@5": 0.143,
+    "hit@10": 0.143,
+    "hit@20": 0.143,
+    "mrr": 0.104
+   },
+   "keyword": {
+    "n": 14,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "twin": {
+   "param2": {
+    "n": 4,
+    "hit@1": 0.5,
+    "hit@5": 0.75,
+    "hit@10": 0.75,
+    "hit@20": 1.0,
+    "mrr": 0.597
+   },
+   "keyword": {
+    "n": 4,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_mode_split": {
+  "discover/dev": {
+   "n": 3,
+   "hit@1": 0.0,
+   "hit@5": 0.667,
+   "hit@10": 0.667,
+   "hit@20": 1.0,
+   "mrr": 0.354
+  },
+  "discover/test": {
+   "n": 3,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.333,
+   "hit@20": 0.333,
+   "mrr": 0.044
+  },
+  "discover/validation": {
+   "n": 0
+  },
+  "recall/dev": {
+   "n": 6,
+   "hit@1": 0.0,
+   "hit@5": 0.167,
+   "hit@10": 0.167,
+   "hit@20": 0.167,
+   "mrr": 0.068
+  },
+  "recall/test": {
+   "n": 5,
+   "hit@1": 0.2,
+   "hit@5": 0.2,
+   "hit@10": 0.2,
+   "hit@20": 0.2,
+   "mrr": 0.204
+  },
+  "recall/validation": {
+   "n": 3,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "hit@20": 0.0,
+   "mrr": 0.008
+  },
+  "twin/dev": {
+   "n": 1,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "hit@20": 1.0,
+   "mrr": 0.056
+  },
+  "twin/test": {
+   "n": 3,
+   "hit@1": 0.667,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "mrr": 0.778
+  },
+  "twin/validation": {
+   "n": 0
+  }
+ },
+ "skipped": [
+  {
+   "id": "web_tw_057",
+   "reason": "reference place not searchable"
+  }
+ ],
+ "no_match_cases": {
+  "absent": 26,
+  "browse_only": 4,
+  "out_of_coverage": 2,
+  "no_valid_answer": 1
+ },
+ "coverage_aware": {
+  "definition": "answerable = target exists inside the covered states (searchable, browse-only or absent from the dataset); end_to_end counts non-searchable targets as misses",
+  "all": {
+   "answerable": 54,
+   "target_searchable": 24,
+   "coverage": 0.444,
+   "conditional_on_searchable": {
+    "n": 24,
+    "hit@1": 0.125,
+    "hit@5": 0.292,
+    "hit@10": 0.333,
+    "hit@20": 0.417,
+    "mrr": 0.21
+   },
+   "end_to_end": {
+    "n": 54,
+    "hit@1": 0.056,
+    "hit@5": 0.13,
+    "hit@10": 0.148,
+    "hit@20": 0.185,
+    "mrr": 0.093
+   }
+  },
+  "by_mode": {
+   "discover": {
+    "answerable": 11,
+    "target_searchable": 6,
+    "coverage": 0.545,
+    "conditional_on_searchable": {
+     "n": 6,
+     "hit@1": 0.0,
+     "hit@5": 0.333,
+     "hit@10": 0.5,
+     "hit@20": 0.667,
+     "mrr": 0.199
+    },
+    "end_to_end": {
+     "n": 11,
+     "hit@1": 0.0,
+     "hit@5": 0.182,
+     "hit@10": 0.273,
+     "hit@20": 0.364,
+     "mrr": 0.109
+    }
+   },
+   "recall": {
+    "answerable": 39,
+    "target_searchable": 14,
+    "coverage": 0.359,
+    "conditional_on_searchable": {
+     "n": 14,
+     "hit@1": 0.071,
+     "hit@5": 0.143,
+     "hit@10": 0.143,
+     "hit@20": 0.143,
+     "mrr": 0.104
+    },
+    "end_to_end": {
+     "n": 39,
+     "hit@1": 0.026,
+     "hit@5": 0.051,
+     "hit@10": 0.051,
+     "hit@20": 0.051,
+     "mrr": 0.037
+    }
+   },
+   "twin": {
+    "answerable": 4,
+    "target_searchable": 4,
+    "coverage": 1.0,
+    "conditional_on_searchable": {
+     "n": 4,
+     "hit@1": 0.5,
+     "hit@5": 0.75,
+     "hit@10": 0.75,
+     "hit@20": 1.0,
+     "mrr": 0.597
+    },
+    "end_to_end": {
+     "n": 4,
+     "hit@1": 0.5,
+     "hit@5": 0.75,
+     "hit@10": 0.75,
+     "hit@20": 1.0,
+     "mrr": 0.597
+    }
+   }
+  },
+  "by_split": {
+   "dev": {
+    "answerable": 18,
+    "target_searchable": 10,
+    "coverage": 0.556,
+    "conditional_on_searchable": {
+     "n": 10,
+     "hit@1": 0.0,
+     "hit@5": 0.3,
+     "hit@10": 0.3,
+     "hit@20": 0.5,
+     "mrr": 0.153
+    },
+    "end_to_end": {
+     "n": 18,
+     "hit@1": 0.0,
+     "hit@5": 0.167,
+     "hit@10": 0.167,
+     "hit@20": 0.278,
+     "mrr": 0.085
+    }
+   },
+   "test": {
+    "answerable": 25,
+    "target_searchable": 11,
+    "coverage": 0.44,
+    "conditional_on_searchable": {
+     "n": 11,
+     "hit@1": 0.273,
+     "hit@5": 0.364,
+     "hit@10": 0.455,
+     "hit@20": 0.455,
+     "mrr": 0.317
+    },
+    "end_to_end": {
+     "n": 25,
+     "hit@1": 0.12,
+     "hit@5": 0.16,
+     "hit@10": 0.2,
+     "hit@20": 0.2,
+     "mrr": 0.139
+    }
+   },
+   "validation": {
+    "answerable": 11,
+    "target_searchable": 3,
+    "coverage": 0.273,
+    "conditional_on_searchable": {
+     "n": 3,
+     "hit@1": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "hit@20": 0.0,
+     "mrr": 0.008
+    },
+    "end_to_end": {
+     "n": 11,
+     "hit@1": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "hit@20": 0.0,
+     "mrr": 0.002
+    }
+   }
+  },
+  "by_mode_split": {
+   "discover/dev": {
+    "answerable": 3,
+    "target_searchable": 3,
+    "coverage": 1.0,
+    "conditional_on_searchable": {
+     "n": 3,
+     "hit@1": 0.0,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 1.0,
+     "mrr": 0.354
+    },
+    "end_to_end": {
+     "n": 3,
+     "hit@1": 0.0,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 1.0,
+     "mrr": 0.354
+    }
+   },
+   "discover/test": {
+    "answerable": 8,
+    "target_searchable": 3,
+    "coverage": 0.375,
+    "conditional_on_searchable": {
+     "n": 3,
+     "hit@1": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.333,
+     "hit@20": 0.333,
+     "mrr": 0.044
+    },
+    "end_to_end": {
+     "n": 8,
+     "hit@1": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.125,
+     "hit@20": 0.125,
+     "mrr": 0.017
+    }
+   },
+   "discover/validation": {
+    "answerable": 0,
+    "target_searchable": 0,
+    "coverage": null,
+    "conditional_on_searchable": {
+     "n": 0
+    },
+    "end_to_end": {
+     "n": 0
+    }
+   },
+   "recall/dev": {
+    "answerable": 14,
+    "target_searchable": 6,
+    "coverage": 0.429,
+    "conditional_on_searchable": {
+     "n": 6,
+     "hit@1": 0.0,
+     "hit@5": 0.167,
+     "hit@10": 0.167,
+     "hit@20": 0.167,
+     "mrr": 0.068
+    },
+    "end_to_end": {
+     "n": 14,
+     "hit@1": 0.0,
+     "hit@5": 0.071,
+     "hit@10": 0.071,
+     "hit@20": 0.071,
+     "mrr": 0.029
+    }
+   },
+   "recall/test": {
+    "answerable": 14,
+    "target_searchable": 5,
+    "coverage": 0.357,
+    "conditional_on_searchable": {
+     "n": 5,
+     "hit@1": 0.2,
+     "hit@5": 0.2,
+     "hit@10": 0.2,
+     "hit@20": 0.2,
+     "mrr": 0.204
+    },
+    "end_to_end": {
+     "n": 14,
+     "hit@1": 0.071,
+     "hit@5": 0.071,
+     "hit@10": 0.071,
+     "hit@20": 0.071,
+     "mrr": 0.073
+    }
+   },
+   "recall/validation": {
+    "answerable": 11,
+    "target_searchable": 3,
+    "coverage": 0.273,
+    "conditional_on_searchable": {
+     "n": 3,
+     "hit@1": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "hit@20": 0.0,
+     "mrr": 0.008
+    },
+    "end_to_end": {
+     "n": 11,
+     "hit@1": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "hit@20": 0.0,
+     "mrr": 0.002
+    }
+   },
+   "twin/dev": {
+    "answerable": 1,
+    "target_searchable": 1,
+    "coverage": 1.0,
+    "conditional_on_searchable": {
+     "n": 1,
+     "hit@1": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "hit@20": 1.0,
+     "mrr": 0.056
+    },
+    "end_to_end": {
+     "n": 1,
+     "hit@1": 0.0,
+     "hit@5": 0.0,
+     "hit@10": 0.0,
+     "hit@20": 1.0,
+     "mrr": 0.056
+    }
+   },
+   "twin/test": {
+    "answerable": 3,
+    "target_searchable": 3,
+    "coverage": 1.0,
+    "conditional_on_searchable": {
+     "n": 3,
+     "hit@1": 0.667,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.778
+    },
+    "end_to_end": {
+     "n": 3,
+     "hit@1": 0.667,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.778
+    }
+   },
+   "twin/validation": {
+    "answerable": 0,
+    "target_searchable": 0,
+    "coverage": null,
+    "conditional_on_searchable": {
+     "n": 0
+    },
+    "end_to_end": {
+     "n": 0
+    }
+   }
+  }
+ },
+ "calibration": {
+  "status": "insufficient dev data",
+  "dev_in_correct": 0,
+  "dev_out": 9
+ }
+}

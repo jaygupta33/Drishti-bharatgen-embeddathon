@@ -44,13 +44,16 @@ def _record_failure(source: str, key: str, err: str):
 
 
 def fetch_json(source: str, url: str, params: dict | None = None, data: dict | None = None,
-               method: str = "GET", max_retries: int = 6, use_cache: bool = True):
-    """Returns (payload, retrieved_at). Raises RuntimeError on permanent failure."""
+               method: str = "GET", max_retries: int = 6, use_cache: bool = True, cache_only: bool = False):
+    """Returns (payload, retrieved_at). Raises RuntimeError on permanent failure.
+    cache_only=True never touches the network: it raises RuntimeError("not cached") for unseen requests."""
     key = json.dumps({"u": url, "p": params, "d": data}, sort_keys=True, ensure_ascii=False)
     cp = _cache_path(source, key)
     if use_cache and cp.exists():
         rec = json.loads(cp.read_text())
         return rec["payload"], rec["retrieved_at"]
+    if cache_only:
+        raise RuntimeError("not cached")
     host = urlparse(url).netloc
     delay = 5.0
     for attempt in range(max_retries):

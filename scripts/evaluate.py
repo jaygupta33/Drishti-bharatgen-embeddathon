@@ -40,6 +40,9 @@ TOK = re.compile(r"\w+", re.U)
 STOP = set("the a an of in and to is was it at on for with near by from i we there that this which very some".split())
 
 
+PRODUCT_DEFAULT_KINDS = ("place", "destination")  # frontend FilterBar default "Places and towns"
+
+
 def toks(s):
     s = unicodedata.normalize("NFC", s.lower())
     return [t for t in TOK.findall(s) if t not in STOP and len(t) > 1]
@@ -58,6 +61,7 @@ def metrics(ranks):
             "hit@1": round(sum(r == 1 for r in ranks) / n, 3),
             "hit@5": round(sum(r is not None and r <= 5 for r in ranks) / n, 3),
             "hit@10": round(sum(r is not None and r <= 10 for r in ranks) / n, 3),
+            "hit@20": round(sum(r is not None and r <= 20 for r in ranks) / n, 3),
             "mrr": round(sum(1 / r if r else 0 for r in ranks) / n, 3)}
 
 
@@ -137,7 +141,10 @@ def main(a):
             v = client.embed_query(q["text"], purpose="evaluation_query")
             latencies.append((time.perf_counter() - t0) * 1000)
             qcache.put(h, v)
-        filt = Filters(**q["filters"]) if q.get("filters") else Filters()
+        fd = dict(q.get("filters") or {})
+        if not a.no_product_defaults:
+            fd.setdefault("kinds", list(PRODUCT_DEFAULT_KINDS))  # what every UI mode sends unless the user changes it
+        filt = Filters(**fd)
         mask, _ = INDEX.eligible(filt)
         s = INDEX.scores(v)
         order_full = [ids[i] for i in INDEX.rank(s, mask, 200)]
@@ -150,6 +157,7 @@ def main(a):
                "top_score": float(s[INDEX.pos[order[0]]]) if order else None,
                "rank_param2": rank_of(order, targets), "rank_keyword": rank_of(korder, targets),
                "top5_param2": [(p, names.get(p), round(float(s[INDEX.pos[p]]), 4)) for p in order[:5]],
+               "top10_param2": [(p, names.get(p)) for p in order[:10]],
                "top5_keyword": [(p, names.get(p)) for p in korder[:5]]}
         if orig_vecs is not None:
             so = orig_vecs @ v
@@ -192,6 +200,8 @@ def main(a):
               "indexed_places": len(ids), "queries_total": len(per), "in_corpus": len(inc), "out_of_corpus": len(ooc),
               "query_origins": dict(Counter(r["origin"] for r in per)),
               "note": "Team-written or simulated queries are NOT independent user observations; see per-origin breakdown.",
+              "filters": "raw (no product defaults)" if a.no_product_defaults else
+                         f"product defaults: kinds={list(PRODUCT_DEFAULT_KINDS)} plus each record's own constraints",
               "overall": {}, "by_language": {}, "by_origin": {}}
     systems = ["param2", "keyword"] + (["param2_orig"] if a.ablation else [])
     for sname in systems:
@@ -208,6 +218,27 @@ def main(a):
     report["no_match_cases"] = dict(Counter(r.get("status") or "out_of_corpus" for r in ooc))
     for o in sorted({r["origin"] for r in inc}):
         report["by_origin"][o] = {s: metrics([r.get(f"rank_{s}") for r in inc if r["origin"] == o]) for s in systems}
+    # ---- coverage vs conditional accuracy (web-sourced format only) ----
+    # "answerable": the query has a real answer inside the covered states (absent, browse-only or searchable),
+    # i.e. excludes out-of-coverage and no-valid-answer records. Conditional accuracy = metrics over answerable
+    # records whose target is searchable now; end-to-end = hits / all answerable (a missing place counts as a miss).
+    ans = [r for r in per if r.get("status") and not str(r["status"]).startswith(("out_of_coverage", "no_valid_answer"))]
+    if ans:
+        def _cov(rows):
+            srch = [r for r in rows if r["targets"] and not r["out_of_corpus"]]
+            e2e = metrics([r.get("rank_param2") if (r["targets"] and not r["out_of_corpus"]) else None for r in rows])
+            return {"answerable": len(rows), "target_searchable": len(srch),
+                    "coverage": round(len(srch) / len(rows), 3) if rows else None,
+                    "conditional_on_searchable": metrics([r.get("rank_param2") for r in srch]),
+                    "end_to_end": e2e}
+        report["coverage_aware"] = {
+            "definition": "answerable = target exists inside the covered states (searchable, browse-only or absent from the "
+                          "dataset); end_to_end counts non-searchable targets as misses",
+            "all": _cov(ans),
+            "by_mode": {m: _cov([r for r in ans if r["mode"] == m]) for m in sorted({r["mode"] for r in ans})},
+            "by_split": {sp: _cov([r for r in ans if r["split"] == sp]) for sp in sorted({r["split"] for r in ans})},
+            "by_mode_split": {f"{m}/{sp}": _cov([r for r in ans if r["mode"] == m and r["split"] == sp])
+                              for m in sorted({r["mode"] for r in ans}) for sp in sorted({r["split"] for r in ans})}}
     if latencies:
         report["param2_query_latency_ms"] = {"n": len(latencies), "median": round(statistics.median(latencies)),
                                              "p95": round(sorted(latencies)[max(0, int(len(latencies) * 0.95) - 1)])}
@@ -280,5 +311,7 @@ if __name__ == "__main__":
     ap.add_argument("--refine-sim", action="store_true")
     ap.add_argument("--calibrate", action="store_true")
     ap.add_argument("--write-calibration", action="store_true")
+    ap.add_argument("--no-product-defaults", action="store_true",
+                    help="do not apply the UI's default Kind filter (places + towns); reproduces reports made before 16 Dec 23:30 IST")
     ap.add_argument("--mode", default="", help="comma list of modes to keep (web-sourced format only)")
     main(ap.parse_args())

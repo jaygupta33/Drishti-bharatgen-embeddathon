@@ -1,0 +1,228 @@
+{
+ "created_at": "2026-12-16T17:13:49+00:00",
+ "index_version": "v20261216T164408Z",
+ "indexed_places": 1260,
+ "queries_total": 54,
+ "in_corpus": 30,
+ "out_of_corpus": 24,
+ "query_origins": {
+  "team": 54
+ },
+ "note": "Team-written or simulated queries are NOT independent user observations; see per-origin breakdown.",
+ "filters": "product defaults: kinds=['place', 'destination'] plus each record's own constraints",
+ "overall": {
+  "param2": {
+   "n": 30,
+   "hit@1": 0.167,
+   "hit@5": 0.5,
+   "hit@10": 0.6,
+   "hit@20": 0.767,
+   "mrr": 0.321
+  },
+  "keyword": {
+   "n": 30,
+   "hit@1": 0.2,
+   "hit@5": 0.433,
+   "hit@10": 0.467,
+   "hit@20": 0.467,
+   "mrr": 0.299
+  }
+ },
+ "by_language": {
+  "en": {
+   "param2": {
+    "n": 11,
+    "hit@1": 0.182,
+    "hit@5": 0.727,
+    "hit@10": 0.818,
+    "hit@20": 0.818,
+    "mrr": 0.404
+   },
+   "keyword": {
+    "n": 11,
+    "hit@1": 0.364,
+    "hit@5": 0.909,
+    "hit@10": 1.0,
+    "hit@20": 1.0,
+    "mrr": 0.588
+   }
+  },
+  "hi": {
+   "param2": {
+    "n": 9,
+    "hit@1": 0.0,
+    "hit@5": 0.333,
+    "hit@10": 0.444,
+    "hit@20": 0.667,
+    "mrr": 0.161
+   },
+   "keyword": {
+    "n": 9,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "hinglish": {
+   "param2": {
+    "n": 4,
+    "hit@1": 0.25,
+    "hit@5": 0.25,
+    "hit@10": 0.25,
+    "hit@20": 0.75,
+    "mrr": 0.291
+   },
+   "keyword": {
+    "n": 4,
+    "hit@1": 0.5,
+    "hit@5": 0.75,
+    "hit@10": 0.75,
+    "hit@20": 0.75,
+    "mrr": 0.625
+   }
+  },
+  "mr": {
+   "param2": {
+    "n": 2,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.5,
+    "mrr": 0.038
+   },
+   "keyword": {
+    "n": 2,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "ta": {
+   "param2": {
+    "n": 4,
+    "hit@1": 0.5,
+    "hit@5": 0.75,
+    "hit@10": 1.0,
+    "hit@20": 1.0,
+    "mrr": 0.625
+   },
+   "keyword": {
+    "n": 4,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_origin": {
+  "team": {
+   "param2": {
+    "n": 30,
+    "hit@1": 0.167,
+    "hit@5": 0.5,
+    "hit@10": 0.6,
+    "hit@20": 0.767,
+    "mrr": 0.321
+   },
+   "keyword": {
+    "n": 30,
+    "hit@1": 0.2,
+    "hit@5": 0.433,
+    "hit@10": 0.467,
+    "hit@20": 0.467,
+    "mrr": 0.299
+   }
+  }
+ },
+ "by_split": {
+  "dev": {
+   "param2": {
+    "n": 13,
+    "hit@1": 0.308,
+    "hit@5": 0.769,
+    "hit@10": 0.769,
+    "hit@20": 0.923,
+    "mrr": 0.493
+   },
+   "keyword": {
+    "n": 13,
+    "hit@1": 0.308,
+    "hit@5": 0.538,
+    "hit@10": 0.538,
+    "hit@20": 0.538,
+    "mrr": 0.41
+   }
+  },
+  "test": {
+   "param2": {
+    "n": 17,
+    "hit@1": 0.059,
+    "hit@5": 0.294,
+    "hit@10": 0.471,
+    "hit@20": 0.647,
+    "mrr": 0.19
+   },
+   "keyword": {
+    "n": 17,
+    "hit@1": 0.118,
+    "hit@5": 0.353,
+    "hit@10": 0.412,
+    "hit@20": 0.412,
+    "mrr": 0.214
+   }
+  }
+ },
+ "by_mode": {
+  "recall": {
+   "param2": {
+    "n": 30,
+    "hit@1": 0.167,
+    "hit@5": 0.5,
+    "hit@10": 0.6,
+    "hit@20": 0.767,
+    "mrr": 0.321
+   },
+   "keyword": {
+    "n": 30,
+    "hit@1": 0.2,
+    "hit@5": 0.433,
+    "hit@10": 0.467,
+    "hit@20": 0.467,
+    "mrr": 0.299
+   }
+  }
+ },
+ "by_mode_split": {
+  "recall/dev": {
+   "n": 13,
+   "hit@1": 0.308,
+   "hit@5": 0.769,
+   "hit@10": 0.769,
+   "hit@20": 0.923,
+   "mrr": 0.493
+  },
+  "recall/test": {
+   "n": 17,
+   "hit@1": 0.059,
+   "hit@5": 0.294,
+   "hit@10": 0.471,
+   "hit@20": 0.647,
+   "mrr": 0.19
+  }
+ },
+ "skipped": [],
+ "no_match_cases": {
+  "out_of_corpus": 24
+ },
+ "calibration": {
+  "status": "insufficient dev data",
+  "dev_in_correct": 4,
+  "dev_out": 14
+ }
+}

@@ -1,0 +1,460 @@
+{
+ "per_query_file": "per_query_20261216T171431Z.json",
+ "hub_records": [
+  "wv-021aa78b0126",
+  "wv-0ef2f1c3e039"
+ ],
+ "hub_definition": "in the top list of >= 25% of web queries in this run",
+ "counts_primary": {
+  "missing_destination": 21,
+  "insufficient_source_description": 5,
+  "incorrect_or_ambiguous_ground_truth": 4,
+  "generic_record_dominating": 1,
+  "language_understanding_failure": 1,
+  "browse_only_destination": 5,
+  "out_of_coverage": 1
+ },
+ "counts_by_split": {
+  "dev": {
+   "incorrect_or_ambiguous_ground_truth": 3,
+   "language_understanding_failure": 1,
+   "browse_only_destination": 4,
+   "missing_destination": 5,
+   "out_of_coverage": 1
+  },
+  "test": {
+   "insufficient_source_description": 3,
+   "missing_destination": 8,
+   "incorrect_or_ambiguous_ground_truth": 1,
+   "browse_only_destination": 1
+  },
+  "validation": {
+   "missing_destination": 8,
+   "insufficient_source_description": 2,
+   "generic_record_dominating": 1
+  }
+ },
+ "queries_with_hub_in_top": 23,
+ "failed_recall": 38,
+ "note": "Manual categories are provisional assistant judgements; see MANUAL in failure_analysis.py for reasons.",
+ "rows": [
+  {
+   "query_id": "web_re_001",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_002",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.2
+  },
+  {
+   "query_id": "web_re_003",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "searchable",
+   "rank": null,
+   "primary": "insufficient_source_description",
+   "secondary": "generic_record_dominating",
+   "reason": "Target text is history/statistics; it never mentions the ferry across the creek, the golden spire or the lion gate.",
+   "hub_share_of_top": 0.2
+  },
+  {
+   "query_id": "web_re_004",
+   "split": "test",
+   "language": "hi",
+   "index_status": "searchable",
+   "rank": null,
+   "primary": "insufficient_source_description",
+   "secondary": null,
+   "reason": "Query describes the pool, life jackets and the railway passing above; the lead gives height and legend only. The query never says 'waterfall'.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_005",
+   "split": "test",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.2
+  },
+  {
+   "query_id": "web_re_006",
+   "split": "test",
+   "language": "hi",
+   "index_status": "searchable",
+   "rank": null,
+   "primary": "incorrect_or_ambiguous_ground_truth",
+   "secondary": "generic_record_dominating",
+   "reason": "Parasailing/jet-ski/banana ride on a beach fits many Goa beaches; the community answer names one town.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_007",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "searchable",
+   "rank": null,
+   "primary": "insufficient_source_description",
+   "secondary": null,
+   "reason": "Top results are Rajasthan palaces (semantics understood); the mirror-studded hall is not in the target text.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_008",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "searchable",
+   "rank": 35,
+   "primary": "generic_record_dominating",
+   "secondary": "language_understanding_failure",
+   "reason": "Target text does describe a palace in the middle of a lake, yet unrelated generic listings fill the top 5.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_009",
+   "split": "dev",
+   "language": "hi",
+   "index_status": "searchable",
+   "rank": 46,
+   "primary": "incorrect_or_ambiguous_ground_truth",
+   "secondary": "language_understanding_failure",
+   "reason": "Fountains + lotus pond + garden also describe several indexed gardens (e.g. Brindavan Gardens), which rank above the target.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_010",
+   "split": "dev",
+   "language": "hi",
+   "index_status": "searchable",
+   "rank": 30,
+   "primary": "language_understanding_failure",
+   "secondary": null,
+   "reason": "Target text mentions coloured glass and Lake Pichola; palaces rank first but the fine detail (blue glass courtyard) is not matched (rank > 20).",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_011",
+   "split": "dev",
+   "language": "hi",
+   "index_status": "browse_only",
+   "rank": null,
+   "primary": "browse_only_destination",
+   "secondary": null,
+   "reason": "Target exists in the dataset but is not searchable (eligibility rules).",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_013",
+   "split": "test",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_014",
+   "split": "test",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_015",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_016",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_017",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_018",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_019",
+   "split": "test",
+   "language": "hi",
+   "index_status": "browse_only",
+   "rank": null,
+   "primary": "browse_only_destination",
+   "secondary": null,
+   "reason": "Target exists in the dataset but is not searchable (eligibility rules).",
+   "hub_share_of_top": 0.2
+  },
+  {
+   "query_id": "web_re_020",
+   "split": "validation",
+   "language": "hi",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_021",
+   "split": "dev",
+   "language": "hi",
+   "index_status": "searchable",
+   "rank": null,
+   "primary": "incorrect_or_ambiguous_ground_truth",
+   "secondary": null,
+   "reason": "A jeep ride into a quiet forest with no tiger sighting fits any tiger reserve; top 1 is another national park.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_022",
+   "split": "dev",
+   "language": "hi",
+   "index_status": "searchable",
+   "rank": 18,
+   "primary": "incorrect_or_ambiguous_ground_truth",
+   "secondary": null,
+   "reason": "A boat on a lake ringed by hills fits Kodai Lake and others; the target ranks around 20.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_024",
+   "split": "test",
+   "language": "mr",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_025",
+   "split": "test",
+   "language": "mr",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_026",
+   "split": "dev",
+   "language": "mr",
+   "index_status": "searchable_container_only",
+   "rank": null,
+   "primary": "browse_only_destination",
+   "secondary": null,
+   "reason": "The specific waterfall is not searchable; only its town matches (container-only acceptance).",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_027",
+   "split": "dev",
+   "language": "mr",
+   "index_status": "browse_only",
+   "rank": null,
+   "primary": "browse_only_destination",
+   "secondary": null,
+   "reason": "Target exists in the dataset but is not searchable (eligibility rules).",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_028",
+   "split": "dev",
+   "language": "mr",
+   "index_status": "browse_only",
+   "rank": null,
+   "primary": "browse_only_destination",
+   "secondary": null,
+   "reason": "Target exists in the dataset but is not searchable (eligibility rules).",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_029",
+   "split": "dev",
+   "language": "mr",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_030",
+   "split": "test",
+   "language": "mr",
+   "index_status": "searchable",
+   "rank": 45,
+   "primary": "insufficient_source_description",
+   "secondary": null,
+   "reason": "Target text has no magazine cellar or tidal water; results are other coastal forts.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_031",
+   "split": "test",
+   "language": "mr",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_032",
+   "split": "test",
+   "language": "mr",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_033",
+   "split": "validation",
+   "language": "mr",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_034",
+   "split": "test",
+   "language": "mr",
+   "index_status": "searchable",
+   "rank": null,
+   "primary": "insufficient_source_description",
+   "secondary": "generic_record_dominating",
+   "reason": "Target text is 236 characters and does not mention the carved lotus ceiling; a generic meditation hall ranks first.",
+   "hub_share_of_top": 0.0
+  },
+  {
+   "query_id": "web_re_035",
+   "split": "test",
+   "language": "mr",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_036",
+   "split": "dev",
+   "language": "mr",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_037",
+   "split": "dev",
+   "language": "mr",
+   "index_status": "out_of_coverage",
+   "rank": null,
+   "primary": "out_of_coverage",
+   "secondary": null,
+   "reason": "Target is outside the 8 covered states.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_038",
+   "split": "dev",
+   "language": "ta",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_039",
+   "split": "dev",
+   "language": "en",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.1
+  },
+  {
+   "query_id": "web_re_040",
+   "split": "dev",
+   "language": "en",
+   "index_status": "absent",
+   "rank": null,
+   "primary": "missing_destination",
+   "secondary": null,
+   "reason": "Target place is not in the dataset.",
+   "hub_share_of_top": 0.0
+  }
+ ]
+}

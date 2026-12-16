@@ -63,27 +63,35 @@ def _query(state: str, group: str, classes: list[str] | None = None, with_asi: b
 }}"""
 
 
-def discover():
+def _write_candidates(rows: dict):
+    write_jsonl(P / "wd_expand_candidates.jsonl", rows.values())
+
+
+def discover(cache_only: bool = False):
+    """cache_only: assemble candidates from already-cached SPARQL responses only (no network), so completed
+    (state, group) results can be processed while slow groups are still being retried."""
     rows = {}
     failed = []
     for sq, sname in STATES.items():
         for g in GROUPS:
             try:
-                payload, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": _query(sq, g), "format": "json"}, max_retries=2)
+                payload, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": _query(sq, g), "format": "json"}, max_retries=2, cache_only=cache_only)
                 bindings = payload["results"]["bindings"]
             except RuntimeError as e:
                 # Large groups can time out on the public endpoint: retry one class per query (same semantics).
-                print(f"  {sname}/{g} group query failed ({e}); trying one class at a time", flush=True)
+                if not cache_only:
+                    print(f"  {sname}/{g} group query failed ({e}); trying one class at a time", flush=True)
                 bindings, ts, bad = [], None, []
                 parts = [([c], False) for c in GROUPS[g]] + ([([], True)] if g == "heritage" else [])
                 for cls, asi in parts:
                     q = _query(sq, g, cls or ["Q0"], with_asi=asi) if cls else _query(sq, g, ["Q0"], with_asi=True)
                     try:
-                        pl, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": q, "format": "json"}, max_retries=3)
+                        pl, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": q, "format": "json"}, max_retries=3, cache_only=cache_only)
                         bindings += pl["results"]["bindings"]
                     except RuntimeError as e2:
                         bad.append(cls[0] if cls else "ASI")
-                        print(f"    {sname}/{g}/{cls[0] if cls else 'ASI'} failed: {e2}", flush=True)
+                        if not cache_only:
+                            print(f"    {sname}/{g}/{cls[0] if cls else 'ASI'} failed: {e2}", flush=True)
                 if bad:
                     failed.append(f"{sname}/{g}:{','.join(bad)}")
                 if ts is None:
@@ -103,10 +111,68 @@ def discover():
                              "retrieved_at": ts}
                 n += 1
             print(f"  {sname:18s} {g:12s} {n}", flush=True)
-    write_jsonl(P / "wd_expand_candidates.jsonl", rows.values())
+            _write_candidates(rows)  # incremental: downstream steps can use completed groups now
+    _write_candidates(rows)
     print(f"{len(rows)} candidates; failed groups: {failed or 'none'}")
     (P / "wd_expand_failed_groups.json").write_text(json.dumps(failed))
     return 3 if failed else 0
+
+
+DISTRICT_OF_INDIA = "Q1149652"  # class: district of India (label verified at run time)
+
+
+def _district_query(district: str, group: str, classes: list[str] | None = None, with_asi: bool = True) -> str:
+    """Same semantics as _query, scoped to one district (much cheaper than P131* over a whole state)."""
+    return _query(district, group, classes, with_asi)
+
+
+def discover_districts(cache_only: bool = False):
+    """Fallback for (state, group) pairs that failed in `discover`: one query per district of that state.
+    Results go to wd_expand_candidates_district.jsonl (written after every query) and `select` merges them."""
+    if class_labels([DISTRICT_OF_INDIA]).get(DISTRICT_OF_INDIA, "").lower() != "district of india":
+        raise SystemExit("district class QID label mismatch")
+    failed_pairs = json.loads((P / "wd_expand_failed_groups.json").read_text())
+    todo: dict[str, list[str]] = {}
+    for f in failed_pairs:
+        sname, g = f.split(":")[0].split("/")
+        todo.setdefault(sname, []).append(g)
+    out_path = P / "wd_expand_candidates_district.jsonl"
+    rows = {(r["qid"], r["state"]): r for r in read_jsonl(out_path)} if out_path.exists() else {}
+    still = []
+    for sq, sname in STATES.items():
+        if sname not in todo:
+            continue
+        # districts may sit under an administrative division (e.g. Pune division -> Maharashtra)
+        q = f"SELECT DISTINCT ?d WHERE {{ ?d wdt:P31 wd:{DISTRICT_OF_INDIA} ; wdt:P131/wdt:P131? wd:{sq} . }}"
+        payload, _ = fetch_json("wikidata_sparql", SPARQL, params={"query": q, "format": "json"}, cache_only=cache_only)
+        districts = sorted(b["d"]["value"].rsplit("/", 1)[-1] for b in payload["results"]["bindings"])
+        print(f"{sname}: {len(districts)} districts; groups {todo[sname]}", flush=True)
+        for g in todo[sname]:
+            n = 0
+            for d in districts:
+                try:
+                    pl, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": _district_query(d, g), "format": "json"},
+                                        max_retries=3, cache_only=cache_only)
+                except RuntimeError as e:
+                    still.append(f"{sname}/{g}/{d}")
+                    if not cache_only:
+                        print(f"   {sname}/{g}/{d} failed: {e}", flush=True)
+                    continue
+                for b in pl["results"]["bindings"]:
+                    qid = b["item"]["value"].rsplit("/", 1)[-1]
+                    pt = b["coord"]["value"]
+                    if not pt.startswith("Point(") or (qid, sname) in rows:
+                        continue
+                    lon, lat = (float(x) for x in pt[6:-1].split())
+                    rows[(qid, sname)] = {"qid": qid, "state": sname, "group": g, "cls": b["cls"]["value"].rsplit("/", 1)[-1],
+                                          "lat": lat, "lon": lon, "sitelinks": int(b["sl"]["value"]),
+                                          "enwiki": b["title"]["value"], "retrieved_at": ts, "via": "district"}
+                    n += 1
+                write_jsonl(out_path, rows.values())
+            print(f"  {sname:18s} {g:12s} {n} (by district)", flush=True)
+    (P / "wd_expand_failed_districts.json").write_text(json.dumps(still))
+    print(f"{len(rows)} district-level candidates; {len(still)} district queries still failing")
+    return 3 if still else 0
 
 
 def select(per_group: int, per_state: int):
@@ -116,6 +182,10 @@ def select(per_group: int, per_state: int):
     have |= {l.get("wikidata") for l in read_jsonl(P / "wv_listings.jsonl") if l.get("wikidata")}
     have |= {d.get("qid") for d in read_jsonl(P / "wv_destinations.jsonl") if d.get("qid")}
     cands = [c for c in read_jsonl(P / "wd_expand_candidates.jsonl") if c["qid"] not in have]
+    dpath = P / "wd_expand_candidates_district.jsonl"
+    if dpath.exists():
+        known = {(c["qid"], c["state"]) for c in cands}
+        cands += [c for c in read_jsonl(dpath) if c["qid"] not in have and (c["qid"], c["state"]) not in known]
     seen, chosen = set(), []
     for sname in STATES.values():
         st = []
@@ -154,16 +224,19 @@ def fetch_entities():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["verify", "discover", "select", "entities", "all"])
+    ap.add_argument("cmd", choices=["verify", "discover", "districts", "select", "entities", "all"])
     ap.add_argument("--per-group", type=int, default=40)
     ap.add_argument("--per-state", type=int, default=150)
+    ap.add_argument("--cache-only", action="store_true", help="discover from cached responses only (no network)")
     a = ap.parse_args()
     if a.cmd in ("verify", "all"):
         verify()
     if a.cmd in ("discover", "all"):
-        rc = discover()
+        rc = discover(cache_only=a.cache_only)
         if a.cmd == "discover":
             sys.exit(rc)
+    if a.cmd == "districts":
+        sys.exit(discover_districts(cache_only=a.cache_only))
     if a.cmd in ("select", "all"):
         select(a.per_group, a.per_state)
     if a.cmd in ("entities", "all"):
