@@ -106,7 +106,7 @@ def main(a):
         R["hubs"] = {"max_top10_count": max(hub.values()) if hub else 0, "distinct_docs_in_top10s": len(hub),
                      "share_of_top10_slots_by_10_most_frequent": round(sum(c for _, c in hub.most_common(10)) / tot, 3),
                      "most_frequent": [(p, c) for p, c in hub.most_common(5)]}
-        R["mean_top1_score"] = round(statistics.mean(r[f"top1score_{arm}"] for r in rows), 4)
+        R["mean_top1_score"] = round(statistics.mean([r[f"top1score_{arm}"] for r in rows if r[f"top1score_{arm}"] is not None] or [0]), 4)
     res["cos_plain_vs_instruction_query"] = {"median": statistics.median(r["cos_plain_instr"] for r in rows),
                                              "min": min(r["cos_plain_instr"] for r in rows)}
     res["latency_ms"] = {k: ({"n": len(v), "median": round(statistics.median(v)), "max": round(max(v))} if v else None)

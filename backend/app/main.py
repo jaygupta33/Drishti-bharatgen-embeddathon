@@ -221,7 +221,7 @@ def discover(body: QueryIn, request: Request):
     f = to_filters(body.filters)
     mask, dist = INDEX.eligible(f)
     t0 = time.perf_counter()
-    q = get_client().embed_query(body.query, purpose="query_discover")
+    q = get_client().embed_query(body.query, purpose="query_discover", instruction=config.PARAM2_QUERY_INSTRUCTION)
     t1 = time.perf_counter()
     scores = INDEX.scores(q)
     res = ranked_cards(scores, mask, dist, body.top_k)
@@ -277,7 +277,7 @@ def recall(body: RecallIn, request: Request):
     rate_limit(request)
     INDEX.require()
     f = to_filters(body.filters)
-    q = get_client().embed_query(body.query, purpose="query_recall")
+    q = get_client().embed_query(body.query, purpose="query_recall", instruction=config.PARAM2_QUERY_INSTRUCTION)
     meta = {"origin": f.origin, "radius_km": f.radius_km, "categories": f.categories, "states": f.states,
             "kinds": f.kinds, "bbox": f.bbox, "pool_size": body.pool_size,
             "region": body.region, "region_certainty": body.region_certainty}

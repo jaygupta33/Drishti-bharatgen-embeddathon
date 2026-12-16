@@ -127,7 +127,8 @@ def main(a):
     latencies = []
     for q in qs:
         from backend.app.services.param2 import text_hash
-        h = text_hash("EVALQ\x00" + q["text"])
+        instr = None if a.no_instruction else config.PARAM2_QUERY_INSTRUCTION
+        h = text_hash("EVALQ\x00" + q["text"]) if not instr else text_hash("EVALQ\x00INSTR\x00" + instr + "\x00" + q["text"])
         v = qcache.get(h)
         if q.get("mode") == "twin":
             if not q.get("reference_id"):
@@ -138,7 +139,7 @@ def main(a):
             q = {**q, "filters": {**(q.get("filters") or {}), "exclude_ids": [q["reference_id"]]}}
         if v is None:
             t0 = time.perf_counter()
-            v = client.embed_query(q["text"], purpose="evaluation_query")
+            v = client.embed_query(q["text"], purpose="evaluation_query", instruction=instr)
             latencies.append((time.perf_counter() - t0) * 1000)
             qcache.put(h, v)
         fd = dict(q.get("filters") or {})
@@ -200,6 +201,7 @@ def main(a):
               "indexed_places": len(ids), "queries_total": len(per), "in_corpus": len(inc), "out_of_corpus": len(ooc),
               "query_origins": dict(Counter(r["origin"] for r in per)),
               "note": "Team-written or simulated queries are NOT independent user observations; see per-origin breakdown.",
+              "query_instruction": None if a.no_instruction else config.PARAM2_QUERY_INSTRUCTION,
               "filters": "raw (no product defaults)" if a.no_product_defaults else
                          f"product defaults: kinds={list(PRODUCT_DEFAULT_KINDS)} plus each record's own constraints",
               "overall": {}, "by_language": {}, "by_origin": {}}
@@ -296,7 +298,7 @@ def main(a):
                 (config.INDEX_DIR / "calibration.json").write_text(json.dumps(cal, indent=1))
     out_dir = ROOT / "evaluation" / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
-    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + f"_{Path(a.queries).stem}_{INDEX.version}"
     (out_dir / f"report_{stamp}.json").write_text(json.dumps(report, indent=1, ensure_ascii=False))
     priv = qcache_dir / f"per_query_{stamp}.json"  # may contain query text-derived info: keep private
     priv.write_text(json.dumps(per, indent=1, ensure_ascii=False))
@@ -313,5 +315,6 @@ if __name__ == "__main__":
     ap.add_argument("--write-calibration", action="store_true")
     ap.add_argument("--no-product-defaults", action="store_true",
                     help="do not apply the UI's default Kind filter (places + towns); reproduces reports made before 16 Dec 23:30 IST")
+    ap.add_argument("--no-instruction", action="store_true", help="embed queries without the documented instruction (pre-17 Dec behaviour)")
     ap.add_argument("--mode", default="", help="comma list of modes to keep (web-sourced format only)")
     main(ap.parse_args())

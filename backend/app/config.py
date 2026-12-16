@@ -22,6 +22,10 @@ PARAM2_API_KEY = os.getenv("PARAM2_API_KEY", "")
 PARAM2_MODEL_ID = os.getenv("PARAM2_MODEL_ID", "param2-embedding")
 # Observed in the live smoke test on 2026-12-16 (2048 floats, L2-normalised).
 PARAM2_EXPECTED_DIM = int(os.getenv("PARAM2_EXPECTED_DIM", "2048"))
+# Documented Param 2 Embedding query instruction (model card: queries get an instruction, documents none).
+# Adopted on DEV splits, confirmed on held-out splits (evaluation/param2/instruction_experiment_*.json).
+# Set PARAM2_QUERY_INSTRUCTION="" to restore the earlier no-instruction behaviour.
+PARAM2_QUERY_INSTRUCTION = os.getenv("PARAM2_QUERY_INSTRUCTION", "Retrieve text based on user query.") or None
 PARAM2_BATCH_SIZE = int(os.getenv("PARAM2_BATCH_SIZE", "16"))
 PARAM2_TIMEOUT_S = float(os.getenv("PARAM2_TIMEOUT_S", "60"))
 

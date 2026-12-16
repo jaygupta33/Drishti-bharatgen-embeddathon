@@ -47,7 +47,9 @@ def load_queries(idx_ids: set[str]):
 
 
 def qvec(qc, text):
-    r = qc.execute("SELECT vec FROM emb WHERE h=?", (text_hash("EVALQ\x00" + text),)).fetchone()
+    instr = config.PARAM2_QUERY_INSTRUCTION  # same query encoding as production
+    key = text_hash("EVALQ\x00INSTR\x00" + instr + "\x00" + text) if instr else text_hash("EVALQ\x00" + text)
+    r = qc.execute("SELECT vec FROM emb WHERE h=?", (key,)).fetchone()
     return None if r is None else np.frombuffer(r[0], dtype=np.float32)
 
 
