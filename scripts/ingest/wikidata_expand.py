@@ -186,14 +186,18 @@ def select(per_group: int, per_state: int):
     if dpath.exists():
         known = {(c["qid"], c["state"]) for c in cands}
         cands += [c for c in read_jsonl(dpath) if c["qid"] not in have and (c["qid"], c["state"]) not in known]
-    seen, chosen = set(), []
+    # never drop a place selected by an earlier run (stable records); new candidates only fill remaining room
+    prev_path = P / "wd_expand_selected.json"
+    prev = json.loads(prev_path.read_text()) if prev_path.exists() else []
+    seen, chosen = {c["qid"] for c in prev}, list(prev)
     for sname in STATES.values():
         st = []
         for g in GROUPS:
             grp = sorted((c for c in cands if c["state"] == sname and c["group"] == g and c["qid"] not in seen),
                          key=lambda c: (-c["sitelinks"], c["qid"]))[:per_group]
             st.extend(grp)
-        st = sorted(st, key=lambda c: (-c["sitelinks"], c["qid"]))[:per_state]
+        room = per_state - sum(1 for c in prev if c["state"] == sname)
+        st = sorted(st, key=lambda c: (-c["sitelinks"], c["qid"]))[:max(0, room)]
         seen |= {c["qid"] for c in st}
         chosen.extend(st)
     (P / "wd_expand_selected.json").write_text(json.dumps(chosen, indent=0, ensure_ascii=False))

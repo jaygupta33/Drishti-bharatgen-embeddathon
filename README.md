@@ -78,6 +78,15 @@ because the public Overpass servers were overloaded. Systematic Wikidata expansi
 **Param 2 usage** (`GET /api/audit/model-calls`): 340 calls, ≈552k tokens, almost all for document indexing. Query latency
 median 552 ms, p95 1.7 s. See [`docs/model_calls.md`](docs/model_calls.md).
 
+**Update, 17 Dec (Param 2 capability work, [`docs/param2_capability_evaluation.md`](docs/param2_capability_evaluation.md)):**
+- Queries now use Param 2's documented retrieval instruction. The decision was fixed on dev before testing; on held-out
+  queries it raised pooled Hit@5 from 0.200 to 0.433 and MRR from 0.148 to 0.276.
+- The endpoint's 2048-token input limit was verified: longer input is silently truncated. Recall now accepts long,
+  multi-paragraph memories (up to 5,000 chars) and refuses, rather than truncates, anything that reaches the limit.
+- 2048 dimensions are kept: smaller sizes lose accuracy, and memory or speed is not a constraint at Pata's scale.
+- Longer, source-backed place descriptions (about 1,024 tokens) improved a held-out pilot (MRR 0.210 to 0.335). A full
+  candidate index is being evaluated. The table below is the earlier baseline without the instruction.
+
 **Retrieval quality.** These are headline numbers on **held-out test splits**; dev numbers were used for decisions. Details
 are in [`evaluation/README.md`](evaluation/README.md).
 
