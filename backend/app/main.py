@@ -11,10 +11,10 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from . import config
-from .services import places, refinement, sessions
+from .services import locations, places, refinement, sessions
 from .services.param2 import Param2Unavailable, get_client
 from .services.retrieval import INDEX, Filters, IndexUnavailable, calibration, result_state
 from .services.taxonomy import CATEGORY_LABELS, QUESTIONS
@@ -54,12 +54,27 @@ class Origin(BaseModel):
     lon: float = Field(ge=-180, le=180)
 
 
+class BBox(BaseModel):
+    south: float = Field(ge=-90, le=90)
+    west: float = Field(ge=-180, le=180)
+    north: float = Field(ge=-90, le=90)
+    east: float = Field(ge=-180, le=180)
+
+    @model_validator(mode="after")
+    def ordered(self):
+        if self.south >= self.north or self.west >= self.east:
+            raise ValueError("bbox must have south < north and west < east")
+        return self
+
+
 class FilterIn(BaseModel):
     origin: Origin | None = None
     origin_place_id: str | None = None
     radius_km: float | None = Field(default=None, gt=0, le=3000)
     categories: list[str] | None = Field(default=None, max_length=30)
     states: list[str] | None = Field(default=None, max_length=40)
+    kinds: list[Literal["destination", "place", "activity"]] | None = Field(default=None, max_length=3)
+    bbox: BBox | None = None
 
 
 class QueryIn(BaseModel):
@@ -84,6 +99,7 @@ class Answer(BaseModel):
 
 
 class RecallIn(QueryIn):
+    pool_size: Literal[50, 100, 200] | None = None
     region: str | None = None
     region_certainty: Literal["sure", "unsure"] = "unsure"
 
@@ -119,7 +135,9 @@ def to_filters(f: FilterIn) -> Filters:
         origin = (c["lat"], c["lon"])
     if f.radius_km and not origin:
         raise HTTPException(400, {"code": "radius_without_origin", "message": "A radius needs an origin (your location or a known place)."})
-    return Filters(origin=origin, radius_km=f.radius_km, categories=f.categories, states=f.states)
+    bbox = (f.bbox.south, f.bbox.west, f.bbox.north, f.bbox.east) if f.bbox else None
+    return Filters(origin=origin, radius_km=f.radius_km, categories=f.categories, states=f.states,
+                   kinds=f.kinds or None, bbox=bbox)
 
 
 def ranked_cards(scores, mask, dist, top_k, answers=None):
@@ -201,6 +219,7 @@ def discover(body: QueryIn, request: Request):
     scores = INDEX.scores(q)
     res = ranked_cards(scores, mask, dist, body.top_k)
     return {"results": res, "eligible_count": int(mask.sum()), "indexed_count": len(INDEX.ids),
+            "detected_locations": locations.detect(body.query),
             **result_state(res[0]["similarity"] if res else None),
             "timing_ms": {"embed": round((t1 - t0) * 1000), "rank": round((time.perf_counter() - t1) * 1000)},
             "distance_note": "Straight-line distance, not road distance." if f.origin else None}
@@ -209,11 +228,13 @@ def discover(body: QueryIn, request: Request):
 def _recall_view(sess, answers, view, top_k, lang):
     meta = sess["meta"]
     scores = sess["scores"]
-    f = Filters(origin=meta.get("origin"), radius_km=meta.get("radius_km"), categories=meta.get("categories"))
+    f = Filters(origin=meta.get("origin"), radius_km=meta.get("radius_km"), categories=meta.get("categories"),
+                states=meta.get("states"), kinds=meta.get("kinds"), bbox=meta.get("bbox"))
     if view == "region" and meta.get("region"):
         f.states = [meta["region"]]
+    region_filters = Filters(states=[meta["region"]], kinds=meta.get("kinds")) if meta.get("region") else None
     mask, dist = INDEX.eligible(f)
-    pool_idx = INDEX.rank(scores, mask, POOL_SIZE)
+    pool_idx = INDEX.rank(scores, mask, meta.get("pool_size") or POOL_SIZE)
     pool = [INDEX.ids[i] for i in pool_idx]
     kept, removed = refinement.apply(pool, [a.model_dump() if hasattr(a, "model_dump") else a for a in answers])
     ans = [a.model_dump() if hasattr(a, "model_dump") else a for a in answers]
@@ -233,7 +254,7 @@ def _recall_view(sess, answers, view, top_k, lang):
     answered = {a["key"] for a in ans}
     region_count = None
     if meta.get("region"):
-        rmask, _ = INDEX.eligible(Filters(states=[meta["region"]]))
+        rmask, _ = INDEX.eligible(region_filters)
         region_count = int(rmask.sum())
     return {"session_id": None, "results": cards, "view": view,
             "pool_size": len(pool), "remaining": len(kept), "removed_by_strict_clues": len(removed),
@@ -250,7 +271,8 @@ def recall(body: RecallIn, request: Request):
     INDEX.require()
     f = to_filters(body.filters)
     q = get_client().embed_query(body.query, purpose="query_recall")
-    meta = {"origin": f.origin, "radius_km": f.radius_km, "categories": f.categories,
+    meta = {"origin": f.origin, "radius_km": f.radius_km, "categories": f.categories, "states": f.states,
+            "kinds": f.kinds, "bbox": f.bbox, "pool_size": body.pool_size,
             "region": body.region, "region_certainty": body.region_certainty}
     sid = sessions.create(q, meta)
     sess = sessions.get(sid)
@@ -258,6 +280,7 @@ def recall(body: RecallIn, request: Request):
     view = "region" if (body.region and body.region_certainty == "sure") else "global"
     out = _recall_view(sess, [], view, body.top_k, body.lang)
     out["session_id"] = sid
+    out["detected_locations"] = locations.detect(body.query)
     return out
 
 
@@ -328,6 +351,7 @@ def reload(request: Request):
     if request.client and request.client.host not in ("127.0.0.1", "::1", "localhost"):
         raise HTTPException(403, "local only")
     places.reset_cache()
+    locations.GAZ.reset()
     INDEX.load()
     return {"loaded": INDEX.loaded, "version": INDEX.version, "error": INDEX.error}
 

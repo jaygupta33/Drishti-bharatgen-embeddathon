@@ -105,6 +105,8 @@ _ACTIVITY_NAME = re.compile(
     r"kayak(ing)?|rafting|paragliding|swim(ming)?|enjoy|try|learn|see the|do a|join|attend|shop(ping)?)\b"
     r"|\b(walk|tour|cruise|ride|safari|trek|trail|hike|rafting|kayaking|paragliding|course|class|workshop|"
     r"festival|show|camping|stay)s?\b(?!.*\b(fort|temple|lake|falls?|palace|beach|cave|museum)\b)", re.I)
+_DO_IMPERATIVE = re.compile(r"^(watch|climb|photo session|picnic|walk|take|go|ride|hike|trek|swim|enjoy|explore|visit|"
+                            r"see|try|learn|join|attend|stroll|relax|experience)\b", re.I)
 _VENUE_NAME = re.compile(r"\b(stadium|maidan|ground|sports complex|club|gymkhana)\b", re.I)
 PHYSICAL_CATEGORIES = {"waterfall", "beach", "dam", "lake", "stepwell", "fort", "palace", "gurudwara", "mosque",
                        "dargah", "church", "monastery", "temple", "cave", "museum", "tomb", "wildlife", "viewpoint",
@@ -121,6 +123,10 @@ def record_kind(name: str, category: str, listing_type: str, is_destination: boo
     if category == "trek" or category == "activity":
         return "activity"
     if listing_type == "do" and category not in PHYSICAL_CATEGORIES:
+        return "activity"
+    # "Do" listings phrased as an action ("Watch the sunset", "Climb ... by steps", "Picnic @ ...") are activities
+    # even when their category is physical; "Sunset Point" (a noun) stays a place.
+    if listing_type == "do" and (_DO_IMPERATIVE.search(name or "") or " @ " in (name or "")):
         return "activity"
     if _ACTIVITY_NAME.search(name or "") and category not in PHYSICAL_CATEGORIES:
         return "activity"

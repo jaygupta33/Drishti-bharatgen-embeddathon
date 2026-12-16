@@ -1,8 +1,13 @@
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
-import { useEffect } from 'react'
-import { CircleMarker, MapContainer, TileLayer, Tooltip, useMap } from 'react-leaflet'
-import type { Card } from '../types'
+import { useEffect, useState } from 'react'
+import { Circle, CircleMarker, MapContainer, TileLayer, Tooltip, useMap } from 'react-leaflet'
+import { t, type Lang } from '../i18n'
+import type { BBox, Card } from '../types'
+
+// Radius drawn around an approximate (town-centre) position. It is a visual cue that the exact spot is unknown,
+// not a claim that the place lies inside it.
+const APPROX_RADIUS_M = 4000
 
 function Fit({ points, token }: { points: [number, number][]; token: unknown }) {
   const map = useMap()
@@ -22,27 +27,69 @@ function Fit({ points, token }: { points: [number, number][]; token: unknown }) 
   return null
 }
 
-export default function MapView({ cards, selected, onSelect, origin, reference }: {
+// Scroll-wheel zoom only after a deliberate click/focus on the map, so scrolling the page never zooms it.
+function DeliberateWheel({ onArmed }: { onArmed: (v: boolean) => void }) {
+  const map = useMap()
+  useEffect(() => {
+    const el = map.getContainer()
+    const arm = () => { map.scrollWheelZoom.enable(); onArmed(true) }
+    const disarm = () => { map.scrollWheelZoom.disable(); onArmed(false) }
+    map.on('click', arm)
+    el.addEventListener('focus', arm)
+    el.addEventListener('mouseleave', disarm)
+    el.addEventListener('blur', disarm)
+    return () => { map.off('click', arm); el.removeEventListener('focus', arm); el.removeEventListener('mouseleave', disarm); el.removeEventListener('blur', disarm) }
+  }, [map, onArmed])
+  return null
+}
+
+function AreaButton({ lang, onSearchArea }: { lang: Lang; onSearchArea: (b: BBox) => void }) {
+  const map = useMap()
+  const go = () => {
+    const b = map.getBounds()
+    onSearchArea({ south: +b.getSouth().toFixed(4), west: +b.getWest().toFixed(4), north: +b.getNorth().toFixed(4), east: +b.getEast().toFixed(4) })
+  }
+  return (
+    <div className="leaflet-top leaflet-right"><div className="leaflet-control">
+      <button type="button" className="area-btn" onClick={e => { e.stopPropagation(); go() }}>{t('searchArea', lang)}</button>
+    </div></div>
+  )
+}
+
+export default function MapView({ cards, selected, onSelect, origin, reference, lang = 'en', onSearchArea }: {
   cards: Card[]; selected: string | null; onSelect: (id: string) => void
   origin?: { lat: number; lon: number } | null; reference?: Card | null
+  lang?: Lang; onSearchArea?: (b: BBox) => void
 }) {
+  const [armed, setArmed] = useState(false)
   const pts: [number, number][] = cards.map(c => [c.lat, c.lon])
   if (origin) pts.push([origin.lat, origin.lon])
   if (reference) pts.push([reference.lat, reference.lon])
   return (
-    <MapContainer center={[21.5, 78.9]} zoom={5} className="map" scrollWheelZoom>
-      <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={18}
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
-      <Fit points={pts} token={cards} />
-      {origin && <CircleMarker center={[origin.lat, origin.lon]} radius={7} pathOptions={{ color: '#1d4ed8', fillOpacity: 0.9 }}><Tooltip>Origin</Tooltip></CircleMarker>}
-      {reference && <CircleMarker center={[reference.lat, reference.lon]} radius={9} pathOptions={{ color: '#7c2d12', fillColor: '#c2410c', fillOpacity: 0.9 }}><Tooltip permanent direction="top">{reference.name}</Tooltip></CircleMarker>}
-      {cards.map((c, i) => (
-        <CircleMarker key={c.place_id} center={[c.lat, c.lon]} radius={selected === c.place_id ? 11 : 8}
-          pathOptions={{ color: c.coord_approx ? '#2f5d46' : '#fff', weight: 2, dashArray: c.coord_approx ? '3 3' : undefined, fillColor: selected === c.place_id ? '#c2410c' : '#2f5d46', fillOpacity: c.coord_approx ? 0.25 : 0.95 }}
-          eventHandlers={{ click: () => onSelect(c.place_id) }}>
-          <Tooltip direction="top">{i + 1}. {c.name}{c.coord_approx ? ' (approximate: town centre)' : ''}</Tooltip>
-        </CircleMarker>
-      ))}
-    </MapContainer>
+    <div className="mapbox">
+      <MapContainer center={[21.5, 78.9]} zoom={5} className="map" scrollWheelZoom={false} keyboard>
+        <TileLayer url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={18}
+          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' />
+        <Fit points={pts} token={cards} />
+        <DeliberateWheel onArmed={setArmed} />
+        {onSearchArea && <AreaButton lang={lang} onSearchArea={onSearchArea} />}
+        {origin && <CircleMarker center={[origin.lat, origin.lon]} radius={7} pathOptions={{ color: '#1d4ed8', fillOpacity: 0.9 }}><Tooltip>Origin</Tooltip></CircleMarker>}
+        {reference && <CircleMarker center={[reference.lat, reference.lon]} radius={9} pathOptions={{ color: '#7c2d12', fillColor: '#c2410c', fillOpacity: 0.9 }}><Tooltip permanent direction="top">{reference.name}</Tooltip></CircleMarker>}
+        {cards.map((c, i) => c.coord_approx ? (
+          <Circle key={c.place_id} center={[c.lat, c.lon]} radius={APPROX_RADIUS_M}
+            pathOptions={{ color: selected === c.place_id ? '#c2410c' : '#2f5d46', weight: 2, dashArray: '4 4', fillOpacity: 0.12 }}
+            eventHandlers={{ click: () => onSelect(c.place_id) }}>
+            <Tooltip direction="top">{i + 1}. {c.name} — {t('approxArea', lang).replace('{x}', c.destination ?? '')}</Tooltip>
+          </Circle>
+        ) : (
+          <CircleMarker key={c.place_id} center={[c.lat, c.lon]} radius={selected === c.place_id ? 11 : 8}
+            pathOptions={{ color: '#fff', weight: 2, fillColor: selected === c.place_id ? '#c2410c' : '#2f5d46', fillOpacity: 0.95 }}
+            eventHandlers={{ click: () => onSelect(c.place_id) }}>
+            <Tooltip direction="top">{i + 1}. {c.name}</Tooltip>
+          </CircleMarker>
+        ))}
+      </MapContainer>
+      {!armed && <p className="map-hint muted small">{t('wheelHint', lang)}</p>}
+    </div>
   )
 }

@@ -41,7 +41,7 @@ real data and were demonstrated in the browser on 16 Dec. The main gaps:
   no second ranking stage.
 
 ### 2.2 Param 2 usage (verified live, not assumed)
-- Endpoint `POST https://api-3cf4b59f.bharatgen.com/v1/embeddings`, OpenAI-compatible, `{"model":"param2-embedding","input": str | [str]}`.
+- Endpoint `POST $PARAM2_API_BASE_URL/embeddings` (host kept out of the repository; set in `.env`), OpenAI-compatible, `{"model":"param2-embedding","input": str | [str]}`.
 - **2048-dimensional** vectors, already L2-normalised; batch input works (Pata sends 16 per batch).
 - No query/document task mode is documented. `input_type` is silently accepted, and Pata does not use it.
 - The adapter does the following:

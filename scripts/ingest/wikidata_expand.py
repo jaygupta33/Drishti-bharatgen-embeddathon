@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 
 from common import config, fetch_json, read_jsonl, write_jsonl
 from wikidata import API, SPARQL, class_labels, entities
@@ -51,9 +52,10 @@ def verify():
     print(f"verified {len(want)} QIDs")
 
 
-def _query(state: str, group: str) -> str:
-    vals = " ".join(f"wd:{c}" for c in GROUPS[group])
-    extra = f"UNION {{ ?item wdt:P1435 wd:{ASI_MONUMENT} . BIND(wd:{ASI_MONUMENT} AS ?cls) }}" if group == "heritage" else ""
+def _query(state: str, group: str, classes: list[str] | None = None, with_asi: bool = True) -> str:
+    vals = " ".join(f"wd:{c}" for c in (classes or GROUPS[group]))
+    extra = (f"UNION {{ ?item wdt:P1435 wd:{ASI_MONUMENT} . BIND(wd:{ASI_MONUMENT} AS ?cls) }}"
+             if group == "heritage" and with_asi else "")
     return f"""SELECT ?item ?cls ?coord ?sl ?title WHERE {{
   {{ VALUES ?cls {{ {vals} }} ?item wdt:P31 ?cls . }} {extra}
   ?item wdt:P131* wd:{state} ; wdt:P625 ?coord ; wikibase:sitelinks ?sl .
@@ -63,15 +65,31 @@ def _query(state: str, group: str) -> str:
 
 def discover():
     rows = {}
+    failed = []
     for sq, sname in STATES.items():
         for g in GROUPS:
             try:
                 payload, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": _query(sq, g), "format": "json"})
+                bindings = payload["results"]["bindings"]
             except RuntimeError as e:
-                print(f"  {sname}/{g} failed: {e}")
-                continue
+                # Large groups can time out on the public endpoint: retry one class per query (same semantics).
+                print(f"  {sname}/{g} group query failed ({e}); trying one class at a time", flush=True)
+                bindings, ts, bad = [], None, []
+                parts = [([c], False) for c in GROUPS[g]] + ([([], True)] if g == "heritage" else [])
+                for cls, asi in parts:
+                    q = _query(sq, g, cls or ["Q0"], with_asi=asi) if cls else _query(sq, g, ["Q0"], with_asi=True)
+                    try:
+                        pl, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": q, "format": "json"})
+                        bindings += pl["results"]["bindings"]
+                    except RuntimeError as e2:
+                        bad.append(cls[0] if cls else "ASI")
+                        print(f"    {sname}/{g}/{cls[0] if cls else 'ASI'} failed: {e2}", flush=True)
+                if bad:
+                    failed.append(f"{sname}/{g}:{','.join(bad)}")
+                if ts is None:
+                    continue
             n = 0
-            for b in payload["results"]["bindings"]:
+            for b in bindings:
                 qid = b["item"]["value"].rsplit("/", 1)[-1]
                 pt = b["coord"]["value"]
                 if not pt.startswith("Point("):
@@ -86,7 +104,9 @@ def discover():
                 n += 1
             print(f"  {sname:18s} {g:12s} {n}", flush=True)
     write_jsonl(P / "wd_expand_candidates.jsonl", rows.values())
-    print(f"{len(rows)} candidates")
+    print(f"{len(rows)} candidates; failed groups: {failed or 'none'}")
+    (P / "wd_expand_failed_groups.json").write_text(json.dumps(failed))
+    return 3 if failed else 0
 
 
 def select(per_group: int, per_state: int):
@@ -141,7 +161,9 @@ if __name__ == "__main__":
     if a.cmd in ("verify", "all"):
         verify()
     if a.cmd in ("discover", "all"):
-        discover()
+        rc = discover()
+        if a.cmd == "discover":
+            sys.exit(rc)
     if a.cmd in ("select", "all"):
         select(a.per_group, a.per_state)
     if a.cmd in ("entities", "all"):

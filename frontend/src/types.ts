@@ -8,11 +8,13 @@ export type Card = {
   nearby: { feature_type: string; name: string | null; distance_m: number }[]
   image: Image | null; clues: Clues | null; directions_url: string | null
   coord_approx: boolean; coord_source: string
-  matched_name?: string; matched_language?: string
+  matched_name?: string; matched_language?: string; indexed?: boolean
 }
 export type ResultState = { state: 'strong' | 'possible' | 'no_reliable_match' | 'no_results'; message: string; calibrated?: boolean }
+export type DetectedLocation = { type: 'state' | 'destination'; name: string; state: string; place_id: string | null; matched: string; certainty: 'stated' | 'uncertain' }
 export type SearchResponse = ResultState & {
   results: Card[]; eligible_count: number; indexed_count: number; distance_note?: string | null
+  detected_locations?: DetectedLocation[]
   timing_ms?: { embed: number; rank: number }
 }
 export type Question = { key: string; text: string; text_en: string; candidates_yes: number; candidates_no: number; candidates_unknown: number }
@@ -34,7 +36,9 @@ export type Detail = Card & {
 export type Filters = {
   origin?: { lat: number; lon: number } | null; origin_place_id?: string | null
   radius_km?: number | null; categories?: string[] | null; states?: string[] | null
+  kinds?: string[] | null; bbox?: BBox | null
 }
+export type BBox = { south: number; west: number; north: number; east: number }
 export type Coverage = {
   total_places: number; tiers: Record<string, number>; indexed_vectors: number; index_version: string | null
   states: { state: string; places: number; rich: number }[]; categories: { category: string; label: string; places: number }[]

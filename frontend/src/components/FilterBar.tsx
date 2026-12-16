@@ -1,10 +1,19 @@
 import { useEffect, useState } from 'react'
 import { api } from '../api'
 import { t, type Lang } from '../i18n'
-import type { Card, Coverage, Filters } from '../types'
+import type { BBox, Card, Coverage, Filters } from '../types'
 
-export type FilterState = { originMode: 'none' | 'gps' | 'place'; gps: { lat: number; lon: number } | null; originPlace: Card | null; radius: string; category: string; state: string }
-export const emptyFilters: FilterState = { originMode: 'none', gps: null, originPlace: null, radius: '', category: '', state: '' }
+// Kind filter (user-visible, always shown). Default = places + towns: on both DEV splits it removed generic
+// activity listings from the top results without losing any target (evaluation/results/experiments_dev_*).
+export const KIND_OPTIONS: { value: string; kinds: string[] | null; label: 'kindDefault' | 'kindAll' | 'kindDest' | 'kindPlace' | 'kindActivity' }[] = [
+  { value: 'places_towns', kinds: ['place', 'destination'], label: 'kindDefault' },
+  { value: 'all', kinds: null, label: 'kindAll' },
+  { value: 'destination', kinds: ['destination'], label: 'kindDest' },
+  { value: 'place', kinds: ['place'], label: 'kindPlace' },
+  { value: 'activity', kinds: ['activity'], label: 'kindActivity' },
+]
+export type FilterState = { originMode: 'none' | 'gps' | 'place'; gps: { lat: number; lon: number } | null; originPlace: Card | null; radius: string; category: string; state: string; kind: string; bbox: BBox | null }
+export const emptyFilters: FilterState = { originMode: 'none', gps: null, originPlace: null, radius: '', category: '', state: '', kind: 'places_towns', bbox: null }
 
 export function toApiFilters(f: FilterState): Filters {
   const out: Filters = {}
@@ -14,6 +23,9 @@ export function toApiFilters(f: FilterState): Filters {
   if ((out.origin || out.origin_place_id) && r > 0) out.radius_km = r
   if (f.category) out.categories = [f.category]
   if (f.state) out.states = [f.state]
+  const k = KIND_OPTIONS.find(o => o.value === f.kind)
+  if (k?.kinds) out.kinds = k.kinds
+  if (f.bbox) out.bbox = f.bbox
   return out
 }
 export function originOf(f: FilterState) {
@@ -22,7 +34,7 @@ export function originOf(f: FilterState) {
   return null
 }
 
-export function PlacePicker({ lang, value, onChange, richOnly = false, placeholder }: { lang: Lang; value: Card | null; onChange: (c: Card | null) => void; richOnly?: boolean; placeholder?: string }) {
+export function PlacePicker({ lang, value, onChange, richOnly = false, requireIndexed = false, placeholder }: { lang: Lang; value: Card | null; onChange: (c: Card | null) => void; richOnly?: boolean; requireIndexed?: boolean; placeholder?: string }) {
   const [q, setQ] = useState(value?.name ?? '')
   const [opts, setOpts] = useState<Card[]>([])
   useEffect(() => {
@@ -34,8 +46,10 @@ export function PlacePicker({ lang, value, onChange, richOnly = false, placehold
     <div className="picker">
       <input value={q} onChange={e => { setQ(e.target.value); if (value) onChange(null) }} placeholder={placeholder ?? t('typeName', lang)} aria-label={placeholder ?? t('typeName', lang)} />
       {opts.length > 0 && <ul className="opts" role="listbox">{opts.map(o => (
-        <li key={o.place_id}><button onClick={() => { onChange(o); setQ(o.name); setOpts([]) }}>
+        <li key={o.place_id}><button disabled={requireIndexed && o.indexed === false} aria-disabled={requireIndexed && o.indexed === false}
+          onClick={() => { if (requireIndexed && o.indexed === false) return; onChange(o); setQ(o.name); setOpts([]) }}>
           <b>{o.name}</b> <span className="muted small">{o.matched_name && o.matched_name !== o.name ? `“${o.matched_name}” · ` : ''}{o.category_label}, {o.state}</span>
+          {o.indexed === false && <span className="chip browse" title={t('browseOnlyWhy', lang)}>{t('browseOnly', lang)}</span>}
         </button></li>))}</ul>}
     </div>
   )
@@ -43,12 +57,15 @@ export function PlacePicker({ lang, value, onChange, richOnly = false, placehold
 
 export default function FilterBar({ lang, f, set, coverage, showRadius = true, showState = true }: { lang: Lang; f: FilterState; set: (f: FilterState) => void; coverage: Coverage | null; showRadius?: boolean; showState?: boolean }) {
   const [gpsErr, setGpsErr] = useState<string | null>(null)
+  const [gpsBusy, setGpsBusy] = useState(false)
   const askGps = () => {
     setGpsErr(null)
-    if (!navigator.geolocation) { setGpsErr('Location not available in this browser.'); return }
+    if (!navigator.geolocation) { setGpsErr(t('gpsUnsupported', lang)); return }
+    setGpsBusy(true)
     navigator.geolocation.getCurrentPosition(
-      p => set({ ...f, originMode: 'gps', gps: { lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4) } }),
-      () => setGpsErr('Location permission denied. You can pick a known place instead.'), { timeout: 10000 })
+      p => { setGpsBusy(false); set({ ...f, originMode: 'gps', gps: { lat: +p.coords.latitude.toFixed(4), lon: +p.coords.longitude.toFixed(4) } }) },
+      e => { setGpsBusy(false); setGpsErr(t(e.code === 1 ? 'gpsDenied' : e.code === 3 ? 'gpsTimeout' : 'gpsUnavailable', lang)) },
+      { timeout: 10000, maximumAge: 300000 })
   }
   return (
     <fieldset className="filters">
@@ -70,14 +87,22 @@ export default function FilterBar({ lang, f, set, coverage, showRadius = true, s
           {coverage?.categories.map(c => <option key={c.category} value={c.category}>{c.label} ({c.places})</option>)}
         </select>
       </label>
+      <label>{t('kind', lang)}
+        <select value={f.kind} onChange={e => set({ ...f, kind: e.target.value })}>
+          {KIND_OPTIONS.map(o => <option key={o.value} value={o.value}>{t(o.label, lang)}</option>)}
+        </select>
+      </label>
       {showState && <label>{t('state', lang)}
         <select value={f.state} onChange={e => set({ ...f, state: e.target.value })}>
           <option value="">{t('anyState', lang)}</option>
           {coverage?.states.map(s => <option key={s.state} value={s.state}>{s.state} ({s.rich})</option>)}
         </select>
       </label>}
-      {gpsErr && <p className="error small">{gpsErr}</p>}
-      {f.originMode === 'gps' && f.gps && <p className="muted small">Your location is used only in this server request for distance filtering. It is never sent to the embedding model.</p>}
+      {f.bbox && <p className="chip-row"><span className="chip on">{t('mapAreaFilter', lang)}</span>
+        <button type="button" className="ghost small" onClick={() => set({ ...f, bbox: null })}>{t('removeFilter', lang)}</button></p>}
+      {gpsBusy && <p className="muted small" role="status">{t('gpsAsking', lang)}</p>}
+      {gpsErr && <p className="error small" role="alert">{gpsErr}</p>}
+      {f.originMode === 'gps' && f.gps && <p className="muted small" role="status">{t('gpsOk', lang)}</p>}
     </fieldset>
   )
 }

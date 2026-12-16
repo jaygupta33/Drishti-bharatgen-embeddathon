@@ -127,5 +127,9 @@ def lookup(q: str, limit: int = 10, rich_only: bool = False) -> list[dict]:
         c = card(pid)
         c["matched_name"] = text
         c["matched_language"] = lang
+        from .retrieval import INDEX  # local import: retrieval does not depend on places
+        # browse-only: in the dataset for lookup/browsing, but too little source text to be in the semantic index,
+        # so it cannot be a Twin reference and never appears in semantic results
+        c["indexed"] = bool(INDEX.loaded and pid in INDEX.pos)
         out.append(c)
     return out

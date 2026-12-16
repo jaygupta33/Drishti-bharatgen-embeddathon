@@ -33,12 +33,15 @@ export default function PlaceCard({ c, rank, lang, selected, onOpen, onSelect, o
           </div>
         )}
         <div className="actions">
-          {c.similarity != null && <span className="sim" title="Raw cosine similarity between Param 2 embeddings. Not a probability.">{t('similarity', lang)} {c.similarity.toFixed(3)}</span>}
           <button onClick={onOpen}>{t('details', lang)}</button>
           {c.directions_url && <a href={safeUrl(c.directions_url)} target="_blank" rel="noopener noreferrer">{t('directions', lang)} ↗</a>}
           {onSimilar && <button onClick={onSimilar}>{t('similar', lang)}</button>}
           {onConfirm && <button className="confirm" onClick={onConfirm}>{t('thisIsIt', lang)}</button>}
         </div>
+        {c.similarity != null && <details className="rankdetails"><summary>{t('rankingDetails', lang)}</summary>
+          <p className="small">#{rank} · {t('similarity', lang)} (cosine) <span className="mono">{c.similarity.toFixed(4)}</span></p>
+          <p className="muted small">{t('cosineNote', lang)}</p>
+        </details>}
       </div>
     </article>
   )

@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
 import { api, ApiError } from '../api'
 import FilterBar, { emptyFilters, toApiFilters, type FilterState } from '../components/FilterBar'
-import Results, { StateBanner } from '../components/Results'
+import Results, { DetectedChips, StateBanner } from '../components/Results'
 import { EXAMPLES, t, type Lang } from '../i18n'
-import type { Answer, Coverage, RecallResponse } from '../types'
+import type { Answer, BBox, Coverage, DetectedLocation, RecallResponse } from '../types'
 
 export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; coverage: Coverage | null; onOpen: (id: string) => void; gate: () => boolean }) {
   const [q, setQ] = useState('')
@@ -19,12 +19,27 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
 
   const qLabels = useMemo(() => Object.fromEntries(answers.map(a => [a.key, `${a.text} → ${a.answer === 'yes' ? t('yes', lang) : t('no', lang)}`])), [answers, lang])
 
-  const run = async (text = q) => {
+  const [hideDetected, setHideDetected] = useState(false)
+  const run = async (text = q, filters = f, reg = region, cert = certainty) => {
     if (!gate() || text.trim().length < 2) return
     setBusy(true); setErr(null); setAnswers([]); setNote(null)
-    try { setRes(await api.recall(text, toApiFilters({ ...f, state: '' }), region || null, certainty, lang)) }
+    try { setRes(await api.recall(text, toApiFilters({ ...filters, state: '' }), reg || null, cert, lang)) }
     catch (e) { setErr((e as ApiError).message); setRes(null) } finally { setBusy(false) }
   }
+  const applyDetected = async (d: DetectedLocation) => {
+    setHideDetected(true)
+    if (d.type === 'state' || !d.place_id) {
+      // a remembered region: "sure" narrows to it; an uncertain mention only offers the region view (reversible)
+      const cert = d.certainty === 'stated' ? 'sure' : 'unsure'
+      setRegion(d.state); setCertainty(cert); run(q, f, d.state, cert); return
+    }
+    try {
+      const c = await api.place(d.place_id)
+      const nf: FilterState = { ...f, originMode: 'place', originPlace: c, radius: f.radius || '50' }
+      setF(nf); run(q, nf)
+    } catch (e) { setErr((e as ApiError).message) }
+  }
+  const searchArea = (b: BBox) => { const nf = { ...f, bbox: b }; setF(nf); run(q, nf) }
   const refine = async (next: Answer[], view = res?.view ?? 'global') => {
     if (!res) return
     setBusy(true); setErr(null)
@@ -40,15 +55,15 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
 
   return (
     <section>
-      <form className="searchbox" onSubmit={e => { e.preventDefault(); run() }}>
+      <form className="searchbox" onSubmit={e => { e.preventDefault(); setHideDetected(false); run() }}>
         <label htmlFor="rq" className="big-label">{t('recallHint', lang)}</label>
         <div className="row">
           <textarea id="rq" rows={3} maxLength={1000} value={q} onChange={e => setQ(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); run() } }} />
+            onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); setHideDetected(false); run() } }} />
           <button type="submit" disabled={busy}>{busy ? t('searching', lang) : t('search', lang)}</button>
         </div>
         <div className="examples"><span className="muted small">{t('examples', lang)}:</span>
-          {EXAMPLES.recall.map(x => <button type="button" key={x.text} onClick={() => { setQ(x.text); run(x.text) }}><small>{x.lang}</small> {x.text}</button>)}
+          {EXAMPLES.recall.map(x => <button type="button" key={x.text} onClick={() => { setQ(x.text); setHideDetected(false); run(x.text) }}><small>{x.lang}{x.missing ? ` · ${t('missingExample', lang)}` : ''}</small> {x.text}</button>)}
         </div>
         <div className="region-row">
           <label>{t('remembered', lang)}
@@ -65,8 +80,9 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
       </form>
       <details className="more-filters"><summary>{t('filters', lang)}</summary><FilterBar lang={lang} f={f} set={setF} coverage={coverage} showState={false} /></details>
       {err && <p className="error" role="alert">{err}</p>}
-      {res && <Results lang={lang} cards={res.results} onOpen={onOpen} qLabels={qLabels} onConfirm={pid => confirm(pid, 'this_is_the_place')}
+      {res && <Results lang={lang} cards={res.results} onOpen={onOpen} qLabels={qLabels} onConfirm={pid => confirm(pid, 'this_is_the_place')} onSearchArea={searchArea}
         header={<>
+          {!hideDetected && !region && <DetectedChips lang={lang} found={res.detected_locations} onApply={applyDetected} onDismiss={() => setHideDetected(true)} />}
           <StateBanner s={res} />
           <div className="refine">
             <p className="counts"><b>{res.remaining}</b> {t('candidates', lang)} in the top-{res.pool_size} pool

@@ -122,3 +122,20 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 2rem; border-top: 1
 input[type="checkbox"] { width: auto; margin: 0 .4rem 0 0; vertical-align: middle; }
 .actions a.btn, .actions button.btn { background: var(--green); color: #fff !important; border-color: var(--green); }
 .actions a.btn.ghost, .actions button.btn.ghost { background: #fff; color: var(--green-d) !important; border-color: var(--line) !important; }
+
+/* --- final-phase additions --- */
+.mapbox { position: relative; height: 100%; }
+.mapbox .map { height: 100%; }
+.map-hint { position: absolute; left: .5rem; bottom: .4rem; z-index: 500; background: rgba(255,253,249,.92); padding: .1rem .5rem; border-radius: 6px; margin: 0; pointer-events: none; }
+.area-btn { background: var(--paper); border: 2px solid var(--green); color: var(--green-d); font-weight: 650; box-shadow: 0 1px 4px rgba(0,0,0,.2); }
+.detected { background: #eef5f0; border: 1px solid #b9d3c3; border-radius: 10px; padding: .5rem .8rem; margin: .5rem 0; }
+.detected p { margin: .2rem 0; }
+.detected button { margin-left: .3rem; }
+.rankdetails { margin-top: .3rem; font-size: .85rem; }
+.rankdetails summary { color: var(--muted); cursor: pointer; }
+.chip.browse { background: #f3ede1; color: var(--unk); margin-left: .4rem; font-size: .75rem; }
+.chip.on { background: var(--green); color: #fff; }
+.chip-row { display: flex; align-items: center; gap: .5rem; }
+button.small, .ghost.small { font-size: .85rem; padding: .2rem .6rem; }
+.picker .opts button[disabled] { opacity: .65; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

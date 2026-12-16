@@ -27,6 +27,8 @@ class Filters:
     exclude_categories: list[str] | None = None
     states: list[str] | None = None
     exclude_ids: list[str] | None = None
+    kinds: list[str] | None = None  # record kinds: destination | place | activity (user-visible Kind filter)
+    bbox: tuple[float, float, float, float] | None = None  # (south, west, north, east): "Search this area"
 
 
 class VectorIndex:
@@ -49,7 +51,7 @@ class VectorIndex:
                     raise IndexUnavailable("Index vectors and ids are misaligned; refusing to serve.")
                 conn = connect()
                 rows = {r["place_id"]: r for r in conn.execute(
-                    "SELECT place_id, lat, lon, category, state, embed_text_hash FROM places")}
+                    "SELECT place_id, lat, lon, category, state, embed_text_hash, record_kind FROM places")}
                 conn.close()
                 stale = [i for i, h in zip(ids, manifest["text_hashes"]) if i not in rows or rows[i]["embed_text_hash"] != h]
                 stale_set = set(stale)
@@ -61,6 +63,7 @@ class VectorIndex:
                 self.lon = np.array([rows[i]["lon"] for i in self.ids], dtype=float)
                 self.cat = np.array([rows[i]["category"] for i in self.ids], dtype=object)
                 self.state = np.array([rows[i]["state"] for i in self.ids], dtype=object)
+                self.kind = np.array([rows[i]["record_kind"] or "place" for i in self.ids], dtype=object)
                 self.id_rank = np.argsort(np.argsort(np.array(self.ids, dtype=object)))
                 self.manifest = manifest
                 self.version = manifest["index_version"]
@@ -91,6 +94,11 @@ class VectorIndex:
             mask &= ~np.isin(self.cat, f.exclude_categories)
         if f.states:
             mask &= np.isin(self.state, f.states)
+        if f.kinds:
+            mask &= np.isin(self.kind, f.kinds)
+        if f.bbox is not None:
+            s_, w_, n_, e_ = f.bbox
+            mask &= (self.lat >= s_) & (self.lat <= n_) & (self.lon >= w_) & (self.lon <= e_)
         if f.exclude_ids:
             for pid in f.exclude_ids:
                 if pid in self.pos:
@@ -128,9 +136,9 @@ def result_state(top_score: float | None, contradictions: int = 0) -> dict:
     if top_score is None:
         return {"state": "no_results", "message": "No indexed place satisfies the current filters."}
     cal = calibration()
-    if not cal:
+    if not cal or not cal.get("reliable", False):
         return {"state": "possible", "calibrated": False,
-                "message": "Possible candidates. Similarity scores are not probabilities, and the no-match threshold has not been calibrated yet."}
+                "message": "Possible candidates. We cannot reliably identify the exact place from the available evidence."}
     if top_score < cal["no_match_threshold"]:
         return {"state": "no_reliable_match", "calibrated": True,
                 "message": "No reliable match in the indexed coverage. The place may be outside our dataset, or more detail may help."}
