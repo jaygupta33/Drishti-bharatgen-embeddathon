@@ -28,6 +28,18 @@ PARAM2_TIMEOUT_S = float(os.getenv("PARAM2_TIMEOUT_S", "60"))
 CONTACT = os.getenv("PATA_CONTACT", "").strip()
 USER_AGENT = "PataHackathonBot/0.1 (BharatGen Embeddathon 2026 research prototype" + (f"; {CONTACT}" if CONTACT else "") + ")"
 
+# Feature switches (docs/organizer_questions.md): each can be turned off without code changes if the organizers
+# rule that a feature is not allowed. "0"/"false"/"off" disables.
+def _flag(name: str, default: bool = True) -> bool:
+    return os.getenv(name, "1" if default else "0").strip().lower() not in ("0", "false", "off", "no")
+
+
+FEATURES = {
+    "twin": _flag("PATA_FEATURE_TWIN"),                      # Place Twin + compare: stored document-vector comparison
+    "refinement": _flag("PATA_FEATURE_REFINEMENT"),          # Recall clue questions over verified facts
+    "location_detection": _flag("PATA_FEATURE_LOCATION_DETECTION"),  # deterministic place-name suggestion
+}
+
 MAX_QUERY_CHARS = 1000
 MAX_TOP_K = 50
 

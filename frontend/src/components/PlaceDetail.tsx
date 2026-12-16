@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { api, safeUrl } from '../api'
 import { t, type Lang } from '../i18n'
 import type { Detail } from '../types'
@@ -12,12 +12,29 @@ export default function PlaceDetail({ id, lang, onClose, onSimilar }: { id: stri
   const [d, setD] = useState<Detail | null>(null)
   const [err, setErr] = useState<string | null>(null)
   useEffect(() => { setD(null); setErr(null); api.place(id).then(setD).catch(e => setErr(e.message)) }, [id])
+  // accessibility: move focus into the dialog, keep Tab inside it, and restore focus on close
+  const closeRef = useRef<HTMLButtonElement>(null)
+  const boxRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const prev = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    const trap = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !boxRef.current) return
+      const f = boxRef.current.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')
+      if (!f.length) return
+      const first = f[0], last = f[f.length - 1]
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus() }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
+    }
+    document.addEventListener('keydown', trap)
+    return () => { document.removeEventListener('keydown', trap); prev?.focus?.() }
+  }, [])
   return (
-    <div className="drawer" role="dialog" aria-modal="true" aria-label="Place details">
-      <div className="drawer-inner">
-        <button className="close" onClick={onClose} aria-label={t('close', lang)}>✕</button>
-        {err && <p className="error">{err}</p>}
-        {!d && !err && <p className="muted">Loading…</p>}
+    <div className="drawer" role="dialog" aria-modal="true" aria-label={d ? d.name : 'Place details'}>
+      <div className="drawer-inner" ref={boxRef}>
+        <button className="close" ref={closeRef} onClick={onClose} aria-label={t('close', lang)}>✕</button>
+        {err && <p className="error" role="alert">{err}</p>}
+        {!d && !err && <p className="muted" role="status">Loading…</p>}
         {d && <>
           <h2>{d.name}</h2>
           <p className="meta"><span className="chip">{d.category_label}</span> {[d.destination !== d.name ? d.destination : null, d.state, 'India'].filter(Boolean).join(', ')}</p>

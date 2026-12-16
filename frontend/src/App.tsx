@@ -30,6 +30,7 @@ export default function App() {
     window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k)
   }, [])
 
+  const twinOn = health?.features?.twin !== false  // organizer disable switch (server-side PATA_FEATURE_TWIN)
   const gate = () => { if (ack) return true; setNeedAck(true); return false }
   const openSimilar = async (id: string) => {
     setDetail(null)
@@ -44,7 +45,7 @@ export default function App() {
           <div><h1>Pata</h1><p>{t('tagline', lang)}</p></div>
         </div>
         <nav aria-label="Main">
-          {(['discover', 'recall', 'twin', 'about'] as Tab[]).map(k => (
+          {(['discover', 'recall', 'twin', 'about'] as Tab[]).filter(k => k !== 'twin' || twinOn).map(k => (
             <button key={k} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}>{t(k, lang)}</button>
           ))}
         </nav>
@@ -70,12 +71,12 @@ export default function App() {
       )}
 
       <main>
-        <div hidden={tab !== 'discover'}><Discover lang={lang} coverage={coverage} onOpen={setDetail} onSimilar={openSimilar} gate={gate} /></div>
+        <div hidden={tab !== 'discover'}><Discover lang={lang} coverage={coverage} onOpen={setDetail} onSimilar={twinOn ? openSimilar : undefined} gate={gate} /></div>
         <div hidden={tab !== 'recall'}><Recall lang={lang} coverage={coverage} onOpen={setDetail} gate={gate} /></div>
-        <div hidden={tab !== 'twin'}><Twin lang={lang} coverage={coverage} onOpen={setDetail} initial={twinRef} /></div>
+        <div hidden={tab !== 'twin' || !twinOn}><Twin lang={lang} coverage={coverage} onOpen={setDetail} initial={twinRef} /></div>
         {tab === 'about' && <About coverage={coverage} />}
       </main>
-      {detail && <PlaceDetail id={detail} lang={lang} onClose={() => setDetail(null)} onSimilar={openSimilar} />}
+      {detail && <PlaceDetail id={detail} lang={lang} onClose={() => setDetail(null)} onSimilar={twinOn ? openSimilar : undefined} />}
       <footer>Pata · BharatGen Embeddathon 2026 prototype · Data: Wikivoyage, Wikipedia (CC BY-SA), Wikidata (CC0), © OpenStreetMap contributors (ODbL), Wikimedia Commons · Distances are straight-line.</footer>
     </div>
   )

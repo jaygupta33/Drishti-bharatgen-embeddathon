@@ -5,7 +5,7 @@ import Results, { DetectedChips, StateBanner } from '../components/Results'
 import { EXAMPLES, t, type Lang } from '../i18n'
 import type { BBox, Coverage, DetectedLocation, SearchResponse } from '../types'
 
-export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { lang: Lang; coverage: Coverage | null; onOpen: (id: string) => void; onSimilar: (id: string) => void; gate: () => boolean }) {
+export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { lang: Lang; coverage: Coverage | null; onOpen: (id: string) => void; onSimilar?: (id: string) => void; gate: () => boolean }) {
   const [q, setQ] = useState('')
   const [f, setF] = useState<FilterState>(emptyFilters)
   const [res, setRes] = useState<SearchResponse | null>(null)

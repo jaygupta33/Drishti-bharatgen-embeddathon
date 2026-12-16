@@ -126,6 +126,11 @@ class FeedbackIn(BaseModel):
 
 
 # ---------------- helpers ----------------
+def _feature(name: str):
+    if not config.FEATURES.get(name, False):
+        raise HTTPException(403, {"code": "feature_disabled", "message": f"The '{name}' feature is turned off on this server."})
+
+
 def to_filters(f: FilterIn) -> Filters:
     origin = (f.origin.lat, f.origin.lon) if f.origin else None
     if f.origin_place_id:
@@ -158,7 +163,8 @@ def health():
     return {"index": {"loaded": INDEX.loaded, "version": INDEX.version, "error": INDEX.error,
                       "vectors": len(INDEX.ids) if INDEX.loaded else 0},
             "param2": {"configured": c.configured, "model": c.model, "last_call": c.last_status},
-            "calibrated": calibration() is not None,
+            "calibrated": bool((calibration() or {}).get("reliable")),
+            "features": config.FEATURES,
             "time": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 
 
@@ -219,7 +225,7 @@ def discover(body: QueryIn, request: Request):
     scores = INDEX.scores(q)
     res = ranked_cards(scores, mask, dist, body.top_k)
     return {"results": res, "eligible_count": int(mask.sum()), "indexed_count": len(INDEX.ids),
-            "detected_locations": locations.detect(body.query),
+            "detected_locations": locations.detect(body.query) if config.FEATURES["location_detection"] else [],
             **result_state(res[0]["similarity"] if res else None),
             "timing_ms": {"embed": round((t1 - t0) * 1000), "rank": round((time.perf_counter() - t1) * 1000)},
             "distance_note": "Straight-line distance, not road distance." if f.origin else None}
@@ -261,7 +267,7 @@ def _recall_view(sess, answers, view, top_k, lang):
             "eligible_count": int(mask.sum()), "indexed_count": len(INDEX.ids),
             "region": meta.get("region"), "region_certainty": meta.get("region_certainty"),
             "region_indexed_count": region_count,
-            "next_questions": refinement.next_questions(kept, answered, lang),
+            "next_questions": refinement.next_questions(kept, answered, lang) if config.FEATURES["refinement"] else [],
             **result_state(cards[0]["similarity"] if cards else None, contradictions_top)}
 
 
@@ -280,12 +286,14 @@ def recall(body: RecallIn, request: Request):
     view = "region" if (body.region and body.region_certainty == "sure") else "global"
     out = _recall_view(sess, [], view, body.top_k, body.lang)
     out["session_id"] = sid
-    out["detected_locations"] = locations.detect(body.query)
+    out["detected_locations"] = locations.detect(body.query) if config.FEATURES["location_detection"] else []
     return out
 
 
 @app.post("/api/search/refine")
 def refine(body: RefineIn):
+    if body.answers:
+        _feature("refinement")
     sess = sessions.get(body.session_id)
     if not sess:
         raise HTTPException(410, {"code": "session_expired", "message": "This recall session expired. Please search again."})
@@ -296,6 +304,7 @@ def refine(body: RefineIn):
 
 @app.post("/api/search/similar")
 def similar(body: SimilarIn):
+    _feature("twin")
     INDEX.require()
     ref = places.card(body.place_id)
     if ref.get("missing"):
@@ -318,6 +327,7 @@ def similar(body: SimilarIn):
 
 @app.post("/api/compare")
 def compare(a: str, b: str):
+    _feature("twin")
     INDEX.require()
     va, vb = INDEX.vector_of(a), INDEX.vector_of(b)
     if va is None or vb is None:

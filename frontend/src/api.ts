@@ -25,7 +25,7 @@ async function req<T>(path: string, body?: unknown): Promise<T> {
 }
 
 export const api = {
-  health: () => req<{ index: { loaded: boolean; vectors: number; error: string | null; version: string | null }; param2: { configured: boolean; model: string }; calibrated: boolean }>('/api/health'),
+  health: () => req<{ index: { loaded: boolean; vectors: number; error: string | null; version: string | null }; param2: { configured: boolean; model: string }; calibrated: boolean; features?: Record<string, boolean> }>('/api/health'),
   coverage: () => req<Coverage>('/api/coverage'),
   audit: () => req<{ model: string; summary: { purpose: string; status: string; calls: number; texts: number; tokens: number; avg_latency_ms: number }[]; note: string }>('/api/audit/model-calls'),
   lookup: (q: string, richOnly = false) => req<{ results: Card[] }>(`/api/places?q=${encodeURIComponent(q)}&limit=8&rich_only=${richOnly}`),
