@@ -77,6 +77,31 @@ Added 14 Tamil Recall records, paraphrased from a public first-person Tamil trav
 procedure. **Hinglish:** no naturally written Hinglish travel text was found on sites we could read. Reddit, Quora and
 IndiaMike, where it is common, block automated reading. Hinglish therefore remains unmeasured on web-sourced data.
 
+## Param 2 capability experiments (17 Dec; full report: `docs/param2_capability_evaluation.md`)
+Every configuration choice was fixed on **dev** and committed before **held-out** (validation + test) queries were
+scored. Files:
+
+| File | What |
+|---|---|
+| `param2/endpoint_probe.json` | documented `instruction` and `dimensions` fields: applied / exact |
+| `param2/instruction_experiment_{dev,heldout}.json` | query instruction A/B (adopted) |
+| `context_length_results.json` | 2048-token limit; silent truncation beyond it; chars/token per script |
+| `needle_results.json`, `needle_heatmap.svg` | synthetic needle-in-a-haystack, 5 query languages |
+| `description_length_ablation.json` (dev), `description_length_ablation_heldout.json`, `description_decision_frozen.json` | description length pilot |
+| `dimension_ablation.json` | 2048/1024/512/256 from cached vectors (no model calls) |
+| `long_memory_results.json` | synthetic short vs detailed memory diagnostic |
+
+Coverage-aware web results with the instruction (68 answerable queries; production index vs the 1,906-place expansion
+candidate built with the old short descriptions):
+
+| Index | Coverage | Searchable Hit@5 | Searchable MRR | End-to-end Hit@5 | End-to-end MRR |
+|---|---|---|---|---|---|
+| production v20261216T164408Z | 0.397 | 0.370 | 0.263 | 0.147 | 0.104 |
+| expansion v20261216T173513Z (short text) | 0.515 | 0.257 | 0.205 | 0.132 | 0.105 |
+
+The expansion candidate raised coverage but not end-to-end accuracy, so it was **not activated**. The newly covered
+places had thin or history-only text, which is what the description pilot addresses.
+
 ## Running
 ```bash
 .venv/bin/python evaluation/web_sourced/build_web_eval.py                     # rebuild records, manifest, leakage report
