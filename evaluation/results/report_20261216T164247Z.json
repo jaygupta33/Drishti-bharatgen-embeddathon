@@ -1,0 +1,236 @@
+{
+ "created_at": "2026-12-16T16:42:47+00:00",
+ "index_version": "v20261216T164048Z",
+ "indexed_places": 1424,
+ "queries_total": 54,
+ "in_corpus": 30,
+ "out_of_corpus": 24,
+ "query_origins": {
+  "team": 54
+ },
+ "note": "Team-written or simulated queries are NOT independent user observations; see per-origin breakdown.",
+ "overall": {
+  "param2": {
+   "n": 30,
+   "hit@1": 0.133,
+   "hit@5": 0.5,
+   "hit@10": 0.533,
+   "mrr": 0.274
+  },
+  "keyword": {
+   "n": 30,
+   "hit@1": 0.2,
+   "hit@5": 0.4,
+   "hit@10": 0.433,
+   "mrr": 0.297
+  }
+ },
+ "by_language": {
+  "en": {
+   "param2": {
+    "n": 11,
+    "hit@1": 0.091,
+    "hit@5": 0.727,
+    "hit@10": 0.727,
+    "mrr": 0.322
+   },
+   "keyword": {
+    "n": 11,
+    "hit@1": 0.364,
+    "hit@5": 0.818,
+    "hit@10": 0.909,
+    "mrr": 0.583
+   }
+  },
+  "hi": {
+   "param2": {
+    "n": 9,
+    "hit@1": 0.0,
+    "hit@5": 0.333,
+    "hit@10": 0.333,
+    "mrr": 0.114
+   },
+   "keyword": {
+    "n": 9,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "hinglish": {
+   "param2": {
+    "n": 4,
+    "hit@1": 0.25,
+    "hit@5": 0.25,
+    "hit@10": 0.25,
+    "mrr": 0.274
+   },
+   "keyword": {
+    "n": 4,
+    "hit@1": 0.5,
+    "hit@5": 0.75,
+    "hit@10": 0.75,
+    "mrr": 0.625
+   }
+  },
+  "mr": {
+   "param2": {
+    "n": 2,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.023
+   },
+   "keyword": {
+    "n": 2,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "ta": {
+   "param2": {
+    "n": 4,
+    "hit@1": 0.5,
+    "hit@5": 0.75,
+    "hit@10": 1.0,
+    "mrr": 0.625
+   },
+   "keyword": {
+    "n": 4,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_origin": {
+  "team": {
+   "param2": {
+    "n": 30,
+    "hit@1": 0.133,
+    "hit@5": 0.5,
+    "hit@10": 0.533,
+    "mrr": 0.274
+   },
+   "keyword": {
+    "n": 30,
+    "hit@1": 0.2,
+    "hit@5": 0.4,
+    "hit@10": 0.433,
+    "mrr": 0.297
+   }
+  }
+ },
+ "by_split": {
+  "dev": {
+   "param2": {
+    "n": 13,
+    "hit@1": 0.231,
+    "hit@5": 0.769,
+    "hit@10": 0.769,
+    "mrr": 0.427
+   },
+   "keyword": {
+    "n": 13,
+    "hit@1": 0.308,
+    "hit@5": 0.538,
+    "hit@10": 0.538,
+    "mrr": 0.41
+   }
+  },
+  "test": {
+   "param2": {
+    "n": 17,
+    "hit@1": 0.059,
+    "hit@5": 0.294,
+    "hit@10": 0.353,
+    "mrr": 0.157
+   },
+   "keyword": {
+    "n": 17,
+    "hit@1": 0.118,
+    "hit@5": 0.294,
+    "hit@10": 0.353,
+    "mrr": 0.21
+   }
+  }
+ },
+ "by_mode": {
+  "recall": {
+   "param2": {
+    "n": 30,
+    "hit@1": 0.133,
+    "hit@5": 0.5,
+    "hit@10": 0.533,
+    "mrr": 0.274
+   },
+   "keyword": {
+    "n": 30,
+    "hit@1": 0.2,
+    "hit@5": 0.4,
+    "hit@10": 0.433,
+    "mrr": 0.297
+   }
+  }
+ },
+ "by_mode_split": {
+  "recall/dev": {
+   "n": 13,
+   "hit@1": 0.231,
+   "hit@5": 0.769,
+   "hit@10": 0.769,
+   "mrr": 0.427
+  },
+  "recall/test": {
+   "n": 17,
+   "hit@1": 0.059,
+   "hit@5": 0.294,
+   "hit@10": 0.353,
+   "mrr": 0.157
+  }
+ },
+ "skipped": [],
+ "no_match_cases": {
+  "out_of_corpus": 24
+ },
+ "recall_pool_experiment": {
+  "label": "SIMULATED truthful strict answers (up to 3 verified facts of the target); Recall queries only",
+  "n": 30,
+  "50": {
+   "target_in_pool": 0.867,
+   "hit@1_after": 0.133,
+   "hit@5_after": 0.5,
+   "median_pool_after": 50.0
+  },
+  "100": {
+   "target_in_pool": 0.933,
+   "hit@1_after": 0.133,
+   "hit@5_after": 0.5,
+   "median_pool_after": 100.0
+  },
+  "200": {
+   "target_in_pool": 0.967,
+   "hit@1_after": 0.133,
+   "hit@5_after": 0.5,
+   "median_pool_after": 199.0
+  }
+ },
+ "refinement_simulated": {
+  "label": "SIMULATED answers taken from the target's own stored attributes (sanity check, not user sessions)",
+  "n": 26,
+  "median_pool_before": 50.0,
+  "median_pool_after": 50.0,
+  "hit@1_before": 0.154,
+  "hit@1_after": 0.154,
+  "target_lost": 0
+ },
+ "calibration": {
+  "status": "insufficient dev data",
+  "dev_in_correct": 3,
+  "dev_out": 14
+ }
+}

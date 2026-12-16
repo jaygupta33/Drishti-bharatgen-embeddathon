@@ -23,7 +23,7 @@ app = FastAPI(title="Pata API", version="0.4.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
-POOL_SIZE = 50
+POOL_SIZE = 200  # Recall pool, chosen on DEV splits only: target inclusion web-dev 0.25/0.50/0.88, seed-dev 0.92/0.92/1.00 for 50/100/200
 _hits: dict[str, deque] = defaultdict(deque)
 
 

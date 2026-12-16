@@ -140,7 +140,8 @@ def main(a):
         filt = Filters(**q["filters"]) if q.get("filters") else Filters()
         mask, _ = INDEX.eligible(filt)
         s = INDEX.scores(v)
-        order = [ids[i] for i in INDEX.rank(s, mask, 50)]
+        order_full = [ids[i] for i in INDEX.rank(s, mask, 200)]
+        order = order_full[:50]
         ks = keyword_scores(q["text"], ids, docs_tok, idf)
         korder = [ids[i] for i in INDEX.rank(ks, mask & (ks > 0), 50)]
         targets = set(q.get("target_place_ids") or [])
@@ -153,6 +154,21 @@ def main(a):
         if orig_vecs is not None:
             so = orig_vecs @ v
             rec["rank_param2_orig"] = rank_of([ids[i] for i in INDEX.rank(so, mask, 50)], targets)
+        if a.refine_sim and targets:
+            rec["rank_in_200"] = rank_of(order_full, targets)
+            tgt = next((t for t in targets if t in set(order_full)), next(iter(targets)))
+            attrs_t = attributes_all().get(tgt, {})
+            sim_answers = []
+            for key in ("worship", "fort", "lake", "river", "waterfall", "sea", "hills", "forest", "cave", "museum"):
+                if attrs_t.get(key, {}).get("value") is not None:
+                    sim_answers.append({"key": key, "answer": "yes" if attrs_t[key]["value"] else "no", "strict": True})
+                if len(sim_answers) >= 3:
+                    break
+            rec["pools"] = {}
+            for P in (50, 100, 200):
+                kept_p, _ = refinement.apply(order_full[:P], sim_answers)
+                rec["pools"][P] = {"in_pool": rank_of(order_full[:P], targets) is not None,
+                                   "rank_after": rank_of(kept_p, targets), "pool_after": len(kept_p)}
         if a.refine_sim and targets and rec["rank_param2"]:
             tgt = next(iter(targets))
             pool = order[:50]
@@ -196,6 +212,15 @@ def main(a):
         report["param2_query_latency_ms"] = {"n": len(latencies), "median": round(statistics.median(latencies)),
                                              "p95": round(sorted(latencies)[max(0, int(len(latencies) * 0.95) - 1)])}
     if a.refine_sim:
+        ps = [r for r in inc if r.get("pools") and r["mode"] == "recall"]
+        if ps:
+            report["recall_pool_experiment"] = {
+                "label": "SIMULATED truthful strict answers (up to 3 verified facts of the target); Recall queries only",
+                "n": len(ps), **{str(P): {
+                    "target_in_pool": round(sum(r["pools"][P]["in_pool"] for r in ps) / len(ps), 3),
+                    "hit@1_after": round(sum(r["pools"][P]["rank_after"] == 1 for r in ps) / len(ps), 3),
+                    "hit@5_after": round(sum((r["pools"][P]["rank_after"] or 99) <= 5 for r in ps) / len(ps), 3),
+                    "median_pool_after": statistics.median(r["pools"][P]["pool_after"] for r in ps)} for P in (50, 100, 200)}}
         rs = [r["refine_sim"] for r in inc if r.get("refine_sim")]
         if rs:
             report["refinement_simulated"] = {
