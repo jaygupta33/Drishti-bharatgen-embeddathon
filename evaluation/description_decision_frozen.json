@@ -1,0 +1,8 @@
+{
+ "frozen_at_utc": "2026-12-16T20:50:00Z",
+ "frozen_before": "any held-out (validation/test) query was scored on description-length variants",
+ "evidence": "evaluation/description_length_ablation.json (dev, n=22, 60-document pilot, index v20261216T173513Z)",
+ "dev_results_mrr": {"B_production": 0.488, "L128": 0.375, "L512": 0.518, "L1024": 0.553, "L1800": 0.558, "E_native": 0.468},
+ "decision": "Candidate description format = L1024 (verified source material in fixed order, cut at a sentence boundary under ~1024 tokens). L1800: same MRR, 5 dev regressions vs 2, +50% indexing tokens. E_native (native-language leads): no dev gain - not adopted. L128: worse - not adopted.",
+ "confirmation_rule": "Adopt for a full candidate index only if the held-out pilot (same construction, held-out queries) does not regress MRR and improves Hit@5 or MRR. Activation of any index still requires full evaluation vs the production baseline."
+}

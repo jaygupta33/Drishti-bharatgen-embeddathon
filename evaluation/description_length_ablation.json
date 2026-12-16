@@ -1,0 +1,572 @@
+{
+ "created_at": "2026-12-16T20:31:21+00:00",
+ "index_version": "v20261216T173513Z",
+ "split": "dev only (seed dev + web dev, non-Twin)",
+ "n_queries": 22,
+ "pilot_size": 60,
+ "query_instruction": "Retrieve text based on user query.",
+ "chars_per_token_used": 3.36,
+ "design": "Priority 4: place-description length pilot (+ native-language lead variant), DEV queries only.\n\nPilot set (fixed before any variant is scored): the searchable targets of DEV queries (seed dev + web dev, non-Twin)\nplus their strongest competitors, i.e. the documents ranked above them by the current index with production query\nencoding, taken round-robin until PILOT_SIZE. Targets and competitors get the same treatment, so a longer text cannot\nwin simply because only the target changed. All other documents keep their production vectors.\n\nTexts are built deterministically from verified, licensed source material only, in a fixed field order:\n  1 head (\"Name. Category in Town, State, India.\")      2 Wikivoyage listing / lead / Understand (as stored)\n  3 English Wikipedia lead (full)                        4 English Wikipedia sections: descriptive headings first\n     (architecture, description, geography, ...), then history, then any other section except references etc.\n  5 \"Also known as: ...\" (Wikidata labels/aliases, any language)\nand cut at a sentence boundary under the token cap (chars / 3.36, measured English chars per API token). Nothing is\ninvented or padded: places with little material simply stay short, and actual lengths are reported.\n  L128, L512, L1024, L1800 : the same ordered material cut at each cap (English only)\n  E_native                 : production text + Hindi / state-language Wikipedia lead (original language)\n\nOutput: evaluation/description_length_ablation.json\n",
+ "pilot_ids": [
+  "wd-Q175304",
+  "wd-Q836531",
+  "wd-Q3634368",
+  "wv-934058034e84",
+  "wd-Q26794327",
+  "wd-Q37563",
+  "wd-Q1025124",
+  "wv-2e8949492cde",
+  "wd-Q3072050",
+  "wd-Q916943",
+  "wd-Q37545",
+  "wd-Q502141",
+  "wd-Q7399592",
+  "wd-Q2723521",
+  "wd-Q949297",
+  "wd-Q7353282",
+  "wd-Q773213",
+  "wv-939e44abdc16",
+  "wd-Q4716000",
+  "wv-a7b1db798fb5",
+  "wd-Q13413791",
+  "wd-Q301996",
+  "wd-Q3827850",
+  "wd-Q5221789",
+  "wv-306be9556e78",
+  "wv-80a2d04e4967",
+  "wv-959010515961",
+  "wv-e9ec6730761f",
+  "wd-Q1026193",
+  "wd-Q7938011",
+  "wv-ba623087316d",
+  "wv-ac596dbf3893",
+  "wd-Q6746892",
+  "wd-Q7425788",
+  "wv-a07963da9728",
+  "wv-323433731935",
+  "wd-Q83443",
+  "wv-a283f6973c80",
+  "wv-dee3fbfa959c",
+  "wv-021aa78b0126",
+  "wd-Q55605098",
+  "wv-685db71c93b1",
+  "wd-Q5517624",
+  "wv-eb2b7e29cb5d",
+  "wv-a9795598c77f",
+  "wv-12bc8f91845e",
+  "wv-0ef2f1c3e039",
+  "wv-351e2001b8fc",
+  "wd-Q2723395",
+  "wd-Q242898",
+  "wv-0bae2f708406",
+  "wd-Q18355921",
+  "wv-4c4bd989c359",
+  "wv-0e466a8fcd4b",
+  "wv-e413334a5ab2",
+  "wv-afe66a0107a2",
+  "wv-c0536d4b560e",
+  "wv-d0011cf840ec",
+  "wv-d6050d918a51",
+  "wv-256e966202bb"
+ ],
+ "variants": {
+  "B_production": {
+   "hub_max": 4,
+   "hub_top10share": 0.136,
+   "all": {
+    "n": 22,
+    "hit@1": 0.364,
+    "hit@5": 0.682,
+    "hit@10": 0.727,
+    "hit@20": 0.727,
+    "mrr": 0.488
+   },
+   "by_language": {
+    "en": {
+     "n": 5,
+     "hit@1": 0.8,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.9
+    },
+    "hi": {
+     "n": 6,
+     "hit@1": 0.167,
+     "hit@5": 0.5,
+     "hit@10": 0.5,
+     "hit@20": 0.5,
+     "mrr": 0.283
+    },
+    "hinglish": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.442
+    },
+    "mr": {
+     "n": 5,
+     "hit@1": 0.2,
+     "hit@5": 0.6,
+     "hit@10": 0.6,
+     "hit@20": 0.6,
+     "mrr": 0.376
+    },
+    "ta": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 0.667,
+     "mrr": 0.444
+    }
+   },
+   "per_query": {
+    "seed001": 1,
+    "seed011": 1,
+    "seed013": 1,
+    "seed015": 8,
+    "seed017": 1,
+    "seed019": 1,
+    "seed021": 3,
+    "seed023": 1,
+    "seed025": 2,
+    "seed029": 1,
+    "seed031": 3,
+    "seed039": 5,
+    "web_re_009": 28,
+    "web_re_010": 21,
+    "web_re_021": 32,
+    "web_re_022": 3,
+    "web_re_023": 4,
+    "web_re_026": null,
+    "web_di_045": 21,
+    "web_di_049": 1,
+    "web_di_050": 2,
+    "web_re_062": null
+   }
+  },
+  "L128": {
+   "hub_max": 4,
+   "hub_top10share": 0.136,
+   "chars_median": 359,
+   "chars_max": 425,
+   "est_tokens_median": 106,
+   "places_reaching_cap": 22,
+   "indexing_tokens_spent": 4844,
+   "embed_seconds": 1.9,
+   "all": {
+    "n": 22,
+    "hit@1": 0.227,
+    "hit@5": 0.545,
+    "hit@10": 0.727,
+    "hit@20": 0.773,
+    "mrr": 0.375
+   },
+   "by_language": {
+    "en": {
+     "n": 5,
+     "hit@1": 0.4,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.667
+    },
+    "hi": {
+     "n": 6,
+     "hit@1": 0.0,
+     "hit@5": 0.167,
+     "hit@10": 0.667,
+     "hit@20": 0.833,
+     "mrr": 0.119
+    },
+    "hinglish": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.442
+    },
+    "mr": {
+     "n": 5,
+     "hit@1": 0.2,
+     "hit@5": 0.4,
+     "hit@10": 0.4,
+     "hit@20": 0.4,
+     "mrr": 0.309
+    },
+    "ta": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 0.667,
+     "mrr": 0.444
+    }
+   },
+   "per_query": {
+    "seed001": 1,
+    "seed011": 1,
+    "seed013": 3,
+    "seed015": 8,
+    "seed017": 1,
+    "seed019": 7,
+    "seed021": 3,
+    "seed023": 1,
+    "seed025": 2,
+    "seed029": 2,
+    "seed031": null,
+    "seed039": 5,
+    "web_re_009": 17,
+    "web_re_010": 10,
+    "web_re_021": 21,
+    "web_re_022": 6,
+    "web_re_023": 5,
+    "web_re_026": null,
+    "web_di_045": 22,
+    "web_di_049": 1,
+    "web_di_050": 2,
+    "web_re_062": null
+   }
+  },
+  "L512": {
+   "hub_max": 4,
+   "hub_top10share": 0.127,
+   "chars_median": 1091,
+   "chars_max": 1719,
+   "est_tokens_median": 324,
+   "places_reaching_cap": 25,
+   "indexing_tokens_spent": 15893,
+   "embed_seconds": 1.4,
+   "all": {
+    "n": 22,
+    "hit@1": 0.364,
+    "hit@5": 0.727,
+    "hit@10": 0.773,
+    "hit@20": 0.818,
+    "mrr": 0.518
+   },
+   "by_language": {
+    "en": {
+     "n": 5,
+     "hit@1": 0.8,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.9
+    },
+    "hi": {
+     "n": 6,
+     "hit@1": 0.167,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 0.833,
+     "mrr": 0.316
+    },
+    "hinglish": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.486
+    },
+    "mr": {
+     "n": 5,
+     "hit@1": 0.4,
+     "hit@5": 0.6,
+     "hit@10": 0.6,
+     "hit@20": 0.6,
+     "mrr": 0.51
+    },
+    "ta": {
+     "n": 3,
+     "hit@1": 0.0,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 0.667,
+     "mrr": 0.333
+    }
+   },
+   "per_query": {
+    "seed001": 1,
+    "seed011": 1,
+    "seed013": 1,
+    "seed015": 8,
+    "seed017": 2,
+    "seed019": 1,
+    "seed021": 2,
+    "seed023": 1,
+    "seed025": 2,
+    "seed029": 1,
+    "seed031": 1,
+    "seed039": 3,
+    "web_re_009": 14,
+    "web_re_010": 4,
+    "web_re_021": 25,
+    "web_re_022": 3,
+    "web_re_023": 5,
+    "web_re_026": null,
+    "web_di_045": 21,
+    "web_di_049": 1,
+    "web_di_050": 2,
+    "web_re_062": null
+   }
+  },
+  "L1024": {
+   "hub_max": 4,
+   "hub_top10share": 0.127,
+   "chars_median": 1091,
+   "chars_max": 3437,
+   "est_tokens_median": 324,
+   "places_reaching_cap": 23,
+   "indexing_tokens_spent": 25205,
+   "embed_seconds": 1.2,
+   "all": {
+    "n": 22,
+    "hit@1": 0.409,
+    "hit@5": 0.727,
+    "hit@10": 0.773,
+    "hit@20": 0.818,
+    "mrr": 0.553
+   },
+   "by_language": {
+    "en": {
+     "n": 5,
+     "hit@1": 0.8,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.9
+    },
+    "hi": {
+     "n": 6,
+     "hit@1": 0.167,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 0.833,
+     "mrr": 0.383
+    },
+    "hinglish": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.442
+    },
+    "mr": {
+     "n": 5,
+     "hit@1": 0.4,
+     "hit@5": 0.6,
+     "hit@10": 0.6,
+     "hit@20": 0.6,
+     "mrr": 0.51
+    },
+    "ta": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 0.667,
+     "mrr": 0.5
+    }
+   },
+   "per_query": {
+    "seed001": 1,
+    "seed011": 1,
+    "seed013": 1,
+    "seed015": 8,
+    "seed017": 2,
+    "seed019": 1,
+    "seed021": 1,
+    "seed023": 1,
+    "seed025": 2,
+    "seed029": 1,
+    "seed031": 1,
+    "seed039": 5,
+    "web_re_009": 21,
+    "web_re_010": 2,
+    "web_re_021": 19,
+    "web_re_022": 2,
+    "web_re_023": 5,
+    "web_re_026": null,
+    "web_di_045": 21,
+    "web_di_049": 1,
+    "web_di_050": 2,
+    "web_re_062": null
+   }
+  },
+  "L1800": {
+   "hub_max": 4,
+   "hub_top10share": 0.132,
+   "chars_median": 1091,
+   "chars_max": 6047,
+   "est_tokens_median": 324,
+   "places_reaching_cap": 18,
+   "indexing_tokens_spent": 38423,
+   "embed_seconds": 1.1,
+   "all": {
+    "n": 22,
+    "hit@1": 0.409,
+    "hit@5": 0.727,
+    "hit@10": 0.773,
+    "hit@20": 0.909,
+    "mrr": 0.558
+   },
+   "by_language": {
+    "en": {
+     "n": 5,
+     "hit@1": 0.6,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.8
+    },
+    "hi": {
+     "n": 6,
+     "hit@1": 0.333,
+     "hit@5": 0.833,
+     "hit@10": 0.833,
+     "hit@20": 1.0,
+     "mrr": 0.5
+    },
+    "hinglish": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.333,
+     "hit@10": 0.667,
+     "hit@20": 1.0,
+     "mrr": 0.405
+    },
+    "mr": {
+     "n": 5,
+     "hit@1": 0.4,
+     "hit@5": 0.6,
+     "hit@10": 0.6,
+     "hit@20": 0.8,
+     "mrr": 0.51
+    },
+    "ta": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 0.667,
+     "mrr": 0.5
+    }
+   },
+   "per_query": {
+    "seed001": 1,
+    "seed011": 1,
+    "seed013": 2,
+    "seed015": 8,
+    "seed017": 2,
+    "seed019": 1,
+    "seed021": 1,
+    "seed023": 1,
+    "seed025": 2,
+    "seed029": 1,
+    "seed031": 1,
+    "seed039": 11,
+    "web_re_009": 20,
+    "web_re_010": 1,
+    "web_re_021": 2,
+    "web_re_022": 4,
+    "web_re_023": 5,
+    "web_re_026": null,
+    "web_di_045": 20,
+    "web_di_049": 1,
+    "web_di_050": 2,
+    "web_re_062": null
+   }
+  },
+  "E_native": {
+   "hub_max": 4,
+   "hub_top10share": 0.132,
+   "chars_median": 649,
+   "chars_max": 1628,
+   "est_tokens_median": 193,
+   "places_reaching_cap": null,
+   "indexing_tokens_spent": 9401,
+   "embed_seconds": 1.4,
+   "all": {
+    "n": 22,
+    "hit@1": 0.318,
+    "hit@5": 0.682,
+    "hit@10": 0.773,
+    "hit@20": 0.818,
+    "mrr": 0.468
+   },
+   "by_language": {
+    "en": {
+     "n": 5,
+     "hit@1": 0.6,
+     "hit@5": 1.0,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.8
+    },
+    "hi": {
+     "n": 6,
+     "hit@1": 0.167,
+     "hit@5": 0.5,
+     "hit@10": 0.667,
+     "hit@20": 0.667,
+     "mrr": 0.293
+    },
+    "hinglish": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 1.0,
+     "hit@20": 1.0,
+     "mrr": 0.442
+    },
+    "mr": {
+     "n": 5,
+     "hit@1": 0.2,
+     "hit@5": 0.6,
+     "hit@10": 0.6,
+     "hit@20": 0.8,
+     "mrr": 0.377
+    },
+    "ta": {
+     "n": 3,
+     "hit@1": 0.333,
+     "hit@5": 0.667,
+     "hit@10": 0.667,
+     "hit@20": 0.667,
+     "mrr": 0.444
+    }
+   },
+   "per_query": {
+    "seed001": 1,
+    "seed011": 1,
+    "seed013": 2,
+    "seed015": 8,
+    "seed017": 1,
+    "seed019": 1,
+    "seed021": 3,
+    "seed023": 1,
+    "seed025": 2,
+    "seed029": 1,
+    "seed031": 3,
+    "seed039": 5,
+    "web_re_009": 27,
+    "web_re_010": 10,
+    "web_re_021": 28,
+    "web_re_022": 3,
+    "web_re_023": 4,
+    "web_re_026": null,
+    "web_di_045": 20,
+    "web_di_049": 1,
+    "web_di_050": 2,
+    "web_re_062": null
+   }
+  }
+ }
+}
