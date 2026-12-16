@@ -1,0 +1,13 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+data/raw/
+data/cache/
+data/index/
+data/*.sqlite
+data/*.db
+evaluation/private/
+.pytest_cache/

@@ -1,0 +1,376 @@
+"""Normalize, deduplicate, merge, enrich and standardize place records -> data/pata.sqlite.
+
+Stages (all deterministic, no AI):
+  --points : write candidate_points.jsonl (for the OSM connector) and stop
+  default  : full build into SQLite + merge log + data quality report
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import unicodedata
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "scripts" / "ingest"))
+from backend.app import config  # noqa: E402
+from backend.app.db import connect  # noqa: E402
+from backend.app.services.geography import distance_to_geom_m, haversine_m, in_india_bbox  # noqa: E402
+from backend.app.services.taxonomy import (CATEGORY_LABELS, DEST_CATEGORY, GEO_THRESHOLDS_M,  # noqa: E402
+                                           WORSHIP, classify)
+from common import read_jsonl, write_jsonl  # noqa: E402
+
+P = config.PROCESSED_DIR
+MAX_DEST_KM = 150  # listing coordinates farther than this from their destination page are suspicious
+
+
+def norm_name(s: str) -> str:
+    s = unicodedata.normalize("NFC", s or "").lower()
+    s = re.sub(r"[^\w\s]", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def cap(text: str, n: int) -> str:
+    text = (text or "").strip()
+    if len(text) <= n:
+        return text
+    cut = text[:n]
+    m = max(cut.rfind(". "), cut.rfind("। "))
+    return (cut[:m + 1] if m > n * 0.5 else cut.rsplit(" ", 1)[0] + "…").strip()
+
+
+def stable_id(*parts) -> str:
+    return hashlib.sha1("|".join(parts).encode()).hexdigest()[:12]
+
+
+def load_inputs():
+    listings = read_jsonl(P / "wv_listings.jsonl")
+    dests = read_jsonl(P / "wv_destinations.jsonl")
+    ents = {e["qid"]: e for e in read_jsonl(P / "wikidata_entities.jsonl")}
+    return listings, dests, ents
+
+
+def candidate_records(listings, dests, ents, log):
+    recs = []
+    dest_coord = {d["title"]: (d["lat"], d["lon"]) for d in dests}
+    stats = Counter()
+    for d in dests:
+        e = ents.get(d.get("qid") or "", {})
+        lat, lon = d["lat"], d["lon"]
+        if e.get("coord"):
+            lat, lon = e["coord"]["lat"], e["coord"]["lon"]
+        if not in_india_bbox(lat, lon):
+            stats["dest_bad_coords"] += 1
+            continue
+        recs.append({"kind": "destination", "name": d["title"], "qid": d.get("qid"), "lat": lat, "lon": lon,
+                     "coord_source": "wikidata_P625", "state": d["state"], "destination": d["title"],
+                     "page": d["title"], "listing_type": "destination", "section": "",
+                     "texts": [("wikivoyage_lead", d["lead"], d["url"], d["revid"], d["retrieved_at"], "Lead"),
+                               ("wikivoyage_understand", d["understand"], d["url"], d["revid"], d["retrieved_at"], "Understand")],
+                     "alt": "", "image": None, "hours": "", "price": "", "address": ""})
+    for l in listings:
+        stats["listings_total"] += 1
+        e = ents.get(l.get("wikidata") or "", {})
+        lat, lon, src = l["lat"], l["lon"], "wikivoyage_listing"
+        dc = dest_coord.get(l["page"])
+        bad = (not in_india_bbox(lat, lon)) or (dc and haversine_m(lat, lon, *dc) > MAX_DEST_KM * 1000)
+        if bad and e.get("coord") and in_india_bbox(e["coord"]["lat"], e["coord"]["lon"]):
+            if lat is not None:
+                log.append({"action": "coord_replaced", "name": l["name"], "page": l["page"],
+                            "reason": "listing coords invalid or >150 km from destination; used Wikidata P625"})
+            lat, lon, src = e["coord"]["lat"], e["coord"]["lon"], "wikidata_P625"
+            bad = dc is not None and haversine_m(lat, lon, *dc) > MAX_DEST_KM * 1000
+        if lat is None or bad:
+            stats["listing_dropped_no_valid_coords"] += 1
+            continue
+        recs.append({"kind": "listing", "name": l["name"], "qid": l.get("wikidata"), "lat": lat, "lon": lon,
+                     "coord_source": src, "state": l["state"], "destination": l["page"], "page": l["page"],
+                     "listing_type": l["type"], "section": l["section"],
+                     "texts": [("wikivoyage_listing", l["content"], l["url"], l["revid"], l["retrieved_at"], l["section"])],
+                     "alt": l["alt"], "image": l.get("image"), "hours": l["hours"], "price": l["price"],
+                     "address": l["address"]})
+    return recs, stats
+
+
+def dedupe(recs, log):
+    merged: list[dict] = []
+    by_qid: dict[str, dict] = {}
+    by_name: dict[str, list[dict]] = defaultdict(list)
+    for r in recs:
+        tgt = None
+        if r["qid"] and r["qid"] in by_qid:
+            tgt, why = by_qid[r["qid"]], "same Wikidata QID"
+        else:
+            for c in by_name[norm_name(r["name"])]:
+                if haversine_m(r["lat"], r["lon"], c["lat"], c["lon"]) < 300 and (not r["qid"] or not c["qid"] or r["qid"] == c["qid"]):
+                    tgt, why = c, "same normalized name within 300 m"
+                    break
+        if tgt is None:
+            merged.append(r)
+            if r["qid"]:
+                by_qid[r["qid"]] = r
+            by_name[norm_name(r["name"])].append(r)
+            continue
+        log.append({"action": "merge", "into": tgt["name"], "into_page": tgt["page"], "from": r["name"],
+                    "from_page": r["page"], "reason": why})
+        # destination records stay destination; keep listing texts as extra evidence
+        tgt["texts"].extend(r["texts"])
+        tgt.setdefault("also_listed_in", []).append(r["page"])
+        tgt["alt"] = tgt["alt"] or r["alt"]
+        tgt["image"] = tgt["image"] or r["image"]
+    return merged
+
+
+def load_osm():
+    feats = read_jsonl(P / "osm_features.jsonl")
+    if not feats:
+        return [], None, None
+    lats, lons = [], []
+    for f in feats:
+        g = f["geom"]
+        pts = g["parts"][0] if g["type"] == "multiline" else g["coords"]
+        arr = np.asarray(pts, dtype=float)
+        lats.append(arr[:, 0].mean()); lons.append(arr[:, 1].mean())
+        # bounding radius of the geometry (to not miss long rivers whose centroid is far away)
+        f["_rad"] = float(max(haversine_m(arr[:, 0].mean(), arr[:, 1].mean(), a, b) for a, b in
+                              (pts[0], pts[-1], pts[len(pts) // 2]))) if len(pts) > 1 else 0.0
+        if g["type"] == "multiline":
+            allp = [p for part in g["parts"] for p in part]
+            a2 = np.asarray(allp)
+            f["_rad"] = float(np.max([haversine_m(lats[-1], lons[-1], a, b) for a, b in a2[:: max(1, len(a2) // 50)]]))
+    return feats, np.asarray(lats), np.asarray(lons)
+
+
+def enrich(r, feats, flats, flons):
+    """Nearest named mapped features per type within thresholds. Returns landmarks + geo evidence."""
+    if not feats:
+        return [], {}, {}
+    dlat = np.abs(flats - r["lat"]) * 111_000
+    dlon = np.abs(flons - r["lon"]) * 111_000 * np.cos(np.radians(r["lat"]))
+    approx = np.hypot(dlat, dlon)
+    best: dict[str, tuple] = {}
+    alias_hits = []
+    for i in np.nonzero(approx < 12_000 + np.asarray([f["_rad"] for f in feats]))[0]:
+        f = feats[i]
+        thr = GEO_THRESHOLDS_M.get(f["type"])
+        if thr is None and f["type"] not in ("place_of_worship", "attraction", "museum", "monument"):
+            continue
+        d, method = distance_to_geom_m(r["lat"], r["lon"], f["geom"])
+        # alias matching: same QID tag, or same normalized name very close by
+        nm = f["names"].get("name", "")
+        if (r["qid"] and f["tags"].get("wikidata") == r["qid"]) or (nm and d < 200 and norm_name(nm) == norm_name(r["name"])):
+            alias_hits.append(f)
+        if thr is None or d > thr:
+            continue
+        if f["type"] not in best or d < best[f["type"]][0]:
+            best[f["type"]] = (d, method, f)
+    landmarks = [{"feature_type": t, "name": f["names"].get("name"), "osm_ref": f["osm_ref"],
+                  "distance_m": round(d), "method": m} for t, (d, m, f) in best.items()]
+    landmarks.sort(key=lambda x: x["distance_m"])
+    return landmarks, best, alias_hits
+
+
+def surroundings_sentence(landmarks) -> str:
+    parts = []
+    for lm in landmarks:
+        if lm["feature_type"] in ("place_of_worship", "attraction", "museum", "monument", "railway_station", "coastline"):
+            continue
+        label = CATEGORY_LABELS.get(lm["feature_type"], lm["feature_type"].replace("_", " "))
+        dist = f"{lm['distance_m']} m" if lm["distance_m"] < 1000 else f"{lm['distance_m'] / 1000:.1f} km"
+        if lm["distance_m"] == 0:
+            dist = "inside its mapped area"
+        parts.append(f"{lm['name'] + ' (' + label + ')' if lm['name'] else 'a mapped ' + label}, {dist}")
+    if not parts:
+        return ""
+    return "Mapped features nearby (OpenStreetMap, straight-line): " + "; ".join(parts[:5]) + "."
+
+
+def attributes_for(r, category, cat_method, best, elevation):
+    A = {}
+
+    def setv(k, v, method, ev):
+        A[k] = {"value": v, "method": method, "evidence": ev}
+
+    determined = cat_method in ("wikidata_P31", "name_keyword")
+    # category questions: Yes/No only when the category is determined from a source
+    if category in WORSHIP:
+        setv("worship", 1, cat_method, {"category": category})
+    elif determined and category != DEST_CATEGORY:
+        setv("worship", 0, cat_method, {"category": category})
+    for key, cats in (("fort", {"fort", "palace"}), ("museum", {"museum"}), ("cave", {"cave"})):
+        if category in cats:
+            setv(key, 1, cat_method, {"category": category})
+        elif determined and category != DEST_CATEGORY:
+            setv(key, 0, cat_method, {"category": category})
+
+    # geography questions: Yes with evidence, otherwise Unknown (sparse OSM is not evidence of absence)
+    def geo_yes(key, types, cats=()):
+        if category in cats:
+            setv(key, 1, cat_method, {"category": category})
+            return
+        hits = [(best[t][0], t, best[t][2]) for t in types if t in best]
+        if hits:
+            d, t, f = min(hits, key=lambda x: x[0])
+            setv(key, 1, f"osm_{t}_within_{GEO_THRESHOLDS_M[t]}m",
+                 {"osm_ref": f["osm_ref"], "name": f["names"].get("name"), "distance_m": round(d)})
+    geo_yes("lake", ["lake"], ("lake", "dam"))
+    geo_yes("river", ["river"], ("river",))
+    geo_yes("waterfall", ["waterfall"], ("waterfall",))
+    geo_yes("sea", ["beach", "coastline", "bay"], ("beach",))
+    geo_yes("forest", ["forest", "protected_area"], ("wildlife",))
+    geo_yes("hills", ["peak", "cliff"], ("peak",))
+    if "hills" not in A and elevation is not None:
+        if elevation >= 900:
+            setv("hills", 1, "wikidata_P2044_elevation>=900m", {"elevation_m": elevation})
+    return A
+
+
+def main(points_only=False):
+    log: list[dict] = []
+    listings, dests, ents = load_inputs()
+    class_labels = json.loads((P / "wikidata_class_labels.json").read_text()) if (P / "wikidata_class_labels.json").exists() else {}
+    recs, stats = candidate_records(listings, dests, ents, log)
+    recs = dedupe(recs, log)
+    if points_only:
+        write_jsonl(P / "candidate_points.jsonl", [{"lat": r["lat"], "lon": r["lon"]} for r in recs])
+        print(f"{len(recs)} candidate points written; {dict(stats)}")
+        return
+    intros = {w["title"]: w for w in read_jsonl(P / "wikipedia_intros.jsonl")}
+    images = {i["file"].replace("_", " "): i for i in read_jsonl(P / "commons_images.jsonl")}
+    feats, flats, flons = load_osm()
+    now = datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+    conn = connect()
+    conn.execute("CREATE TABLE IF NOT EXISTS ablation_texts (place_id TEXT, variant TEXT, text TEXT, PRIMARY KEY(place_id, variant))")
+    for t in ("places", "aliases", "sources", "attributes", "landmarks", "images", "ablation_texts"):
+        conn.execute(f"DELETE FROM {t}")
+    tiers = Counter()
+    seen_ids = set()
+    for r in recs:
+        e = ents.get(r["qid"] or "", {})
+        pid = f"wd-{r['qid']}" if r["qid"] and e else f"wv-{stable_id(r['page'], r['name'])}"
+        if pid in seen_ids:
+            pid = f"wv-{stable_id(r['page'], r['name'], str(r['lat']))}"
+        seen_ids.add(pid)
+        p31 = [class_labels.get(c, "") for c in e.get("p31", [])]
+        category, cat_method = classify(r["name"], p31, r["listing_type"], r["kind"] == "destination")
+        landmarks, best, alias_hits = enrich(r, feats, flats, flons)
+
+        # ---- sources & text ----
+        src_rows, used_texts = [], []
+        for k, (kind, text, url, rev, ts, section) in enumerate(r["texts"]):
+            if not text:
+                continue
+            sid = f"{pid}:{kind}:{k}"
+            src_rows.append((sid, pid, kind, url, r["page"], section, "CC BY-SA 4.0",
+                             "Wikivoyage contributors", str(rev), ts, cap(text, 1200)))
+            used_texts.append((kind, text))
+        wp = intros.get(e.get("enwiki") or "")
+        if wp:
+            src_rows.append((f"{pid}:wikipedia", pid, "wikipedia_intro", wp["url"], wp["resolved_title"], "Introduction",
+                             "CC BY-SA 4.0", "Wikipedia contributors", str(wp["revid"]), wp["retrieved_at"],
+                             cap(wp["extract"], 1200)))
+        if e:
+            src_rows.append((f"{pid}:wikidata", pid, "wikidata", f"https://www.wikidata.org/wiki/{r['qid']}", r["qid"],
+                             "", "CC0 1.0", "Wikidata contributors", "", e["retrieved_at"],
+                             "instance of: " + ", ".join(x for x in p31 if x)))
+        if landmarks:
+            src_rows.append((f"{pid}:osm", pid, "openstreetmap", "https://www.openstreetmap.org/copyright",
+                             "OpenStreetMap features", "", "ODbL 1.0", "© OpenStreetMap contributors", "",
+                             now, surroundings_sentence(landmarks)))
+
+        # ---- standardized whole-place text (fixed order, per-field caps) ----
+        cat_label = CATEGORY_LABELS.get(category, category)
+        where = r["state"] if r["kind"] == "destination" else f"{r['destination']}, {r['state']}"
+        head = f"{r['name']}. {cat_label.capitalize()} in {where}, India."
+        body = []
+        if r["kind"] == "destination":
+            lead = next((t for k, t in used_texts if k == "wikivoyage_lead"), "")
+            und = next((t for k, t in used_texts if k == "wikivoyage_understand"), "")
+            body += [cap(lead, 600), cap(und, 500)]
+            extra = [t for k, t in used_texts if k == "wikivoyage_listing"]
+            if extra:
+                body.append(cap(extra[0], 300))
+        else:
+            lst = [t for k, t in used_texts if k == "wikivoyage_listing"]
+            body += [cap(lst[0], 600)] if lst else []
+            body += [cap(t, 200) for t in lst[1:2]]
+        if wp:
+            body.append(cap(wp["extract"], 450 if len(" ".join(body)) > 200 else 700))
+        sur = surroundings_sentence(landmarks)
+        if sur:
+            body.append(sur)
+        body = [b for b in body if b]
+        # ablation variant: same head + Wikivoyage text only (no Wikipedia intro, no OSM surroundings)
+        orig_body = [b for b in body if b and b != sur and not (wp and b.startswith(wp["extract"][:40]))]
+        orig_text = (head + " " + " ".join(orig_body)).strip()
+        rich_chars = sum(len(t) for k, t in used_texts) + (len(wp["extract"]) if wp else 0)
+        tier = "rich" if rich_chars >= 80 else "basic"
+        embed_text = (head + " " + " ".join(body)).strip() if tier == "rich" else None
+        tiers[tier] += 1
+
+        # ---- aliases (multilingual names) ----
+        alias_rows = set()
+        for lang, lab in e.get("labels", {}).items():
+            alias_rows.add((pid, lab, lang, "wikidata_label", f"{pid}:wikidata"))
+        for lang, al in e.get("aliases", {}).items():
+            for a in al:
+                alias_rows.add((pid, a, lang, "wikidata_alias", f"{pid}:wikidata"))
+        if r["alt"]:
+            for a in re.split(r"[;,/]| or ", r["alt"]):
+                if a.strip():
+                    alias_rows.add((pid, a.strip(), "und", "wikivoyage_alt", f"{pid}:wikivoyage_listing:0"))
+        osm_id = None
+        for f in alias_hits:
+            osm_id = osm_id or f["osm_ref"]
+            for k2, v in f["names"].items():
+                lang = k2.split(":", 1)[1] if ":" in k2 else "und"
+                kind = "osm_" + (k2 if ":" not in k2 else "name")
+                alias_rows.add((pid, v, lang, kind, f"osm:{f['osm_ref']}"))
+        alias_rows.add((pid, r["name"], "en", "primary", ""))
+
+        # ---- images (license-checked Commons only) ----
+        img = None
+        for cand in (e.get("image"), r["image"]):
+            if cand and cand.removeprefix("File:").replace("_", " ") in images:
+                img = images[cand.removeprefix("File:").replace("_", " ")]
+                break
+
+        attrs = attributes_for(r, category, cat_method, best, e.get("elevation_m"))
+        completeness = round(np.mean([bool(embed_text), bool(img), cat_method != "wikivoyage_listing_type",
+                                      bool(landmarks), len(alias_rows) > 1, bool(wp)]), 2)
+        conn.execute("""INSERT INTO places VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
+            pid, r["name"], category, cat_method, r["listing_type"], r["state"], r["destination"],
+            r["lat"], r["lon"], r["coord_source"], r["qid"] if e else None, osm_id, r["page"],
+            e.get("enwiki"), e.get("elevation_m"), tier, embed_text,
+            hashlib.sha256(embed_text.encode()).hexdigest() if embed_text else None, completeness, now))
+        conn.executemany("INSERT OR REPLACE INTO sources VALUES (?,?,?,?,?,?,?,?,?,?,?)", src_rows)
+        conn.executemany("INSERT OR IGNORE INTO aliases VALUES (?,?,?,?,?)", sorted(alias_rows))
+        conn.executemany("INSERT INTO landmarks VALUES (?,?,?,?,?,?)",
+                         [(pid, lm["feature_type"], lm["name"], lm["osm_ref"], lm["distance_m"], lm["method"]) for lm in landmarks])
+        conn.executemany("INSERT OR REPLACE INTO attributes VALUES (?,?,?,?,?)",
+                         [(pid, k, v["value"], v["method"], json.dumps(v["evidence"], ensure_ascii=False)) for k, v in attrs.items()])
+        if embed_text:
+            conn.execute("INSERT OR REPLACE INTO ablation_texts VALUES (?,?,?)", (pid, "original_sources_only", orig_text))
+        if img:
+            conn.execute("INSERT INTO images VALUES (?,?,?,?,?,?,?)",
+                         (pid, img["file_page"], img["thumb_url"], img["author"], img["license"], img["license_url"], "Wikimedia Commons"))
+    conn.execute("INSERT OR REPLACE INTO meta VALUES ('built_at', ?)", (now,))
+    conn.commit()
+    write_jsonl(P / "merge_log.jsonl", log)
+    print(f"stats: {dict(stats)}")
+    print(f"places: {len(recs)}  tiers: {dict(tiers)}  merges/coord fixes logged: {len(log)}")
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--points", action="store_true")
+    main(ap.parse_args().points)

@@ -1,0 +1,344 @@
+"""Pata API. The only model call path is services.param2 (BharatGen Param 2 Embedding)."""
+from __future__ import annotations
+
+import time
+from collections import defaultdict, deque
+from datetime import datetime, timezone
+from typing import Literal
+
+import numpy as np
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field, field_validator
+
+from . import config
+from .services import places, refinement, sessions
+from .services.param2 import Param2Unavailable, get_client
+from .services.retrieval import INDEX, Filters, IndexUnavailable, calibration, result_state
+from .services.taxonomy import CATEGORY_LABELS, QUESTIONS
+
+app = FastAPI(title="Pata API", version="0.4.0")
+app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
+                   allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
+
+POOL_SIZE = 50
+_hits: dict[str, deque] = defaultdict(deque)
+
+
+def rate_limit(request: Request, per_min: int = 30):
+    ip = request.client.host if request.client else "?"
+    q, now = _hits[ip], time.time()
+    while q and now - q[0] > 60:
+        q.popleft()
+    if len(q) >= per_min:
+        raise HTTPException(429, {"code": "rate_limited", "message": "Too many searches; please wait a minute."})
+    q.append(now)
+
+
+@app.exception_handler(Param2Unavailable)
+async def _p2(_, e: Param2Unavailable):
+    return JSONResponse(status_code=503, content={"detail": {"code": "param2_unavailable", "message": str(e) +
+                        " Semantic search needs live Param 2 access; no other model is used as a fallback."}})
+
+
+@app.exception_handler(IndexUnavailable)
+async def _ix(_, e: IndexUnavailable):
+    return JSONResponse(status_code=503, content={"detail": {"code": "index_unavailable", "message": str(e)}})
+
+
+# ---------------- schemas ----------------
+class Origin(BaseModel):
+    lat: float = Field(ge=-90, le=90)
+    lon: float = Field(ge=-180, le=180)
+
+
+class FilterIn(BaseModel):
+    origin: Origin | None = None
+    origin_place_id: str | None = None
+    radius_km: float | None = Field(default=None, gt=0, le=3000)
+    categories: list[str] | None = Field(default=None, max_length=30)
+    states: list[str] | None = Field(default=None, max_length=40)
+
+
+class QueryIn(BaseModel):
+    query: str = Field(min_length=2, max_length=config.MAX_QUERY_CHARS)
+    filters: FilterIn = FilterIn()
+    top_k: int = Field(default=10, ge=1, le=config.MAX_TOP_K)
+    lang: str = "en"
+
+    @field_validator("query")
+    @classmethod
+    def strip(cls, v):
+        v = v.strip()
+        if len(v) < 2:
+            raise ValueError("query too short")
+        return v
+
+
+class Answer(BaseModel):
+    key: str
+    answer: Literal["yes", "no", "unknown"]
+    strict: bool = False
+
+
+class RecallIn(QueryIn):
+    region: str | None = None
+    region_certainty: Literal["sure", "unsure"] = "unsure"
+
+
+class RefineIn(BaseModel):
+    session_id: str
+    answers: list[Answer] = Field(default_factory=list, max_length=20)
+    view: Literal["global", "region"] = "global"
+    top_k: int = Field(default=10, ge=1, le=config.MAX_TOP_K)
+    lang: str = "en"
+
+
+class SimilarIn(BaseModel):
+    place_id: str
+    filters: FilterIn = FilterIn()
+    same_category: bool = False
+    top_k: int = Field(default=10, ge=1, le=config.MAX_TOP_K)
+
+
+class FeedbackIn(BaseModel):
+    mode: Literal["recall", "discover", "twin"]
+    place_id: str | None = None
+    verdict: Literal["this_is_the_place", "not_found", "wrong_result"]
+
+
+# ---------------- helpers ----------------
+def to_filters(f: FilterIn) -> Filters:
+    origin = (f.origin.lat, f.origin.lon) if f.origin else None
+    if f.origin_place_id:
+        c = places.card(f.origin_place_id)
+        if c.get("missing"):
+            raise HTTPException(400, {"code": "bad_origin", "message": "Unknown origin place."})
+        origin = (c["lat"], c["lon"])
+    if f.radius_km and not origin:
+        raise HTTPException(400, {"code": "radius_without_origin", "message": "A radius needs an origin (your location or a known place)."})
+    return Filters(origin=origin, radius_km=f.radius_km, categories=f.categories, states=f.states)
+
+
+def ranked_cards(scores, mask, dist, top_k, answers=None):
+    idx = INDEX.rank(scores, mask, top_k)
+    out = []
+    for i in idx:
+        pid = INDEX.ids[i]
+        out.append(places.card(pid, float(scores[i]), None if dist is None else float(dist[i]),
+                               refinement.clue_status(pid, answers) if answers else None))
+    return out
+
+
+# ---------------- routes ----------------
+@app.get("/api/health")
+def health():
+    INDEX.load() if not INDEX.loaded else None
+    c = get_client()
+    return {"index": {"loaded": INDEX.loaded, "version": INDEX.version, "error": INDEX.error,
+                      "vectors": len(INDEX.ids) if INDEX.loaded else 0},
+            "param2": {"configured": c.configured, "model": c.model, "last_call": c.last_status},
+            "calibrated": calibration() is not None,
+            "time": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+
+
+@app.get("/api/coverage")
+def coverage():
+    db = places.db()
+    tiers = {r[0]: r[1] for r in db.execute("SELECT coverage_tier, count(*) FROM places GROUP BY 1")}
+    states = [dict(r) for r in db.execute(
+        "SELECT state, count(*) AS places, sum(coverage_tier='rich') AS rich FROM places GROUP BY state ORDER BY places DESC")]
+    cats = [dict(r) for r in db.execute(
+        "SELECT category, count(*) AS places FROM places WHERE coverage_tier='rich' GROUP BY category ORDER BY places DESC")]
+    for c in cats:
+        c["label"] = CATEGORY_LABELS.get(c["category"], c["category"])
+    sources = [dict(r) for r in db.execute(
+        "SELECT kind, license, attribution, count(*) AS records FROM sources GROUP BY kind, license, attribution")]
+    built = db.execute("SELECT value FROM meta WHERE key='built_at'").fetchone()
+    imgs = db.execute("SELECT count(DISTINCT place_id) FROM images").fetchone()[0]
+    with_lm = db.execute("SELECT count(DISTINCT place_id) FROM landmarks").fetchone()[0]
+    return {"total_places": sum(tiers.values()), "tiers": tiers,
+            "indexed_vectors": len(INDEX.ids) if INDEX.loaded else 0, "index_version": INDEX.version,
+            "states": states, "categories": cats, "sources": sources, "places_with_licensed_image": imgs,
+            "places_with_mapped_nearby_features": with_lm, "built_at": built[0] if built else None,
+            "calibration": calibration()}
+
+
+@app.get("/api/questions")
+def questions(lang: str = "en"):
+    return [{"key": q["key"], "text": q["text"].get(lang) or q["text"]["en"]} for q in QUESTIONS]
+
+
+@app.get("/api/places")
+def list_places(q: str = "", limit: int = 10, rich_only: bool = False):
+    limit = max(1, min(limit, 50))
+    if q.strip():
+        return {"results": places.lookup(q[:100], limit, rich_only)}
+    rows = places.db().execute("SELECT place_id FROM places ORDER BY name LIMIT ?", (limit,)).fetchall()
+    return {"results": [places.card(r[0]) for r in rows]}
+
+
+@app.get("/api/places/{pid}")
+def place(pid: str):
+    d = places.detail(pid)
+    if not d:
+        raise HTTPException(404, {"code": "not_found", "message": "No such place."})
+    d["indexed"] = INDEX.loaded and pid in INDEX.pos
+    return d
+
+
+@app.post("/api/search/discover")
+def discover(body: QueryIn, request: Request):
+    rate_limit(request)
+    INDEX.require()
+    f = to_filters(body.filters)
+    mask, dist = INDEX.eligible(f)
+    t0 = time.perf_counter()
+    q = get_client().embed_query(body.query, purpose="query_discover")
+    t1 = time.perf_counter()
+    scores = INDEX.scores(q)
+    res = ranked_cards(scores, mask, dist, body.top_k)
+    return {"results": res, "eligible_count": int(mask.sum()), "indexed_count": len(INDEX.ids),
+            **result_state(res[0]["similarity"] if res else None),
+            "timing_ms": {"embed": round((t1 - t0) * 1000), "rank": round((time.perf_counter() - t1) * 1000)},
+            "distance_note": "Straight-line distance, not road distance." if f.origin else None}
+
+
+def _recall_view(sess, answers, view, top_k, lang):
+    meta = sess["meta"]
+    scores = sess["scores"]
+    f = Filters(origin=meta.get("origin"), radius_km=meta.get("radius_km"), categories=meta.get("categories"))
+    if view == "region" and meta.get("region"):
+        f.states = [meta["region"]]
+    mask, dist = INDEX.eligible(f)
+    pool_idx = INDEX.rank(scores, mask, POOL_SIZE)
+    pool = [INDEX.ids[i] for i in pool_idx]
+    kept, removed = refinement.apply(pool, [a.model_dump() if hasattr(a, "model_dump") else a for a in answers])
+    ans = [a.model_dump() if hasattr(a, "model_dump") else a for a in answers]
+    keep_set = set(kept)
+    cards = []
+    contradictions_top = 0
+    for i in pool_idx:
+        pid = INDEX.ids[i]
+        if pid not in keep_set:
+            continue
+        cs = refinement.clue_status(pid, ans)
+        if not cards:
+            contradictions_top = len(cs["contradicted"])
+        cards.append(places.card(pid, float(scores[i]), None if dist is None else float(dist[i]), cs))
+        if len(cards) >= top_k:
+            break
+    answered = {a["key"] for a in ans}
+    region_count = None
+    if meta.get("region"):
+        rmask, _ = INDEX.eligible(Filters(states=[meta["region"]]))
+        region_count = int(rmask.sum())
+    return {"session_id": None, "results": cards, "view": view,
+            "pool_size": len(pool), "remaining": len(kept), "removed_by_strict_clues": len(removed),
+            "eligible_count": int(mask.sum()), "indexed_count": len(INDEX.ids),
+            "region": meta.get("region"), "region_certainty": meta.get("region_certainty"),
+            "region_indexed_count": region_count,
+            "next_questions": refinement.next_questions(kept, answered, lang),
+            **result_state(cards[0]["similarity"] if cards else None, contradictions_top)}
+
+
+@app.post("/api/search/recall")
+def recall(body: RecallIn, request: Request):
+    rate_limit(request)
+    INDEX.require()
+    f = to_filters(body.filters)
+    q = get_client().embed_query(body.query, purpose="query_recall")
+    meta = {"origin": f.origin, "radius_km": f.radius_km, "categories": f.categories,
+            "region": body.region, "region_certainty": body.region_certainty}
+    sid = sessions.create(q, meta)
+    sess = sessions.get(sid)
+    sess["scores"] = INDEX.scores(q)
+    view = "region" if (body.region and body.region_certainty == "sure") else "global"
+    out = _recall_view(sess, [], view, body.top_k, body.lang)
+    out["session_id"] = sid
+    return out
+
+
+@app.post("/api/search/refine")
+def refine(body: RefineIn):
+    sess = sessions.get(body.session_id)
+    if not sess:
+        raise HTTPException(410, {"code": "session_expired", "message": "This recall session expired. Please search again."})
+    out = _recall_view(sess, body.answers, body.view, body.top_k, body.lang)
+    out["session_id"] = body.session_id
+    return out
+
+
+@app.post("/api/search/similar")
+def similar(body: SimilarIn):
+    INDEX.require()
+    ref = places.card(body.place_id)
+    if ref.get("missing"):
+        raise HTTPException(404, {"code": "not_found", "message": "Reference place not found."})
+    v = INDEX.vector_of(body.place_id)
+    if v is None:
+        raise HTTPException(422, {"code": "reference_not_indexed",
+                                  "message": "This place has too little source text to be in the semantic index."})
+    f = to_filters(body.filters)
+    if body.same_category:
+        f.categories = [ref["category"]]
+    f.exclude_ids = [body.place_id]
+    mask, dist = INDEX.eligible(f)
+    scores = INDEX.scores(v)  # stored Param 2 document vector; no model call (API has no separate query mode)
+    res = ranked_cards(scores, mask, dist, body.top_k)
+    return {"reference": ref, "results": res, "eligible_count": int(mask.sum()),
+            "note": "Similarity compares the source descriptions of indexed places. It does not prove similar cost, access, climate or crowds.",
+            "distance_note": "Straight-line distance, not road distance." if f.origin else None}
+
+
+@app.post("/api/compare")
+def compare(a: str, b: str):
+    INDEX.require()
+    va, vb = INDEX.vector_of(a), INDEX.vector_of(b)
+    if va is None or vb is None:
+        raise HTTPException(422, {"code": "not_indexed", "message": "Both places must be in the semantic index."})
+    return {"a": places.card(a), "b": places.card(b), "whole_place_cosine": round(float(va @ vb), 4),
+            "note": "Raw cosine similarity of whole-place descriptions; not a percentage match."}
+
+
+@app.post("/api/feedback")
+def feedback(body: FeedbackIn, request: Request):
+    rate_limit(request, per_min=10)
+    db = places.db()
+    db.execute("INSERT INTO feedback (ts, mode, place_id, verdict) VALUES (?,?,?,?)",
+               (datetime.now(timezone.utc).isoformat(timespec="seconds"), body.mode, body.place_id, body.verdict))
+    db.commit()
+    return {"ok": True, "note": "Recorded anonymously without your query text. It does not change the index."}
+
+
+@app.get("/api/audit/model-calls")
+def audit():
+    db = places.db()
+    rows = [dict(r) for r in db.execute(
+        "SELECT purpose, status, count(*) AS calls, sum(text_count) AS texts, sum(prompt_tokens) AS tokens, "
+        "round(avg(latency_ms)) AS avg_latency_ms FROM model_calls GROUP BY purpose, status ORDER BY purpose")]
+    return {"model": config.PARAM2_MODEL_ID, "endpoint": "/embeddings", "summary": rows,
+            "note": "Logged without raw text. Param 2 Embedding is the only model Pata calls."}
+
+
+@app.post("/api/admin/reload")
+def reload(request: Request):
+    if request.client and request.client.host not in ("127.0.0.1", "::1", "localhost"):
+        raise HTTPException(403, "local only")
+    places.reset_cache()
+    INDEX.load()
+    return {"loaded": INDEX.loaded, "version": INDEX.version, "error": INDEX.error}
+
+
+# --------------- static frontend (production build) ---------------
+if config.FRONTEND_DIST.exists():
+    app.mount("/assets", StaticFiles(directory=config.FRONTEND_DIST / "assets"), name="assets")
+
+    @app.get("/{path:path}")
+    def spa(path: str):
+        f = config.FRONTEND_DIST / path
+        if path and f.is_file() and config.FRONTEND_DIST in f.resolve().parents:
+            return FileResponse(f)
+        return FileResponse(config.FRONTEND_DIST / "index.html")
