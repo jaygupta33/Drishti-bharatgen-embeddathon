@@ -372,6 +372,8 @@ if config.FRONTEND_DIST.exists():
 
     @app.get("/{path:path}")
     def spa(path: str):
+        if path == "api" or path.startswith("api/"):
+            raise HTTPException(404, {"code": "not_found", "message": "Unknown API route."})
         f = config.FRONTEND_DIST / path
         if path and f.is_file() and config.FRONTEND_DIST in f.resolve().parents:
             return FileResponse(f)

@@ -1,6 +1,6 @@
 {
  "dataset_version": "web_v1",
- "index_version": "v20261216T161044Z",
+ "index_version": "v20261216T164408Z",
  "n": 58,
  "by_mode": {
   "recall": 40,
@@ -30,8 +30,8 @@
  },
  "by_status": {
   "recall/absent": 21,
-  "recall/searchable": 15,
-  "recall/browse_only": 2,
+  "recall/searchable": 13,
+  "recall/browse_only": 4,
   "recall/searchable_container_only": 1,
   "recall/out_of_coverage": 1,
   "discover/absent": 5,

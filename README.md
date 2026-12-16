@@ -14,7 +14,9 @@ what they remember or want to experience, in their own language.
 | **Recall** | `बचपन में एक मंदिर गया था जो पहाड़ के ऊपर था और नीचे एक बड़ी झील थी। शायद राजस्थान में था।` | All indexed regions are searched by default. The remembered region is a view you can switch. Yes / No / Don't remember questions use only verified source facts. Unknowns are never removed. Undo and reset are available |
 | **Place Twin** | "like Manali, within 300 km of Mumbai" | Stored Param 2 vector of the reference place → cosine over eligible places (reference excluded). No new model call |
 
-Every result shows its source excerpt (with revision link and license), mapped nearby features with straight-line distances,
+Confirmed filters: origin (GPS or a known place) + straight-line radius, type, Kind (default: places and towns), state, and
+"Search this map area". A place or state named in the text is only *suggested* ("Search near X?") and applies after a click.
+Every result shows its source excerpt (with revision link and license), mapped nearby features where OSM data exists,
 a three-state fact table (yes / no / unknown with method), a licensed photo or placeholder, an OSM link and a Google Maps directions link.
 
 ## Architecture
@@ -37,13 +39,14 @@ uv venv .venv && uv pip install --python .venv/bin/python fastapi 'uvicorn[stand
 
 scripts/run_pipeline.sh                      # fetch → normalize → merge → enrich → audit  (resumable)
 .venv/bin/python scripts/build_index.py      # Param 2 document embeddings → data/index/
-.venv/bin/uvicorn backend.app.main:app --port 8765     # serves API + built frontend at http://localhost:8765
+.venv/bin/uvicorn backend.app.main:app --port 8765 --no-access-log   # API + built frontend at http://localhost:8765 (or scripts/serve.sh)
 # dev UI with hot reload: (cd frontend && npm run dev)  → http://localhost:5173 (proxies /api to :8765)
 .venv/bin/python -m pytest -q backend/tests
 ```
 Environment variables: `PARAM2_API_BASE_URL`, `PARAM2_API_KEY`, `PARAM2_MODEL_ID` (default `param2-embedding`),
 `PARAM2_BATCH_SIZE` (16), `PATA_CONTACT` (sent in the User-Agent to Wikimedia/OSM, as their policies ask).
-Pipeline knobs: `STATES="Maharashtra,Kerala"`, `PER_STATE=15`, `OSM_LIMIT=<cells>`.
+Pipeline knobs: `STATES="Maharashtra,Kerala"`, `PER_STATE=40` (default, as used), `OSM_LIMIT=<cells>`. OSM can be assembled from a partial cache: `scripts/ingest/osm.py --build-from-cache`.
+Feature switches (`.env`): `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION`.
 
 ## API (local routes, not provider endpoints)
 `GET /api/health` · `GET /api/coverage` · `GET /api/places?q=` (exact/prefix/substring name+alias lookup) · `GET /api/places/{id}` ·
@@ -57,37 +60,42 @@ The built database is not committed. Rebuild it with the pipeline.
 
 ## Privacy
 Users must acknowledge the disclosure before their first search: *"Your description is sent to BharatGen Param 2 to create a text embedding…"*.
-Query text is not logged or stored. Recall sessions keep only the query vector in memory (30 min). GPS is optional, used only for
+Query text is not logged or stored (access log off). Map tiles (OSM) and photos (Wikimedia) load from those servers, which see the user's IP. Recall sessions keep only the query vector in memory (30 min). GPS is optional, used only for
 distance filtering and never sent to the model. Feedback is anonymous and never changes the index. Public places only.
 
 ## When the API is unavailable or expired
 New Discover/Recall searches return an explicit "Param 2 unavailable" state. **No fallback model.** Browsing, name lookup,
 filters, place details and Place Twin (stored vectors) keep working, if organizers allow us to keep the vectors.
 
-## Current status and measured results (real runs, 16 Dec 2026 evening IST)
-**Dataset** (`data/processed/audit_report.json`): 2,091 public places in 8 states (Maharashtra, Rajasthan, Kerala, Himachal
-Pradesh, Tamil Nadu, Goa, Karnataka, Uttarakhand), built from 282 Wikivoyage destination pages (the 40 longest per state),
-2,525 See/Do listings, 916 Wikidata entities, 849 Wikipedia intros and 757 Commons photos with verified reusable licenses.
-- **1,424 searchable** ("rich": ≥160 chars of source text, embedded with Param 2) + 667 **basic** (browse/lookup only).
-  Searchable per state: Maharashtra 279, Kerala 246, Karnataka 222, Tamil Nadu 205, Rajasthan 169, Uttarakhand 130, Himachal 122, Goa 51.
-- Coordinates: 1,423 from Wikivoyage listings, 353 from Wikidata, **315 approximate** (destination centre, flagged in the UI,
-  with no directions link and no nearby-feature facts). 697 listings dropped (no usable coordinates).
-- 6,017 non-English names/aliases (Wikidata labels in 16 languages) for name lookup.
-- OpenStreetMap nearby-feature enrichment: **in progress**. The public Overpass servers were at capacity on 16 Dec, so it runs in slow background passes.
+## Current status and measured results (real runs, 16 Dec 2026, ~22:30 IST)
+**Dataset** (`docs/data_sources.md`): 2,091 public places in 8 states (Maharashtra, Rajasthan, Kerala, Himachal Pradesh,
+Tamil Nadu, Goa, Karnataka, Uttarakhand). **1,260 are searchable** (embedded with Param 2) and 831 are browse-only: either
+under 160 chars of source text, or approximate position with no Wikidata identity (rule D1). Coordinates: 1,423 from
+Wikivoyage listings, 353 from Wikidata, 315 approximate (town centre, shown with a dashed uncertainty circle). There are
+6,158 non-English aliases and 757 licensed photos. OSM nearby features come from 325 of 461 map cells (31,125 features),
+because the public Overpass servers were overloaded. Systematic Wikidata expansion is running.
 
-**Param 2 usage so far** (`GET /api/audit/model-calls`): 115 indexing calls / 1,832 texts / 293,728 tokens. 2048-dim vectors. Query latency median 78 ms, p95 170 ms (n = 54 evaluation queries).
+**Param 2 usage** (`GET /api/audit/model-calls`): 340 calls, ≈552k tokens, almost all for document indexing. Query latency
+median 552 ms, p95 1.7 s. See [`docs/model_calls.md`](docs/model_calls.md).
 
-**Retrieval, development seed set only.** 54 queries written by the team (an AI coding assistant) *before any data was fetched*.
-Of these, 30 are in-corpus and 24 have no correct answer in the index. **These are not independent user memories.**
+**Retrieval quality.** These are headline numbers on **held-out test splits**; dev numbers were used for decisions. Details
+are in [`evaluation/README.md`](evaluation/README.md).
 
-| System (n = 30 in-corpus, dev+test) | Hit@1 | Hit@5 | MRR |
-|---|---|---|---|
-| Param 2 direct cosine | 0.133 | 0.500 | 0.281 |
-| Keyword overlap (evaluation-only baseline) | 0.167 | 0.400 | 0.280 |
+| Set (test split, in-corpus only) | n | Hit@1 | Hit@5 | Hit@10 | MRR |
+|---|---|---|---|---|---|
+| Web-sourced: paraphrased public travelogues and advice threads (Hindi/Marathi/English/Tamil), names masked | 11 | 0.273 | 0.364 | 0.455 | 0.317 |
+| Seed: team-written before data was fetched | 17 | 0.059 | 0.294 | 0.412 | 0.184 |
 
-By language (tiny n): English n=11 (keyword better on Hit@1), Hindi n=9 (Param 2 Hit@5 0.33, keyword 0), Tamil n=4 (Param 2
-Hit@5 0.75, keyword 0), Hinglish n=4, Marathi n=2. The thin-record threshold was chosen on the dev split only.
-No no-match threshold is calibrated yet, so the UI never claims a strong match. Independent volunteer evaluation is pending.
+By mode (web set, all splits, small n): Recall Hit@5 0.14 (n=14), Discover 0.33 (n=6), Twin Hit@1 0.50 (n=4). **Half of the
+remembered places in the web set are not in the dataset at all**, so coverage is the main limit. The evaluation queries are
+model-written paraphrases and labels are provisional. **No independent volunteer evaluation was done.** The no-match
+threshold could not be calibrated, so results are always shown as "possible candidates".
+
+**Open questions for organizers and the pre-start disclosure:** [`docs/organizer_questions.md`](docs/organizer_questions.md).
+Feature switches: `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION` (set to `0` to turn off).
+Status, limitations and offline behaviour: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md),
+[`docs/limitations.md`](docs/limitations.md), [`docs/offline_mode.md`](docs/offline_mode.md),
+[`docs/architecture.md`](docs/architecture.md).
 
 ## Credits
 Data: Wikivoyage, Wikipedia, Wikidata, OpenStreetMap and Wikimedia Commons contributors. Software: FastAPI, NumPy, mwparserfromhell,

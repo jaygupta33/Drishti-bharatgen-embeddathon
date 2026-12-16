@@ -69,7 +69,7 @@ def discover():
     for sq, sname in STATES.items():
         for g in GROUPS:
             try:
-                payload, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": _query(sq, g), "format": "json"})
+                payload, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": _query(sq, g), "format": "json"}, max_retries=2)
                 bindings = payload["results"]["bindings"]
             except RuntimeError as e:
                 # Large groups can time out on the public endpoint: retry one class per query (same semantics).
@@ -79,7 +79,7 @@ def discover():
                 for cls, asi in parts:
                     q = _query(sq, g, cls or ["Q0"], with_asi=asi) if cls else _query(sq, g, ["Q0"], with_asi=True)
                     try:
-                        pl, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": q, "format": "json"})
+                        pl, ts = fetch_json("wikidata_sparql", SPARQL, params={"query": q, "format": "json"}, max_retries=3)
                         bindings += pl["results"]["bindings"]
                     except RuntimeError as e2:
                         bad.append(cls[0] if cls else "ASI")

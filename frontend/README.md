@@ -1,32 +1,19 @@
-# React + TypeScript + Vite
+# Pata frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + Vite + TypeScript + Leaflet. A single-page app with four tabs (Discover, Recall, Place Twin, About), served by the
+FastAPI backend from `frontend/dist`.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run build        # → dist/, served by the backend at http://localhost:8765
+npm run dev          # hot reload at http://localhost:5173, proxies /api to :8765
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+- **No secrets and no model calls in the browser.** All Param 2 calls happen on the server (`backend/app/services/param2.py`).
+  `backend/tests/test_final.py::test_no_credentials_in_repo_or_bundle` checks the built bundle.
+- UI strings in English, Hindi and Marathi are hand-written in `src/i18n.ts`. There is no runtime translation.
+- `src/components/FilterBar.tsx`: confirmed filters (origin from GPS or a known place, straight-line radius, type, **Kind**, state,
+  map area). `MapView.tsx`: wheel zoom only after a click or focus, dashed uncertainty circles for approximate places, a
+  "Search this map area" button. `Results.tsx`: detected-location suggestions that apply only after the user clicks Yes.
+- Map tiles come from tile.openstreetmap.org and photos from upload.wikimedia.org. Those servers see the user's IP, and the
+  privacy notice says so.

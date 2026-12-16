@@ -225,3 +225,20 @@ def test_no_credentials_in_repo_or_bundle():
         if pat.search(p.read_text(errors="ignore")) or "PARAM2_API" in p.read_text(errors="ignore"):
             hits.append(str(p))
     assert hits == [], hits
+
+
+def test_feature_switches_block_endpoints(monkeypatch):
+    from fastapi.testclient import TestClient
+    from backend.app import config, main
+    monkeypatch.setitem(config.FEATURES, "twin", False)
+    c = TestClient(main.app)
+    r = c.post("/api/search/similar", json={"place_id": "x"})
+    assert r.status_code == 403 and "feature_disabled" in r.text
+    assert c.post("/api/compare", params={"a": "x", "b": "y"}).status_code == 403
+    assert c.get("/api/health").json()["features"]["twin"] is False
+
+
+def test_unknown_api_route_is_404():
+    from fastapi.testclient import TestClient
+    from backend.app import main
+    assert TestClient(main.app).get("/api/nonexistent").status_code == 404
