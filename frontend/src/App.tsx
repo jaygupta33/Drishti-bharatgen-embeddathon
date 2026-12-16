@@ -67,7 +67,7 @@ export default function App() {
         </div>
       )}
       {coverage && tab !== 'about' && (
-        <p className="coverage-line">Searching <b>{coverage.indexed_vectors}</b> indexed public places in {coverage.states.filter(s => s.rich > 0).map(s => s.state).join(', ')}. Ranked with BharatGen Param 2 embeddings only. <button className="linkish" onClick={() => setTab('about')}>How it works</button></p>
+        <p className="coverage-line">{t('coverageLine', lang).replace('{n}', String(coverage.indexed_vectors)).replace('{states}', coverage.states.filter(s => s.rich > 0).map(s => s.state).join(', '))} <button className="linkish" onClick={() => setTab('about')}>{t('howItWorks', lang)}</button></p>
       )}
 
       <main>

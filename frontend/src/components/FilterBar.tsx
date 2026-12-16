@@ -74,7 +74,7 @@ export default function FilterBar({ lang, f, set, coverage, showRadius = true, s
         <select value={f.originMode} onChange={e => { const m = e.target.value as FilterState['originMode']; if (m === 'gps') askGps(); else set({ ...f, originMode: m }) }}>
           <option value="none">{t('noOrigin', lang)}</option>
           <option value="gps">{t('myLocation', lang)}{f.gps ? ' ✓' : ''}</option>
-          <option value="place">Known place…</option>
+          <option value="place">{t('knownPlace', lang)}</option>
         </select>
       </label>}
       {showRadius && f.originMode === 'place' && <PlacePicker lang={lang} value={f.originPlace} onChange={c => set({ ...f, originPlace: c })} placeholder="e.g. Mumbai, Pune, Jaipur" />}

@@ -44,14 +44,15 @@ exists. The no-match threshold could not be calibrated.
 | Records | `record_kind` = destination / place / activity (deterministic rules, incl. imperative "Do" listings) | Tested |
 | Eligibility | ≥160 chars source text (earlier) + **rule D1** (approximate position and no Wikidata → browse-only, 164 records). Chosen on dev splits; no blacklist | Tested |
 | Facts | Conservative negatives (a fort can contain a shrine; islands, beaches, hills and forts can contain caves) | Tested |
-| Kind filter | Visible select: places + towns (default) / all / towns / attractions / activities | API tested; browser untested |
-| Map area | "Search this map area": bbox as a confirmed filter, shown as a removable chip | API tested; browser untested |
+| Kind filter | Visible select: places + towns (default) / all / towns / attractions / activities | Tested + browser-checked |
+| Map area | "Search this map area": bbox as a confirmed filter, shown as a removable chip | Tested + browser-checked |
 | Location detection | Deterministic state and town dictionary (EN/HI/MR/TA plus aliases), Marathi attached suffixes, uncertainty words. Offered as "Search near X?" and applied only on click | Tested (unit + live) |
 | Recall | Pool size 50/100/200 experiment (simulated); default 200 (dev). Questions remain deterministic | Simulated + tested |
-| Twin | Browse-only places marked and unselectable in the reference picker | Built, untested in browser |
-| Map/UX | Wheel zoom only after click/focus; dashed uncertainty circle and no directions link for approximate places; cosine moved to "Ranking details"; GPS success/denied/unavailable/timeout messages; dialog focus moved, trapped and restored; status/alert roles | Type-checked; browser untested |
+| Twin | Browse-only places marked and unselectable in the reference picker | Browser-checked |
+| Map/UX | Wheel zoom only after click/focus; dashed uncertainty circle and no directions link for approximate places; cosine moved to "Ranking details"; GPS success/denied/unavailable/timeout messages; dialog focus moved, trapped and restored; status/alert roles | Browser-checked |
 | Privacy | Notice says map tiles and Wikimedia photos expose the IP to those providers. Uvicorn access log disabled, so `?q=` name lookups are not logged | Tested (log checked) |
 | Calibration | Cautious wording unless calibration is marked reliable | Tested |
+| Fixes from walkthrough | Header showed "Searching 0 places" right after a server restart (index loaded lazily); untranslated "Known place…" and coverage line in HI/MR; unknown `/api/*` routes returned the HTML shell | Fixed + tested |
 | Evaluation | **Web-sourced set v1:** 58 records from 33 public pages (Hindi 23, Marathi 29, English 5, Tamil 1), names masked, leakage-checked, grouped dev/validation/test, manifest, provisional labels | Built; labels provisional |
 | Evaluation | Evaluator: web format, Twin through stored vectors, per-split and per-mode metrics, dev → validation/test calibration | Tested |
 | Examples | Recall demo examples replaced with checked ones, plus one labelled missing-place example | Live-checked |
@@ -67,7 +68,7 @@ exists. The no-match threshold could not be calibrated.
 | B4 no ablation | **Done** (A/B/C/D/K on two dev splits). Real refinement sessions: none |
 | B5 limited key | Open. About 552k tokens used. The user will swap the key in `.env` |
 | B6 organizer questions | Written and prioritised. **Not yet sent; a team action** |
-| B7 mobile/keyboard/GPS | Code done; **browser pass pending** |
+| B7 mobile/keyboard/GPS | **Browser-checked (16 Dec 22:20 IST)** at 375/390/768 px (in same-origin iframes; the browser window could not be resized) and desktop: no horizontal overflow; detection prompt → Yes applies a 50 km origin; Search this map area adds a removable chip; dialog focus in, Tab wrap, Escape closes, focus restored; all four GPS messages (geolocation stubbed, so no real permission prompt); feedback stores mode/place/verdict only; Recall answer + undo; Twin picker disables browse-only; no text below 4.5:1 contrast; Hindi UI. **Not checked:** a real phone, touch gestures, screen-reader speech |
 | B8 nothing submitted | Open (feature freeze 15:00 IST 17 Dec) |
 | C1 pre-start code | Disclosed in full, including the 16:57 smoke test |
 | R1 hub records | **Reduced** by D1 and the Kind default. Some exact-coordinate generic records remain |
@@ -86,7 +87,7 @@ exists. The no-match threshold could not be calibrated.
 | U5 Vite README | Replaced |
 | O1/O2 in-memory sessions, no deployment | Unchanged; local demo only. No paid infrastructure provisioned |
 | O3 PER_STATE | Default now 40 |
-| O7 feedback untested in browser | Pending (walkthrough) |
+| O7 feedback untested in browser | Checked: one row written by the walkthrough (feedback id 1, recall, Jaisalmer Fort), no query text |
 | Doc1–Doc5 | README and docs rewritten in this phase |
 
 ## 5. Measured results (index v20261216T164408Z, 1,260 searchable)
@@ -98,6 +99,6 @@ Details: `evaluation/README.md`. Raw reports: `evaluation/results/`.
 
 ## 6. Still to do before submission
 1. Coverage expansion → rebuild → re-embed only new texts (`--dry-run` estimate first) → re-run evaluation.
-2. Browser walkthrough: 375 / 390 / 768 / desktop; keyboard; focus; GPS states; feedback; Search this area; detection prompt.
+2. Real-phone check if possible (touch, pinch zoom).
 3. Final README and submission package; send the organizer questions (team action).
 4. Optional only after that: local saves, compare view, EXIF, Place DNA (Place DNA needs Q5 answered first).

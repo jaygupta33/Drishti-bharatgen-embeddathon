@@ -34,7 +34,7 @@ eligibility rules, or on **filters the user sees and controls**.
 | Frontend | `frontend/src` (React 19 + Vite + Leaflet) | Discover / Recall / Place Twin / About. EN/HI/MR UI strings written by hand |
 
 ## Data model (SQLite `data/pata.sqlite`)
-`places` (id, name, category, state, destination, lat/lon, coord_source, wikidata_id, osm_id, tier, embed_text +hash,
+`places` (id, name, category, state, destination, lat/lon, coord_source, wikidata_id, osm_id, coverage_tier, embed_text +hash,
 record_kind, eligibility_note) · `aliases` (multilingual names) · `sources` (url, revision, license, excerpt) ·
 `attributes` (key, value 1/0/NULL, method, evidence) · `landmarks` (OSM features + straight-line distance) · `images`
 (Commons, license-checked) · `model_calls` · `feedback` (mode, place, verdict; anonymous) · `ablation_texts`.

@@ -184,7 +184,8 @@ def coverage():
     imgs = db.execute("SELECT count(DISTINCT place_id) FROM images").fetchone()[0]
     with_lm = db.execute("SELECT count(DISTINCT place_id) FROM landmarks").fetchone()[0]
     return {"total_places": sum(tiers.values()), "tiers": tiers,
-            "indexed_vectors": len(INDEX.ids) if INDEX.loaded else 0, "index_version": INDEX.version,
+            "indexed_vectors": len(INDEX.ids) if (INDEX.loaded or INDEX.load() or INDEX.loaded) else 0,
+            "index_version": INDEX.version,
             "states": states, "categories": cats, "sources": sources, "places_with_licensed_image": imgs,
             "places_with_mapped_nearby_features": with_lm, "built_at": built[0] if built else None,
             "calibration": calibration()}
