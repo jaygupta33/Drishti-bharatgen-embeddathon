@@ -68,12 +68,36 @@ def rank_of(order_ids, targets):
     return None
 
 
+def from_web(r, indexed):
+    """Map a web-sourced record (evaluation/web_sourced/queries_web_v1.jsonl) to the harness format.
+    A query counts as in-corpus only if at least one acceptable id is searchable in the CURRENT index;
+    otherwise it is a no-match case (absent, browse-only, out of coverage, or no valid answer)."""
+    acc = [p for p in r.get("acceptable_place_ids") or [] if p in indexed]
+    st = r.get("expected_index_status", "")
+    ooc = (not acc) or st.startswith(("out_of_coverage", "no_valid_answer"))
+    filt = None
+    if r["search_mode"] in ("discover", "twin"):
+        state = (r.get("geographical_constraints") or {}).get("state")
+        if state:
+            filt = {"states": [state]}
+    ref = next((p for p in r.get("reference_place_ids") or [] if p in indexed), None)
+    return {"id": r["query_id"], "text": r["query_text"], "language": r["original_language"],
+            "mode": r["search_mode"], "target_place_ids": [] if ooc else acc, "out_of_corpus": ooc,
+            "origin": r.get("query_origin", "web_sourced"), "split": r["split"], "filters": filt,
+            "reference_id": ref, "status": st, "consent": True}
+
+
 def main(a):
     qs = [json.loads(l) for l in open(a.queries) if l.strip()]
     qs = [q for q in qs if q.get("consent", True)]
     INDEX.load()
     INDEX.require()
     ids = INDEX.ids
+    if qs and "query_id" in qs[0]:
+        idx_set = set(ids)
+        qs = [from_web(r, idx_set) for r in qs]
+        if a.mode:
+            qs = [q for q in qs if q["mode"] in a.mode.split(",")]
     conn = connect()
     texts = {r[0]: r[1] for r in conn.execute("SELECT place_id, embed_text FROM places WHERE embed_text IS NOT NULL")}
     names = {r[0]: r[1] for r in conn.execute("SELECT place_id, name FROM places")}
@@ -101,6 +125,13 @@ def main(a):
         from backend.app.services.param2 import text_hash
         h = text_hash("EVALQ\x00" + q["text"])
         v = qcache.get(h)
+        if q.get("mode") == "twin":
+            if not q.get("reference_id"):
+                per.append({"id": q["id"], "mode": "twin", "skipped": "reference place not searchable", "split": q["split"],
+                            "language": q["language"], "origin": q.get("origin"), "out_of_corpus": True, "targets": []})
+                continue
+            v = INDEX.vector_of(q["reference_id"])  # Twin compares the stored reference vector (no model call)
+            q = {**q, "filters": {**(q.get("filters") or {}), "exclude_ids": [q["reference_id"]]}}
         if v is None:
             t0 = time.perf_counter()
             v = client.embed_query(q["text"], purpose="evaluation_query")
@@ -113,7 +144,7 @@ def main(a):
         ks = keyword_scores(q["text"], ids, docs_tok, idf)
         korder = [ids[i] for i in INDEX.rank(ks, mask & (ks > 0), 50)]
         targets = set(q.get("target_place_ids") or [])
-        rec = {"id": q["id"], "language": q["language"], "origin": q.get("origin", "team"), "split": q.get("split", "test"),
+        rec = {"id": q["id"], "mode": q.get("mode", "recall"), "status": q.get("status"), "language": q["language"], "origin": q.get("origin", "team"), "split": q.get("split", "test"),
                "out_of_corpus": bool(q.get("out_of_corpus")), "targets": sorted(targets),
                "top_score": float(s[INDEX.pos[order[0]]]) if order else None,
                "rank_param2": rank_of(order, targets), "rank_keyword": rank_of(korder, targets),
@@ -137,6 +168,8 @@ def main(a):
                                  "rank_before": rec["rank_param2"], "rank_after": rank_of(kept, targets)}
         per.append(rec)
 
+    skipped = [r for r in per if r.get("skipped")]
+    per = [r for r in per if not r.get("skipped")]
     inc = [r for r in per if not r["out_of_corpus"] and r["targets"]]
     ooc = [r for r in per if r["out_of_corpus"]]
     report = {"created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "index_version": INDEX.version,
@@ -149,6 +182,14 @@ def main(a):
         report["overall"][sname] = metrics([r.get(f"rank_{sname}") for r in inc])
     for lang in sorted({r["language"] for r in inc}):
         report["by_language"][lang] = {s: metrics([r.get(f"rank_{s}") for r in inc if r["language"] == lang]) for s in systems}
+    report["by_split"] = {sp: {s: metrics([r.get(f"rank_{s}") for r in inc if r["split"] == sp]) for s in systems}
+                          for sp in sorted({r["split"] for r in inc})}
+    report["by_mode"] = {m: {s: metrics([r.get(f"rank_{s}") for r in inc if r["mode"] == m]) for s in systems}
+                         for m in sorted({r["mode"] for r in inc})}
+    report["by_mode_split"] = {f"{m}/{sp}": metrics([r.get("rank_param2") for r in inc if r["mode"] == m and r["split"] == sp])
+                               for m in sorted({r["mode"] for r in inc}) for sp in sorted({r["split"] for r in inc})}
+    report["skipped"] = [{"id": r["id"], "reason": r["skipped"]} for r in skipped]
+    report["no_match_cases"] = dict(Counter(r.get("status") or "out_of_corpus" for r in ooc))
     for o in sorted({r["origin"] for r in inc}):
         report["by_origin"][o] = {s: metrics([r.get(f"rank_{s}") for r in inc if r["origin"] == o]) for s in systems}
     if latencies:
@@ -165,6 +206,9 @@ def main(a):
                 "hit@1_after": round(sum(x["rank_after"] == 1 for x in rs) / len(rs), 3),
                 "target_lost": sum(x["rank_after"] is None for x in rs)}
     # ---- no-match calibration: dev only, frozen threshold evaluated on test ----
+    # Twin scores are reference-to-place similarities, not query-to-place: never mixed into calibration.
+    inc = [r for r in inc if r["mode"] != "twin"] if a.calibrate else inc
+    ooc = [r for r in ooc if r["mode"] != "twin"] if a.calibrate else ooc
     dev_in = [r["top_score"] for r in inc if r["split"] == "dev" and r["rank_param2"] == 1]
     dev_out = [r["top_score"] for r in ooc if r["split"] == "dev"]
     if a.calibrate:
@@ -173,14 +217,24 @@ def main(a):
         else:
             cands = sorted(set(dev_in + dev_out))
             best = max(cands, key=lambda t: (np.mean([x >= t for x in dev_in]) + np.mean([x < t for x in dev_out])) / 2)
-            test_in = [r for r in inc if r["split"] == "test"]
-            test_out = [r for r in ooc if r["split"] == "test"]
             cal = {"no_match_threshold": round(float(best), 4), "strong_threshold": None,
                    "method": "maximise balanced accuracy on dev split (in-corpus correct top-1 vs out-of-corpus)",
                    "dev_n_in": len(dev_in), "dev_n_out": len(dev_out), "index_version": INDEX.version,
-                   "test_false_rejection": (round(np.mean([r["top_score"] < best for r in test_in]), 3) if test_in else None),
-                   "test_false_acceptance": (round(np.mean([r["top_score"] >= best for r in test_out]), 3) if test_out else None),
-                   "test_n_in": len(test_in), "test_n_out": len(test_out), "created_at": report["created_at"]}
+                   "dev_scores_in_correct": sorted(round(x, 4) for x in dev_in),
+                   "dev_scores_out": sorted(round(x, 4) for x in dev_out),
+                   "created_at": report["created_at"]}
+            for sp in ("validation", "test"):
+                s_in = [r for r in inc if r["split"] == sp]
+                s_out = [r for r in ooc if r["split"] == sp]
+                cal[sp] = {"n_in": len(s_in), "n_out": len(s_out),
+                           "false_rejection_rate": round(float(np.mean([r["top_score"] < best for r in s_in])), 3) if s_in else None,
+                           "false_acceptance_rate": round(float(np.mean([r["top_score"] >= best for r in s_out])), 3) if s_out else None,
+                           "accepted": sum(r["top_score"] >= best for r in s_in + s_out),
+                           "rejected": sum(r["top_score"] < best for r in s_in + s_out),
+                           "ambiguous_within_0.01": sum(abs(r["top_score"] - best) < 0.01 for r in s_in + s_out)}
+            cal["reliable"] = bool(cal.get("test", {}).get("false_acceptance_rate") is not None
+                                   and cal["test"]["false_acceptance_rate"] <= 0.2
+                                   and (cal["test"]["false_rejection_rate"] or 0) <= 0.3)
             report["calibration"] = cal
             if a.write_calibration:
                 (config.INDEX_DIR / "calibration.json").write_text(json.dumps(cal, indent=1))
@@ -201,4 +255,5 @@ if __name__ == "__main__":
     ap.add_argument("--refine-sim", action="store_true")
     ap.add_argument("--calibrate", action="store_true")
     ap.add_argument("--write-calibration", action="store_true")
+    ap.add_argument("--mode", default="", help="comma list of modes to keep (web-sourced format only)")
     main(ap.parse_args())

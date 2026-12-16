@@ -80,6 +80,11 @@ def score_run(name, V, ids, mask, Q, queries, kinds, top=10):
 
 def main(a):
     queries = [json.loads(l) for l in open(a.queries) if l.strip()]
+    if queries and "query_id" in queries[0]:  # web-sourced format: text queries only (Twin uses stored vectors)
+        from scripts.evaluate import from_web
+        cur = (config.INDEX_DIR / "CURRENT").read_text().strip()
+        idx = set(json.loads((config.INDEX_DIR / cur / "ids.json").read_text()))
+        queries = [from_web(r, idx) for r in queries if r["search_mode"] != "twin"]
     queries = [q for q in queries if q.get("split") == a.split]
     Q = query_vectors(queries)
     db = sqlite3.connect(config.DB_PATH)
@@ -107,8 +112,16 @@ def main(a):
     cpos = {p: i for i, p in enumerate(common)}
     for p, v in zip(need, vecs):
         Vb_c[cpos[p]] = v
+    # C: improved text WITH the OSM sentence (production until 2026-12-16 16:40 UTC; now an ablation variant)
+    ctexts = dict(db.execute("SELECT place_id, text FROM ablation_texts WHERE variant='improved_with_osm'").fetchall())
+    needc = [p for p in common if p in ctexts]
+    vecc = Param2Client().embed_documents([ctexts[p] for p in needc], purpose="evaluation_ablation_documents",
+                                          cache=EmbeddingCache()) if needc else []
+    Vcc = Vc_c.copy()
+    for p, v in zip(needc, vecc):
+        Vcc[cpos[p]] = v
     results.append(score_run("B improved text, no OSM (common ids)", Vb_c, common, full, Q, queries, kinds))
-    results.append(score_run("C improved text + OSM (common ids)", Vc_c, common, full, Q, queries, kinds))
+    results.append(score_run("C improved text + OSM (common ids)", Vcc, common, full, Q, queries, kinds))
 
     # D: eligibility rules over C (production index ids)
     def approx(m):
@@ -125,10 +138,13 @@ def main(a):
     # Kind filter (Discover default candidate): places + towns only, same production text
     mask = np.array([meta[p]["kind"] in ("place", "destination") for p in ids])
     results.append(score_run("K places+towns only (Discover default candidate)", Vc, ids, mask, Q, queries, kinds))
+    d3 = rules["D3 = D1 and D2"]
+    mask = np.array([meta[p]["kind"] in ("place", "destination") and d3(meta[p]) for p in ids])
+    results.append(score_run("KD3 places+towns AND D3", Vc, ids, mask, Q, queries, kinds))
 
     out = {"created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"), "split": a.split,
            "index_version": (config.INDEX_DIR / "CURRENT").read_text().strip(), "baseline_index": a.baseline_index,
-           "note": "Team-written seed queries (not independent). Direct cosine only. Small n: differences of one query are "
+           "queries_file": str(a.queries), "note": "Seed = team-written; web = assistant paraphrases of public posts (provisional labels). Direct cosine only. Small n: differences of one query are "
                    "large in percentage terms.", "results": results}
     res_dir = ROOT / "evaluation" / "results"
     res_dir.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,412 @@
+{
+ "threshold": 0.5,
+ "lcs_chars": 40,
+ "rows": [
+  {
+   "query_id": "web_re_001",
+   "max_6gram_containment": 0.006,
+   "closest_doc": "wd-Q2426825",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_002",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_003",
+   "max_6gram_containment": 0.006,
+   "closest_doc": "wd-Q273030",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_004",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_005",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_006",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_007",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_008",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_009",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_010",
+   "max_6gram_containment": 0.009,
+   "closest_doc": "wd-Q273030",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_011",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_012",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_013",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_014",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_015",
+   "max_6gram_containment": 0.009,
+   "closest_doc": "wd-Q2426825",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_016",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_017",
+   "max_6gram_containment": 0.01,
+   "closest_doc": "wd-Q2426825",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_018",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_019",
+   "max_6gram_containment": 0.016,
+   "closest_doc": "wd-Q6431119",
+   "longest_common_substring": 7,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_020",
+   "max_6gram_containment": 0.007,
+   "closest_doc": "wd-Q2426825",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_021",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_022",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_023",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_024",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_025",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_026",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_027",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_028",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_029",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_030",
+   "max_6gram_containment": 0.008,
+   "closest_doc": "wd-Q638740",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_031",
+   "max_6gram_containment": 0.009,
+   "closest_doc": "wd-Q638740",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_032",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_033",
+   "max_6gram_containment": 0.019,
+   "closest_doc": "wd-Q5071047",
+   "longest_common_substring": 7,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_034",
+   "max_6gram_containment": 0.009,
+   "closest_doc": "wd-Q2426825",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_035",
+   "max_6gram_containment": 0.015,
+   "closest_doc": "src:wv-77cdd151d4c8",
+   "longest_common_substring": 7,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_036",
+   "max_6gram_containment": 0.008,
+   "closest_doc": "wd-Q6796681",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_037",
+   "max_6gram_containment": 0.007,
+   "closest_doc": "wd-Q55605098",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_038",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_039",
+   "max_6gram_containment": 0.142,
+   "closest_doc": "wd-Q463273",
+   "longest_common_substring": 10,
+   "flag": false
+  },
+  {
+   "query_id": "web_re_040",
+   "max_6gram_containment": 0.098,
+   "closest_doc": "wd-Q3695769",
+   "longest_common_substring": 9,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_041",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_042",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_043",
+   "max_6gram_containment": 0.051,
+   "closest_doc": "wd-Q297511",
+   "longest_common_substring": 9,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_044",
+   "max_6gram_containment": 0.04,
+   "closest_doc": "wd-Q297511",
+   "longest_common_substring": 9,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_045",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_046",
+   "max_6gram_containment": 0.01,
+   "closest_doc": "wd-Q638740",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_047",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_048",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_049",
+   "max_6gram_containment": 0.009,
+   "closest_doc": "wd-Q638740",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_050",
+   "max_6gram_containment": 0.009,
+   "closest_doc": "wd-Q2426825",
+   "longest_common_substring": 6,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_051",
+   "max_6gram_containment": 0.151,
+   "closest_doc": "wd-Q463273",
+   "longest_common_substring": 10,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_052",
+   "max_6gram_containment": 0.217,
+   "closest_doc": "wd-Q6960674",
+   "longest_common_substring": 14,
+   "flag": false
+  },
+  {
+   "query_id": "web_di_053",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_tw_054",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_tw_055",
+   "max_6gram_containment": 0.024,
+   "closest_doc": "src:wv-77cdd151d4c8",
+   "longest_common_substring": 7,
+   "flag": false
+  },
+  {
+   "query_id": "web_tw_056",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_tw_057",
+   "max_6gram_containment": 0.0,
+   "closest_doc": null,
+   "longest_common_substring": 0,
+   "flag": false
+  },
+  {
+   "query_id": "web_tw_058",
+   "max_6gram_containment": 0.146,
+   "closest_doc": "wd-Q1171",
+   "longest_common_substring": 10,
+   "flag": false
+  }
+ ]
+}

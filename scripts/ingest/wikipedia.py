@@ -7,7 +7,8 @@ API = "https://en.wikipedia.org/w/api.php"
 
 
 def run():
-    ents = read_jsonl(config.PROCESSED_DIR / "wikidata_entities.jsonl")
+    ents = read_jsonl(config.PROCESSED_DIR / "wikidata_entities.jsonl") + read_jsonl(
+        config.PROCESSED_DIR / "wikidata_expand_entities.jsonl")  # coverage expansion (wikidata_expand.py)
     titles = sorted({e["enwiki"] for e in ents if e.get("enwiki")})
     rows = []
     for i in range(0, len(titles), 20):

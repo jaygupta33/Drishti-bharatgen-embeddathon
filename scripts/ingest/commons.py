@@ -15,7 +15,8 @@ def strip_html(s: str) -> str:
 
 
 def run():
-    ents = read_jsonl(config.PROCESSED_DIR / "wikidata_entities.jsonl")
+    ents = read_jsonl(config.PROCESSED_DIR / "wikidata_entities.jsonl") + read_jsonl(
+        config.PROCESSED_DIR / "wikidata_expand_entities.jsonl")  # coverage expansion (wikidata_expand.py)
     listings = read_jsonl(config.PROCESSED_DIR / "wv_listings.jsonl")
     files = {e["image"] for e in ents if e.get("image")} | {l["image"] for l in listings if l.get("image")}
     titles = sorted("File:" + f.removeprefix("File:").strip() for f in files if f)

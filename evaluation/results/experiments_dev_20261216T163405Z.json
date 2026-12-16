@@ -1,0 +1,368 @@
+{
+ "created_at": "2026-12-16T16:34:05+00:00",
+ "split": "dev",
+ "index_version": "v20261216T161044Z",
+ "baseline_index": "v20261216T130941Z",
+ "queries_file": "evaluation/web_sourced/queries_web_v1.jsonl",
+ "note": "Seed = team-written; web = assistant paraphrases of public posts (provisional labels). Direct cosine only. Small n: differences of one query are large in percentage terms.",
+ "results": [
+  {
+   "variant": "A baseline text (common ids)",
+   "searchable": 1424,
+   "n_in_corpus": 11,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.182,
+   "mrr": 0.032,
+   "targets_made_unsearchable": 0,
+   "max_hub_count": 10,
+   "n_queries": 18,
+   "top10_share_of_10_most_frequent": 0.322,
+   "top_hubs": [
+    [
+     "wv-0c0c5bbb7618",
+     10
+    ],
+    [
+     "wv-edc7b76e775b",
+     8
+    ],
+    [
+     "wv-021aa78b0126",
+     7
+    ],
+    [
+     "wv-8d342cf498db",
+     6
+    ],
+    [
+     "wv-29470080977d",
+     6
+    ]
+   ],
+   "top10_kind_mix": {
+    "place": 0.65,
+    "activity": 0.339,
+    "destination": 0.011
+   }
+  },
+  {
+   "variant": "B improved text, no OSM (common ids)",
+   "searchable": 1424,
+   "n_in_corpus": 11,
+   "hit@1": 0.0,
+   "hit@5": 0.091,
+   "hit@10": 0.182,
+   "mrr": 0.049,
+   "targets_made_unsearchable": 0,
+   "max_hub_count": 9,
+   "n_queries": 18,
+   "top10_share_of_10_most_frequent": 0.328,
+   "top_hubs": [
+    [
+     "wv-0c0c5bbb7618",
+     9
+    ],
+    [
+     "wv-471d906d8a91",
+     8
+    ],
+    [
+     "wv-edc7b76e775b",
+     7
+    ],
+    [
+     "wv-8d342cf498db",
+     6
+    ],
+    [
+     "wv-29470080977d",
+     6
+    ]
+   ],
+   "top10_kind_mix": {
+    "place": 0.628,
+    "activity": 0.361,
+    "destination": 0.011
+   }
+  },
+  {
+   "variant": "C improved text + OSM (common ids)",
+   "searchable": 1424,
+   "n_in_corpus": 11,
+   "hit@1": 0.0,
+   "hit@5": 0.091,
+   "hit@10": 0.091,
+   "mrr": 0.041,
+   "targets_made_unsearchable": 0,
+   "max_hub_count": 10,
+   "n_queries": 18,
+   "top10_share_of_10_most_frequent": 0.35,
+   "top_hubs": [
+    [
+     "wv-0c0c5bbb7618",
+     10
+    ],
+    [
+     "wv-471d906d8a91",
+     10
+    ],
+    [
+     "wv-edc7b76e775b",
+     8
+    ],
+    [
+     "wv-8d342cf498db",
+     7
+    ],
+    [
+     "wv-29470080977d",
+     7
+    ]
+   ],
+   "top10_kind_mix": {
+    "place": 0.589,
+    "activity": 0.394,
+    "destination": 0.017
+   }
+  },
+  {
+   "variant": "D0 current rule (>=160 source chars)",
+   "searchable": 1424,
+   "n_in_corpus": 11,
+   "hit@1": 0.0,
+   "hit@5": 0.091,
+   "hit@10": 0.091,
+   "mrr": 0.041,
+   "targets_made_unsearchable": 0,
+   "max_hub_count": 10,
+   "n_queries": 18,
+   "top10_share_of_10_most_frequent": 0.35,
+   "top_hubs": [
+    [
+     "wv-0c0c5bbb7618",
+     10
+    ],
+    [
+     "wv-471d906d8a91",
+     10
+    ],
+    [
+     "wv-edc7b76e775b",
+     8
+    ],
+    [
+     "wv-8d342cf498db",
+     7
+    ],
+    [
+     "wv-29470080977d",
+     7
+    ]
+   ],
+   "top10_kind_mix": {
+    "place": 0.589,
+    "activity": 0.394,
+    "destination": 0.017
+   }
+  },
+  {
+   "variant": "D1 + drop approximate location without Wikidata identity",
+   "searchable": 1260,
+   "n_in_corpus": 11,
+   "hit@1": 0.0,
+   "hit@5": 0.091,
+   "hit@10": 0.182,
+   "mrr": 0.057,
+   "targets_made_unsearchable": 2,
+   "max_hub_count": 9,
+   "n_queries": 18,
+   "top10_share_of_10_most_frequent": 0.25,
+   "top_hubs": [
+    [
+     "wv-29470080977d",
+     9
+    ],
+    [
+     "wv-a4f213ffd034",
+     5
+    ],
+    [
+     "wv-505755c4db01",
+     5
+    ],
+    [
+     "wv-0ef2f1c3e039",
+     5
+    ],
+    [
+     "wv-fed330ed608b",
+     4
+    ]
+   ],
+   "top10_kind_mix": {
+    "place": 0.783,
+    "activity": 0.156,
+    "destination": 0.061
+   }
+  },
+  {
+   "variant": "D2 + drop no Wikidata/Wikipedia and embedded text < 300 chars",
+   "searchable": 1291,
+   "n_in_corpus": 11,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.0,
+   "mrr": 0.016,
+   "targets_made_unsearchable": 1,
+   "max_hub_count": 7,
+   "n_queries": 18,
+   "top10_share_of_10_most_frequent": 0.283,
+   "top_hubs": [
+    [
+     "wv-8d342cf498db",
+     7
+    ],
+    [
+     "wv-c27da089a222",
+     7
+    ],
+    [
+     "wv-327838689275",
+     5
+    ],
+    [
+     "wv-284538d07b85",
+     5
+    ],
+    [
+     "wv-f5ece6aaefc3",
+     5
+    ]
+   ],
+   "top10_kind_mix": {
+    "place": 0.722,
+    "activity": 0.261,
+    "destination": 0.017
+   }
+  },
+  {
+   "variant": "D3 = D1 and D2",
+   "searchable": 1190,
+   "n_in_corpus": 11,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.091,
+   "mrr": 0.03,
+   "targets_made_unsearchable": 4,
+   "max_hub_count": 9,
+   "n_queries": 18,
+   "top10_share_of_10_most_frequent": 0.267,
+   "top_hubs": [
+    [
+     "wv-505755c4db01",
+     9
+    ],
+    [
+     "wv-cc66528e1ada",
+     5
+    ],
+    [
+     "wv-021aa78b0126",
+     5
+    ],
+    [
+     "wv-a4f213ffd034",
+     5
+    ],
+    [
+     "wv-0ef2f1c3e039",
+     5
+    ]
+   ],
+   "top10_kind_mix": {
+    "place": 0.822,
+    "activity": 0.117,
+    "destination": 0.061
+   }
+  },
+  {
+   "variant": "K places+towns only (Discover default candidate)",
+   "searchable": 1316,
+   "n_in_corpus": 11,
+   "hit@1": 0.0,
+   "hit@5": 0.091,
+   "hit@10": 0.091,
+   "mrr": 0.068,
+   "targets_made_unsearchable": 0,
+   "max_hub_count": 12,
+   "n_queries": 18,
+   "top10_share_of_10_most_frequent": 0.289,
+   "top_hubs": [
+    [
+     "wv-0c0c5bbb7618",
+     12
+    ],
+    [
+     "wv-c27da089a222",
+     7
+    ],
+    [
+     "wv-327838689275",
+     5
+    ],
+    [
+     "wv-284538d07b85",
+     5
+    ],
+    [
+     "wv-0ef2f1c3e039",
+     5
+    ]
+   ],
+   "top10_kind_mix": {
+    "place": 0.961,
+    "destination": 0.039
+   }
+  },
+  {
+   "variant": "KD3 places+towns AND D3",
+   "searchable": 1143,
+   "n_in_corpus": 11,
+   "hit@1": 0.0,
+   "hit@5": 0.0,
+   "hit@10": 0.091,
+   "mrr": 0.036,
+   "targets_made_unsearchable": 4,
+   "max_hub_count": 6,
+   "n_queries": 18,
+   "top10_share_of_10_most_frequent": 0.244,
+   "top_hubs": [
+    [
+     "wv-021aa78b0126",
+     6
+    ],
+    [
+     "wv-cc66528e1ada",
+     5
+    ],
+    [
+     "wv-06fd094556cf",
+     5
+    ],
+    [
+     "wv-a4f213ffd034",
+     5
+    ],
+    [
+     "wv-0ef2f1c3e039",
+     5
+    ]
+   ],
+   "top10_kind_mix": {
+    "place": 0.911,
+    "destination": 0.089
+   }
+  }
+ ]
+}

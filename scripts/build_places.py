@@ -31,6 +31,7 @@ from common import read_jsonl, write_jsonl  # noqa: E402
 P = config.PROCESSED_DIR
 APPROX_MAX_KM = 15
 RICH_MIN_SOURCE_CHARS = 160  # chosen on the dev split only (2026-12-16)
+EMBED_OSM_SENTENCE = False  # see decision note where embed_text is built
 MAX_DEST_KM = 150  # listing coordinates farther than this from their destination page are suspicious
 
 
@@ -57,7 +58,10 @@ def load_inputs():
     listings = read_jsonl(P / "wv_listings.jsonl")
     dests = read_jsonl(P / "wv_destinations.jsonl")
     ents = {e["qid"]: e for e in read_jsonl(P / "wikidata_entities.jsonl")}
-    return listings, dests, ents
+    expand = read_jsonl(P / "wikidata_expand_entities.jsonl")  # systematic Wikidata coverage expansion
+    for e in expand:
+        ents.setdefault(e["qid"], e)
+    return listings, dests, ents, expand
 
 
 def candidate_records(listings, dests, ents, log):
@@ -115,6 +119,31 @@ def candidate_records(listings, dests, ents, log):
     return recs, stats
 
 
+EXPAND_DEST_KM = 40
+
+
+def expansion_records(expand, dests, stats):
+    """Places found by the systematic Wikidata expansion (wikidata_expand.py). Their descriptive text is the
+    English Wikipedia introduction (attached later through the QID); coordinates are Wikidata P625."""
+    out = []
+    dl = np.asarray([d["lat"] for d in dests]); dn = np.asarray([d["lon"] for d in dests])
+    for e in expand:
+        c = e.get("coord")
+        name = (e.get("labels") or {}).get("en")
+        if not c or not name or not in_india_bbox(c["lat"], c["lon"]):
+            stats["expand_dropped_no_coords_or_label"] += 1
+            continue
+        d_km = np.hypot((dl - c["lat"]) * 111.0, (dn - c["lon"]) * 111.0 * np.cos(np.radians(c["lat"])))
+        k = int(np.argmin(d_km)) if len(d_km) else -1
+        dest = dests[k]["title"] if k >= 0 and d_km[k] <= EXPAND_DEST_KM and dests[k]["state"] == e["expand_state"] else None
+        out.append({"kind": "wikidata_place", "name": name, "qid": e["qid"], "lat": c["lat"], "lon": c["lon"],
+                    "coord_source": "wikidata_P625", "state": e["expand_state"], "destination": dest or e["expand_state"],
+                    "page": dest or "", "listing_type": "see", "section": "", "texts": [], "alt": "",
+                    "image": None, "hours": "", "price": "", "address": ""})
+        stats["expand_records"] += 1
+    return out
+
+
 def dedupe(recs, log):
     merged: list[dict] = []
     by_qid: dict[str, dict] = {}
@@ -138,6 +167,9 @@ def dedupe(recs, log):
                     "from_page": r["page"], "reason": why})
         # destination records stay destination; keep listing texts as extra evidence
         tgt["texts"].extend(r["texts"])
+        if not tgt["qid"] and r["qid"]:  # e.g. a Wikivoyage listing without a QID matched by an expansion item
+            tgt["qid"] = r["qid"]
+            by_qid[r["qid"]] = tgt
         tgt.setdefault("also_listed_in", []).append(r["page"])
         tgt["alt"] = tgt["alt"] or r["alt"]
         tgt["image"] = tgt["image"] or r["image"]
@@ -287,9 +319,10 @@ def attributes_for(r, category, cat_method, best, elevation):
 
 def main(points_only=False):
     log: list[dict] = []
-    listings, dests, ents = load_inputs()
+    listings, dests, ents, expand = load_inputs()
     class_labels = json.loads((P / "wikidata_class_labels.json").read_text()) if (P / "wikidata_class_labels.json").exists() else {}
     recs, stats = candidate_records(listings, dests, ents, log)
+    recs += expansion_records(expand, dests, stats)
     recs = dedupe(recs, log)
     if points_only:
         write_jsonl(P / "candidate_points.jsonl", [{"lat": r["lat"], "lon": r["lon"]} for r in recs])
@@ -344,7 +377,7 @@ def main(points_only=False):
 
         # ---- standardized whole-place text (fixed order, per-field caps) ----
         cat_label = CATEGORY_LABELS.get(category, category)
-        where = r["state"] if r["kind"] == "destination" else f"{r['destination']}, {r['state']}"
+        where = r["state"] if r["kind"] == "destination" or r["destination"] == r["state"] else f"{r['destination']}, {r['state']}"
         head = f"{r['name']}. {cat_label.capitalize()} in {where}, India."
         body = []
         if r["kind"] == "destination":
@@ -377,7 +410,11 @@ def main(points_only=False):
         tier = "rich" if rich_chars >= RICH_MIN_SOURCE_CHARS else "basic"
         rkind = record_kind(r["name"], category, r["listing_type"], r["kind"] == "destination")
         elig_note = None if tier == "rich" else f"under {RICH_MIN_SOURCE_CHARS} chars of source text"
-        embed_text = (head + " " + " ".join(body)).strip() if tier == "rich" else None
+        # Decision (web-sourced + seed DEV splits, evaluation/results/experiments_dev_*): the OSM "Nearby on the map"
+        # sentence did not improve retrieval (B >= C on both dev sets) and would force re-embedding on every OSM update.
+        # OSM evidence still drives clue facts, landmarks and display; it is not part of the embedded text.
+        text_body = body if EMBED_OSM_SENTENCE else body_no_osm
+        embed_text = (head + " " + " ".join(text_body)).strip() if tier == "rich" else None
         tiers[tier] += 1
 
         # ---- aliases (multilingual names) ----
@@ -425,9 +462,11 @@ def main(points_only=False):
                          [(pid, k, v["value"], v["method"], json.dumps(v["evidence"], ensure_ascii=False)) for k, v in attrs.items()])
         if embed_text:
             conn.execute("INSERT OR REPLACE INTO ablation_texts VALUES (?,?,?)", (pid, "original_sources_only", orig_text))
-            if sur:  # same improved text without the OSM sentence (experiment B vs C); only differs when sur exists
+            if sur:  # B vs C ablation texts; they only differ when an OSM sentence exists
                 conn.execute("INSERT OR REPLACE INTO ablation_texts VALUES (?,?,?)",
                              (pid, "improved_no_osm", (head + " " + " ".join(body_no_osm)).strip()))
+                conn.execute("INSERT OR REPLACE INTO ablation_texts VALUES (?,?,?)",
+                             (pid, "improved_with_osm", (head + " " + " ".join(body)).strip()))
         if img:
             conn.execute("INSERT INTO images VALUES (?,?,?,?,?,?,?)",
                          (pid, img["file_page"], img["thumb_url"], img["author"], img["license"], img["license_url"], "Wikimedia Commons"))
