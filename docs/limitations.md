@@ -43,4 +43,14 @@ limitation is solved. Measured numbers live in `evaluation/results/` and `data/p
 - Hinglish normalization, negative clues, numeric ranges, saved places, EXIF: P1.
 
 ## Dataset and model performance
-_Filled from real runs only. See the README "Current status" section._
+See the README "Current status" section. All numbers come from real runs. Additional decisions made on real data:
+- **Thin-record threshold (160 chars of source text):** short generic listings ("Pine forest", "Island Walk") outranked real targets
+  across languages (hubness). On the dev split (n=13), Hit@5 went from 0.46 to 0.77 with no dev target excluded. Caveat: the seed
+  targets skew towards famous, well-described places, so this threshold may under-serve small local places (limitation 3).
+- **Approximate placement:** 315 listings without coordinates are placed at their destination's centre. This is done only
+  when ≥90% of that page's coordinated listings lie within 15 km. They are clearly flagged, have no directions link and get no OSM facts.
+- **OSM via Overpass** was unreliable on 16 Dec (both public servers at capacity). Fallback: run multiple slow passes with
+  a lighter, cell-clipped query. Geofabrik's full India extract downloaded at <170 KB/s, so it was not viable.
+- **Coverage gaps found by the seed set:** Ajanta, Haji Ali, Murud-Janjira, Shaniwar Wada, Sinhagad, Jog Falls, Hampi's Vittala Temple,
+  Key Monastery, Fort Aguada, Gommateshwara and Valley of Flowers are not indexed. They are kept as *covered-state, not-indexed* no-match tests
+  rather than added by hand, so coverage is not tuned to the test set.

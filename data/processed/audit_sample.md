@@ -3,168 +3,167 @@
 Check: correct place? coordinates on the map? category right? excerpt really about this place? nearby features plausible?
 
 
-## Akbari Fort and Museum (wd-Q24948241)
-- museum via wikidata_P31 | Ajmer, Rajasthan
-- coords 26.46070,74.63350 (wikidata_P625) https://www.openstreetmap.org/?mlat=26.4607&mlon=74.6335
-- landmarks: []
-- attributes: [('cave', 0, 'wikidata_P31'), ('fort', 0, 'wikidata_P31'), ('museum', 1, 'wikidata_P31'), ('worship', 0, 'wikidata_P31')]
-- embedded text: Akbari Fort and Museum. Museum in Ajmer, Rajasthan, India. Emperor Akbar's royal residence, now serves as a museum, which houses an excellent collection of Mughal and Rajput armour, and some fine sculptures.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Kamala Nehru Park (wd-Q6355601)
-- park via wikidata_P31 | Mumbai/South, Maharashtra
-- coords 18.95502,72.80497 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=18.9550248&mlon=72.8049729
-- landmarks: []
-- attributes: [('cave', 0, 'wikidata_P31'), ('fort', 0, 'wikidata_P31'), ('museum', 0, 'wikidata_P31'), ('worship', 0, 'wikidata_P31')]
-- embedded text: Kamala Nehru Park. Park or garden in Mumbai/South, Maharashtra, India. The Kamala Nehru Park, named after the wife of Jawaharlal Nehru covers an area of 16,000 m² (4 acres) and is located atop Malabar Hills. The park has well-maintained lawns along with walkways. The shoe-shaped structure known as the Boot House is the park's prime attraction. The Boot House is inspired by the nursery rhyme "There was an old woman", where an old woman lived inside a shoe. The elevation of the park offers a great view of the Marine Drive and the Queen's Necklace. Kamala Nehru Park is part of the Hanging Gardens complex in Mumbai, Maharashtra, India covering an area of approximate 16,000 sq.mt. (4 acres). Located at the top of Mumbai's Malabar Hill, it is developed and maintained by the Hydraulic Engineer's Department of Municipal Corporation of Greater Mumbai. One of Mumbai's premier gardens it is popular with young children and tourists.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Niyamasabha Mandiram (wd-Q7042028)
-- temple via name_keyword | Thiruvananthapuram, Kerala
-- coords 8.50670,76.94870 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=8.5067&mlon=76.9487
-- landmarks: []
-- attributes: [('cave', 0, 'name_keyword'), ('fort', 0, 'name_keyword'), ('museum', 0, 'name_keyword'), ('worship', 1, 'name_keyword')]
-- embedded text: Niyamasabha Mandiram. Temple in Thiruvananthapuram, Kerala, India. The new legislature assembly complex, called Niyamasabha (Law House in Malayalam), is a modern structure located in heart of the city. It's famous for the classical Kerala architecture with ornate teak works, a unique Kerala styled dome, exquisitely designed interiors and a vast expanse of greenery around it. A photo shoot before this structure is an excellent addition to your travelogue. The Niyamasabha Mandiram, located in Palayam, Thiruvananthapuram, is the seat of the Kerala State Legislative Assembly or the Niyamasabha. Built primarily in the classical style of Architecture of Kerala, with strong influences of many contemporary styles, it is a structure with grand staircase, gardens, water bodies and a large Central Assembly Hall.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Sri Raja Rajeswari Temple (wv-3e76ea9a920d)
-- temple via name_keyword | Yercaud, Tamil Nadu
-- coords 11.80753,78.21309 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=11.80753&mlon=78.21309
-- landmarks: []
-- attributes: [('cave', 0, 'name_keyword'), ('fort', 0, 'name_keyword'), ('museum', 0, 'name_keyword'), ('worship', 1, 'name_keyword')]
-- embedded text: Sri Raja Rajeswari Temple. Temple in Yercaud, Tamil Nadu, India. This is said to be the Goddess of all Gods in the Hindu Pantheon and by praying to her one can attain wealth and prosperit and be elevated to higher levels of spirituality. This temple was founded by Tirukovilur Thapovanam Srila Sri Gnanananda Giri Swamigals Parampara Disciple HH Swami Poornananda Giri in the year 1983 and now succeeded by his son V Sri. In this temple the Goddess Sri Raja Rajeswari is seen surrounded by a plethora of Gods.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Chennai (wd-Q1352)
-- destination via wikivoyage_destination_page | Chennai, Tamil Nadu
-- coords 13.08250,80.27500 (wikidata_P625) https://www.openstreetmap.org/?mlat=13.0825&mlon=80.275
+## City Walk One (wv-2b91a2bb1a7e)
+- activity via wikivoyage_listing_type | Kozhikode, Kerala
+- coords 11.24778,75.78028 (approx_destination_centre) https://www.openstreetmap.org/?mlat=11.247777777&mlon=75.780277777
 - landmarks: []
 - attributes: []
-- embedded text: Chennai. Travel destination in Tamil Nadu, India. Chennai (Tamil: சென்னை), formerly Madras (மெட்ராஸ் Meḍrās), is the largest coastal city in southern India and the capital of the state of Tamil Nadu. It is on the east coast of peninsular India. Though Chennai traces its history to Fort St George and the adjoining village of Madrasapattinam founded by the British East India Company in 1640, some residential districts of the city are older. With a metropolitan population of over 11 million (2025), Chennai is the fifth-largest city in India, and the second-largest in southern India after Bengaluru. Name The name "Madras" was adopted during the British rule. The Tamil Nadu government changed it to Chennai in 1996, claiming that Chennai is the original name of the city. However, the origin of both names are uncertain. As per local legend, the name "Madras" comes from "Madrasapattinam" (மதராசப்பட்டினம் Madarājappaṭṭinam) and the name "Chennai" from "Chennapattinam" (சென்னப்பட்டினம் Chennappaṭṭinam). Chennai, also known as Madras, is the capital and largest city of Tamil Nadu, the southernmost state of India. It is located on the Coromandel Coast of the Bay of Bengal. As per the 2011 Indian census, Chennai is the sixth-most-populous city in India and forms the fourth-most-populous urban agglomeration.
+- embedded text: City Walk One. Activity in Kozhikode, Kerala, India. Start from Fathima Hospital, take the narrow line opposite the hospital. Walk past Kerala NGO Union, Lakshmi Printers and Oyisca Youth Centre. Cross the culvert in the swamp, turn right, walk beyond the forest temple, Hajj House, Sunni House, again turn right to Chilli Malabar Restaurant and once again turn right to reach at the New Bus Station.
 - verdict: [ ] ok  [ ] problem: ____
 
-## Ponda (wd-Q2287007)
-- destination via wikivoyage_destination_page | Ponda, Goa
-- coords 15.40000,74.02000 (wikidata_P625) https://www.openstreetmap.org/?mlat=15.4&mlon=74.02
+## Lok Bhavan (wd-Q261089)
+- attraction via wikivoyage_listing_type | Mumbai/South, Maharashtra
+- coords 18.94019,72.79344 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=18.940194&mlon=72.793436
 - landmarks: []
 - attributes: []
-- embedded text: Ponda. Travel destination in Goa, India. Ponda is in North Goa. Ponda is geographically at the heart of Goa, has been surrounded by scenic green villages, filled with grand temples rather different from the more crowded coast. It is located some 29 km from Panaji (or Panjim), the state-capital, and the Goa government has called it "the cultural city of Goa". Ponda is made up of a crowded, dusted town of the same name (Ponda) and a number of clean, scenic, rustic villages interspersed with scenic temples. Called Phonda in Konkani, it is 28 km south-east of Panjim and 17 km north east of Margao. Ponda is the gateway to Belgaum, Hubli and other cities to the east of Goa (in Karnataka and beyond). Ponda lies in the so-called 'New Conquests'. In the heat of Portuguese religious intolerance centuries ago, Ponda was a safe-haven for Hindus fleeing Portuguese religion-based persecution, in times when it was ruled by local feudatories of the Vijaynagar kingdom or the Bijapur sultanate. Ponda (Romi Konkani: Fôn-èh; Portuguese: Pondá) is a city and a municipal council in the South Goa District of Goa, India.
-It is the administrative headquarters of Ponda taluka and is centrally located within the state of Goa. Ponda lies 28 km (17 miles) southeast of Panaji, the capital of Goa and 17 km (10.6 miles) northeast of Margao, the South Goa district headquarters.
+- embedded text: Lok Bhavan. Attraction in Mumbai/South, Maharashtra, India. The official residence of the Governor of Maharashtra, appointed by the President of India, formerly the Raj Bhavan (राज भवन Rāj Bhavan). It was built upon the Bombay Castle, dating back to the 16th century, and was used in the British times as the Government House of the Bombay Presidency. Some parts of the complex are open to the public, including a museum dedicated to Indian freedom fighters located in a former British bunker. There's an official tour that will take you inside the building. The Lok Bhavan is located in 20 hectares (49 acres) of sylvan surroundings, surrounded on three sides by the sea. The estate has several heritage bungalows, trees, large lawns and a beach. It also hosts mile long stretch of thick forests, a sandy beach and several lush lawns. 
+The bhavan has a precious collection of beautiful carpets, paintings, exquisitely carved doors and elegant French style chairs and sofas with intricate portraits on them.
 - verdict: [ ] ok  [ ] problem: ____
 
-## Naina Lake (wd-Q7353282)
-- lake via wikidata_P31 | Nainital, Uttarakhand
-- coords 29.38686,79.45984 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=29.38686&mlon=79.45984
-- landmarks: []
-- attributes: [('cave', 0, 'wikidata_P31'), ('fort', 0, 'wikidata_P31'), ('lake', 1, 'wikidata_P31'), ('museum', 0, 'wikidata_P31'), ('worship', 0, 'wikidata_P31')]
-- embedded text: Naina Lake. Lake in Nainital, Uttarakhand, India. Naini Lake is set amidst seven mountains that surround this stagnant water pool and high peaks that almost touch the sky. Naini Tal, also known as Naini Lake, is a natural freshwater body, situated amidst the town of Nainital in Kumaon, Uttarakhand, India. It is tectonic in origin and was almost circular, until frequent landslides made it crescent shaped and has an outfall at the southeastern end. Nainital, along with other lakes of Kumaon, is integral to tourism and recreation in Kumaon. The lake is also an integral part of Kumaoni folklore.
-Nainital Lake in Nainital Town of the Nainital district, often called the Lake District of India, is one of the four important lakes of Kumaon; the other three are Sattal Lake, Bhimtal Lake and Naukuchiyatal Lake. It's the 3rd biggest lake by surface area in Uttarakhand.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Sunken Garden (wv-d0573e8ce45d)
-- park via name_keyword | Mandi, Himachal Pradesh
-- coords 31.70793,76.93221 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=31.70793&mlon=76.93221
-- landmarks: []
-- attributes: [('cave', 0, 'name_keyword'), ('fort', 0, 'name_keyword'), ('museum', 0, 'name_keyword'), ('worship', 0, 'name_keyword')]
-- embedded text: Sunken Garden. Park or garden in Mandi, Himachal Pradesh, India. Beginning life as a pond several hundred years ago, the sunken garden now features a stupa, clocktower, and greenspace with benches. Its defining feature is that it's about three stories below ground level and is ringed by a multi-level market.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Garhwal (wd-Q3633919)
-- destination via wikivoyage_destination_page | Garhwal, Uttarakhand
-- coords 31.03333,78.73333 (wikidata_P625) https://www.openstreetmap.org/?mlat=31.033333333333&mlon=78.733333333333
-- landmarks: []
-- attributes: []
-- embedded text: Garhwal. Travel destination in Uttarakhand, India. Garhwal (गढ़वाल Gaṛhvāl) is one of two major regions of Uttarakhand. Garhwal is the more easily accessible northern and western part of Uttarakhand and borders China. The name Garhwal has an unknown origin, but some believe that it's derived from 'Garhwala' (literally 'owner of forts'), possibly a reference to the first ruler of the Garhwal Kingdom, Ajay Pal. Harshil (or Harsil) is a village, tourist hill station and army area located on the banks of the Bhagirathi River, on the way to Gangotri, a Hindu pilgrimage site in Uttarkashi district of the Indian state of Uttarakhand.
-Situated at an altitude of 9,005 ft (2,745 metres.) from sea level, Harsil lies 78 km. from Uttarkashi, and 30 km away from the Gangotri National Park which is spread across 1,553 square km.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Kathakali and Kalarippayattu performances (wv-b87c43bf1ebc)
-- attraction via wikivoyage_listing_type | Munnar, Kerala
-- coords 10.08815,77.06164 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=10.088147&mlon=77.06164
-- landmarks: []
-- attributes: []
-- embedded text: Kathakali and Kalarippayattu performances. Attraction in Munnar, Kerala, India. In this cultural centre you can see the local art of Kathakali, which is a drama showcasing thick face make up and face gestures. Also, there are Kalarippayattu performances, which is an ancient Martial Art that was used to train soldiers already before the Common Era started.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Light House and museum (wv-a7eb974ea53c)
-- museum via name_keyword | Mamallapuram, Tamil Nadu
-- coords 12.61543,80.19182 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=12.615428&mlon=80.19182
-- landmarks: []
-- attributes: [('cave', 0, 'name_keyword'), ('fort', 0, 'name_keyword'), ('museum', 1, 'name_keyword'), ('worship', 0, 'name_keyword')]
-- embedded text: Light House and museum. Museum in Mamallapuram, Tamil Nadu, India. The lighthouse dates back to 1887 and is open to the public. A spiral stair leads to the top offering a birds-eye view of land and sea including the ruined temples and caves. The complex also houses a lighthouse museum. The operation of the lighthouse is explained with several models. On display is a series of old lighthouse lamps. Prior to the construction of the lighthouse the nearby Olakkanesvara temple served as a lighthouse with lights fitted on its top. Those lights and equipment are on display in the museum. The museum also has a short light and sound show operating several times a day.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Auroville (wd-Q590361)
-- destination via wikivoyage_destination_page | Auroville, Tamil Nadu
-- coords 12.00179,79.80094 (wikidata_P625) https://www.openstreetmap.org/?mlat=12.001793&mlon=79.800943
-- landmarks: []
-- attributes: []
-- embedded text: Auroville. Travel destination in Tamil Nadu, India. Auroville is a small town 6 km north of Pondicherry, in the Viluppuram district of Tamil Nadu. This town was a vision of The Mother from Sri Aurobindo Ashram at Pondicherry as it's an international town. She envisioned a town where unity will be celebrated and all will have a spiritual vocation. In July 2010, 2200 people from 43 different countries were living in the city. About 40% were Indians (more than 15% are French and 15% are German). Auroville Handbook is the official guide to Auroville that can be bought in the Visitors' Centre and the bookshops around or Auroville's website. The city was designed by architect Roger Anger. The township of Auroville is meant to be a universal town where men and women of all countries are able to live in peace and progressive harmony, above all creeds, all politics and all nationalities. Auroville was founded as a project of the Sri Aurobindo in 1968 by his disciple Mirra Alfassa, popularly called "The Mother". About 2,000 people from 50 countries live in this planned village. Auroville (; City of Dawn French: Cité de l'aube) is an experimental township in Viluppuram district, mostly in the state of Tamil Nadu, India, with some parts in the Union Territory of Puducherry in India. It was founded in 1968 by Mirra Alfassa (known as "the Mother" or "La Mère") and designed by architect Roger Anger.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Punnathur Kotta Elephant Sanctuary (wv-1b70b9cd50a3)
-- wildlife via name_keyword | Thrissur, Kerala
-- coords 10.61437,76.02972 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=10.61437&mlon=76.029722
-- landmarks: []
-- attributes: [('cave', 0, 'name_keyword'), ('forest', 1, 'name_keyword'), ('fort', 0, 'name_keyword'), ('museum', 0, 'name_keyword'), ('worship', 0, 'name_keyword')]
-- embedded text: Punnathur Kotta Elephant Sanctuary. Wildlife or nature reserve in Thrissur, Kerala, India. It is unique in being the largest elephant park in the world with over 60 elephants.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Ghorawadi Caves (wd-Q5556939)
-- cave via wikidata_P31 | Pune/North, Maharashtra
-- coords 18.69225,73.70406 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=18.692251&mlon=73.704056
-- landmarks: []
-- attributes: [('cave', 1, 'wikidata_P31'), ('fort', 0, 'wikidata_P31'), ('museum', 0, 'wikidata_P31'), ('worship', 0, 'wikidata_P31')]
-- embedded text: Ghorawadi Caves. Cave site in Pune/North, Maharashtra, India. A cave with carvings and statues of Buddhist and Hindu deities. The Ghorawadi caves, also known as Ghoradeshwar caves or Shelarwadi caves, are around 25 km (16 mi) northwest of Pune, India, were originally Buddhist caves, and now contain carvings and statues of Buddhist and Hindu deities.
-They are close to the NH4 highway connecting Pune and Mumbai.  The caves were carved out of a single rock formation around the 3rd and 4th century CE.
-There are nine rooms for meditation adjoining the chaityagriha. An inscription in Brāhmī script on one of the walls says that the Chaityagriha is dedicated with affection to the Buddha and the Samgha by the daughters of "Dhapar", who was a disciple of "Bhadantsingh".
-- verdict: [ ] ok  [ ] problem: ____
-
-## Shimla (wd-Q83786)
-- destination via wikivoyage_destination_page | Shimla, Himachal Pradesh
-- coords 31.10333,77.17222 (wikidata_P625) https://www.openstreetmap.org/?mlat=31.103333333333&mlon=77.172222222222
-- landmarks: []
-- attributes: [('hills', 1, 'wikidata_P2044_elevation>=900m')]
-- embedded text: Shimla. Travel destination in Himachal Pradesh, India. Shimla (Hindi: शिमला), previously spelt Simla, is the capital of the state of Himachal Pradesh in India. It is a very popular holiday retreat during the summer months and is well known for its Victorian architecture, which is reflected in certain areas of the Mall and the Ridge. It is also a famous holiday spot for honeymoon. Shimla has a population of around 172,000 (which may increase by another 100,000 with the seasonal influx of voyagers). Most residents are from the Pahadi community (the natives of Himachal Pradesh), but there is also a sizable minority from Punjab and Sindh, who moved to Shimla during the partition. As a result, the languages spoken in Shimla include Hindi, Punjabi, Pahadi and English which serves as a lingua franca. There are quite a few theories regarding the origin of the word Shimla. Shimla is the summer capital and largest city of northern Indian state Himachal Pradesh. It is also the district headquarters of Shimla district. It is the state's most developed city and its centre of commerce, culture and education. Formerly Simla, the city was built across seven spurs in the southwestern Himalayas during Company rule.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Haridwar (wd-Q273030)
-- destination via wikivoyage_destination_page | Haridwar, Uttarakhand
-- coords 29.96667,78.16667 (wikidata_P625) https://www.openstreetmap.org/?mlat=29.966666666667&mlon=78.166666666667
-- landmarks: []
-- attributes: []
-- embedded text: Haridwar. Travel destination in Uttarakhand, India. Haridwar (Hindi: हरिद्वार Haridvār), also spelt Hardwar, is a Hindu pilgrimage site at the Ganges River, in the Indian state of Uttarakhand. Haridwar (huh-rihd-wahr), literally meaning Gateway to God, is one of the seven holiest Hindu places (Sapta Puri) in India and has been a centre of Hindu religion and pilgrimage for centuries. Located on the banks of the River Ganges (Ganga), at the point where the Ganges descends from the hills to the North Indian plains, Haridwar attracts a large number of Hindu pilgrims from all over the world. Visitor information Haridwar District Haridwar (; Hindi: [ɦəɾɪd̪waːɾ] ; formerly Mayapuri) is a city and municipal corporation in the Haridwar district of the state of Uttarakhand, India. With a population of 228,832 as of the 2011 census, it is the state's second-largest city and the district's largest.
-- verdict: [ ] ok  [ ] problem: ____
-
-## Ernakulam Shiva Temple (wd-Q5392594)
-- temple via wikidata_P31 | Kochi/Ernakulam, Kerala
-- coords 9.96853,76.28244 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=9.968528&mlon=76.282444
+## Vizhinjam Cave Temple (wd-Q7938011)
+- temple via wikidata_P31 | Kovalam, Kerala
+- coords 8.38240,76.99133 (wikidata_P625) https://www.openstreetmap.org/?mlat=8.382403549&mlon=76.99132578
 - landmarks: []
 - attributes: [('cave', 0, 'wikidata_P31'), ('fort', 0, 'wikidata_P31'), ('museum', 0, 'wikidata_P31'), ('worship', 1, 'wikidata_P31')]
-- embedded text: Ernakulam Shiva Temple. Temple in Kochi/Ernakulam, Kerala, India. Has three temples within its complex. Ernakulam Shiva Temple, also known as Ernakulathappan Temple, is one of the major temples of Kerala, located in heart of Ernakulam, Kochi, Kerala, India. The temple, dedicated to Lord Shiva, is considered as the city temple, with the presiding deity as the protector of the city, as per local Hindu faiths and traditions. As per the common practice in Kerala, the deity is reverently called Ernakulathappan, which means Lord of Ernakulam. The temple is located within the Durbar Hall Ground. The temple history itself has deep association with history of the city and was one of the 7 royal temples of Kochi Maharajas. The temple is now under administration of Cochin Devaswam Board.
+- embedded text: Vizhinjam Cave Temple. Temple in Kovalam, Kerala, India. The granite cave encloses a one-celled shrine with a loose sculpture of Vinadhara Dakshinamurthi. The outer wall of the cave depicts unfinished reliefs of Shiva as "Tripurantakara" on the left and as "Nataraja" with Parvati on the right. Vizhinjam Cave Temple is an ancient Hindu temple at Vizhinjam, near Trivandrum in southern Kerala, India.
+The granite cave encloses a one-celled shrine with a loose sculpture of Vinadhara Dakshinamurti. The outer wall of the cave depicts unfinished reliefs of Siva as "Tripurantakara" on the left and as "Nataraja" with Parvati on the right (the unfinished Pallava dvarapalakas).
+The temple is located about 17 kilometers from Trivandrum city…
 - verdict: [ ] ok  [ ] problem: ____
 
-## Holy Cross (Coonan Kurisu) Church (wd-Q131605607)
-- church via name_keyword | Kochi/Old Kochi, Kerala
-- coords 9.96130,76.25810 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=9.9613&mlon=76.2581
+## Bharat Mata Mandir (wv-ab7ddd8e51c5)
+- temple via name_keyword | Haridwar, Uttarakhand
+- coords 29.98486,78.19191 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=29.984862&mlon=78.191912
 - landmarks: []
 - attributes: [('cave', 0, 'name_keyword'), ('fort', 0, 'name_keyword'), ('museum', 0, 'name_keyword'), ('worship', 1, 'name_keyword')]
-- embedded text: Holy Cross (Coonan Kurisu) Church. Church in Kochi/Old Kochi, Kerala, India. Historic church where native Christians had once received the Bishop of Persia and declared their affinities to the Orthodox Eastern Church. Here, Malayali Christians in the 17th century revolted against Portuguese Jesuit missionaries' attempts to convert them to the Latin church. This was the first recorded revolt against Europeans in India, forcing the Pope to recognise native Christians and establish a new church, the Syro-Malabar Church. The Coonan Cross Oath (alternatively spelled Koonan Cross Oath), also known as the Great Oath of Bent Cross or Leaning Cross Oath, was taken on 3 January 1653 in Mattancherry by a significant portion of the Saint Thomas Christian community in the Malabar region of India.
+- embedded text: Bharat Mata Mandir. Temple in Haridwar, Uttarakhand, India. Dedicated to Mother India, it is half temple, half nation-building exercise, with seven floors stacked with deities, saints, and secular heroes of all Indian faiths. Some signage in English.
 - verdict: [ ] ok  [ ] problem: ____
 
-## Dudhsagar Falls (wd-Q37545)
-- destination via wikivoyage_destination_page | Dudhsagar Falls, Goa
-- coords 15.31277,74.31416 (wikidata_P625) https://www.openstreetmap.org/?mlat=15.312769444444&mlon=74.314161111111
+## Kerala Backwaters (wd-Q666519)
+- destination via wikivoyage_destination_page | Kerala Backwaters, Kerala
+- coords 9.86348,76.35940 (wikidata_P625) https://www.openstreetmap.org/?mlat=9.8634805555556&mlon=76.3594
 - landmarks: []
 - attributes: []
-- embedded text: Dudhsagar Falls. Travel destination in Goa, India. Dudhsagar Falls (Konkani: दूधसागर / Dudhsagor) is a waterfall in the southern part of Goa at Mollem, near the border with Karnataka state. It is one of the highest waterfalls in India, and among the hundred highest waterfalls in the world. "Dudhsagar" literally means the "Sea of Milk" in Konkani. It gets its name as it appears like an overflowing sea of milk. It has a height of 306 m and a width of 30 m. The waterfall is at its peak flow during the monsoon months from June to September and wanes out towards the summers from March to June. The entrance to the waterfall is from Collem through the forest department gate. Ticket sales are stopped at 3PM. Dudhsagar Falls (lit. 'Sea of Milk') is a four-tiered waterfall on the Mahadayi River in the Indian state of  Goa. It is 60km from Panaji by road and is located on the Belagavi–Vasco Da Gama rail route about 46km east of Madgaon and 80km south of Belagavi
-.
+- embedded text: Kerala Backwaters. Travel destination in Kerala, India. The Backwaters of Kerala, officially Keralam, is a network of of canals, both manmade and natural, 38 rivers and 5 big lakes extending from one end of the state to the other. The Backwaters is one of the major tourism product of Kerala, being unique to the state. Traditionally used as one of the main transport alleys, today backwaters offer a rejuvenating experience for tourists visiting the South Indian state. The Backwaters can be explored by hiring a boat for one or several days. While hill resorts and beaches can be found in other parts of India, the backwaters are unique to Kerala. Meandering through the coastal areas of Kerala is a 900-km-long (560-mile) intricate network of lagoons, lakes, canals, estuaries and deltas of several rivers that flow into the Arabian Sea. The Kerala backwaters are a network of brackish lagoons and canals running parallel to the Arabian Sea along the Malabar Coast of Kerala, India. It also includes interconnected lakes, rivers, and inlets, a labyrinthine system formed by more than 900 km (560 mi) of waterways, and is sometimes compared to bayous.
 - verdict: [ ] ok  [ ] problem: ____
 
-## Shri Digamber Jain Atishya Kshetra Mandir, Sanghiji (wd-Q24931166)
-- temple via wikidata_P31 | Jaipur, Rajasthan
-- coords 26.81500,75.78611 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=26.815&mlon=75.786111
+## Dindigul (wd-Q853945)
+- destination via wikivoyage_destination_page | Dindigul, Tamil Nadu
+- coords 10.36200,77.97361 (wikidata_P625) https://www.openstreetmap.org/?mlat=10.362&mlon=77.97361111111111
+- landmarks: []
+- attributes: []
+- embedded text: Dindigul. Travel destination in Tamil Nadu, India. Dindigul is a city of 290,000 people (2011) and the headquarters of the Dindigul district of Southwestern Tamil Nadu. Dindigul district was carved out of the composite Madurai District in 1985. It's surrounded by mountains. Travellers to the villages in this area are advised to pick up a few essential sentences in the local language Tamil as many people do not speak English. Dindigul  (Tamil ISO: Tiṇṭukkal, IPA: [t̪iɳɖukːɐl]) is a city and municipal corporation in the Indian state of Tamil Nadu. Located 420 km (260 mi) southwest from the state capital Chennai, it is the administrative headquarters of the Dindigul district. The city was upgraded as a municipal corporation with effect from 19 February 2014 and is administered by the Dindigul Municipal Corporation.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Topslip (wv-a8661e9fe820)
+- attraction via wikivoyage_listing_type | Pollachi, Tamil Nadu
+- coords 10.47082,76.84326 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=10.47082&mlon=76.84326
+- landmarks: []
+- attributes: []
+- embedded text: Topslip. Attraction in Pollachi, Tamil Nadu, India. Topslip is a part of Anamalai Tiger Reserve (formerly called Anamalai Wildlife Sanctuary, Indira Gandhi Wildlife Sanctuary). It is located at about 37 km from Pollachi town. It is separated from the Nilgiri Hills by the Palghat Gap on the north, Parambikulam Wildlife Sanctuary (Kerala) to its west and to the Eravikulam National Park (Kerala) and Chinnar Wildlife Sanctuary to its south. There are many places of natural and scenic beauty in the Anamalai Tiger Reserve. Some of them are Karianshola, Anaikunthi Shola, groves, waterfalls, teak forests, reservoirs and dams.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Vagator (wd-Q3553247)
+- destination via wikivoyage_destination_page | Vagator, Goa
+- coords 15.59797,73.74484 (wikidata_P625) https://www.openstreetmap.org/?mlat=15.597971&mlon=73.7448437
+- landmarks: []
+- attributes: []
+- embedded text: Vagator. Travel destination in Goa, India. Vagator is a village in North Goa, India. Adjoining the famous Anjuna beach, Vagator is a little more laid back, though still pretty much steeped in the rave culture. The tourist traffic is predominantly Western backpackers, however it has also become popular with Indian tourists, who particularly come to watch the sunset from the rocks. Vagator Beach a beach in Bardez Taluka, in the state of Goa, India. It is located across the Chapora River from the town of Morjim.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Krishnendu Ayurveda Wellness Center (wv-59f5cf5777b0)
+- activity via wikivoyage_listing_type | Alappuzha, Kerala
+- coords 9.24913,76.45310 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=9.249133&mlon=76.453103
+- landmarks: []
+- attributes: []
+- embedded text: Krishnendu Ayurveda Wellness Center. Activity in Alappuzha, Kerala, India. Ayurveda centre. It is run by a traditional family of ayurvedic doctors. The hospital and spa are constructed in Kerala traditional architecture style but contains a modern facility. There is a landscaped herbal garden that you can stroll in. You can also visit their herbal medicine manufacturing plant to see how these traditional medicines are prepared.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Dodda Alada Mara (wd-Q5287736)
+- attraction via wikivoyage_listing_type | Bengaluru/North, Karnataka
+- coords 12.90940,77.39560 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=12.9094&mlon=77.3956
+- landmarks: []
+- attributes: []
+- embedded text: Dodda Alada Mara. Attraction in Bengaluru/North, Karnataka, India. A giant 400-year-old banyan tree about from central Bangalore. This single plant covers 3 acres and is one of the largest of its kind. Buses can be taken from Majestic to Kengeri and then from Kengeri to Doda Alada Mara. There are direct buses from K. R. Market to Dodda Alada Mara, which stop just beside the tree. The tree is the natural home of numerous monkeys, and you should be careful with food, water, camera bags, and anything else that can be snatched away. The Dodda Aalada Mara, literally translated to Big Banyan Tree, is a giant approximately 400-year-old banyan tree (Ficus benghalensis) located in the village of Kethohalli in the Bengaluru Urban district of Karnataka, India. This single plant covers 3 acres (1.2 ha) and is one of the largest of its kind. In the 2000s, the main root of the tree succumbed to disease, and thus the tree now looks like many different trees.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Mandi (wd-Q195931)
+- destination via wikivoyage_destination_page | Mandi, Himachal Pradesh
+- coords 31.71083,76.92944 (wikidata_P625) https://www.openstreetmap.org/?mlat=31.710833333333333&mlon=76.92944444444444
+- landmarks: []
+- attributes: []
+- embedded text: Mandi. Travel destination in Himachal Pradesh, India. Mandi is a town in Central Himachal Pradesh. It is on the crossroad between Dharamsala, Manali and Shimla. Mandi has around 300 temples, with 81 stone temples known for their intricate carvings. Most of these temples are built for Shiva and Kali. Some of the temples to visit are Panchvaktra Temple, Ardhnareshwar Temple and Triloknath Temple, all declared as protected monuments by the Archaeological Survey of India. Also visit the anceint Bhootnath Temple, dating back to the 1520s. Mandi (formerly known as Mandav Nagar) is a major city and a municipal corporation in Mandi District in the Indian state of Himachal Pradesh. It serves as the headquarters of Mandi District and Zonal Headquarters of central zone including districts namely Kullu, Bilaspur, and Hamirpur. In the 2011 Indian census, Mandi had a population of 26,422. Mandi district is currently the 4th largest economy in the state.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Romain Rolland Library (wd-Q24886362)
+- attraction via wikivoyage_listing_type | Pondicherry, Tamil Nadu
+- coords 11.93421,79.83509 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=11.934206&mlon=79.835095
+- landmarks: []
+- attributes: []
+- embedded text: Romain Rolland Library. Attraction in Pondicherry, Tamil Nadu, India. One of the oldest libraries in India. The Romain Rolland Library, founded in 1827 as the Bibliothèque Publique, is one of the oldest Libraries of India located in the union territory of Puducherry.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Nashik Caves (wd-Q7130537)
+- monastery via wikidata_P31 | Nashik, Maharashtra
+- coords 19.94167,73.74861 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=19.941667&mlon=73.748611
 - landmarks: []
 - attributes: [('cave', 0, 'wikidata_P31'), ('fort', 0, 'wikidata_P31'), ('museum', 0, 'wikidata_P31'), ('worship', 1, 'wikidata_P31')]
-- embedded text: Shri Digamber Jain Atishya Kshetra Mandir, Sanghiji. Temple in Jaipur, Rajasthan, India. A popular Jain temple. Shri Digamber Jain Atishya Kshetra Mandir, Sanghiji is an ancient Jain Temple in Sanganer, Rajasthan made of red stone. The ancient Shri Digamber Jain temple of Sanganer is 16 km from Jaipur.
+- embedded text: Nashik Caves. Buddhist monastery in Nashik, Maharashtra, India. Buddhist and Jain Caves dating back to 2nd century BCE on Nashik- Mumbai highway near Pathardi phata. They are on top of a hill. The view of the surrounding countryside including the city of Nashik is worth climbing up for. The Trirashmi Caves, or Nashik Caves or Pandavleni is a holy Buddhist and Jain site located about 8 km south of the centre of Nashik (or Nasik), Maharashtra, India.  Most of the caves are viharas except for Cave 18 which is a chaitya of the 1st century BCE.  The style of some of the elaborate pillars or columns, for example in caves 3 and 10, is an important example of the development of the form.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Thiruvananthapuram (wd-Q167715)
+- destination via wikivoyage_destination_page | Thiruvananthapuram, Kerala
+- coords 8.48750,76.95250 (wikidata_P625) https://www.openstreetmap.org/?mlat=8.4875&mlon=76.9525
+- landmarks: []
+- attributes: []
+- embedded text: Thiruvananthapuram. Travel destination in Kerala, India. Near the southern tip of mainland India, Thiruvananthapuram (Malayalam: തിരുവനന്തപുരം Tiruvanantapuraṁ), formerly and often still known as Trivandrum, is the capital city of Kerala in Southern India. It is the headquarters of the district with the same name, which is one of the 14 districts of Kerala. Referred to by Mahatma Gandhi as the "Evergreen City of India", the city is characterised by its undulating terrain of low coastal hills and busy commercial alleys. Thiruvananthapuram (thih-roo-vuh-nuhn-thuh-poo-ruhm), with a tradition dating back to 1000 BC, lies on a small strip of land covered with coconut and palm trees. Thiruvananthapuram means "City of Lord Ananta" (the serpent on which Lord Padmanabha/Vishnu reclines) in Sanskrit and Malayalam. Historically, it was a trading post for spices, sandalwood and ivory. Thiruvananthapuram is the largest city in Kerala. Thiruvananthapuram (Malayalam pronunciation: [t̪iɾuʋənən̪d̪ɐˈbuɾəm]  tirr-ROO-və-nun-Tə-poor-əm), also known as Trivandrum, is the capital city of the Indian state of Kerala. As of 2011, the Thiruvananthapuram Municipal Corporation had a population of 957,730 over an area of 214.86 km2, making it the most populous city in Kerala.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Canacona (wd-Q861954)
+- destination via wikivoyage_destination_page | Canacona, Goa
+- coords 15.02000,74.02000 (wikidata_P625) https://www.openstreetmap.org/?mlat=15.02&mlon=74.02
+- landmarks: []
+- attributes: []
+- embedded text: Canacona. Travel destination in Goa, India. Canacona is a city in the South Goa district in the extreme south of Goa. It includes touristy beaches such as Palolem, Patnem and Agonda. Canacona's aboriginal population, the Kunbis (with Gaonkar or Velip as their surnames) live in areas around Gaondongri, Cotigao, Chapoli (the site for a new dam), Assali, Kulem, Khola and Agonda. Besides the Kunbi, there are also their tribal-priestly counterparts, the Velips. Canacona is an administrative region in Kushavati district of Goa state, India.
+Canacona is one of the four subdivisions (talukas) that constitute the Kushavati district. It is bounded on the north by the taluka of Quepem, on the northeast by Sanguem, on the south by the state of Karnataka, and on the west by the Arabian Sea.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Tsuglagkhang Complex (wv-a283f6973c80)
+- attraction via wikivoyage_listing_type | Dharamsala, Himachal Pradesh
+- coords 32.23248,76.32431 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=32.23248&mlon=76.32431
+- landmarks: []
+- attributes: []
+- embedded text: Tsuglagkhang Complex. Attraction in Dharamsala, Himachal Pradesh, India. This is the largest Tibetan temple outside Tibet, and it has a large meditation hall containing some beautiful statues and thangkas, as well as a Kalachakra temple with beautiful murals. It is the monastery of the Dalai Lama, and is just in front of his residence. It also contains the largest Tibetan prayer wheel of about 2 m height—spin it!
+- verdict: [ ] ok  [ ] problem: ____
+
+## Vellari Mala mountains (wv-b52b8c723e58)
+- peak via name_keyword | Nilambur, Kerala
+- coords 11.42750,76.13083 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=11.4275&mlon=76.13083
+- landmarks: []
+- attributes: [('cave', 0, 'name_keyword'), ('fort', 0, 'name_keyword'), ('hills', 1, 'name_keyword'), ('museum', 0, 'name_keyword'), ('worship', 0, 'name_keyword')]
+- embedded text: Vellari Mala mountains. Hill or peak in Nilambur, Kerala, India. Vavul Mala peak is in this mountain and it is at an altitude of 2339m. The hill ranges are accessible by foot from Muthappanpuzha, near Anakkampoyil. About 6 km by foot from Muthappanpuzha on the way to Vellarimala hills is the waterfall called Olichuchattam. It is 15 km from Thiruvambady. KSRTC Bus Services are available from Thiruvambady to Anakkampoyil and Muthappanpuzha. Swargam Kunnu or Paradise hill is also situated here. Vellarimala - Swargam Kunnu - Hasthakappara - Olichuchattam - Marippuzha - Muthappanpuzha Trecking is possible with forest department permission.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Mamallapuram (wd-Q208000)
+- destination via wikivoyage_destination_page | Mamallapuram, Tamil Nadu
+- coords 12.61972,80.19444 (wikidata_P625) https://www.openstreetmap.org/?mlat=12.619722222222222&mlon=80.19444444444444
+- landmarks: []
+- attributes: []
+- embedded text: Mamallapuram. Travel destination in Tamil Nadu, India. Mamallapuram (மாமல்லபுரம் Māmallaburam), also known as Mahabalipuram, is a tourist town 60 km south of Chennai on the east coast of India, famous for its stone carvings. Mamallapuram dates back to the Tamil Pallava dynasty in the 7th-9th century. The structures here, mostly carved straight out of granite, are among the oldest existing examples of Dravidian (South Indian) architecture. Today's Mamallapuram is purely a tourist town and one of the major attractions around Chennai. The East Coast Road has made it easily accessible - just about an hour from the city. Mamallapuram (also known as Mahabalipuram) is a town in Chengalpattu district in the southeastern Indian state of Tamil Nadu, best known for the UNESCO World Heritage Site of 7th- and 8th-century Hindu Group of Monuments at Mahabalipuram. It is one of the famous tourist sites in India. The ancient name of the place is Thirukadalmallai. It is a part of Chennai Metropolitan Area.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Tiger's Leap (wv-7e504c927d5f)
+- attraction via wikivoyage_listing_type | Lonavala, Maharashtra
+- coords 18.69571,73.38568 (wikivoyage_listing) https://www.openstreetmap.org/?mlat=18.695705&mlon=73.385678
+- landmarks: []
+- attributes: []
+- embedded text: Tiger's Leap. Attraction in Lonavala, Maharashtra, India. Tiger's Leap is a cliff-top with a sheer drop of over 650 m, giving an extensive view. Just around tiger's leap, there is a small waterfall active only during the monsoon. It serves the purpose of relaxing in the water better than Bushy dam, as the force of the fall is higher. Also, after the brief steep descent, the fall becomes a stream with a fair amount of force to go all the way down to the base of the Tiger's Leap. Adventurers can trek down the stream whilst intermittently stepping back on land where the water current is too strong and the fall is steep.
+- verdict: [ ] ok  [ ] problem: ____
+
+## Bogmalo (wd-Q4937665)
+- destination via wikivoyage_destination_page | Bogmalo, Goa
+- coords 15.36972,73.83361 (wikidata_P625) https://www.openstreetmap.org/?mlat=15.369722222222&mlon=73.833611111111
+- landmarks: []
+- attributes: []
+- embedded text: Bogmalo. Travel destination in Goa, India. Bogmalo is a small beach-side village in South Goa. Despite its small size, Bogmalo has a range of accommodation and places to eat. It is situated in a small bay, with around a mile of curving sandy beach, which is generally very quiet. It benefits from some beautiful sunsets. Bogmalo (pronounced [bɔːɡmaːɭɔː]) is a small beach-side village in Goa, India. It is situated in a small bay with around a mile of curving sandy beach.
+The beach is located about 4 kilometres (2.5 mi) from Dabolim Airport and 9 kilometres (5.6 mi) from the port town of Vasco da Gama.
 - verdict: [ ] ok  [ ] problem: ____

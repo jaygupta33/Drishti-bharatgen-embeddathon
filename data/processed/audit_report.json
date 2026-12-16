@@ -1,112 +1,116 @@
 {
- "places_total": 995,
+ "places_total": 2091,
  "tiers": {
-  "basic": 81,
-  "rich": 914
+  "basic": 667,
+  "rich": 1424
  },
  "by_state": {
   "Goa": {
-   "all": 23,
-   "rich": 23
+   "all": 62,
+   "rich": 51
   },
   "Himachal Pradesh": {
-   "all": 88,
-   "rich": 85
+   "all": 179,
+   "rich": 122
   },
   "Karnataka": {
-   "all": 180,
-   "rich": 160
+   "all": 333,
+   "rich": 222
   },
   "Kerala": {
-   "all": 140,
-   "rich": 126
+   "all": 389,
+   "rich": 246
   },
   "Maharashtra": {
-   "all": 183,
-   "rich": 176
+   "all": 355,
+   "rich": 279
   },
   "Rajasthan": {
-   "all": 119,
-   "rich": 112
+   "all": 251,
+   "rich": 169
   },
   "Tamil Nadu": {
-   "all": 147,
-   "rich": 120
+   "all": 300,
+   "rich": 205
   },
   "Uttarakhand": {
-   "all": 115,
-   "rich": 112
+   "all": 222,
+   "rich": 130
   }
  },
  "category_method": {
-  "name_keyword": 313,
-  "wikidata_P31": 284,
-  "wikivoyage_destination_page": 103,
-  "wikivoyage_listing_type": 295
+  "name_keyword": 754,
+  "wikidata_P31": 422,
+  "wikivoyage_destination_page": 282,
+  "wikivoyage_listing_type": 633
  },
  "categories_rich": {
-  "attraction": 196,
-  "temple": 116,
-  "destination": 103,
-  "activity": 75,
-  "museum": 74,
-  "church": 48,
-  "park": 45,
-  "palace": 39,
-  "lake": 38,
-  "monument": 28,
-  "fort": 22,
-  "wildlife": 18,
-  "beach": 18,
-  "waterfall": 14,
-  "cave": 13,
-  "mosque": 12,
-  "viewpoint": 10,
-  "dam": 8,
-  "tomb": 7,
-  "peak": 6,
-  "river": 5,
-  "market": 4,
-  "monastery": 3,
-  "island": 3,
-  "gurudwara": 3,
-  "trek": 2,
-  "stepwell": 2,
-  "dargah": 2
+  "destination": 281,
+  "attraction": 260,
+  "temple": 175,
+  "activity": 127,
+  "museum": 80,
+  "church": 59,
+  "park": 49,
+  "palace": 49,
+  "lake": 46,
+  "fort": 46,
+  "wildlife": 34,
+  "beach": 26,
+  "monument": 25,
+  "waterfall": 24,
+  "viewpoint": 23,
+  "dam": 22,
+  "cave": 21,
+  "peak": 20,
+  "mosque": 14,
+  "tomb": 11,
+  "trek": 9,
+  "island": 6,
+  "river": 4,
+  "monastery": 4,
+  "dargah": 4,
+  "market": 2,
+  "gurudwara": 2,
+  "stepwell": 1
  },
  "coord_source": {
-  "wikidata_P625": 136,
-  "wikivoyage_listing": 859
+  "approx_destination_centre": 315,
+  "wikidata_P625": 353,
+  "wikivoyage_listing": 1423
  },
- "with_wikidata": 542,
+ "with_wikidata": 907,
  "with_osm_match": 0,
- "with_licensed_image": 458,
- "with_wikipedia_intro": 505,
+ "with_licensed_image": 757,
+ "with_wikipedia_intro": 849,
  "with_landmarks": 0,
- "non_english_aliases": 3374,
+ "non_english_aliases": 6017,
  "attribute_values": {
-  "cave=no": 582,
-  "cave=yes": 15,
-  "forest=yes": 19,
-  "fort=no": 534,
-  "fort=yes": 63,
-  "hills=yes": 36,
-  "lake=yes": 47,
-  "museum=no": 518,
-  "museum=yes": 79,
-  "river=yes": 6,
-  "sea=yes": 21,
-  "waterfall=yes": 18,
-  "worship=no": 385,
-  "worship=yes": 212
+  "cave=no": 1146,
+  "cave=yes": 30,
+  "forest=yes": 44,
+  "fort=no": 1056,
+  "fort=yes": 120,
+  "hills=yes": 109,
+  "lake=yes": 101,
+  "museum=no": 1068,
+  "museum=yes": 108,
+  "river=yes": 10,
+  "sea=yes": 40,
+  "waterfall=yes": 41,
+  "worship=no": 741,
+  "worship=yes": 435
  },
  "embed_text_chars": {
-  "min": 96,
-  "avg": 580.0,
-  "max": 1553
+  "min": 211,
+  "avg": 634.0,
+  "max": 1521
  },
- "failed_fetches": {},
+ "failed_fetches": {
+  "failed_osm_overpass": 15
+ },
  "merge_log": {
-  "merge": 18
+  "coord_replaced": 3,
+  "merge": 19
  }
 }

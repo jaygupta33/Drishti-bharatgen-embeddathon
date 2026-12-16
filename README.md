@@ -64,8 +64,30 @@ distance filtering and never sent to the model. Feedback is anonymous and never 
 New Discover/Recall searches return an explicit "Param 2 unavailable" state. **No fallback model.** Browsing, name lookup,
 filters, place details and Place Twin (stored vectors) keep working, if organizers allow us to keep the vectors.
 
-## Current status and measured results
-_Updated only from real runs._ See [`docs/limitations.md`](docs/limitations.md), `data/processed/audit_report.json`, `evaluation/results/`.
+## Current status and measured results (real runs, 16 Dec 2026 evening IST)
+**Dataset** (`data/processed/audit_report.json`): 2,091 public places in 8 states (Maharashtra, Rajasthan, Kerala, Himachal
+Pradesh, Tamil Nadu, Goa, Karnataka, Uttarakhand), built from 282 Wikivoyage destination pages (the 40 longest per state),
+2,525 See/Do listings, 916 Wikidata entities, 849 Wikipedia intros and 757 Commons photos with verified reusable licenses.
+- **1,424 searchable** ("rich": ≥160 chars of source text, embedded with Param 2) + 667 **basic** (browse/lookup only).
+  Searchable per state: Maharashtra 279, Kerala 246, Karnataka 222, Tamil Nadu 205, Rajasthan 169, Uttarakhand 130, Himachal 122, Goa 51.
+- Coordinates: 1,423 from Wikivoyage listings, 353 from Wikidata, **315 approximate** (destination centre, flagged in the UI,
+  with no directions link and no nearby-feature facts). 697 listings dropped (no usable coordinates).
+- 6,017 non-English names/aliases (Wikidata labels in 16 languages) for name lookup.
+- OpenStreetMap nearby-feature enrichment: **in progress**. The public Overpass servers were at capacity on 16 Dec, so it runs in slow background passes.
+
+**Param 2 usage so far** (`GET /api/audit/model-calls`): 115 indexing calls / 1,832 texts / 293,728 tokens. 2048-dim vectors. Query latency median 78 ms, p95 170 ms (n = 54 evaluation queries).
+
+**Retrieval, development seed set only.** 54 queries written by the team (an AI coding assistant) *before any data was fetched*.
+Of these, 30 are in-corpus and 24 have no correct answer in the index. **These are not independent user memories.**
+
+| System (n = 30 in-corpus, dev+test) | Hit@1 | Hit@5 | MRR |
+|---|---|---|---|
+| Param 2 direct cosine | 0.133 | 0.500 | 0.281 |
+| Keyword overlap (evaluation-only baseline) | 0.167 | 0.400 | 0.280 |
+
+By language (tiny n): English n=11 (keyword better on Hit@1), Hindi n=9 (Param 2 Hit@5 0.33, keyword 0), Tamil n=4 (Param 2
+Hit@5 0.75, keyword 0), Hinglish n=4, Marathi n=2. The thin-record threshold was chosen on the dev split only.
+No no-match threshold is calibrated yet, so the UI never claims a strong match. Independent volunteer evaluation is pending.
 
 ## Credits
 Data: Wikivoyage, Wikipedia, Wikidata, OpenStreetMap and Wikimedia Commons contributors. Software: FastAPI, NumPy, mwparserfromhell,
