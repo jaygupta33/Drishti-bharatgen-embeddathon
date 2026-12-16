@@ -13,3 +13,5 @@ evaluation/private/
 .pytest_cache/
 data/*.sqlite-*
 data/server.*
+data/processed/wv_pages.jsonl
+data/processed/osm_features.jsonl
