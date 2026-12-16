@@ -7,6 +7,7 @@ export type Card = {
   similarity: number | null; distance_km: number | null; evidence: Evidence | null
   nearby: { feature_type: string; name: string | null; distance_m: number }[]
   image: Image | null; clues: Clues | null; directions_url: string | null
+  coord_approx: boolean; coord_source: string
   matched_name?: string; matched_language?: string
 }
 export type ResultState = { state: 'strong' | 'possible' | 'no_reliable_match' | 'no_results'; message: string; calibrated?: boolean }
@@ -24,7 +25,7 @@ export type Answer = { key: string; answer: 'yes' | 'no' | 'unknown'; strict: bo
 export type Source = { source_id: string; kind: string; url: string; title: string; section: string; license: string; attribution: string; revision: string; retrieved_at: string; excerpt: string }
 export type Detail = Card & {
   wikidata_id: string | null; osm_id: string | null; wikivoyage_page: string | null; wikipedia_title: string | null
-  elevation_m: number | null; coord_source: string; category_method: string; data_completeness: number | null
+  elevation_m: number | null; category_method: string; data_completeness: number | null
   sources: Source[]; landmarks: { feature_type: string; name: string | null; osm_ref: string; distance_m: number; method: string }[]
   aliases: { text: string; language: string; kind: string }[]
   attributes: { key: string; question: Record<string, string>; value: boolean | null; method: string | null; evidence: Record<string, unknown> }[]

@@ -29,9 +29,9 @@ export default function MapView({ cards, selected, onSelect, origin, reference }
       {reference && <CircleMarker center={[reference.lat, reference.lon]} radius={9} pathOptions={{ color: '#7c2d12', fillColor: '#c2410c', fillOpacity: 0.9 }}><Tooltip permanent direction="top">{reference.name}</Tooltip></CircleMarker>}
       {cards.map((c, i) => (
         <CircleMarker key={c.place_id} center={[c.lat, c.lon]} radius={selected === c.place_id ? 11 : 8}
-          pathOptions={{ color: '#fff', weight: 2, fillColor: selected === c.place_id ? '#c2410c' : '#2f5d46', fillOpacity: 0.95 }}
+          pathOptions={{ color: c.coord_approx ? '#2f5d46' : '#fff', weight: 2, dashArray: c.coord_approx ? '3 3' : undefined, fillColor: selected === c.place_id ? '#c2410c' : '#2f5d46', fillOpacity: c.coord_approx ? 0.25 : 0.95 }}
           eventHandlers={{ click: () => onSelect(c.place_id) }}>
-          <Tooltip direction="top">{i + 1}. {c.name}</Tooltip>
+          <Tooltip direction="top">{i + 1}. {c.name}{c.coord_approx ? ' (approximate: town centre)' : ''}</Tooltip>
         </CircleMarker>
       ))}
     </MapContainer>

@@ -23,7 +23,7 @@ RULES: list[tuple[str, str]] = [
     ("dargah", r"dargah|\bdurgah\b|sufi shrine"),
     ("church", r"church|cathedral|basilica|chapel"),
     ("monastery", r"monastery|gompa|vihara|\bstupa\b|buddhist"),
-    ("temple", r"temple|mandir|devasthan|kovil|\bkoil\b|devalaya|jain|basadi|derasar|\bmath\b|\bmutt\b|hindu shrine"),
+    ("temple", r"temple|\bmandir\b|\bmandira\b|devasthan|\bkovil\b|\bkoil\b|devalaya|\bjain\b|basadi|derasar|\bmath\b|\bmutt\b|hindu shrine"),
     ("cave", r"\bcaves?\b|\bgufa|\bleni\b|\blena\b"),
     ("museum", r"museum|art gallery"),
     ("tomb", r"\btomb|mausoleum|maqbara|chhatri|cenotaph"),

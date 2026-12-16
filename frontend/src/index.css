@@ -117,3 +117,8 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 2rem; border-top: 1
   .two { grid-template-columns: 1fr; }
   .privacy { flex-direction: column; align-items: flex-start; }
 }
+
+.approx { background: #fff1d6; color: #7a4b00; border-radius: 6px; padding: 0 .4rem; font-size: .78rem; }
+input[type="checkbox"] { width: auto; margin: 0 .4rem 0 0; vertical-align: middle; }
+.actions a.btn, .actions button.btn { background: var(--green); color: #fff !important; border-color: var(--green); }
+.actions a.btn.ghost, .actions button.btn.ghost { background: #fff; color: var(--green-d) !important; border-color: var(--line) !important; }

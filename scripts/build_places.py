@@ -29,6 +29,8 @@ from backend.app.services.taxonomy import (CATEGORY_LABELS, DEST_CATEGORY, GEO_T
 from common import read_jsonl, write_jsonl  # noqa: E402
 
 P = config.PROCESSED_DIR
+APPROX_MAX_KM = 15
+RICH_MIN_SOURCE_CHARS = 160  # chosen on the dev split only (2026-12-16)
 MAX_DEST_KM = 150  # listing coordinates farther than this from their destination page are suspicious
 
 
@@ -62,6 +64,12 @@ def candidate_records(listings, dests, ents, log):
     recs = []
     dest_coord = {d["title"]: (d["lat"], d["lon"]) for d in dests}
     stats = Counter()
+    # a destination is "compact" if >=3 of its coordinated listings exist and 90% lie within 15 km of its centre
+    by_page = defaultdict(list)
+    for l in listings:
+        if in_india_bbox(l["lat"], l["lon"]) and l["page"] in dest_coord:
+            by_page[l["page"]].append(haversine_m(l["lat"], l["lon"], *dest_coord[l["page"]]))
+    compact = {pg: len(ds) >= 3 and sorted(ds)[int(0.9 * (len(ds) - 1))] <= APPROX_MAX_KM * 1000 for pg, ds in by_page.items()}
     for d in dests:
         e = ents.get(d.get("qid") or "", {})
         lat, lon = d["lat"], d["lon"]
@@ -70,7 +78,9 @@ def candidate_records(listings, dests, ents, log):
         if not in_india_bbox(lat, lon):
             stats["dest_bad_coords"] += 1
             continue
-        recs.append({"kind": "destination", "name": d["title"], "qid": d.get("qid"), "lat": lat, "lon": lon,
+        label = (e.get("labels") or {}).get("en")
+        name = label if (label and "/" in d["title"]) else d["title"]  # district pages: "Mumbai/Elephanta" -> Wikidata label
+        recs.append({"kind": "destination", "name": name, "page_title": d["title"], "qid": d.get("qid"), "lat": lat, "lon": lon,
                      "coord_source": "wikidata_P625", "state": d["state"], "destination": d["title"],
                      "page": d["title"], "listing_type": "destination", "section": "",
                      "texts": [("wikivoyage_lead", d["lead"], d["url"], d["revid"], d["retrieved_at"], "Lead"),
@@ -88,6 +98,11 @@ def candidate_records(listings, dests, ents, log):
                             "reason": "listing coords invalid or >150 km from destination; used Wikidata P625"})
             lat, lon, src = e["coord"]["lat"], e["coord"]["lon"], "wikidata_P625"
             bad = dc is not None and haversine_m(lat, lon, *dc) > MAX_DEST_KM * 1000
+        if (lat is None or bad) and l["content"] and dc and compact.get(l["page"]):
+            # Honest approximation: the listing is described on this destination's page and the page's
+            # coordinated listings all lie close to the centre. Flagged; never enriched with OSM.
+            lat, lon, src, bad = dc[0], dc[1], "approx_destination_centre", False
+            stats["listing_placed_at_destination_centre"] += 1
         if lat is None or bad:
             stats["listing_dropped_no_valid_coords"] += 1
             continue
@@ -271,7 +286,8 @@ def main(points_only=False):
         seen_ids.add(pid)
         p31 = [class_labels.get(c, "") for c in e.get("p31", [])]
         category, cat_method = classify(r["name"], p31, r["listing_type"], r["kind"] == "destination")
-        landmarks, best, alias_hits = enrich(r, feats, flats, flons)
+        approx = r["coord_source"].startswith("approx")
+        landmarks, best, alias_hits = ([], {}, []) if approx else enrich(r, feats, flats, flons)
 
         # ---- sources & text ----
         src_rows, used_texts = [], []
@@ -322,7 +338,9 @@ def main(points_only=False):
         orig_body = [b for b in body if b and b != sur and not (wp and b.startswith(wp["extract"][:40]))]
         orig_text = (head + " " + " ".join(orig_body)).strip()
         rich_chars = sum(len(t) for k, t in used_texts) + (len(wp["extract"]) if wp else 0)
-        tier = "rich" if rich_chars >= 40 else "basic"  # >=40 chars of real source text
+        # Thin records (<160 chars of source text) crowded out real matches on the DEV split (hubness of short
+        # generic texts; see docs/limitations.md). They stay as browse/lookup-only "basic" records.
+        tier = "rich" if rich_chars >= RICH_MIN_SOURCE_CHARS else "basic"
         embed_text = (head + " " + " ".join(body)).strip() if tier == "rich" else None
         tiers[tier] += 1
 
@@ -345,6 +363,8 @@ def main(points_only=False):
                 kind = "osm_" + (k2 if ":" not in k2 else "name")
                 alias_rows.add((pid, v, lang, kind, f"osm:{f['osm_ref']}"))
         alias_rows.add((pid, r["name"], "en", "primary", ""))
+        if r.get("page_title") and r["page_title"] != r["name"]:
+            alias_rows.add((pid, r["page_title"], "en", "wikivoyage_page_title", ""))
 
         # ---- images (license-checked Commons only) ----
         img = None

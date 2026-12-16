@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 
 from common import config, fetch_json, read_jsonl, write_jsonl
@@ -17,12 +18,12 @@ SPARQL = "https://query.wikidata.org/sparql"
 API = "https://www.wikidata.org/w/api.php"
 LANGS = ["en", "hi", "mr", "ta", "te", "kn", "ml", "bn", "gu", "pa", "or", "as", "ur", "ne", "sa", "kok"]
 
-# Q131541 = state of India, Q467745 = union territory of India
+# Q12443800 = state of India (verified 2026-12-16), Q467745 = union territory of India
 DISCOVER_Q = """
 SELECT ?item ?article ?coord ?state ?stateLabel WHERE {
   ?article schema:about ?item ; schema:isPartOf <https://en.wikivoyage.org/> .
   ?item wdt:P17 wd:Q668 ; wdt:P625 ?coord .
-  OPTIONAL { ?item wdt:P131* ?state . ?state wdt:P31 ?stype . VALUES ?stype { wd:Q131541 wd:Q467745 } }
+  OPTIONAL { ?item wdt:P131* ?state . ?state wdt:P31 ?stype . VALUES ?stype { wd:Q12443800 wd:Q467745 } }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
 """
@@ -36,7 +37,10 @@ def discover():
         title = b["article"]["value"].split("/wiki/", 1)[1]
         from urllib.parse import unquote
         title = unquote(title).replace("_", " ")
-        lon, lat = b["coord"]["value"].removeprefix("Point(").rstrip(")").split()
+        m = re.search(r"^Point\(([-\d.eE]+) ([-\d.eE]+)\)$", b["coord"]["value"].strip())
+        if not m:  # non-Earth globe or unknown value
+            continue
+        lon, lat = m.group(1), m.group(2)
         rec = out.setdefault(qid, {"qid": qid, "title": title, "lat": float(lat), "lon": float(lon),
                                    "states": [], "retrieved_at": ts})
         st = b.get("stateLabel", {}).get("value")
@@ -69,7 +73,7 @@ def entities(qids: list[str]) -> list[dict]:
             payload, ts = fetch_json("wikidata_api", API, params={
                 "action": "wbgetentities", "ids": "|".join(batch), "format": "json",
                 "props": "labels|aliases|claims|sitelinks", "languages": "|".join(LANGS),
-                "sitefilter": "enwiki|enwikivoyage", "maxlag": 5})
+                "sitefilter": "enwiki|enwikivoyage"})  # read-only: no maxlag (WDQS lag blocks it)
         except RuntimeError as e:
             print(f"  batch {i} failed: {e}")
             continue
@@ -101,7 +105,7 @@ def class_labels(class_qids: list[str]) -> dict:
     for i in range(0, len(q), 50):
         payload, _ = fetch_json("wikidata_api", API, params={
             "action": "wbgetentities", "ids": "|".join(q[i:i + 50]), "format": "json",
-            "props": "labels", "languages": "en", "maxlag": 5})
+            "props": "labels", "languages": "en"})
         for qid, ent in payload.get("entities", {}).items():
             out[qid] = ent.get("labels", {}).get("en", {}).get("value", "")
     return out

@@ -1,0 +1,3782 @@
+[
+ {
+  "qid": "Q1156",
+  "title": "Mumbai",
+  "lat": 19.075833333,
+  "lon": 72.8775,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 121711
+ },
+ {
+  "qid": "Q5977875",
+  "title": "Mumbai/Madh Island",
+  "lat": 19.147,
+  "lon": 72.789,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 68511
+ },
+ {
+  "qid": "Q7988351",
+  "title": "Mumbai/Western Suburbs",
+  "lat": 19.054444,
+  "lon": 72.840556,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 68511
+ },
+ {
+  "qid": "Q7568013",
+  "title": "Mumbai/South",
+  "lat": 18.96,
+  "lon": 72.82,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 62219
+ },
+ {
+  "qid": "Q200713",
+  "title": "Aurangabad",
+  "lat": 19.88,
+  "lon": 75.32,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 54577
+ },
+ {
+  "qid": "Q5470698",
+  "title": "Mumbai/Fort",
+  "lat": 18.935,
+  "lon": 72.8359,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 49976
+ },
+ {
+  "qid": "Q5330502",
+  "title": "Mumbai/Eastern Suburbs",
+  "lat": 19.13,
+  "lon": 72.94,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 46801
+ },
+ {
+  "qid": "Q1191",
+  "title": "Maharashtra",
+  "lat": 19.75148,
+  "lon": 75.713888055,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 45567
+ },
+ {
+  "qid": "Q1020740",
+  "title": "Chakan",
+  "lat": 18.76027778,
+  "lon": 73.86194444,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 43428
+ },
+ {
+  "qid": "Q119219",
+  "title": "Pune/North",
+  "lat": 18.627777777,
+  "lon": 73.813055555,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 43428
+ },
+ {
+  "qid": "Q14202698",
+  "title": "Mumbai/North",
+  "lat": 19.20792,
+  "lon": 72.839731944,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 41101
+ },
+ {
+  "qid": "Q1538",
+  "title": "Pune",
+  "lat": 18.521111111,
+  "lon": 73.855277777,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 39327
+ },
+ {
+  "qid": "Q207749",
+  "title": "Thane",
+  "lat": 19.18,
+  "lon": 72.963333333,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 36717
+ },
+ {
+  "qid": "Q11037148",
+  "title": "Kalwa",
+  "lat": 19.1767,
+  "lon": 73.0222,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 36717
+ },
+ {
+  "qid": "Q200235",
+  "title": "Nashik",
+  "lat": 20.0,
+  "lon": 73.783333333,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 36334
+ },
+ {
+  "qid": "Q297511",
+  "title": "Panvel",
+  "lat": 18.98,
+  "lon": 73.1,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 34810
+ },
+ {
+  "qid": "Q61445",
+  "title": "Navi Mumbai",
+  "lat": 19.03,
+  "lon": 73.01,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 34810
+ },
+ {
+  "qid": "Q209698",
+  "title": "Kolhapur",
+  "lat": 16.7,
+  "lon": 74.233333333,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 31938
+ },
+ {
+  "qid": "Q463273",
+  "title": "Mahabaleshwar",
+  "lat": 17.925,
+  "lon": 73.6575,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 25611
+ },
+ {
+  "qid": "Q1513",
+  "title": "Nagpur",
+  "lat": 21.149722222,
+  "lon": 79.080555555,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 23515
+ },
+ {
+  "qid": "Q175304",
+  "title": "Mumbai/Elephanta",
+  "lat": 18.9625,
+  "lon": 72.933888888,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 20441
+ },
+ {
+  "qid": "Q504368",
+  "title": "Chhatrapati Shivaji Maharaj International Airport",
+  "lat": 19.088611111,
+  "lon": 72.868055555,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 20346
+ },
+ {
+  "qid": "Q463526",
+  "title": "Matheran",
+  "lat": 18.98888889,
+  "lon": 73.27083333,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 17986
+ },
+ {
+  "qid": "Q648907",
+  "title": "Sanjay Gandhi National Park",
+  "lat": 19.25,
+  "lon": 72.9167,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 17412
+ },
+ {
+  "qid": "Q5221789",
+  "title": "Dapoli",
+  "lat": 17.758888888,
+  "lon": 73.185555555,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 16854
+ },
+ {
+  "qid": "Q6667935",
+  "title": "Lohgad",
+  "lat": 18.70986111,
+  "lon": 73.47640833,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 16023
+ },
+ {
+  "qid": "Q1929511",
+  "title": "Lonavala",
+  "lat": 18.748061111,
+  "lon": 73.407219444,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 15485
+ },
+ {
+  "qid": "Q3595887",
+  "title": "Khandala",
+  "lat": 18.758,
+  "lon": 73.372,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 15485
+ },
+ {
+  "qid": "Q463437",
+  "title": "Panchgani",
+  "lat": 17.92,
+  "lon": 73.82,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 12289
+ },
+ {
+  "qid": "Q1571",
+  "title": "Marathi phrasebook",
+  "lat": 19.0,
+  "lon": 74.0,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 11743
+ },
+ {
+  "qid": "Q583818",
+  "title": "Ichalkaranji",
+  "lat": 16.7,
+  "lon": 74.47,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 11643
+ },
+ {
+  "qid": "Q281031",
+  "title": "Bhandardara",
+  "lat": 19.52916667,
+  "lon": 73.75138889,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 11266
+ },
+ {
+  "qid": "Q385394",
+  "title": "Alibag",
+  "lat": 18.641111111,
+  "lon": 72.879166666,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 10109
+ },
+ {
+  "qid": "Q14220837",
+  "title": "Kihim",
+  "lat": 18.7286,
+  "lon": 72.8676,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 10109
+ },
+ {
+  "qid": "Q189616",
+  "title": "Ellora",
+  "lat": 20.026388888,
+  "lon": 75.179166666,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 9501
+ },
+ {
+  "qid": "Q1949112",
+  "title": "Shirdi",
+  "lat": 19.77,
+  "lon": 74.48,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 9426
+ },
+ {
+  "qid": "Q3773513",
+  "title": "Goregaon (Raigad)",
+  "lat": 18.17,
+  "lon": 73.3,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 9384
+ },
+ {
+  "qid": "Q4716000",
+  "title": "Amboli",
+  "lat": 15.9625,
+  "lon": 73.997777777,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 9173
+ },
+ {
+  "qid": "Q1756158",
+  "title": "Igatpuri",
+  "lat": 19.7,
+  "lon": 73.55,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 9110
+ },
+ {
+  "qid": "Q861194",
+  "title": "Chandrapur",
+  "lat": 19.95,
+  "lon": 79.3,
+  "states": [
+   "Maharashtra"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Maharashtra",
+  "page_length": 9041
+ },
+ {
+  "qid": "Q66485",
+  "title": "Jaipur",
+  "lat": 26.915,
+  "lon": 75.82,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 105956
+ },
+ {
+  "qid": "Q200340",
+  "title": "Udaipur",
+  "lat": 24.583333333,
+  "lon": 73.683333333,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 69367
+ },
+ {
+  "qid": "Q200019",
+  "title": "Jodhpur",
+  "lat": 26.294444444,
+  "lon": 73.027777777,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 43276
+ },
+ {
+  "qid": "Q242898",
+  "title": "Jaisalmer",
+  "lat": 26.916666666,
+  "lon": 70.916666666,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 30257
+ },
+ {
+  "qid": "Q172691",
+  "title": "Thar Desert",
+  "lat": 26.984444444,
+  "lon": 71.001666666,
+  "states": [
+   "Gujarat",
+   "Haryana",
+   "Rajasthan",
+   "Punjab"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 28819
+ },
+ {
+  "qid": "Q1437",
+  "title": "Rajasthan",
+  "lat": 26.572777777,
+  "lon": 73.838888888,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 28819
+ },
+ {
+  "qid": "Q41827",
+  "title": "Chittorgarh",
+  "lat": 24.889444444,
+  "lon": 74.623888888,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 26699
+ },
+ {
+  "qid": "Q749170",
+  "title": "Pushkar",
+  "lat": 26.490277777,
+  "lon": 74.554166666,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 23769
+ },
+ {
+  "qid": "Q862612",
+  "title": "Bundi",
+  "lat": 25.438333333,
+  "lon": 75.637222222,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 16096
+ },
+ {
+  "qid": "Q946827",
+  "title": "Sawai Madhopur",
+  "lat": 26.021111111,
+  "lon": 76.353611111,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 12538
+ },
+ {
+  "qid": "Q200049",
+  "title": "Ajmer",
+  "lat": 26.468,
+  "lon": 74.639,
+  "states": [
+   "Ajmer State",
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 12259
+ },
+ {
+  "qid": "Q33334",
+  "title": "Sikar",
+  "lat": 27.611944444,
+  "lon": 75.139722222,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 12195
+ },
+ {
+  "qid": "Q1246283",
+  "title": "Kumbhalgarh",
+  "lat": 25.14916667,
+  "lon": 73.58111111,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 12167
+ },
+ {
+  "qid": "Q200718",
+  "title": "Bikaner",
+  "lat": 28.018055555,
+  "lon": 73.316944444,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 11109
+ },
+ {
+  "qid": "Q2281634",
+  "title": "Nathdwara",
+  "lat": 24.929166666,
+  "lon": 73.819444444,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 11054
+ },
+ {
+  "qid": "Q330531",
+  "title": "Kota",
+  "lat": 25.18,
+  "lon": 75.83,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 9008
+ },
+ {
+  "qid": "Q1466242",
+  "title": "Ranthambhore National Park",
+  "lat": 26.01733,
+  "lon": 76.50257,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 8342
+ },
+ {
+  "qid": "Q378646",
+  "title": "Karauli",
+  "lat": 26.5,
+  "lon": 77.016666666,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 8308
+ },
+ {
+  "qid": "Q1936947",
+  "title": "Pilani",
+  "lat": 28.37,
+  "lon": 75.6,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 7493
+ },
+ {
+  "qid": "Q695221",
+  "title": "Mount Abu",
+  "lat": 24.5925,
+  "lon": 72.708333333,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 7141
+ },
+ {
+  "qid": "Q2572177",
+  "title": "Sariska Reserve and National Park",
+  "lat": 27.32856,
+  "lon": 76.43319,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 6923
+ },
+ {
+  "qid": "Q559834",
+  "title": "Bharatpur",
+  "lat": 27.217222222,
+  "lon": 77.49,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 6866
+ },
+ {
+  "qid": "Q741991",
+  "title": "Dungarpur",
+  "lat": 23.843055555,
+  "lon": 73.714444444,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 5778
+ },
+ {
+  "qid": "Q2722762",
+  "title": "Alwar",
+  "lat": 27.566666666,
+  "lon": 76.616666666,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 5662
+ },
+ {
+  "qid": "Q413051",
+  "title": "Ajmer Division",
+  "lat": 26.45,
+  "lon": 74.63333333,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 5501
+ },
+ {
+  "qid": "Q1425430",
+  "title": "Ranakpur",
+  "lat": 25.135,
+  "lon": 73.447,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 5429
+ },
+ {
+  "qid": "Q235878",
+  "title": "Keoladeo Bird Sanctuary",
+  "lat": 27.166667,
+  "lon": 77.516667,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 5413
+ },
+ {
+  "qid": "Q587185",
+  "title": "Aklera",
+  "lat": 24.415833333,
+  "lon": 76.566666666,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 4369
+ },
+ {
+  "qid": "Q1000511",
+  "title": "Tonk",
+  "lat": 26.166666666,
+  "lon": 75.783333333,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 4211
+ },
+ {
+  "qid": "Q547984",
+  "title": "Shekhawati",
+  "lat": 27.81873333,
+  "lon": 75.028325,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 4204
+ },
+ {
+  "qid": "Q1572238",
+  "title": "Jodhpur Division",
+  "lat": 26.28333333,
+  "lon": 73.01666667,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 4056
+ },
+ {
+  "qid": "Q108682140",
+  "title": "Bhandarej",
+  "lat": 26.88216,
+  "lon": 76.42594,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 3382
+ },
+ {
+  "qid": "Q19756525",
+  "title": "Khuri",
+  "lat": 26.614811,
+  "lon": 70.716087,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 3215
+ },
+ {
+  "qid": "Q2299130",
+  "title": "Nagaur",
+  "lat": 27.2,
+  "lon": 73.733333333,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 3212
+ },
+ {
+  "qid": "Q538013",
+  "title": "Jhalawar",
+  "lat": 24.6,
+  "lon": 76.15,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 3114
+ },
+ {
+  "qid": "Q7106673",
+  "title": "Osiyan",
+  "lat": 26.725277777,
+  "lon": 72.910555555,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 3019
+ },
+ {
+  "qid": "Q1006350",
+  "title": "Jhunjhunu",
+  "lat": 28.125555555,
+  "lon": 75.397777777,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 3011
+ },
+ {
+  "qid": "Q927794",
+  "title": "Kishangarh",
+  "lat": 26.5741,
+  "lon": 74.86685,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 2983
+ },
+ {
+  "qid": "Q10428494",
+  "title": "Hill Forts of Rajasthan",
+  "lat": 24.883306,
+  "lon": 74.646111,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 2736
+ },
+ {
+  "qid": "Q7295477",
+  "title": "Ratanpura",
+  "lat": 28.53444444,
+  "lon": 75.25944444,
+  "states": [
+   "Rajasthan"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Rajasthan",
+  "page_length": 2269
+ },
+ {
+  "qid": "Q1186",
+  "title": "Kerala",
+  "lat": 10.0,
+  "lon": 76.3,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 105947
+ },
+ {
+  "qid": "Q167715",
+  "title": "Thiruvananthapuram",
+  "lat": 8.4875,
+  "lon": 76.9525,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 88417
+ },
+ {
+  "qid": "Q1025408",
+  "title": "Kochi/Ernakulam",
+  "lat": 9.981611111,
+  "lon": 76.299888888,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 74763
+ },
+ {
+  "qid": "Q7148583",
+  "title": "Pattimattom",
+  "lat": 10.025484,
+  "lon": 76.450736,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 74763
+ },
+ {
+  "qid": "Q1800",
+  "title": "Kochi",
+  "lat": 9.966666666,
+  "lon": 76.283333333,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 66153
+ },
+ {
+  "qid": "Q4741002",
+  "title": "Amballoor",
+  "lat": 9.857480555,
+  "lon": 76.400919444,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 66153
+ },
+ {
+  "qid": "Q28729",
+  "title": "Kozhikode",
+  "lat": 11.247777777,
+  "lon": 75.780277777,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 55908
+ },
+ {
+  "qid": "Q1025124",
+  "title": "Munnar",
+  "lat": 10.089166666,
+  "lon": 77.059722222,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 49853
+ },
+ {
+  "qid": "Q2962705",
+  "title": "Cherai",
+  "lat": 10.142,
+  "lon": 76.1796,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 48780
+ },
+ {
+  "qid": "Q3595166",
+  "title": "Kochi/Old Kochi",
+  "lat": 9.9658,
+  "lon": 76.2421,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 48780
+ },
+ {
+  "qid": "Q2568413",
+  "title": "Muzhappilangad",
+  "lat": 11.8,
+  "lon": 75.45,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 38802
+ },
+ {
+  "qid": "Q4789666",
+  "title": "Kannur",
+  "lat": 11.868888888,
+  "lon": 75.355555555,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 38802
+ },
+ {
+  "qid": "Q861830",
+  "title": "Chalakudy",
+  "lat": 10.3,
+  "lon": 76.33,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 34629
+ },
+ {
+  "qid": "Q163798",
+  "title": "Thrissur",
+  "lat": 10.52,
+  "lon": 76.21,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 34629
+ },
+ {
+  "qid": "Q7237017",
+  "title": "Poyya",
+  "lat": 10.213888888,
+  "lon": 76.25,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 34629
+ },
+ {
+  "qid": "Q720084",
+  "title": "Guruvayoor",
+  "lat": 10.595,
+  "lon": 76.036388888,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 32821
+ },
+ {
+  "qid": "Q585026",
+  "title": "Alappuzha",
+  "lat": 9.4981,
+  "lon": 76.3388,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 32458
+ },
+ {
+  "qid": "Q634935",
+  "title": "Pathanamthitta",
+  "lat": 9.28068,
+  "lon": 76.86967,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 30052
+ },
+ {
+  "qid": "Q24005971",
+  "title": "Nilakkal",
+  "lat": 9.380397222,
+  "lon": 76.997944444,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 30052
+ },
+ {
+  "qid": "Q1012951",
+  "title": "Varkala",
+  "lat": 8.733055555,
+  "lon": 76.716944444,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 26672
+ },
+ {
+  "qid": "Q1785641",
+  "title": "Kovalam",
+  "lat": 8.3988,
+  "lon": 76.982,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 26642
+ },
+ {
+  "qid": "Q1006240",
+  "title": "Palakkad",
+  "lat": 10.779166666,
+  "lon": 76.654722222,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 23869
+ },
+ {
+  "qid": "Q6746915",
+  "title": "Mananthavady",
+  "lat": 11.8,
+  "lon": 76.0,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 23852
+ },
+ {
+  "qid": "Q911025",
+  "title": "Kalpetta",
+  "lat": 11.610277777,
+  "lon": 76.082777777,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 23389
+ },
+ {
+  "qid": "Q317217",
+  "title": "Kasaragod",
+  "lat": 12.501388888,
+  "lon": 74.99,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 23098
+ },
+ {
+  "qid": "Q321475",
+  "title": "Kollam",
+  "lat": 8.885277777,
+  "lon": 76.586388888,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 20105
+ },
+ {
+  "qid": "Q367354",
+  "title": "Thalassery",
+  "lat": 11.75,
+  "lon": 75.49,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 19762
+ },
+ {
+  "qid": "Q659887",
+  "title": "Kottayam",
+  "lat": 9.591666666,
+  "lon": 76.522222222,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 19264
+ },
+ {
+  "qid": "Q3595517",
+  "title": "Nelliampathy",
+  "lat": 10.5354,
+  "lon": 76.6936,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 18626
+ },
+ {
+  "qid": "Q3532776",
+  "title": "Thekkady",
+  "lat": 9.533,
+  "lon": 77.2,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 18145
+ },
+ {
+  "qid": "Q2568358",
+  "title": "Taliparamba",
+  "lat": 12.05,
+  "lon": 75.35,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 17878
+ },
+ {
+  "qid": "Q2341743",
+  "title": "Muvattupuzha",
+  "lat": 9.967,
+  "lon": 76.583,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 16442
+ },
+ {
+  "qid": "Q738187",
+  "title": "Sultan Bathery",
+  "lat": 11.67,
+  "lon": 76.28,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 16138
+ },
+ {
+  "qid": "Q759539",
+  "title": "Beypore Beach",
+  "lat": 11.18,
+  "lon": 75.82,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 15904
+ },
+ {
+  "qid": "Q14224739",
+  "title": "Meppadi",
+  "lat": 11.5667,
+  "lon": 76.15,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 15366
+ },
+ {
+  "qid": "Q666519",
+  "title": "Kerala Backwaters",
+  "lat": 9.863480555,
+  "lon": 76.3594,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 14605
+ },
+ {
+  "qid": "Q3525638",
+  "title": "Nilambur",
+  "lat": 11.2855,
+  "lon": 76.2386,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 14258
+ },
+ {
+  "qid": "Q3595324",
+  "title": "Kalady",
+  "lat": 10.1661,
+  "lon": 76.4389,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 14080
+ },
+ {
+  "qid": "Q12064134",
+  "title": "Nileshwaram",
+  "lat": 12.26,
+  "lon": 75.13,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 14029
+ },
+ {
+  "qid": "Q588793",
+  "title": "Aluva",
+  "lat": 10.1004,
+  "lon": 76.357,
+  "states": [
+   "Kerala"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Kerala",
+  "page_length": 13765
+ },
+ {
+  "qid": "Q186182",
+  "title": "Dharamsala",
+  "lat": 32.215277777,
+  "lon": 76.318611111,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 56249
+ },
+ {
+  "qid": "Q3072050",
+  "title": "McLeod Ganj",
+  "lat": 32.238611111,
+  "lon": 76.323611111,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 56249
+ },
+ {
+  "qid": "Q83786",
+  "title": "Shimla",
+  "lat": 31.103333333,
+  "lon": 77.172222222,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 55013
+ },
+ {
+  "qid": "Q83443",
+  "title": "Manali",
+  "lat": 32.244964,
+  "lon": 77.188205,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 47540
+ },
+ {
+  "qid": "Q1177",
+  "title": "Himachal Pradesh",
+  "lat": 31.103333333,
+  "lon": 77.172222222,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 32682
+ },
+ {
+  "qid": "Q4086963",
+  "title": "Bir",
+  "lat": 32.044166666,
+  "lon": 76.725833333,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 26146
+ },
+ {
+  "qid": "Q860424",
+  "title": "Bilaspur (Himachal Pradesh)",
+  "lat": 31.3454488,
+  "lon": 76.7596221,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 23751
+ },
+ {
+  "qid": "Q2087722",
+  "title": "Jogindernagar",
+  "lat": 31.98,
+  "lon": 76.77,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 21354
+ },
+ {
+  "qid": "Q1925180",
+  "title": "Dalhousie (India)",
+  "lat": 32.53,
+  "lon": 75.98,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 20769
+ },
+ {
+  "qid": "Q837595",
+  "title": "Lahaul and Spiti",
+  "lat": 32.5,
+  "lon": 77.6,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 14773
+ },
+ {
+  "qid": "Q1862950",
+  "title": "Eastern Himachal Pradesh",
+  "lat": 31.583333333,
+  "lon": 78.416666666,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 14773
+ },
+ {
+  "qid": "Q3429166",
+  "title": "Chail",
+  "lat": 30.9697,
+  "lon": 77.1975,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 12916
+ },
+ {
+  "qid": "Q2287036",
+  "title": "Kasauli",
+  "lat": 30.9,
+  "lon": 76.96,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 12315
+ },
+ {
+  "qid": "Q195931",
+  "title": "Mandi",
+  "lat": 31.710833333,
+  "lon": 76.929444444,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 11136
+ },
+ {
+  "qid": "Q3483139",
+  "title": "Sidhbari",
+  "lat": 32.18,
+  "lon": 76.37,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 11043
+ },
+ {
+  "qid": "Q2317112",
+  "title": "Rewalsar",
+  "lat": 31.633888888,
+  "lon": 76.833333333,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 10257
+ },
+ {
+  "qid": "Q1013544",
+  "title": "Kaza",
+  "lat": 32.225555555,
+  "lon": 78.071388888,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 9539
+ },
+ {
+  "qid": "Q1949346",
+  "title": "Chamba (Himachal Pradesh)",
+  "lat": 32.556111111,
+  "lon": 76.125,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 9029
+ },
+ {
+  "qid": "Q462766",
+  "title": "Solan",
+  "lat": 30.92,
+  "lon": 77.12,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 8727
+ },
+ {
+  "qid": "Q1478939",
+  "title": "Central Himachal Pradesh",
+  "lat": 31.33,
+  "lon": 76.75,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 8436
+ },
+ {
+  "qid": "Q1544213",
+  "title": "Great Himalayan National Park",
+  "lat": 31.804288,
+  "lon": 77.951021,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 8436
+ },
+ {
+  "qid": "Q1892161",
+  "title": "Mandi (district)",
+  "lat": 31.709388888,
+  "lon": 76.931694444,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 8436
+ },
+ {
+  "qid": "Q2086180",
+  "title": "Hamirpur (district)",
+  "lat": 31.69,
+  "lon": 76.52,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 8436
+ },
+ {
+  "qid": "Q2301741",
+  "title": "Una (district)",
+  "lat": 31.476111111,
+  "lon": 76.270277777,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 8436
+ },
+ {
+  "qid": "Q2980880",
+  "title": "Kullu (district)",
+  "lat": 32.0,
+  "lon": 77.25,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 8436
+ },
+ {
+  "qid": "Q2295877",
+  "title": "Palampur",
+  "lat": 32.12,
+  "lon": 76.53,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 7580
+ },
+ {
+  "qid": "Q83442",
+  "title": "Kullu",
+  "lat": 31.95835,
+  "lon": 77.10823,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 6931
+ },
+ {
+  "qid": "Q1674015",
+  "title": "Kalpa",
+  "lat": 31.53,
+  "lon": 78.25,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 5803
+ },
+ {
+  "qid": "Q6960674",
+  "title": "Nako",
+  "lat": 31.881519444,
+  "lon": 78.627463888,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 5793
+ },
+ {
+  "qid": "Q4901297",
+  "title": "Bharmour",
+  "lat": 32.26,
+  "lon": 76.32,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 5293
+ },
+ {
+  "qid": "Q1060614",
+  "title": "Chamba (district)",
+  "lat": 32.554444444,
+  "lon": 76.123888888,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 4757
+ },
+ {
+  "qid": "Q14211558",
+  "title": "Chowari",
+  "lat": 32.4333,
+  "lon": 76.0167,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 4757
+ },
+ {
+  "qid": "Q6403972",
+  "title": "Kibber",
+  "lat": 32.331667,
+  "lon": 78.008889,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 4470
+ },
+ {
+  "qid": "Q7418032",
+  "title": "Sangla",
+  "lat": 31.426388888,
+  "lon": 78.265,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 3945
+ },
+ {
+  "qid": "Q3595453",
+  "title": "Kufri",
+  "lat": 31.1,
+  "lon": 77.25,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 3821
+ },
+ {
+  "qid": "Q662868",
+  "title": "Kangra",
+  "lat": 32.103055555,
+  "lon": 76.273333333,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 3811
+ },
+ {
+  "qid": "Q727232",
+  "title": "Kangra (district)",
+  "lat": 32.216666666,
+  "lon": 76.316666666,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 3041
+ },
+ {
+  "qid": "Q5102254",
+  "title": "Chhitkul",
+  "lat": 31.351841666,
+  "lon": 78.436825,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 2896
+ },
+ {
+  "qid": "Q7422938",
+  "title": "Sarahan",
+  "lat": 31.52,
+  "lon": 77.8,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 2862
+ },
+ {
+  "qid": "Q654331",
+  "title": "Sirmaur (district)",
+  "lat": 30.5594,
+  "lon": 77.294,
+  "states": [
+   "Himachal Pradesh"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Himachal Pradesh",
+  "page_length": 2796
+ },
+ {
+  "qid": "Q1352",
+  "title": "Chennai",
+  "lat": 13.0825,
+  "lon": 80.275,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 65865
+ },
+ {
+  "qid": "Q228405",
+  "title": "Madurai",
+  "lat": 9.919661111,
+  "lon": 78.119394444,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 59499
+ },
+ {
+  "qid": "Q15184",
+  "title": "Madurai (district)",
+  "lat": 9.833333333,
+  "lon": 77.833333333,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 59499
+ },
+ {
+  "qid": "Q2540926",
+  "title": "Melamadai",
+  "lat": 9.915555555,
+  "lon": 78.145555555,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 59499
+ },
+ {
+  "qid": "Q1325683",
+  "title": "Villupuram",
+  "lat": 11.933333333,
+  "lon": 79.483333333,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 46758
+ },
+ {
+  "qid": "Q253851",
+  "title": "Kodaikanal",
+  "lat": 10.233333333,
+  "lon": 77.483333333,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 33369
+ },
+ {
+  "qid": "Q1445",
+  "title": "Tamil Nadu",
+  "lat": 11.0,
+  "lon": 79.0,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 32571
+ },
+ {
+  "qid": "Q9885",
+  "title": "Coimbatore",
+  "lat": 11.000833333,
+  "lon": 76.963333333,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 30843
+ },
+ {
+  "qid": "Q208000",
+  "title": "Mamallapuram",
+  "lat": 12.619722222,
+  "lon": 80.194444444,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 30783
+ },
+ {
+  "qid": "Q9888",
+  "title": "Ooty",
+  "lat": 11.408611111,
+  "lon": 76.693888888,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 30441
+ },
+ {
+  "qid": "Q207754",
+  "title": "Tiruchirappalli",
+  "lat": 10.826944444,
+  "lon": 78.692777777,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 26461
+ },
+ {
+  "qid": "Q222267",
+  "title": "Kanyakumari",
+  "lat": 8.091111111,
+  "lon": 77.541666666,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 23512
+ },
+ {
+  "qid": "Q590361",
+  "title": "Auroville",
+  "lat": 12.001793,
+  "lon": 79.800943,
+  "states": [
+   "Puducherry",
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 22606
+ },
+ {
+  "qid": "Q9878",
+  "title": "Yercaud",
+  "lat": 11.7794,
+  "lon": 78.2034,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 22187
+ },
+ {
+  "qid": "Q853945",
+  "title": "Dindigul",
+  "lat": 10.362,
+  "lon": 77.973611111,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 21116
+ },
+ {
+  "qid": "Q41562",
+  "title": "Thoothukudi",
+  "lat": 8.783333333,
+  "lon": 78.133333333,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 20144
+ },
+ {
+  "qid": "Q14236111",
+  "title": "Tamil Nadu North Coast",
+  "lat": 11.75,
+  "lon": 79.75,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 18329
+ },
+ {
+  "qid": "Q14924994",
+  "title": "Northern Tamil Nadu",
+  "lat": 12.71,
+  "lon": 78.63,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 18329
+ },
+ {
+  "qid": "Q41496",
+  "title": "Thanjavur",
+  "lat": 10.787,
+  "lon": 79.137806,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 18208
+ },
+ {
+  "qid": "Q1098939",
+  "title": "Yelagiri",
+  "lat": 12.5781,
+  "lon": 78.6407,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 17858
+ },
+ {
+  "qid": "Q2673456",
+  "title": "Mannargudi",
+  "lat": 10.67,
+  "lon": 79.43,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 16925
+ },
+ {
+  "qid": "Q9863",
+  "title": "Salem (India)",
+  "lat": 11.65,
+  "lon": 78.166666666,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 16192
+ },
+ {
+  "qid": "Q298780",
+  "title": "Pollachi",
+  "lat": 10.659,
+  "lon": 77.008,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 15639
+ },
+ {
+  "qid": "Q913399",
+  "title": "Kumbakonam",
+  "lat": 10.966666666,
+  "lon": 79.383333333,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 15256
+ },
+ {
+  "qid": "Q732594",
+  "title": "Tranquebar",
+  "lat": 11.0325,
+  "lon": 79.85305556,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 14721
+ },
+ {
+  "qid": "Q254244",
+  "title": "Gobichettipalayam",
+  "lat": 11.453611111,
+  "lon": 77.438333333,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 14543
+ },
+ {
+  "qid": "Q1435144",
+  "title": "Rameswaram",
+  "lat": 9.28,
+  "lon": 79.3,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 14488
+ },
+ {
+  "qid": "Q282137",
+  "title": "Valparai",
+  "lat": 10.37,
+  "lon": 76.97,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 14326
+ },
+ {
+  "qid": "Q278964",
+  "title": "Coonoor",
+  "lat": 11.345,
+  "lon": 76.795,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 13551
+ },
+ {
+  "qid": "Q300577",
+  "title": "Vellore",
+  "lat": 12.933333333,
+  "lon": 79.133333333,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 13512
+ },
+ {
+  "qid": "Q212332",
+  "title": "Kanchipuram",
+  "lat": 12.830833333,
+  "lon": 79.707777777,
+  "states": [
+   "Tamil Nadu",
+   "Madras State"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 12363
+ },
+ {
+  "qid": "Q15191",
+  "title": "Ramanathapuram (district)",
+  "lat": 9.28044,
+  "lon": 77.4336,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 11135
+ },
+ {
+  "qid": "Q2230511",
+  "title": "Puliangudi",
+  "lat": 9.166666666,
+  "lon": 77.416666666,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 10866
+ },
+ {
+  "qid": "Q6429267",
+  "title": "Kongu Nadu",
+  "lat": 11.01684,
+  "lon": 76.95583,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 10737
+ },
+ {
+  "qid": "Q14210615",
+  "title": "Central Tamil Nadu",
+  "lat": 11.32,
+  "lon": 78.32,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 10737
+ },
+ {
+  "qid": "Q16056358",
+  "title": "K.Pudur Village",
+  "lat": 11.312,
+  "lon": 78.9662,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 10737
+ },
+ {
+  "qid": "Q7653307",
+  "title": "Swamithoppe",
+  "lat": 8.12,
+  "lon": 77.49,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 10047
+ },
+ {
+  "qid": "Q326026",
+  "title": "Oddanchatram",
+  "lat": 10.48,
+  "lon": 77.75,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 10023
+ },
+ {
+  "qid": "Q16880058",
+  "title": "Pandya Nadu",
+  "lat": 10.0,
+  "lon": 78.0,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 10023
+ },
+ {
+  "qid": "Q1025399",
+  "title": "Thiruvarur",
+  "lat": 10.766666666,
+  "lon": 79.65,
+  "states": [
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Tamil Nadu",
+  "page_length": 9750
+ },
+ {
+  "qid": "Q1171",
+  "title": "Goa",
+  "lat": 15.401944444,
+  "lon": 74.043333333,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 49833
+ },
+ {
+  "qid": "Q214681",
+  "title": "Panaji",
+  "lat": 15.48,
+  "lon": 73.83,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 32386
+ },
+ {
+  "qid": "Q2048357",
+  "title": "Palolem",
+  "lat": 15.00888889,
+  "lon": 74.02277778,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 28340
+ },
+ {
+  "qid": "Q4765908",
+  "title": "Anjuna",
+  "lat": 15.5833,
+  "lon": 73.7333,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 23915
+ },
+ {
+  "qid": "Q14201574",
+  "title": "Agonda",
+  "lat": 15.0509057,
+  "lon": 73.9875984,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 18499
+ },
+ {
+  "qid": "Q515117",
+  "title": "Margao",
+  "lat": 15.271944444,
+  "lon": 73.958333333,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 18331
+ },
+ {
+  "qid": "Q2287007",
+  "title": "Ponda",
+  "lat": 15.4,
+  "lon": 74.02,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 16016
+ },
+ {
+  "qid": "Q861976",
+  "title": "Calangute",
+  "lat": 15.545,
+  "lon": 73.763055555,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 11831
+ },
+ {
+  "qid": "Q978780",
+  "title": "Vasco da Gama",
+  "lat": 15.3981,
+  "lon": 73.8111,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 11738
+ },
+ {
+  "qid": "Q861954",
+  "title": "Canacona",
+  "lat": 15.02,
+  "lon": 74.02,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 11305
+ },
+ {
+  "qid": "Q3553247",
+  "title": "Vagator",
+  "lat": 15.597971,
+  "lon": 73.7448437,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 10459
+ },
+ {
+  "qid": "Q37545",
+  "title": "Dudhsagar Falls",
+  "lat": 15.312769444,
+  "lon": 74.314161111,
+  "states": [
+   "Goa",
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 9162
+ },
+ {
+  "qid": "Q4841379",
+  "title": "Baga",
+  "lat": 15.558888888,
+  "lon": 73.753333333,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 9120
+ },
+ {
+  "qid": "Q3440760",
+  "title": "Colva",
+  "lat": 15.27611111,
+  "lon": 73.91722222,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 8406
+ },
+ {
+  "qid": "Q108234",
+  "title": "North Goa",
+  "lat": 15.4938,
+  "lon": 73.8245,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 7568
+ },
+ {
+  "qid": "Q5293802",
+  "title": "Dona Paula",
+  "lat": 15.45055556,
+  "lon": 73.80333333,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 7139
+ },
+ {
+  "qid": "Q4937665",
+  "title": "Bogmalo",
+  "lat": 15.369722222,
+  "lon": 73.833611111,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 6913
+ },
+ {
+  "qid": "Q858424",
+  "title": "Candolim",
+  "lat": 15.52,
+  "lon": 73.75,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 6327
+ },
+ {
+  "qid": "Q2564851",
+  "title": "Benaulim",
+  "lat": 15.25,
+  "lon": 73.92,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 6163
+ },
+ {
+  "qid": "Q553907",
+  "title": "Old Goa",
+  "lat": 15.50238,
+  "lon": 73.911746,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 5998
+ },
+ {
+  "qid": "Q4527",
+  "title": "Western Ghats",
+  "lat": 10.169722222,
+  "lon": 77.061111111,
+  "states": [
+   "Gujarat",
+   "Goa",
+   "Karnataka",
+   "Kerala",
+   "Maharashtra",
+   "Tamil Nadu"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 5709
+ },
+ {
+  "qid": "Q2087705",
+  "title": "Mapusa",
+  "lat": 15.59197,
+  "lon": 73.808937,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 5198
+ },
+ {
+  "qid": "Q108244",
+  "title": "South Goa",
+  "lat": 15.2724,
+  "lon": 73.9583,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 4604
+ },
+ {
+  "qid": "Q6912471",
+  "title": "Morjim",
+  "lat": 15.629444444,
+  "lon": 73.735833333,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 3955
+ },
+ {
+  "qid": "Q4941423",
+  "title": "Bondla Wildlife Sanctuary",
+  "lat": 15.4268,
+  "lon": 74.1136,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 3925
+ },
+ {
+  "qid": "Q6748193",
+  "title": "Mandrem",
+  "lat": 15.658123,
+  "lon": 73.713062,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 3767
+ },
+ {
+  "qid": "Q1814480",
+  "title": "Mormugao",
+  "lat": 15.402,
+  "lon": 73.8,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 3170
+ },
+ {
+  "qid": "Q614055",
+  "title": "Sanguem",
+  "lat": 15.23,
+  "lon": 74.17,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 2707
+ },
+ {
+  "qid": "Q5175367",
+  "title": "Cotigao Wildlife Sanctuary",
+  "lat": 14.976,
+  "lon": 74.206,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 2502
+ },
+ {
+  "qid": "Q7525001",
+  "title": "Sinquerim",
+  "lat": 15.502669444,
+  "lon": 73.766925,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 1974
+ },
+ {
+  "qid": "Q256847",
+  "title": "Salcete",
+  "lat": 15.21245,
+  "lon": 74.07323,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 1895
+ },
+ {
+  "qid": "Q3632943",
+  "title": "Bardez",
+  "lat": 15.589407,
+  "lon": 73.818305,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 1642
+ },
+ {
+  "qid": "Q14223122",
+  "title": "Loutulim",
+  "lat": 15.33,
+  "lon": 73.98,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 1073
+ },
+ {
+  "qid": "Q3291873",
+  "title": "Tiswadi",
+  "lat": 15.498598,
+  "lon": 73.829341,
+  "states": [
+   "Goa"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Goa",
+  "page_length": 901
+ },
+ {
+  "qid": "Q720231",
+  "title": "Bengaluru/North",
+  "lat": 13.113888888,
+  "lon": 77.598333333,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 109206
+ },
+ {
+  "qid": "Q1355",
+  "title": "Bengaluru",
+  "lat": 12.9791198,
+  "lon": 77.5912997,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 79383
+ },
+ {
+  "qid": "Q10086",
+  "title": "Mysore",
+  "lat": 12.308611111,
+  "lon": 76.653055555,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 77993
+ },
+ {
+  "qid": "Q127041",
+  "title": "Mangalore",
+  "lat": 12.871666666,
+  "lon": 74.8425,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 47688
+ },
+ {
+  "qid": "Q26732",
+  "title": "Hampi",
+  "lat": 15.334547,
+  "lon": 76.462162,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 43174
+ },
+ {
+  "qid": "Q3812660",
+  "title": "Kamalapur",
+  "lat": 15.306,
+  "lon": 76.477,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 43174
+ },
+ {
+  "qid": "Q4887708",
+  "title": "Bengaluru/West Central",
+  "lat": 12.9627,
+  "lon": 77.5758,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 43099
+ },
+ {
+  "qid": "Q1185",
+  "title": "Karnataka",
+  "lat": 15.0,
+  "lon": 76.0,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 40058
+ },
+ {
+  "qid": "Q584295",
+  "title": "Udupi",
+  "lat": 13.33467,
+  "lon": 74.74617,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 39373
+ },
+ {
+  "qid": "Q5695940",
+  "title": "Hebri",
+  "lat": 13.46666667,
+  "lon": 74.98333333,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 39373
+ },
+ {
+  "qid": "Q15233595",
+  "title": "Kapu",
+  "lat": 13.49,
+  "lon": 74.7,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 39373
+ },
+ {
+  "qid": "Q1026193",
+  "title": "Shravanabelagola",
+  "lat": 12.857083333,
+  "lon": 76.487166666,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 26395
+ },
+ {
+  "qid": "Q1025271",
+  "title": "Gokarna",
+  "lat": 14.55,
+  "lon": 74.31667,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 25614
+ },
+ {
+  "qid": "Q3636023",
+  "title": "Bijapur (Karnataka)",
+  "lat": 16.82442,
+  "lon": 75.71537,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 23237
+ },
+ {
+  "qid": "Q298416",
+  "title": "Madikeri",
+  "lat": 12.416666666,
+  "lon": 75.733333333,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 21231
+ },
+ {
+  "qid": "Q254885",
+  "title": "Kushalnagar",
+  "lat": 12.467,
+  "lon": 75.967,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 18740
+ },
+ {
+  "qid": "Q1023689",
+  "title": "Chikballapur",
+  "lat": 13.434166666,
+  "lon": 77.724166666,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 17898
+ },
+ {
+  "qid": "Q1553185",
+  "title": "Kodagu",
+  "lat": 12.4208,
+  "lon": 75.7397,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 17822
+ },
+ {
+  "qid": "Q429063",
+  "title": "Ballari",
+  "lat": 15.15,
+  "lon": 76.933333333,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 16143
+ },
+ {
+  "qid": "Q270176",
+  "title": "Belgaum",
+  "lat": 15.856944444,
+  "lon": 74.504444444,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 15748
+ },
+ {
+  "qid": "Q281796",
+  "title": "Shimoga",
+  "lat": 13.9167,
+  "lon": 75.5667,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 14946
+ },
+ {
+  "qid": "Q1755397",
+  "title": "Hunsur",
+  "lat": 12.31,
+  "lon": 76.29,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 14407
+ },
+ {
+  "qid": "Q653988",
+  "title": "Srirangapatna",
+  "lat": 12.418055555,
+  "lon": 76.694722222,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 14375
+ },
+ {
+  "qid": "Q3518367",
+  "title": "Nandi Hills",
+  "lat": 13.386258333,
+  "lon": 77.700933333,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 13650
+ },
+ {
+  "qid": "Q980917",
+  "title": "Chikmagalur",
+  "lat": 13.322222222,
+  "lon": 75.773888888,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 13428
+ },
+ {
+  "qid": "Q3010684",
+  "title": "Karavali",
+  "lat": 14.88333333,
+  "lon": 74.58333333,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 13167
+ },
+ {
+  "qid": "Q2588520",
+  "title": "Bannerghatta National Park",
+  "lat": 12.80083333,
+  "lon": 77.57555556,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 13150
+ },
+ {
+  "qid": "Q760603",
+  "title": "Belur",
+  "lat": 13.164166666,
+  "lon": 75.864722222,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 12531
+ },
+ {
+  "qid": "Q6414110",
+  "title": "Kinnigoli",
+  "lat": 13.0631,
+  "lon": 74.8473,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 12406
+ },
+ {
+  "qid": "Q33412",
+  "title": "Hubli",
+  "lat": 15.355,
+  "lon": 75.136175,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 12302
+ },
+ {
+  "qid": "Q47264",
+  "title": "Hassan",
+  "lat": 13.005,
+  "lon": 76.102777777,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 12203
+ },
+ {
+  "qid": "Q461922",
+  "title": "Bidar",
+  "lat": 17.9,
+  "lon": 77.55,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 12065
+ },
+ {
+  "qid": "Q503364",
+  "title": "Kempegowda International Airport",
+  "lat": 13.198888888,
+  "lon": 77.705555555,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 11263
+ },
+ {
+  "qid": "Q2237155",
+  "title": "Krishnarajanagara",
+  "lat": 12.46,
+  "lon": 76.39,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 11004
+ },
+ {
+  "qid": "Q590751",
+  "title": "Badami",
+  "lat": 15.92027778,
+  "lon": 75.68027778,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 10217
+ },
+ {
+  "qid": "Q959109",
+  "title": "Sirsi",
+  "lat": 14.6175,
+  "lon": 74.833611111,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 10186
+ },
+ {
+  "qid": "Q1949143",
+  "title": "Sringeri",
+  "lat": 13.42,
+  "lon": 75.25,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 9818
+ },
+ {
+  "qid": "Q743077",
+  "title": "Chikmagalur (district)",
+  "lat": 13.49,
+  "lon": 75.73,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 9789
+ },
+ {
+  "qid": "Q2475072",
+  "title": "Sakleshpur",
+  "lat": 12.97,
+  "lon": 75.78,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 9646
+ },
+ {
+  "qid": "Q522115",
+  "title": "Gadag",
+  "lat": 15.416666666,
+  "lon": 75.616666666,
+  "states": [
+   "Karnataka"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Karnataka",
+  "page_length": 9480
+ },
+ {
+  "qid": "Q502141",
+  "title": "Rishikesh",
+  "lat": 30.1,
+  "lon": 78.3,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 47930
+ },
+ {
+  "qid": "Q199528",
+  "title": "Dehradun",
+  "lat": 30.318,
+  "lon": 78.029,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 40514
+ },
+ {
+  "qid": "Q1499",
+  "title": "Uttarakhand",
+  "lat": 30.511111111,
+  "lon": 78.953888888,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 35527
+ },
+ {
+  "qid": "Q773213",
+  "title": "Nainital",
+  "lat": 29.391944444,
+  "lon": 79.454166666,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 32537
+ },
+ {
+  "qid": "Q273030",
+  "title": "Haridwar",
+  "lat": 29.966666666,
+  "lon": 78.166666666,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 31512
+ },
+ {
+  "qid": "Q668395",
+  "title": "Mussoorie",
+  "lat": 30.456111111,
+  "lon": 78.078055555,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 27653
+ },
+ {
+  "qid": "Q1707839",
+  "title": "Haldwani and Kathgodam",
+  "lat": 29.2144604,
+  "lon": 79.527918,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 20670
+ },
+ {
+  "qid": "Q135083051",
+  "title": "Kainchi Dham",
+  "lat": 29.42254742,
+  "lon": 79.5124504,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 15860
+ },
+ {
+  "qid": "Q2249870",
+  "title": "Pithoragarh",
+  "lat": 29.585871,
+  "lon": 80.215167,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 15487
+ },
+ {
+  "qid": "Q7332941",
+  "title": "Sattal",
+  "lat": 29.348055555,
+  "lon": 79.531944444,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 13841
+ },
+ {
+  "qid": "Q1460406",
+  "title": "Garhwal",
+  "lat": 30.5,
+  "lon": 78.5,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 12981
+ },
+ {
+  "qid": "Q3633919",
+  "title": "Harsil",
+  "lat": 31.033333333,
+  "lon": 78.733333333,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 12981
+ },
+ {
+  "qid": "Q949297",
+  "title": "Jim Corbett National Park",
+  "lat": 29.53333333,
+  "lon": 78.93333333,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 12074
+ },
+ {
+  "qid": "Q605897",
+  "title": "Valley of Flowers National Park",
+  "lat": 30.73,
+  "lon": 79.6175,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 11933
+ },
+ {
+  "qid": "Q5555551",
+  "title": "Ghangaria",
+  "lat": 30.701697222,
+  "lon": 79.593586111,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 11933
+ },
+ {
+  "qid": "Q8671219",
+  "title": "Hemkund",
+  "lat": 30.69929,
+  "lon": 79.61525,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 11933
+ },
+ {
+  "qid": "Q588804",
+  "title": "Badrinath",
+  "lat": 30.742425,
+  "lon": 79.496038888,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 9925
+ },
+ {
+  "qid": "Q3545462",
+  "title": "Auli",
+  "lat": 30.53779,
+  "lon": 79.56572,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 9588
+ },
+ {
+  "qid": "Q2233977",
+  "title": "Lansdowne (India)",
+  "lat": 29.83,
+  "lon": 78.68,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 9300
+ },
+ {
+  "qid": "Q740167",
+  "title": "Kedarnath",
+  "lat": 30.73333333,
+  "lon": 79.06666667,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 9174
+ },
+ {
+  "qid": "Q588817",
+  "title": "Almora",
+  "lat": 29.62,
+  "lon": 79.67,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 8965
+ },
+ {
+  "qid": "Q2565866",
+  "title": "Kausani",
+  "lat": 29.843055555,
+  "lon": 79.603333333,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 8518
+ },
+ {
+  "qid": "Q2299057",
+  "title": "Kumaon",
+  "lat": 29.6,
+  "lon": 79.7,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 7852
+ },
+ {
+  "qid": "Q1923840",
+  "title": "Ranikhet",
+  "lat": 29.643055555,
+  "lon": 79.433333333,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 7277
+ },
+ {
+  "qid": "Q796801",
+  "title": "Bhowali",
+  "lat": 29.38,
+  "lon": 79.52,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 6993
+ },
+ {
+  "qid": "Q1949097",
+  "title": "Uttarkashi",
+  "lat": 30.729166666,
+  "lon": 78.442777777,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 6976
+ },
+ {
+  "qid": "Q1026878",
+  "title": "Joshimath",
+  "lat": 30.555,
+  "lon": 79.565,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 6782
+ },
+ {
+  "qid": "Q818612",
+  "title": "Gangotri",
+  "lat": 30.98,
+  "lon": 78.93,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 6454
+ },
+ {
+  "qid": "Q1648266",
+  "title": "Nanda Devi National Park",
+  "lat": 30.418611111,
+  "lon": 79.849722222,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 5709
+ },
+ {
+  "qid": "Q1020718",
+  "title": "Roorkee",
+  "lat": 29.861388888,
+  "lon": 77.888888888,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 5230
+ },
+ {
+  "qid": "Q858555",
+  "title": "Chakrata",
+  "lat": 30.69,
+  "lon": 77.86,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 5153
+ },
+ {
+  "qid": "Q3634952",
+  "title": "Mukteshwar",
+  "lat": 29.4722,
+  "lon": 79.6479,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 4720
+ },
+ {
+  "qid": "Q14214264",
+  "title": "Dunagiri",
+  "lat": 29.82306,
+  "lon": 79.44833,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 4020
+ },
+ {
+  "qid": "Q1524687",
+  "title": "Dwarahat",
+  "lat": 29.775833333,
+  "lon": 79.431666666,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 3956
+ },
+ {
+  "qid": "Q5268925",
+  "title": "Dhanaulti",
+  "lat": 30.45,
+  "lon": 78.25,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 3952
+ },
+ {
+  "qid": "Q2552200",
+  "title": "Vikasnagar",
+  "lat": 30.468,
+  "lon": 77.774,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 3905
+ },
+ {
+  "qid": "Q795774",
+  "title": "Bhimtal",
+  "lat": 29.344444444,
+  "lon": 79.563055555,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 3712
+ },
+ {
+  "qid": "Q14226032",
+  "title": "Munsyari",
+  "lat": 30.072213181,
+  "lon": 80.234956674,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 3568
+ },
+ {
+  "qid": "Q976328",
+  "title": "Yamunotri",
+  "lat": 31.016666666,
+  "lon": 78.4125,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 3514
+ },
+ {
+  "qid": "Q2565859",
+  "title": "Jageshwar",
+  "lat": 29.637305555,
+  "lon": 79.854722222,
+  "states": [
+   "Uttarakhand"
+  ],
+  "retrieved_at": "2026-12-16T12:30:48+00:00",
+  "state": "Uttarakhand",
+  "page_length": 3505
+ }
+]

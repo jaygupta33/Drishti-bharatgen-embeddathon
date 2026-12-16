@@ -1,0 +1,22 @@
+{"action": "coord_replaced", "name": "Amber Fort", "page": "Hill Forts of Rajasthan", "reason": "listing coords invalid or >150 km from destination; used Wikidata P625"}
+{"action": "coord_replaced", "name": "Gagron Fort", "page": "Hill Forts of Rajasthan", "reason": "listing coords invalid or >150 km from destination; used Wikidata P625"}
+{"action": "coord_replaced", "name": "Jaisalmer Fort", "page": "Hill Forts of Rajasthan", "reason": "listing coords invalid or >150 km from destination; used Wikidata P625"}
+{"action": "merge", "into": "Alibag", "into_page": "Alibag", "from": "Kihim Beach", "from_page": "Alibag", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Laxmi Niwas Palace", "into_page": "Bikaner", "from": "Lalgarh", "from_page": "Bikaner", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Keoladeo Bird Sanctuary", "into_page": "Keoladeo Bird Sanctuary", "from": "Keoladeo Bird Sanctuary", "from_page": "Bharatpur", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Khimsar Fort", "into_page": "Nagaur", "from": "Kuchaman Fort", "from_page": "Nagaur", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Kumbhalgarh", "into_page": "Kumbhalgarh", "from": "Kumbhalgarh Fort", "from_page": "Hill Forts of Rajasthan", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Chembra Peak", "into_page": "Kalpetta", "from": "Chembra Peak", "from_page": "Meppadi", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Chamba (Himachal Pradesh)", "into_page": "Chamba (Himachal Pradesh)", "from": "Chamba", "from_page": "Dalhousie (India)", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Dagshai", "into_page": "Kasauli", "from": "Subathu", "from_page": "Kasauli", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Murugan Temple", "into_page": "Madurai", "from": "Pazhamudircholai Murugan Temple", "from_page": "Madurai", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Naval Aviation Museum", "into_page": "Vasco da Gama", "from": "Naval Aviation Museum", "from_page": "Bogmalo", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Dudhsagar Falls", "into_page": "Dudhsagar Falls", "from": "Dudhsagar Falls", "from_page": "Sanguem", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Bhutanatha Temples (eastern group)", "into_page": "Badami", "from": "Bhutanatha Temples (northern/upper group)", "from_page": "Badami", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Shivalaya Temples", "into_page": "Badami", "from": "Malegitti Shivalaya Temple", "from_page": "Badami", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Gorur Dam", "into_page": "Hassan", "from": "Gorur Dam", "from_page": "Hassan", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Ramanathpur Temples", "into_page": "Hassan", "from": "Ramanathpur Temples", "from_page": "Hassan", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Naina Devi Temple", "into_page": "Nainital", "from": "Naina Devi Temple", "from_page": "Nainital", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Ghangaria", "into_page": "Ghangaria", "from": "Valley of Flowers", "from_page": "Ghangaria", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Munsyari", "into_page": "Munsyari", "from": "Munsyari", "from_page": "Pithoragarh", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Tarkeshwar Mahadev Temple", "into_page": "Lansdowne (India)", "from": "Tarkeshwar Mahadev temple", "from_page": "Lansdowne (India)", "reason": "same normalized name within 300 m"}

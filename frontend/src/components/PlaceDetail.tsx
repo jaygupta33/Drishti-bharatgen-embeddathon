@@ -29,7 +29,7 @@ export default function PlaceDetail({ id, lang, onClose, onSimilar }: { id: stri
           ) : <div className="ph big">{t('noPhoto', lang)}</div>}
           <div className="actions">
             {d.directions_url && <a className="btn" href={safeUrl(d.directions_url)} target="_blank" rel="noopener noreferrer">{t('directions', lang)} ↗</a>}
-            <a className="btn ghost" href={`https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=15/${d.lat}/${d.lon}`} target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>
+            {!d.coord_approx && <a className="btn ghost" href={`https://www.openstreetmap.org/?mlat=${d.lat}&mlon=${d.lon}#map=15/${d.lat}/${d.lon}`} target="_blank" rel="noopener noreferrer">OpenStreetMap ↗</a>}
             {onSimilar && d.indexed && <button className="btn ghost" onClick={() => onSimilar(d.place_id)}>{t('similar', lang)}</button>}
           </div>
 
@@ -43,7 +43,7 @@ export default function PlaceDetail({ id, lang, onClose, onSimilar }: { id: stri
               </tr>
             ))}
             {d.elevation_m != null && <tr><td>Elevation</td><td>{Math.round(d.elevation_m)} m</td><td className="muted small">Wikidata P2044</td></tr>}
-            <tr><td>Coordinates</td><td>{d.lat.toFixed(5)}, {d.lon.toFixed(5)}</td><td className="muted small">{d.coord_source.replace(/_/g, ' ')}</td></tr>
+            <tr><td>Coordinates</td><td>{d.coord_approx ? <b>Approximate: centre of {d.destination}</b> : `${d.lat.toFixed(5)}, ${d.lon.toFixed(5)}`}</td><td className="muted small">{d.coord_approx ? 'The source gives no exact location. Nearby-feature facts are not computed for this place.' : d.coord_source.replace(/_/g, ' ')}</td></tr>
           </tbody></table>
 
           {d.landmarks.length > 0 && <>

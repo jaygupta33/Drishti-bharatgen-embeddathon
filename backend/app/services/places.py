@@ -59,7 +59,7 @@ def card(pid: str, score: float | None = None, dist_km: float | None = None, clu
     return {
         "place_id": pid, "name": r["name"], "category": r["category"],
         "category_label": CATEGORY_LABELS.get(r["category"], r["category"]),
-        "state": r["state"], "destination": r["destination"], "lat": r["lat"], "lon": r["lon"],
+        "state": r["state"], "destination": (r["destination"] or "").replace("/", " › "), "lat": r["lat"], "lon": r["lon"],
         "coverage_tier": r["coverage_tier"],
         "similarity": None if score is None else round(float(score), 4),
         "distance_km": None if dist_km is None else round(float(dist_km), 1),
@@ -67,7 +67,10 @@ def card(pid: str, score: float | None = None, dist_km: float | None = None, clu
         "nearby": [dict(x) for x in lms],
         "image": _image(pid),
         "clues": clue_status,
-        "directions_url": maps_link(r["lat"], r["lon"]),
+        "coord_approx": (r["coord_source"] or "").startswith("approx"),
+        "coord_source": r["coord_source"],
+        # directions only for verified coordinates, never for an approximate town-centre position
+        "directions_url": None if (r["coord_source"] or "").startswith("approx") else maps_link(r["lat"], r["lon"]),
     }
 
 

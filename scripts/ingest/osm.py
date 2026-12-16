@@ -7,14 +7,16 @@ Output: data/processed/osm_features.jsonl (deduplicated by OSM type/id).
 from __future__ import annotations
 
 import math
+import time
 
 from common import config, fetch_json, read_jsonl, write_jsonl
 
-OVERPASS = "https://overpass-api.de/api/interpreter"
+OVERPASS_ENDPOINTS = ["https://maps.mail.ru/osm/tools/overpass/api/interpreter",  # public mirror, worked reliably on 2026-12-16
+                      "https://overpass-api.de/api/interpreter"]
 CELL = 0.1
 PAD = 0.025
 
-QUERY = """[out:json][timeout:120];
+QUERY = """[out:json][timeout:90];
 (
   nwr["natural"~"^(water|waterfall|peak|beach|cave_entrance|cliff|bay)$"]["name"]({b});
   node["natural"="peak"]({b});
@@ -23,14 +25,15 @@ QUERY = """[out:json][timeout:120];
   nwr["historic"~"^(fort|castle|monument|ruins|memorial)$"]["name"]({b});
   node["railway"="station"]["name"]({b});
   nwr["leisure"~"^(park|nature_reserve|garden)$"]["name"]({b});
-  nwr["tourism"~"^(viewpoint|attraction|museum)$"]["name"]({b});
-  nwr["amenity"="place_of_worship"]["name"]({b});
+  nwr["tourism"~"^(viewpoint|museum)$"]["name"]({b});
   nwr["boundary"="protected_area"]["name"]({b});
 )->.a;
-.a out tags geom;
+.a out tags geom({b});
 (nwr["landuse"="forest"]({b}); nwr["natural"="wood"]({b});)->.f;
 .f out tags center;
 """
+# Lighter than the first version (no named places of worship / generic attractions) and geometry is
+# clipped to the cell, because public Overpass servers were at capacity on 2026-12-16.
 
 
 def feature_type(tags: dict) -> str | None:
@@ -70,23 +73,37 @@ def feature_type(tags: dict) -> str | None:
     return None
 
 
-def run(points_path=None, limit_cells: int | None = None):
+def run(points_path=None, limit_cells: int | None = None, passes: int = 1, pause_s: int = 600):
     pts = read_jsonl(points_path or (config.PROCESSED_DIR / "candidate_points.jsonl"))
     cells = sorted({(math.floor(p["lat"] / CELL), math.floor(p["lon"] / CELL)) for p in pts})
     if limit_cells:
         cells = cells[:limit_cells]
     print(f"{len(pts)} points -> {len(cells)} Overpass cells")
     feats = {}
+    for p in range(passes):
+        failed = _one_pass(cells, feats)
+        write_jsonl(config.PROCESSED_DIR / "osm_features.jsonl", feats.values())
+        print(f"pass {p + 1}: {len(feats)} OSM features; {failed} failed cells of {len(cells)}", flush=True)
+        if failed == 0:
+            break
+        time.sleep(pause_s)
+
+
+def _one_pass(cells, feats):
     failed = 0
     for k, (ci, cj) in enumerate(cells):
         s, w = ci * CELL - PAD, cj * CELL - PAD
         n, e = (ci + 1) * CELL + PAD, (cj + 1) * CELL + PAD
         b = f"{s:.4f},{w:.4f},{n:.4f},{e:.4f}"
-        try:
-            payload, ts = fetch_json("osm_overpass", OVERPASS, data={"data": QUERY.replace("{b}", b)}, method="POST")
-        except RuntimeError as ex:
+        payload = None
+        for ep in OVERPASS_ENDPOINTS:
+            try:
+                payload, ts = fetch_json("osm_overpass", ep, data={"data": QUERY.replace("{b}", b)}, method="POST", max_retries=3)
+                break
+            except RuntimeError as ex:
+                print(f"  cell {b} failed on {ep}: {ex}")
+        if payload is None:
             failed += 1
-            print(f"  cell {b} failed: {ex}")
             continue
         for el in payload.get("elements", []):
             tags = el.get("tags", {})
@@ -119,13 +136,15 @@ def run(points_path=None, limit_cells: int | None = None):
                                    if k2 in tags},
                           "retrieved_at": ts}
         if (k + 1) % 10 == 0:
-            print(f"  cells {k + 1}/{len(cells)}  features {len(feats)}", flush=True)
-    write_jsonl(config.PROCESSED_DIR / "osm_features.jsonl", feats.values())
-    print(f"{len(feats)} OSM features; {failed} failed cells")
+            print(f"  cells {k + 1}/{len(cells)}  features {len(feats)}  failed {failed}", flush=True)
+    return failed
 
 
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit-cells", type=int)
-    run(limit_cells=ap.parse_args().limit_cells)
+    ap.add_argument("--passes", type=int, default=1)
+    ap.add_argument("--pause", type=int, default=600)
+    a = ap.parse_args()
+    run(limit_cells=a.limit_cells, passes=a.passes, pause_s=a.pause)

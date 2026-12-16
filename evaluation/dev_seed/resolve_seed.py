@@ -12,7 +12,8 @@ from backend.app.db import connect  # noqa: E402
 c = connect()
 here = Path(__file__).parent
 rows = [json.loads(l) for l in open(here / "queries_seed_unresolved.jsonl")]
-manual = json.loads((here / "manual_resolutions.json").read_text()) if (here / "manual_resolutions.json").exists() else {}
+M = json.loads((here / "manual_resolutions.json").read_text()) if (here / "manual_resolutions.json").exists() else {}
+manual, absent, ooc_ok = M.get("in_corpus", {}), set(M.get("absent", [])), M.get("ooc_confirmed", {})
 review, out = [], []
 for r in rows:
     hints = [h.strip() for h in r["target_hint"].split("/")]
@@ -22,8 +23,10 @@ for r in rows:
                            "FROM aliases a JOIN places p USING(place_id) WHERE lower(a.text) LIKE ? LIMIT 50",
                            (h, f"%{h.lower()}%")):
             cands.setdefault(x["place_id"], dict(x))["exact"] = max(cands.get(x["place_id"], {}).get("exact", 0), x["exact"])
+    if r["id"] in absent:
+        r["out_of_corpus"], r["ooc_kind"], r["resolution"] = True, "covered_state_not_indexed", "manual_absent"
     if r["out_of_corpus"]:
-        in_corpus = [v for v in cands.values() if v["coverage_tier"] == "rich"]
+        in_corpus = [v for v in cands.values() if v["coverage_tier"] == "rich"] if r["id"] not in ooc_ok and r["id"] not in absent else []
         r["ooc_check"] = "absent" if not in_corpus else "PRESENT"
         if in_corpus:
             review.append({"id": r["id"], "hint": r["target_hint"], "problem": "out-of-corpus target found in index", "cands": in_corpus})

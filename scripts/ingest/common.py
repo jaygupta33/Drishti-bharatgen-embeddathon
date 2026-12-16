@@ -23,7 +23,7 @@ from backend.app import config  # noqa: E402
 
 _client = httpx.Client(timeout=120, headers={"User-Agent": config.USER_AGENT}, follow_redirects=True)
 _last_call: dict[str, float] = {}
-MIN_INTERVAL = {"query.wikidata.org": 2.0, "overpass-api.de": 5.0}
+MIN_INTERVAL = {"query.wikidata.org": 2.0, "overpass-api.de": 5.0, "maps.mail.ru": 2.0}
 DEFAULT_INTERVAL = 0.5
 
 

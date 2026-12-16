@@ -20,7 +20,8 @@ export default function PlaceCard({ c, rank, lang, selected, onOpen, onSelect, o
         <div className="meta">
           <span className="chip">{c.category_label}</span>
           <span>{[c.destination !== c.name ? c.destination : null, c.state].filter(Boolean).join(', ')}</span>
-          {c.distance_km != null && <span title="Straight-line distance, not road distance">≈ {c.distance_km} km (straight line)</span>}
+          {c.distance_km != null && <span title="Straight-line distance, not road distance">≈ {c.distance_km} km (straight line{c.coord_approx ? ', to town centre' : ''})</span>}
+          {c.coord_approx && <span className="approx" title="The source gives no exact coordinates. The pin marks the centre of the destination it is listed under.">approximate location: {c.destination} centre</span>}
         </div>
         {c.evidence && <p className="excerpt">“{c.evidence.excerpt.slice(0, 260)}{c.evidence.excerpt.length > 260 ? '…' : ''}” <span className="src">— {c.evidence.kind.startsWith('wikipedia') ? 'Wikipedia' : 'Wikivoyage'}</span></p>}
         {c.nearby.length > 0 && <p className="nearby">Mapped nearby: {c.nearby.map(n => `${n.name ?? n.feature_type.replace('_', ' ')} (${fmtDist(n.distance_m)})`).join(' · ')}</p>}
