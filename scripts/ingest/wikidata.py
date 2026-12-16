@@ -22,7 +22,7 @@ DISCOVER_Q = """
 SELECT ?item ?article ?coord ?state ?stateLabel WHERE {
   ?article schema:about ?item ; schema:isPartOf <https://en.wikivoyage.org/> .
   ?item wdt:P17 wd:Q668 ; wdt:P625 ?coord .
-  OPTIONAL { ?item wdt:P131* ?state . ?state wdt:P31/wdt:P279* wd:Q131541 . }
+  OPTIONAL { ?item wdt:P131* ?state . ?state wdt:P31 ?stype . VALUES ?stype { wd:Q131541 wd:Q467745 } }
   SERVICE wikibase:label { bd:serviceParam wikibase:language "en". }
 }
 """

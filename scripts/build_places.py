@@ -146,7 +146,14 @@ def load_osm():
             allp = [p for part in g["parts"] for p in part]
             a2 = np.asarray(allp)
             f["_rad"] = float(np.max([haversine_m(lats[-1], lons[-1], a, b) for a, b in a2[:: max(1, len(a2) // 50)]]))
+    global FEAT_RAD
+    FEAT_RAD = np.asarray([f["_rad"] for f in feats])
     return feats, np.asarray(lats), np.asarray(lons)
+
+
+FEAT_RAD = None
+ALIAS_TYPES = ("place_of_worship", "attraction", "museum", "monument", "fort", "viewpoint", "waterfall", "lake",
+               "beach", "park", "protected_area", "cave", "peak")
 
 
 def enrich(r, feats, flats, flons):
@@ -158,16 +165,18 @@ def enrich(r, feats, flats, flons):
     approx = np.hypot(dlat, dlon)
     best: dict[str, tuple] = {}
     alias_hits = []
-    for i in np.nonzero(approx < 12_000 + np.asarray([f["_rad"] for f in feats]))[0]:
+    near = approx - FEAT_RAD < 3500
+    for i in np.nonzero(near)[0]:
         f = feats[i]
         thr = GEO_THRESHOLDS_M.get(f["type"])
-        if thr is None and f["type"] not in ("place_of_worship", "attraction", "museum", "monument"):
-            continue
+        if thr is None and not (approx[i] - FEAT_RAD[i] < 400 or (r["qid"] and f["tags"].get("wikidata") == r["qid"])):
+            continue  # untyped-threshold features only matter for alias matching very close by
         d, method = distance_to_geom_m(r["lat"], r["lon"], f["geom"])
         # alias matching: same QID tag, or same normalized name very close by
         nm = f["names"].get("name", "")
         if (r["qid"] and f["tags"].get("wikidata") == r["qid"]) or (nm and d < 200 and norm_name(nm) == norm_name(r["name"])):
             alias_hits.append(f)
+            continue  # this OSM feature IS the place; never list a place as its own nearby landmark
         if thr is None or d > thr:
             continue
         if f["type"] not in best or d < best[f["type"]][0]:
@@ -313,7 +322,7 @@ def main(points_only=False):
         orig_body = [b for b in body if b and b != sur and not (wp and b.startswith(wp["extract"][:40]))]
         orig_text = (head + " " + " ".join(orig_body)).strip()
         rich_chars = sum(len(t) for k, t in used_texts) + (len(wp["extract"]) if wp else 0)
-        tier = "rich" if rich_chars >= 80 else "basic"
+        tier = "rich" if rich_chars >= 40 else "basic"  # >=40 chars of real source text
         embed_text = (head + " " + " ".join(body)).strip() if tier == "rich" else None
         tiers[tier] += 1
 
@@ -347,7 +356,7 @@ def main(points_only=False):
         attrs = attributes_for(r, category, cat_method, best, e.get("elevation_m"))
         completeness = round(np.mean([bool(embed_text), bool(img), cat_method != "wikivoyage_listing_type",
                                       bool(landmarks), len(alias_rows) > 1, bool(wp)]), 2)
-        conn.execute("""INSERT INTO places VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
+        conn.execute("""INSERT INTO places VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""", (
             pid, r["name"], category, cat_method, r["listing_type"], r["state"], r["destination"],
             r["lat"], r["lon"], r["coord_source"], r["qid"] if e else None, osm_id, r["page"],
             e.get("enwiki"), e.get("elevation_m"), tier, embed_text,
