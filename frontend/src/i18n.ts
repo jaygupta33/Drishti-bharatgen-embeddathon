@@ -93,9 +93,13 @@ export const EXAMPLES: Record<'discover' | 'recall', { text: string; lang: strin
     { text: 'A quiet beach with a fort nearby where we can watch the sunset', lang: 'English' },
     { text: 'पावसाळ्यात हिरवेगार डोंगर आणि धबधबे पाहण्यासाठी ठिकाण', lang: 'Marathi' },
   ],
+  // Demo examples were written by the team and kept only after checking that they retrieve a plausible place.
+  // They are NOT evaluation data; their success says nothing about accuracy (see evaluation/README.md).
   recall: [
-    { text: 'बचपन में एक मंदिर गया था जो पहाड़ के ऊपर था और नीचे एक बड़ी झील थी। शायद राजस्थान में था।', lang: 'Hindi' },
-    { text: 'An old palace on an island in the middle of a lake, we took a boat to reach it', lang: 'English' },
+    { text: 'रेगिस्तान में सुनहरे पीले पत्थर का किला था, शहर के बीच ऊँचाई पर, अंदर लोग रहते भी थे', lang: 'Hindi' },
+    { text: 'समुद्र के किनारे पत्थर के पुराने मंदिर थे, लहरें बिल्कुल पास तक आती थीं, चट्टानों पर नक्काशी थी', lang: 'Hindi' },
     { text: 'समुद्रात एक किल्ला होता, आम्ही बोटीने गेलो होतो', lang: 'Marathi' },
+    { text: 'A huge white marble Jain temple with hundreds of carved pillars, deep in the hills', lang: 'English' },
+    { text: 'पहाड़ों में बर्फ़ के बीच एक बहुत बड़ा बौद्ध मठ था, रंग-बिरंगे झंडे, अरुणाचल की यात्रा में देखा था', lang: 'Hindi', missing: true },
   ],
 }
