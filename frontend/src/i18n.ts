@@ -33,6 +33,11 @@ const S = {
   strict: { en: 'I am certain (hide contradicting places)', hi: 'मुझे पक्का पता है (विरोधी जगहें छिपाएँ)', mr: 'मला नक्की माहीत आहे (विरोधी ठिकाणे लपवा)' },
   undo: { en: 'Undo last answer', hi: 'पिछला उत्तर हटाएँ', mr: 'शेवटचे उत्तर रद्द करा' },
   reset: { en: 'Reset answers', hi: 'उत्तर रीसेट करें', mr: 'उत्तरे रीसेट करा' },
+  noMoreQuestions: {
+    en: 'No more clue questions: no remaining candidate has a verified fact left to ask about. Browse the list below.',
+    hi: 'और कोई सुराग-प्रश्न नहीं: बचे हुए विकल्पों के बारे में पूछने लायक कोई सत्यापित तथ्य नहीं बचा। नीचे की सूची देखें।',
+    mr: 'आणखी प्रश्न नाहीत: उरलेल्या पर्यायांबद्दल विचारण्यासारखी कोणतीही सत्यापित माहिती उरली नाही. खालील यादी पाहा.',
+  },
   narrow: { en: 'Narrow it down', hi: 'विकल्प कम करें', mr: 'पर्याय कमी करा' },
   thisIsIt: { en: 'This is the place', hi: 'यही जगह है', mr: 'हेच ठिकाण' },
   notFound: { en: 'None of these', hi: 'इनमें से कोई नहीं', mr: 'यापैकी नाही' },

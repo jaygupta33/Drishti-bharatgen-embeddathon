@@ -341,4 +341,6 @@ if config.FRONTEND_DIST.exists():
         f = config.FRONTEND_DIST / path
         if path and f.is_file() and config.FRONTEND_DIST in f.resolve().parents:
             return FileResponse(f)
-        return FileResponse(config.FRONTEND_DIST / "index.html")
+        # The HTML shell must not be cached: it names the hashed asset bundle.
+        return FileResponse(config.FRONTEND_DIST / "index.html",
+                            headers={"Cache-Control": "no-cache"})

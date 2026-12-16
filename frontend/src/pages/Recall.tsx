@@ -90,6 +90,8 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
                 </div>
               ))}
             </div>}
+            {res.next_questions.length === 0 && answers.length > 0 && res.remaining > 1 &&
+              <p className="muted small">{t('noMoreQuestions', lang)}</p>}
             {answers.length > 0 && <div className="answered">
               <ul>{answers.map((a, i) => <li key={i}>{a.text} — <b>{a.answer === 'yes' ? t('yes', lang) : a.answer === 'no' ? t('no', lang) : t('dontRemember', lang)}</b>{a.strict ? ' (certain)' : ''}</li>)}</ul>
               <button onClick={() => refine(answers.slice(0, -1))}>{t('undo', lang)}</button> <button onClick={() => refine([])}>{t('reset', lang)}</button>
