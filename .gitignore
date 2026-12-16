@@ -11,3 +11,4 @@ data/*.sqlite
 data/*.db
 evaluation/private/
 .pytest_cache/
+data/*.sqlite-*
