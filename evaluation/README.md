@@ -34,6 +34,49 @@ tuned on test data.
 - **Gaps:** no Hinglish/romanised-Hindi records were found, only 1 Tamil and 5 English records, only 13 Discover records
   (target 15–25) and 5 Twin records (target 10–15).
 
+## Coverage vs retrieval accuracy (added 16 Dec, 23:00 IST)
+Every report now has a `coverage_aware` block and Hit@20:
+- **answerable**: the place really exists inside the 8 covered states, whether it is searchable, browse-only or missing from the dataset. Out-of-coverage and no-valid-answer records are excluded.
+- **coverage** = share of answerable queries whose target is searchable now.
+- **conditional_on_searchable**: Hit@k / MRR only over queries whose target is searchable. This is retrieval quality.
+- **end_to_end**: Hit@k over all answerable queries, where a missing target counts as a miss. This is what a user experiences.
+
+Since 16 Dec 23:00 IST the evaluator also applies the **product's default filters**: Kind = places + towns, which every
+UI mode sends unless the user changes it. `--no-product-defaults` reproduces the earlier reports.
+
+**Baseline** (index v20261216T164408Z, web v1 records, product defaults; `results/BASELINE_web_v20261216T164408Z_productdefaults.json`):
+
+| | answerable | coverage | conditional Hit@1 / @5 / @10 / @20 | end-to-end Hit@1 / @5 / @10 / @20 |
+|---|---|---|---|---|
+| all modes, all splits | 54 | 0.444 | 0.125 / 0.292 / 0.333 / 0.458 | 0.056 / 0.130 / 0.148 / 0.204 |
+
+## Failure analysis of web Recall queries (`web_sourced/failure_analysis_v1.json`)
+Every web Recall query whose target was not in the top 5 (38 of 40, baseline index) was assigned one primary cause. Missing
+and browse-only causes follow by rule from the index status. Causes for searchable targets are manual, provisional
+judgements by the assistant, with a written reason for each (`failure_analysis.py`).
+
+| primary cause | n |
+|---|---|
+| missing destination (not in the dataset) | 21 |
+| browse-only destination (in the dataset, not searchable) | 5 |
+| insufficient source description (the remembered details are not in the embedded text) | 5 |
+| incorrect or ambiguous ground truth (several places fit equally) | 4 |
+| generic record dominating | 1 |
+| language understanding failure | 1 |
+| out of coverage (another state) | 1 |
+
+Generic "hub" listings appear in the top 10 of 23 of the 38 failures, mostly as a secondary cause. **Coverage, not
+ranking, is the main limit**, followed by descriptions that lack the physical details people remember. The analysis read all
+splits, but it only selects which *class* of source-wide fix to try. Each fix is accepted or rejected on dev metrics, and
+no query text or target-specific content is ever added to the index.
+
+## web_v1.1 additions
+Added 14 Tamil Recall records, paraphrased from a public first-person Tamil travel series
+(Jeyamohan, "அருகர்களின் பாதை", parts 1–5; URLs in `source_manifest.csv`). The v1 splits are **frozen**
+(`splits_frozen_v1.json`), so dev decisions already taken stay valid. New records were split by the same grouped
+procedure. **Hinglish:** no naturally written Hinglish travel text was found on sites we could read. Reddit, Quora and
+IndiaMike, where it is common, block automated reading. Hinglish therefore remains unmeasured on web-sourced data.
+
 ## Running
 ```bash
 .venv/bin/python evaluation/web_sourced/build_web_eval.py                     # rebuild records, manifest, leakage report

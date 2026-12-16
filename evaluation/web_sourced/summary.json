@@ -1,6 +1,6 @@
 {
  "dataset_version": "web_v1.1",
- "index_version": "v20261216T164408Z",
+ "index_version": "v20261216T173513Z",
  "n": 72,
  "by_mode": {
   "recall": 54,
@@ -18,6 +18,15 @@
   "test": 33,
   "dev": 24
  },
+ "frozen_split_conflicts": [
+  {
+   "group": "D:Uttarakhand|Nainital",
+   "splits": [
+    "dev",
+    "validation"
+   ]
+  }
+ ],
  "by_mode_split": {
   "recall/validation": 14,
   "recall/test": 21,
@@ -29,13 +38,13 @@
   "twin/dev": 2
  },
  "by_status": {
-  "recall/absent": 32,
-  "recall/searchable": 14,
-  "recall/browse_only": 4,
-  "recall/searchable_container_only": 3,
+  "recall/absent": 25,
+  "recall/searchable": 21,
+  "recall/browse_only": 5,
+  "recall/searchable_container_only": 2,
   "recall/out_of_coverage": 1,
-  "discover/absent": 5,
-  "discover/searchable": 6,
+  "discover/absent": 3,
+  "discover/searchable": 8,
   "discover/out_of_coverage": 1,
   "discover/no_valid_answer": 1,
   "twin/searchable": 4,

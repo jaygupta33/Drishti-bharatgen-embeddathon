@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sqlite3
 import sys
 from datetime import datetime, timezone
@@ -90,7 +91,7 @@ def metrics(rows):
 
 
 def main(a):
-    cur = (config.INDEX_DIR / "CURRENT").read_text().strip()
+    cur = os.getenv("PATA_INDEX_VERSION") or (config.INDEX_DIR / "CURRENT").read_text().strip()
     V0 = np.load(config.INDEX_DIR / cur / "vectors.npy")
     ids = json.loads((config.INDEX_DIR / cur / "ids.json").read_text())
     db = sqlite3.connect(config.DB_PATH)

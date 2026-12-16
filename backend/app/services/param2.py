@@ -92,11 +92,16 @@ class Param2Client:
         self.last_status = {"ok": status == "ok", "checked_at": datetime.now(timezone.utc).isoformat(),
                             "error": None if status == "ok" else (error or status)[:200]}
 
-    def _validate(self, vecs: list[list[float]], expected: int) -> np.ndarray:
+    # Request fields documented on the official model card / launch blog for the Param 2 Embedding server
+    # (https://huggingface.co/bharatgenai/Param2-Embedding-1.4B): queries may carry an "instruction";
+    # "dimensions" asks for a prefix-truncated, re-normalised vector. Nothing else is ever sent.
+    DOCUMENTED_FIELDS = ("instruction", "dimensions")
+
+    def _validate(self, vecs: list[list[float]], expected: int, dim: int | None = None) -> np.ndarray:
         if len(vecs) != expected:
             raise Param2Unavailable(f"API returned {len(vecs)} embeddings for {expected} inputs")
         arr = np.asarray(vecs, dtype=np.float32)
-        if arr.ndim != 2 or arr.shape[1] != config.PARAM2_EXPECTED_DIM:
+        if arr.ndim != 2 or arr.shape[1] != (dim or config.PARAM2_EXPECTED_DIM):
             raise Param2Unavailable(f"Unexpected embedding shape {arr.shape}")
         if not np.all(np.isfinite(arr)):
             raise Param2Unavailable("Non-finite values in embedding")
@@ -105,7 +110,10 @@ class Param2Client:
             raise Param2Unavailable("Zero-norm embedding")
         return arr / norms
 
-    def _embed_batch(self, texts: list[str], purpose: str, max_retries: int = 5) -> np.ndarray:
+    def _embed_batch(self, texts: list[str], purpose: str, max_retries: int = 5, **fields) -> np.ndarray:
+        extra = {k: v for k, v in fields.items() if v is not None}
+        if any(k not in self.DOCUMENTED_FIELDS for k in extra):
+            raise ValueError(f"undocumented request field(s): {sorted(set(extra) - set(self.DOCUMENTED_FIELDS))}")
         if not self.configured:
             self._log(purpose, len(texts), 0, 0, "unconfigured", "PARAM2_API_KEY or base URL missing")
             raise Param2Unavailable("Param 2 API is not configured (missing key or base URL).")
@@ -117,7 +125,7 @@ class Param2Client:
                 r = self._http.post(
                     f"{self.base_url}/embeddings",
                     headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
-                    json={"model": self.model, "input": texts},
+                    json={"model": self.model, "input": texts, **extra},
                 )
             except httpx.HTTPError as e:
                 last_err = f"network: {type(e).__name__}"
@@ -128,7 +136,7 @@ class Param2Client:
             if r.status_code == 200:
                 body = r.json()
                 data = sorted(body.get("data", []), key=lambda d: d.get("index", 0))
-                arr = self._validate([d["embedding"] for d in data], len(texts))
+                arr = self._validate([d["embedding"] for d in data], len(texts), extra.get("dimensions"))
                 tokens = (body.get("usage") or {}).get("prompt_tokens") or 0
                 self._log(purpose, len(texts), tokens, latency, "ok")
                 return arr
@@ -169,10 +177,39 @@ class Param2Client:
                 on_batch(s + len(idx), len(todo))
         return np.vstack(out) if out else np.zeros((0, config.PARAM2_EXPECTED_DIM), np.float32)
 
-    def embed_query(self, text: str, purpose: str = "query") -> np.ndarray:
-        """User queries are embedded live and never written to the persistent cache."""
+    def embed_query(self, text: str, purpose: str = "query", instruction: str | None = None) -> np.ndarray:
+        """User queries are embedded live and never written to the persistent cache.
+        `instruction` is the documented query instruction field (None = production behaviour, no instruction)."""
         with self._lock:
-            return self._embed_batch([text], purpose)[0]
+            return self._embed_batch([text], purpose, instruction=instruction)[0]
+
+    def probe(self, texts: list[str], purpose: str, **fields) -> dict:
+        """ONE request, no retries, for experiments: reports status, usage, dims and norms instead of raising,
+        so a rejected or ignored parameter is observed rather than retried. Documented fields only."""
+        extra = {k: v for k, v in fields.items() if v is not None}
+        if any(k not in self.DOCUMENTED_FIELDS for k in extra):
+            raise ValueError("undocumented request field")
+        t0 = time.perf_counter()
+        try:
+            r = self._http.post(f"{self.base_url}/embeddings",
+                                headers={"Authorization": f"Bearer {self.api_key}", "Content-Type": "application/json"},
+                                json={"model": self.model, "input": texts, **extra})
+        except httpx.HTTPError as e:
+            self._log(purpose, len(texts), 0, (time.perf_counter() - t0) * 1000, "network_error", type(e).__name__)
+            return {"status": None, "error": type(e).__name__}
+        latency = (time.perf_counter() - t0) * 1000
+        out = {"status": r.status_code, "latency_ms": round(latency, 1)}
+        if r.status_code != 200:
+            out["error"] = r.text[:300]
+            self._log(purpose, len(texts), 0, latency, f"http_{r.status_code}", r.text[:160])
+            return out
+        body = r.json()
+        data = sorted(body.get("data", []), key=lambda d: d.get("index", 0))
+        vecs = [np.asarray(d["embedding"], dtype=np.float32) for d in data]
+        out.update({"usage": body.get("usage"), "model": body.get("model"), "dims": [int(v.shape[0]) for v in vecs],
+                    "norms": [round(float(np.linalg.norm(v)), 4) for v in vecs], "vectors": vecs})
+        self._log(purpose, len(texts), (body.get("usage") or {}).get("prompt_tokens") or 0, latency, "ok")
+        return out
 
 
 _client: Param2Client | None = None

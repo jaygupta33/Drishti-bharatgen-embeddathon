@@ -23,7 +23,7 @@ from backend.app.db import connect  # noqa: E402
 from backend.app.services.param2 import EmbeddingCache, Param2Client, text_hash  # noqa: E402
 
 
-def main(limit=None, dry=False):
+def main(limit=None, dry=False, activate=True):
     conn = connect()
     rows = conn.execute("SELECT place_id, embed_text, embed_text_hash FROM places WHERE coverage_tier='rich' "
                         "AND embed_text IS NOT NULL ORDER BY place_id").fetchall()
@@ -53,15 +53,19 @@ def main(limit=None, dry=False):
         "encoding_mode": "default (no task mode documented by the API)", "aspect": "whole_place",
         "count": len(rows), "text_hashes": [r["embed_text_hash"] for r in rows],
         "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}, indent=1))
+    print(f"index {version}: {vecs.shape} in {time.time() - t0:.0f}s")
+    if not activate:
+        print(f"candidate only: CURRENT unchanged. Evaluate with PATA_INDEX_VERSION={version}")
+        return
     tmp = config.INDEX_DIR / "CURRENT.tmp"
     tmp.write_text(version)
     tmp.replace(config.INDEX_DIR / "CURRENT")
-    print(f"index {version}: {vecs.shape} in {time.time() - t0:.0f}s")
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--no-activate", action="store_true", help="build a candidate index without switching CURRENT")
     a = ap.parse_args()
-    main(a.limit, a.dry_run)
+    main(a.limit, a.dry_run, activate=not a.no_activate)

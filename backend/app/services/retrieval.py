@@ -3,6 +3,7 @@ Param 2 vectors) -> top-K with a stable place-id tie-break. There is no second r
 from __future__ import annotations
 
 import json
+import os
 import threading
 from dataclasses import dataclass
 
@@ -43,7 +44,9 @@ class VectorIndex:
             try:
                 if not CURRENT.exists():
                     raise IndexUnavailable("No vector index has been built yet.")
-                vdir = config.INDEX_DIR / CURRENT.read_text().strip()
+                # PATA_INDEX_VERSION pins an index version (offline evaluation of a candidate index only;
+                # the server normally follows CURRENT)
+                vdir = config.INDEX_DIR / (os.getenv("PATA_INDEX_VERSION") or CURRENT.read_text().strip())
                 manifest = json.loads((vdir / "manifest.json").read_text())
                 vecs = np.load(vdir / "vectors.npy")
                 ids = json.loads((vdir / "ids.json").read_text())

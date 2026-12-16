@@ -19,6 +19,7 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
+import os
 import sqlite3
 import sys
 import unicodedata
@@ -64,7 +65,7 @@ def longest_common_substring(a: str, b: str) -> int:
 def main():
     ann = json.loads((HERE / "annotations_v1.json").read_text())
     conn = sqlite3.connect(DB)
-    cur_ver = (ROOT / "data" / "index" / "CURRENT").read_text().strip()
+    cur_ver = os.getenv("PATA_INDEX_VERSION") or (ROOT / "data" / "index" / "CURRENT").read_text().strip()
     indexed = set(json.loads((ROOT / "data" / "index" / cur_ver / "ids.json").read_text()))
     places = {r[0]: {"name": r[1], "state": r[2], "destination": r[3], "has_text": r[4]}
               for r in conn.execute("SELECT place_id, name, state, destination, embed_text IS NOT NULL FROM places")}
@@ -204,16 +205,20 @@ def main():
     frozen_path = HERE / "splits_frozen_v1.json"
     frozen = json.loads(frozen_path.read_text()) if frozen_path.exists() else {}
     have = Counter()
+    split_conflicts = []
     total = len(recs)
     for g in order:
-        fs = {frozen[r["query_id"]] for r in groups[g] if r["query_id"] in frozen}
-        if fs:
-            if len(fs) > 1:
-                raise SystemExit(f"frozen splits disagree inside group {g}: {fs}")
-            sp = fs.pop()
+        fl = [frozen[r["query_id"]] for r in groups[g] if r["query_id"] in frozen]
+        if fl:
+            # A later dataset version can link groups that were separate when v1 was frozen (e.g. a new place
+            # record now resolves two targets to the same destination). Frozen records always keep their split;
+            # unfrozen members join the most common frozen split of the group. Conflicts are counted and reported.
+            if len(set(fl)) > 1:
+                split_conflicts.append({"group": g, "splits": sorted(set(fl))})
+            maj = Counter(fl).most_common(1)[0][0]
             for r in groups[g]:
-                r["split"] = sp
-            have[sp] += len(groups[g])
+                r["split"] = frozen.get(r["query_id"], maj)
+                have[r["split"]] += 1
     for g in order:
         if groups[g][0].get("split"):
             continue
@@ -247,6 +252,7 @@ def main():
         "by_mode": dict(Counter(r["search_mode"] for r in recs)),
         "by_language": dict(Counter(r["original_language"] for r in recs)),
         "by_split": dict(Counter(r["split"] for r in recs)),
+        "frozen_split_conflicts": split_conflicts,
         "by_mode_split": {f"{m}/{s}": c for (m, s), c in Counter((r["search_mode"], r["split"]) for r in recs).items()},
         "by_status": {f"{m}/{s}": c for (m, s), c in counters.items()},
         "leakage_flagged": [x["query_id"] for x in leak if x["flag"]],

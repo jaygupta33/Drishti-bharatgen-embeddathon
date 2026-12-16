@@ -4,9 +4,9 @@
  "rows": [
   {
    "query_id": "web_re_001",
-   "max_6gram_containment": 0.006,
-   "closest_doc": "wd-Q2426825",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.019,
+   "closest_doc": "wd-Q15233884",
+   "longest_common_substring": 7,
    "flag": false
   },
   {
@@ -32,9 +32,9 @@
   },
   {
    "query_id": "web_re_005",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.025,
+   "closest_doc": "src:wd-Q200019",
+   "longest_common_substring": 8,
    "flag": false
   },
   {
@@ -81,9 +81,9 @@
   },
   {
    "query_id": "web_re_012",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.009,
+   "closest_doc": "src:wd-Q200019",
+   "longest_common_substring": 6,
    "flag": false
   },
   {
@@ -137,8 +137,8 @@
   },
   {
    "query_id": "web_re_020",
-   "max_6gram_containment": 0.007,
-   "closest_doc": "wd-Q2426825",
+   "max_6gram_containment": 0.013,
+   "closest_doc": "wd-Q15233884",
    "longest_common_substring": 6,
    "flag": false
   },
@@ -249,9 +249,9 @@
   },
   {
    "query_id": "web_re_036",
-   "max_6gram_containment": 0.008,
-   "closest_doc": "wd-Q6796681",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.016,
+   "closest_doc": "wd-Q12061085",
+   "longest_common_substring": 7,
    "flag": false
   },
   {
@@ -270,16 +270,16 @@
   },
   {
    "query_id": "web_re_039",
-   "max_6gram_containment": 0.131,
-   "closest_doc": "wd-Q463273",
-   "longest_common_substring": 10,
+   "max_6gram_containment": 0.142,
+   "closest_doc": "wd-Q13115097",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_040",
-   "max_6gram_containment": 0.086,
-   "closest_doc": "wd-Q5067785",
-   "longest_common_substring": 9,
+   "max_6gram_containment": 0.098,
+   "closest_doc": "src:wd-Q38198",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
@@ -319,9 +319,9 @@
   },
   {
    "query_id": "web_di_046",
-   "max_6gram_containment": 0.01,
-   "closest_doc": "wd-Q85769387",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.021,
+   "closest_doc": "wd-Q15233884",
+   "longest_common_substring": 7,
    "flag": false
   },
   {
@@ -347,9 +347,9 @@
   },
   {
    "query_id": "web_di_050",
-   "max_6gram_containment": 0.009,
-   "closest_doc": "wd-Q2426825",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.018,
+   "closest_doc": "wd-Q55615608",
+   "longest_common_substring": 7,
    "flag": false
   },
   {
