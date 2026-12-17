@@ -1,0 +1,25 @@
+{
+ "decided_at_ist": "2026-12-17 13:44",
+ "candidate": "v20261217T080943Z",
+ "previous": "v20261217T063519Z",
+ "rollback": "write v20261217T063519Z to data/index/CURRENT and restore data/baseline/pata_before_mumbai_20261217.sqlite",
+ "change": "Mumbai pilot data: Wikivoyage districts Mumbai/South Central and Mumbai/North Central, 22 Greater Mumbai places from the Wikipedia attraction and heritage lists (Wikidata type filter), full-article (~1024 token) descriptions for the 461 places whose articles were missing from the cache at the previous build. 521 texts embedded (~340k tokens); 1,658 vectors reused.",
+ "query_encoding": "documented query instruction, both arms", "filters": "product defaults, both arms",
+ "rule": "activate only if the Mumbai pilot improves without unacceptable nationwide regressions (brief, 17 Dec)",
+ "mumbai_benchmark": {
+  "set": "evaluation/mumbai/benchmark_v1.jsonl: 32 constructed diagnostic queries (en 14, hi 8, mr 6, Hinglish 4), written before the candidate was evaluated, NOT independent. Caveat: the writer knew the 22-place candidate list; 3 queries (Banganga, Chor Bazaar, Crawford Market) target places on it.",
+  "eligible_in_mumbai_scope": [123, 170],
+  "targets_searchable": [29, 31],
+  "end_to_end_mumbai_scope": {"live": {"hit@1": 0.594, "hit@5": 0.844, "hit@10": 0.875, "mrr": 0.701}, "candidate": {"hit@1": 0.625, "hit@5": 0.875, "hit@10": 0.938, "mrr": 0.748}},
+  "end_to_end_all_regions": {"live": {"hit@1": 0.219, "hit@5": 0.531, "hit@10": 0.656, "mrr": 0.354}, "candidate": {"hit@1": 0.344, "hit@5": 0.656, "hit@10": 0.812, "mrr": 0.486}},
+  "decomposition": "Mumbai-scope MRR gain (+0.047) comes from coverage (2 targets newly searchable: Chor Bazaar rank 1, Crawford Market rank 2). Among queries searchable in both, rank changes net to ~0 (better: mum_002 2->1, mum_015 7->2; worse: mum_017 2->3, mum_020 4->9, mum_022 1->2, mum_026 5->7). The geo filter itself is the larger effect: live index all-regions MRR 0.354 -> Mumbai scope 0.701.",
+  "reports": ["evaluation/mumbai/results_baseline_live_v20261217T063519Z.json", "evaluation/mumbai/results_candidate_v20261217T080943Z.json"]
+ },
+ "nationwide": {
+  "seed_in_corpus_n30": {"live": {"hit@1": 0.5, "hit@5": 0.733, "hit@10": 0.767, "hit@20": 0.833, "mrr": 0.595}, "candidate": {"hit@1": 0.433, "hit@5": 0.733, "hit@10": 0.767, "hit@20": 0.833, "mrr": 0.561}},
+  "web_v1_searchable_n38": {"live": {"hit@1": 0.105, "hit@5": 0.289, "hit@10": 0.342, "hit@20": 0.395, "mrr": 0.193}, "candidate": "identical at every cutoff"},
+  "regressions": ["seed008 (en, Bibi ka Maqbara) 1 -> 2, now behind Raudat Tahera (Mumbai mausoleum, 0.668 vs 0.651)", "seed042 (mr, Gateway of India) 1 -> 2, now behind the adjacent Ferry Wharf listing (0.6942 vs 0.6936)", "deep-rank shifts of 1-8 positions on 9 web queries beyond rank 20; one Tamil web query falls out of the top 50 (48 -> none) and another enters (none -> 36)"],
+  "reports": ["evaluation/results/report_20261217T080959Z_queries_v20261217T063519Z.json", "evaluation/results/report_20261217T081000Z_queries_v20261217T080943Z.json", "evaluation/results/report_20261217T081006Z_queries_web_v1_v20261217T063519Z.json", "evaluation/results/report_20261217T081007Z_queries_web_v1_v20261217T080943Z.json"]
+ },
+ "decision": "activate: Mumbai coverage +47 eligible places and end-to-end gains; nationwide Hit@5/10/20 unchanged; seed Hit@1 -0.067 (2 queries now rank 2, one a near tie) accepted and disclosed"
+}

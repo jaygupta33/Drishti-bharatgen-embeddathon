@@ -1,0 +1,224 @@
+{
+ "created_at": "2026-12-17T08:09:59+00:00",
+ "index_version": "v20261217T063519Z",
+ "indexed_places": 2129,
+ "queries_total": 54,
+ "in_corpus": 30,
+ "out_of_corpus": 24,
+ "query_origins": {
+  "team": 54
+ },
+ "note": "Team-written or simulated queries are NOT independent user observations; see per-origin breakdown.",
+ "query_instruction": "Retrieve text based on user query.",
+ "filters": "product defaults: kinds=['place', 'destination'] plus each record's own constraints",
+ "overall": {
+  "param2": {
+   "n": 30,
+   "hit@1": 0.5,
+   "hit@5": 0.733,
+   "hit@10": 0.767,
+   "hit@20": 0.833,
+   "mrr": 0.595
+  },
+  "keyword": {
+   "n": 30,
+   "hit@1": 0.233,
+   "hit@5": 0.4,
+   "hit@10": 0.433,
+   "hit@20": 0.433,
+   "mrr": 0.303
+  }
+ },
+ "by_language": {
+  "en": {
+   "param2": {
+    "n": 11,
+    "hit@1": 0.455,
+    "hit@5": 0.818,
+    "hit@10": 0.818,
+    "hit@20": 0.909,
+    "mrr": 0.607
+   },
+   "keyword": {
+    "n": 11,
+    "hit@1": 0.636,
+    "hit@5": 0.909,
+    "hit@10": 0.909,
+    "hit@20": 0.909,
+    "mrr": 0.725
+   }
+  },
+  "hi": {
+   "param2": {
+    "n": 9,
+    "hit@1": 0.556,
+    "hit@5": 0.667,
+    "hit@10": 0.778,
+    "hit@20": 0.778,
+    "mrr": 0.599
+   },
+   "keyword": {
+    "n": 9,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "hinglish": {
+   "param2": {
+    "n": 4,
+    "hit@1": 0.25,
+    "hit@5": 0.5,
+    "hit@10": 0.5,
+    "hit@20": 0.75,
+    "mrr": 0.318
+   },
+   "keyword": {
+    "n": 4,
+    "hit@1": 0.0,
+    "hit@5": 0.5,
+    "hit@10": 0.75,
+    "hit@20": 0.75,
+    "mrr": 0.278
+   }
+  },
+  "mr": {
+   "param2": {
+    "n": 2,
+    "hit@1": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "hit@20": 1.0,
+    "mrr": 1.0
+   },
+   "keyword": {
+    "n": 2,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "ta": {
+   "param2": {
+    "n": 4,
+    "hit@1": 0.5,
+    "hit@5": 0.75,
+    "hit@10": 0.75,
+    "hit@20": 0.75,
+    "mrr": 0.625
+   },
+   "keyword": {
+    "n": 4,
+    "hit@1": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "hit@20": 0.0,
+    "mrr": 0.0
+   }
+  }
+ },
+ "by_origin": {
+  "team": {
+   "param2": {
+    "n": 30,
+    "hit@1": 0.5,
+    "hit@5": 0.733,
+    "hit@10": 0.767,
+    "hit@20": 0.833,
+    "mrr": 0.595
+   },
+   "keyword": {
+    "n": 30,
+    "hit@1": 0.233,
+    "hit@5": 0.4,
+    "hit@10": 0.433,
+    "hit@20": 0.433,
+    "mrr": 0.303
+   }
+  }
+ },
+ "by_split": {
+  "dev": {
+   "param2": {
+    "n": 13,
+    "hit@1": 0.615,
+    "hit@5": 0.846,
+    "hit@10": 0.846,
+    "hit@20": 0.923,
+    "mrr": 0.713
+   },
+   "keyword": {
+    "n": 13,
+    "hit@1": 0.154,
+    "hit@5": 0.538,
+    "hit@10": 0.538,
+    "hit@20": 0.538,
+    "mrr": 0.304
+   }
+  },
+  "test": {
+   "param2": {
+    "n": 17,
+    "hit@1": 0.412,
+    "hit@5": 0.647,
+    "hit@10": 0.706,
+    "hit@20": 0.765,
+    "mrr": 0.504
+   },
+   "keyword": {
+    "n": 17,
+    "hit@1": 0.294,
+    "hit@5": 0.294,
+    "hit@10": 0.353,
+    "hit@20": 0.353,
+    "mrr": 0.302
+   }
+  }
+ },
+ "by_mode": {
+  "recall": {
+   "param2": {
+    "n": 30,
+    "hit@1": 0.5,
+    "hit@5": 0.733,
+    "hit@10": 0.767,
+    "hit@20": 0.833,
+    "mrr": 0.595
+   },
+   "keyword": {
+    "n": 30,
+    "hit@1": 0.233,
+    "hit@5": 0.4,
+    "hit@10": 0.433,
+    "hit@20": 0.433,
+    "mrr": 0.303
+   }
+  }
+ },
+ "by_mode_split": {
+  "recall/dev": {
+   "n": 13,
+   "hit@1": 0.615,
+   "hit@5": 0.846,
+   "hit@10": 0.846,
+   "hit@20": 0.923,
+   "mrr": 0.713
+  },
+  "recall/test": {
+   "n": 17,
+   "hit@1": 0.412,
+   "hit@5": 0.647,
+   "hit@10": 0.706,
+   "hit@20": 0.765,
+   "mrr": 0.504
+  }
+ },
+ "skipped": [],
+ "no_match_cases": {
+  "out_of_corpus": 24
+ }
+}

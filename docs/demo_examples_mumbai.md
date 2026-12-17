@@ -1,18 +1,18 @@
 # Mumbai pilot: showcase examples (real Param 2 requests)
 
-Run 17 Dec 2026 13:30 IST against `http://127.0.0.1:8765`, scope **Mumbai pilot** (Greater Mumbai boundary as an eligibility filter, then direct cosine). Results are exactly what the API returned; nothing is pinned or hard-coded. These are **showcase examples, not an evaluation** (the diagnostic benchmark is `evaluation/mumbai/`). Queries were written by the team (constructed).
+Run 17 Dec 2026 13:42 IST against `http://127.0.0.1:8765`, scope **Mumbai pilot** (Greater Mumbai boundary as an eligibility filter, then direct cosine). Results are exactly what the API returned; nothing is pinned or hard-coded. These are **showcase examples, not an evaluation** (the diagnostic benchmark is `evaluation/mumbai/`). Queries were written by the team (constructed).
 
-Index `v20261217T063519Z`, 2129 vectors.
+Index `v20261217T080943Z`, 2179 vectors.
 
 ## Discover · en
 
 > A seaside promenade for an evening walk where people sit on the sea wall and watch the sunset
 
 1. Bandstand Promenade (activity, Mumbai › Western Suburbs)
-2. Carter Road Promenade (activity, Mumbai › Western Suburbs)
-3. Marine Drive (activity, Mumbai › South)
-4. Juhu Beach (beach, Mumbai › Western Suburbs)
-5. Girgaon Chowpatty (beach, Mumbai › South)
+2. Coastal Road Promenade (activity, Mumbai › North Central)
+3. Carter Road Promenade (activity, Mumbai › Western Suburbs)
+4. Marine Drive (activity, Mumbai › South)
+5. Juhu Beach (beach, Mumbai › Western Suburbs)
 
 ## Discover · hi
 
@@ -21,8 +21,8 @@ Index `v20261217T063519Z`, 2129 vectors.
 1. Bandstand Promenade (activity, Mumbai › Western Suburbs)
 2. Juhu Beach (beach, Mumbai › Western Suburbs)
 3. Marvé Beach (beach, Mumbai › North)
-4. Manori Beach (beach, Mumbai › North)
-5. Girgaon Chowpatty (beach, Mumbai › South)
+4. Girgaon Chowpatty (beach, Mumbai › South)
+5. Manori Beach (beach, Mumbai › North)
 
 ## Recall · en
 
@@ -30,13 +30,13 @@ Index `v20261217T063519Z`, 2129 vectors.
 
 Param 2 input: 36 tokens of 2048.
 
-1. Jama Masjid, Mumbai (mosque, Mumbai › Fort)
-2. Haji Ali Dargah (dargah, Mumbai › South)
+1. Haji Ali Dargah (dargah, Mumbai › South Central)
+2. Jama Masjid (mosque, Mumbai › South Central)
 3. Bandstand Promenade (activity, Mumbai › Western Suburbs)
-4. Marine Drive (activity, Mumbai › South)
-5. Gorai Beach (beach, Mumbai › North)
+4. Gorai Beach (beach, Mumbai › North)
+5. Marvé Beach (beach, Mumbai › North)
 
-Refinement question: *Was it in or next to a forest or wildlife area?* → answered **yes** (unknowns are never removed). Candidates: 136 → 136. Top 3 now: Jama Masjid, Mumbai (mosque, Mumbai › Fort); Haji Ali Dargah (dargah, Mumbai › South); Bandstand Promenade (activity, Mumbai › Western Suburbs)
+Refinement question: *Was it in or next to a forest or wildlife area?* → answered **yes** (unknowns are never removed). Candidates: 185 → 185. Top 3 now: Haji Ali Dargah (dargah, Mumbai › South Central); Jama Masjid (mosque, Mumbai › South Central); Bandstand Promenade (activity, Mumbai › Western Suburbs)
 
 ## Recall · mr
 
@@ -44,13 +44,13 @@ Refinement question: *Was it in or next to a forest or wildlife area?* → answe
 
 Param 2 input: 33 tokens of 2048.
 
-1. Haji Ali Dargah (dargah, Mumbai › South)
-2. Marine Drive (activity, Mumbai › South)
-3. Gorai Beach (beach, Mumbai › North)
-4. Bandra Fort (fort, Mumbai › Western Suburbs)
-5. Sassoon Docks (attraction, Mumbai › South)
+1. Haji Ali Dargah (dargah, Mumbai › South Central)
+2. Ferry Wharf (attraction, Mumbai › South Central)
+3. Marvé Beach (beach, Mumbai › North)
+4. Gorai Beach (beach, Mumbai › North)
+5. Breach Candy (attraction, Mumbai › South)
 
-Refinement question: *Was it in or next to a forest or wildlife area?* → answered **yes** (unknowns are never removed). Candidates: 136 → 136. Top 3 now: Haji Ali Dargah (dargah, Mumbai › South); Marine Drive (activity, Mumbai › South); Gorai Beach (beach, Mumbai › North)
+Refinement question: *Was it in or next to a forest or wildlife area?* → answered **yes** (unknowns are never removed). Candidates: 185 → 185. Top 3 now: Haji Ali Dargah (dargah, Mumbai › South Central); Ferry Wharf (attraction, Mumbai › South Central); Marvé Beach (beach, Mumbai › North)
 
 ## Recall · hinglish
 
@@ -61,30 +61,30 @@ Param 2 input: 47 tokens of 2048.
 1. Kanheri Caves (cave site, Sanjay Gandhi National Park)
 2. Mandapeshwar Caves (cave site, Mumbai › North)
 3. Mahakali Caves (cave site, Mumbai › Western Suburbs)
-4. Global Vipassana Pagoda (attraction, Mumbai › North)
-5. Hanging Gardens (park or garden, Mumbai › South)
+4. Chaitya Bhoomi (attraction, Mumbai › North Central)
+5. Global Vipassana Pagoda (attraction, Mumbai › North)
 
-Refinement question: *Was it in or next to a forest or wildlife area?* → answered **yes** (unknowns are never removed). Candidates: 136 → 136. Top 3 now: Kanheri Caves (cave site, Sanjay Gandhi National Park); Mandapeshwar Caves (cave site, Mumbai › North); Mahakali Caves (cave site, Mumbai › Western Suburbs)
+Refinement question: *Was it in or next to a forest or wildlife area?* → answered **yes** (unknowns are never removed). Candidates: 185 → 185. Top 3 now: Kanheri Caves (cave site, Sanjay Gandhi National Park); Mandapeshwar Caves (cave site, Mumbai › North); Mahakali Caves (cave site, Mumbai › Western Suburbs)
 
 ## Discover · en
 
 > Heritage buildings with Gothic architecture, stone arches and a clock tower
 
-1. Rajabai Clock Tower (monument, Mumbai › Fort)
-2. Maneckji Seth Agiary (temple, Mumbai › Fort)
-3. Tower of Silence (monument, Mumbai › South)
-4. Mumbai/Fort (travel destination, Mumbai › Fort)
-5. Esplanade Mansion (attraction, Mumbai › Fort)
+1. Victorian Gothic and Art Deco Ensembles of Mumbai (attraction, Mumbai › Fort)
+2. Rajabai Clock Tower (monument, Mumbai › Fort)
+3. Gloria Church (church, Mumbai › South Central)
+4. Maneckji Seth Agiary (temple, Mumbai › Fort)
+5. Tower of Silence (monument, Mumbai › South)
 
 ## Discover · mr
 
 > गॉथिक शैलीतील जुन्या दगडी इमारती आणि घड्याळाचा मनोरा
 
-1. Rajabai Clock Tower (monument, Mumbai › Fort)
-2. Mumbai/Fort (travel destination, Mumbai › Fort)
-3. Maneckji Seth Agiary (temple, Mumbai › Fort)
-4. Esplanade Mansion (attraction, Mumbai › Fort)
-5. Western Railway Headquarters (attraction, Mumbai › South)
+1. Victorian Gothic and Art Deco Ensembles of Mumbai (attraction, Mumbai › Fort)
+2. Rajabai Clock Tower (monument, Mumbai › Fort)
+3. Mumbai/Fort (travel destination, Mumbai › Fort)
+4. Gloria Church (church, Mumbai › South Central)
+5. Maneckji Seth Agiary (temple, Mumbai › Fort)
 
 ## Recall · en
 
@@ -98,14 +98,14 @@ Param 2 input: 144 tokens of 2048.
 4. North Mumbai (travel destination, Mumbai › North)
 5. Colaba Woods (park or garden, Mumbai › South)
 
-Refinement question: *Was it in or next to a forest or wildlife area?* → answered **yes** (unknowns are never removed). Candidates: 136 → 136. Top 3 now: Kanheri Caves (cave site, Sanjay Gandhi National Park); Mahakali Caves (cave site, Mumbai › Western Suburbs); Mandapeshwar Caves (cave site, Mumbai › North)
+Refinement question: *Was it in or next to a forest or wildlife area?* → answered **yes** (unknowns are never removed). Candidates: 185 → 185. Top 3 now: Kanheri Caves (cave site, Sanjay Gandhi National Park); Mahakali Caves (cave site, Mumbai › Western Suburbs); Mandapeshwar Caves (cave site, Mumbai › North)
 
 ## Place Twin · places like Juhu Beach
 
 (stored Param 2 vector of the reference place; no new model call)
 
-1. Girgaon Chowpatty (beach, Mumbai › South)
-2. Marvé Beach (beach, Mumbai › North)
-3. Manori Beach (beach, Mumbai › North)
-4. Madh Island (travel destination, Mumbai › Western Suburbs)
-5. North Mumbai (travel destination, Mumbai › North)
+1. Juhu (attraction, Chhatrapati Shivaji Maharaj International Airport)
+2. Girgaon Chowpatty (beach, Mumbai › South)
+3. Marvé Beach (beach, Mumbai › North)
+4. Manori Beach (beach, Mumbai › North)
+5. Ferry Wharf (attraction, Mumbai › South Central)

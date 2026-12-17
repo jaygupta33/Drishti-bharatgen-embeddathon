@@ -76,7 +76,8 @@ def load_inputs():
 
 def candidate_records(listings, dests, ents, log):
     recs = []
-    dest_coord = {d["title"]: (d["lat"], d["lon"]) for d in dests}
+    # destination pages without a page coordinate (e.g. some Wikivoyage city districts) are left out of this check
+    dest_coord = {d["title"]: (d["lat"], d["lon"]) for d in dests if d.get("lat") is not None and d.get("lon") is not None}
     stats = Counter()
     # a destination is "compact" if >=3 of its coordinated listings exist and 90% lie within 15 km of its centre
     by_page = defaultdict(list)
@@ -136,7 +137,9 @@ def expansion_records(expand, dests, stats):
     """Places found by the systematic Wikidata expansion (wikidata_expand.py). Their descriptive text is the
     English Wikipedia introduction (attached later through the QID); coordinates are Wikidata P625."""
     out = []
-    dl = np.asarray([d["lat"] for d in dests]); dn = np.asarray([d["lon"] for d in dests])
+    # destinations without a page coordinate are never the nearest destination (NaN distance)
+    dl = np.asarray([np.nan if d["lat"] is None else d["lat"] for d in dests], dtype=float)
+    dn = np.asarray([np.nan if d["lon"] is None else d["lon"] for d in dests], dtype=float)
     for e in expand:
         c = e.get("coord")
         name = (e.get("labels") or {}).get("en")
@@ -144,7 +147,7 @@ def expansion_records(expand, dests, stats):
             stats["expand_dropped_no_coords_or_label"] += 1
             continue
         d_km = np.hypot((dl - c["lat"]) * 111.0, (dn - c["lon"]) * 111.0 * np.cos(np.radians(c["lat"])))
-        k = int(np.argmin(d_km)) if len(d_km) else -1
+        k = int(np.nanargmin(d_km)) if len(d_km) and not np.all(np.isnan(d_km)) else -1
         dest = dests[k]["title"] if k >= 0 and d_km[k] <= EXPAND_DEST_KM and dests[k]["state"] == e["expand_state"] else None
         out.append({"kind": "wikidata_place", "name": name, "qid": e["qid"], "lat": c["lat"], "lon": c["lon"],
                     "coord_source": "wikidata_P625", "state": e["expand_state"], "destination": dest or e["expand_state"],
