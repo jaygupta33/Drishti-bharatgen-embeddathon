@@ -269,10 +269,12 @@ def _recall_view(sess, answers, view, top_k, lang):
     meta = sess["meta"]
     scores = sess["scores"]
     f = Filters(origin=meta.get("origin"), radius_km=meta.get("radius_km"), categories=meta.get("categories"),
-                states=meta.get("states"), kinds=meta.get("kinds"), bbox=meta.get("bbox"))
+                states=meta.get("states"), kinds=meta.get("kinds"), bbox=meta.get("bbox"),
+                scope=meta.get("scope"), neighbourhoods=meta.get("neighbourhoods"))
     if view == "region" and meta.get("region"):
         f.states = [meta["region"]]
-    region_filters = Filters(states=[meta["region"]], kinds=meta.get("kinds")) if meta.get("region") else None
+    region_filters = (Filters(states=[meta["region"]], kinds=meta.get("kinds"), scope=meta.get("scope"),
+                              neighbourhoods=meta.get("neighbourhoods")) if meta.get("region") else None)
     mask, dist = INDEX.eligible(f)
     pool_idx = INDEX.rank(scores, mask, meta.get("pool_size") or POOL_SIZE)
     pool = [INDEX.ids[i] for i in pool_idx]
@@ -313,7 +315,8 @@ def recall(body: RecallIn, request: Request):
     q, n_tokens = get_client().embed_query_checked(body.query, purpose="query_recall",
                                                    instruction=config.PARAM2_QUERY_INSTRUCTION)
     meta = {"origin": f.origin, "radius_km": f.radius_km, "categories": f.categories, "states": f.states,
-            "kinds": f.kinds, "bbox": f.bbox, "pool_size": body.pool_size,
+            "kinds": f.kinds, "bbox": f.bbox, "scope": f.scope, "neighbourhoods": f.neighbourhoods,
+            "pool_size": body.pool_size,
             "region": body.region, "region_certainty": body.region_certainty}
     sid = sessions.create(q, meta)
     sess = sessions.get(sid)

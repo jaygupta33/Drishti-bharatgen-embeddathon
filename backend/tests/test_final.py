@@ -305,3 +305,11 @@ def test_mumbai_boundary_scope():
     assert not in_mumbai(19.186, 72.975)       # Thane
     assert not in_mumbai(19.077, 72.998)       # Vashi, Navi Mumbai
     assert not in_mumbai(18.75, 73.40)         # Lonavala
+
+
+def test_recall_session_keeps_scope_filter():
+    """Regression: Recall rebuilds filters from the session; the geographical scope must survive."""
+    import inspect
+    from backend.app import main
+    src = inspect.getsource(main)
+    assert '"scope": f.scope' in src and 'scope=meta.get("scope")' in src
