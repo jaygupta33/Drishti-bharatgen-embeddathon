@@ -1,5 +1,5 @@
 {
- "decided_at_ist": "2026-12-17 12:35",
+ "decided_at_ist": "2026-12-17 12:10",
  "activated": "v20261217T063519Z",
  "previous": "v20261216T164408Z (kept for rollback)",
  "candidate": "2,129 searchable places (coverage expansion + districts) with ~1024-token source-backed descriptions (L1024) where the English Wikipedia article was downloaded; 464 places whose article was not downloaded before the deadline keep the earlier short text",

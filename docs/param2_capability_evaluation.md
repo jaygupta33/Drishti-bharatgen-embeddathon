@@ -195,7 +195,7 @@ It was evaluated against the production index, both with the query instruction:
 
 - Per query on the web set, 13 got better and 5 got worse.
 - Two seed targets were merged into Wikidata records with new IDs (same name and coordinates) and were remapped.
-- **Activated 17 Dec, 12:35 IST.** The previous index stays on disk for rollback.
+- **Activated 17 Dec, 12:10 IST.** The previous index stays on disk for rollback.
 - **Regressions:** two Marathi Discover queries now lose to generic town records (Pune, Panhalekaji), and seed test
   Hit@20 fell slightly.
 - Record: `evaluation/index_decision_v20261217T063519Z.json`.

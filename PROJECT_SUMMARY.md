@@ -1,6 +1,6 @@
 # Pata: project summary (done and to do)
 
-*Updated 17 Dec 2026, ~12:40 IST. Deadline: 17 Dec 2026, **18:00 IST**, when API access also ends. Feature freeze is
+*Updated 17 Dec 2026, ~12:15 IST. Deadline: 17 Dec 2026, **18:00 IST**, when API access also ends. Feature freeze is
 planned for about **15:00 IST**.*
 
 Pata is a BharatGen Embeddathon 2026 entry. It helps people find public places in India by **describing** them, in
@@ -37,7 +37,7 @@ Detailed documents:
 - **Sources:** Wikivoyage, Wikipedia, Wikidata, OpenStreetMap and Wikimedia Commons, all openly licensed, with licence
   and revision stored per source.
 - **States:** Maharashtra, Kerala, Tamil Nadu, Rajasthan, Karnataka, Uttarakhand, Himachal Pradesh, Goa.
-- **Live index** (`v20261217T063519Z`, activated 12:35 IST): **2,129 searchable places** (previously 1,246).
+- **Live index** (`v20261217T063519Z`, activated 12:10 IST): **2,129 searchable places** (previously 1,246).
 - **Database:** 3,010 places, of which 2,129 are searchable and 881 are browse-only.
 - **Searchable by state:** Maharashtra 399, Kerala 351, Karnataka 348, Tamil Nadu 306, Rajasthan 259, Uttarakhand 226,
   Himachal Pradesh 159, Goa 81.
