@@ -9,7 +9,7 @@ remember or want to experience, in English, Hindi, Marathi, Tamil or Hinglish.
 
 > **The only AI model in Drishti is BharatGen Param 2 Embedding.** Everything else is ordinary code (filters, geometry,
 > cosine similarity, rules) and openly licensed data. No LLMs, translation, vision, speech or re-ranking models.
-> See [`docs/model_calls.md`](docs/model_calls.md) for every call.
+> See [`docs/model_calls.md`](docs/model_calls.md) for every call, and [`docs/DRISHTI_COMPLETE_GUIDE.md`](docs/DRISHTI_COMPLETE_GUIDE.md) for the full guide.
 
 **Interface:** a flat "paper" style, following a redesign shared by the team:
 - **Look:** Nunito font (bundled, no Google Fonts request), a light grey desk with white paper cards, yellow primary

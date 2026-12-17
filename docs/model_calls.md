@@ -18,7 +18,7 @@
 ## Call sites (complete list)
 | # | `purpose` logged | File → function | When | Input text | Output | Used for |
 |---|---|---|---|---|---|---|
-| 1 | `index_documents` | `scripts/build_index.py` → `main()` → `Param2Client.embed_documents` | offline, only for records whose embedded text changed (content-hash cache) | standardized whole-place description, ≤ ~1.6k chars, no prices/hours/phones/URLs | 2048-d vector per place, stored in `data/index/v*/vectors.npy` | the semantic index |
+| 1 | `index_documents` | `scripts/build_index.py` → `main()` → `Param2Client.embed_documents` | offline, only for records whose embedded text changed (content-hash cache) | source-ordered whole-place description, ≤ ~1,024 tokens (≈3.4k chars), no prices/hours/phones/URLs | 2048-d vector per place, stored in `data/index/v*/vectors.npy` | the semantic index |
 | 2 | `query_discover` | `backend/app/main.py` → `discover()` → `embed_query` | each Discover search | the user's query text, unchanged, + documented query instruction | 1 vector, in memory only | cosine against eligible places |
 | 3 | `query_recall` | `backend/app/main.py` → `recall()` → `embed_query_checked` | each **new** Recall search (refinement reuses the in-memory vector, so no call) | the user's memory text (≤ 5,000 chars), unchanged, + documented query instruction; refused if the API reports the 2048-token cap | 1 vector, kept in RAM for 30 min with the session | cosine; refinement only filters |
 | 4 | `evaluation_query` | `scripts/evaluate.py` → `main()` → `embed_query` | evaluation runs only | labelled evaluation query (seed set or web-sourced paraphrase) | 1 vector, cached in `evaluation/private/query_vectors.sqlite` (git-ignored) | metrics |
@@ -26,7 +26,7 @@
 | 6 | `experiment_*` | `scripts/experiments/*.py` (probe, instruction, context length, needle, description pilot, long memory, tokenizer ratio) | capability experiments only | labelled evaluation queries, real place texts, and clearly synthetic test sentences | vectors in caches / result JSON | `docs/param2_capability_evaluation.md` |
 
 **No model call** happens for Place Twin or compare (both use stored document vectors), refinement, question selection,
-place-name detection, filters, map-area search, distances, maps, photos, evidence, name lookup, feedback or the About page.
+place-name detection, filters, map-area search, distances, maps, photos, evidence, name lookup, feedback or the start-screen browse list.
 GPS coordinates never reach the model.
 
 ## Totals (from the `model_calls` table, 17 Dec 2026, 02:40 IST)
@@ -49,7 +49,7 @@ GPS coordinates never reach the model.
 | **total** | **789** | | **982,216** |
 
 Not in the table: the two pre-start contract-check requests at 16:57 IST (see `organizer_questions.md` Q1).
-Live summary: `GET /api/audit/model-calls`, also shown on the About page.
+Live summary: `GET /api/audit/model-calls`. Current totals (17 Dec, ~13:45 IST): about 1,000 calls, 2.30M tokens (see DRISHTI_COMPLETE_GUIDE.md §4.8).
 
 ## Compliance timeline
 - Official start: 16 Dec 2026, 18:00 IST. First logged Param 2 call: 18:17 IST. First public-data download: 18:00:27 IST.

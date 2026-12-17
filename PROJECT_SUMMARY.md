@@ -13,6 +13,7 @@ Detailed documents:
 - [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md)
 - [`docs/param2_capability_evaluation.md`](docs/param2_capability_evaluation.md)
 - [`evaluation/README.md`](evaluation/README.md)
+- [`docs/DRISHTI_COMPLETE_GUIDE.md`](docs/DRISHTI_COMPLETE_GUIDE.md) (everything in one place)
 - [`docs/model_calls.md`](docs/model_calls.md)
 - [`docs/organizer_questions.md`](docs/organizer_questions.md)
 
