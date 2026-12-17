@@ -458,7 +458,7 @@ def main(points_only=False):
         # Thin records (<160 chars of source text) crowded out real matches on the DEV split (hubness of short
         # generic texts; see docs/limitations.md). They stay as browse/lookup-only "basic" records.
         tier = "rich" if rich_chars >= RICH_MIN_SOURCE_CHARS else "basic"
-        # Eligibility rule D1 (chosen on the seed DEV and web-sourced DEV splits only; see evaluation/README.md "Experiments"):
+        # Eligibility rule D1 (chosen on the seed DEV and web-sourced DEV splits only; experiment notes are in the git history):
         # records whose position is only the town centre AND that have no Wikidata identity were frequent "hubs"
         # (generic short listings filling many top-10 lists). They stay browsable but are not semantically indexed.
         d1_excluded = ELIGIBILITY_D1 and tier == "rich" and r["coord_source"].startswith("approx") and not (r["qid"] and e)
@@ -475,7 +475,7 @@ def main(points_only=False):
         elig_note = (None if tier == "rich" else
                      "approximate location without Wikidata identity (eligibility rule D1)" if d1_excluded else
                      f"under {RICH_MIN_SOURCE_CHARS} chars of source text")
-        # Decision (web-sourced + seed DEV splits, evaluation/README.md "Experiments"; raw files in git history): the OSM "Nearby on the map"
+        # Decision (web-sourced + seed DEV splits; notes and raw files in git history): the OSM "Nearby on the map"
         # sentence did not improve retrieval (B >= C on both dev sets) and would force re-embedding on every OSM update.
         # OSM evidence still drives clue facts, landmarks and display; it is not part of the embedded text.
         text_body = body if EMBED_OSM_SENTENCE else variant_bodies[TEXT_VARIANT]

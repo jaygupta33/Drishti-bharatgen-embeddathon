@@ -155,7 +155,9 @@ These counts come from [`evaluation/index_integrity_results.json`](evaluation/in
 
 ## 9. Evaluation and results
 
-Full details, every test query and how to re-run everything: **[`evaluation/README.md`](evaluation/README.md)**.
+We tested Drishti the way people will use it: **test queries that describe a place without naming it**, in several
+languages. For each query we recorded **what Drishti returned**, checked **how often it was right**, and compared it with
+**simple keyword search** on exactly the same places. Full results for every query: **[`evaluation/README.md`](evaluation/README.md)**.
 
 **How to read the scores.** For each test query we know which place is the right answer, and we look at where it appears
 in Drishti's results:
@@ -170,68 +172,63 @@ in Drishti's results:
 
 All scores run from 0 (never found) to 1 (always found). Higher is better.
 
-**a) The data is indexed accurately** ([`evaluation/index_integrity.py`](evaluation/index_integrity.py), no model calls):
+### a) Test queries and what Drishti returned
 
-| Check | Result |
-|---|---|
-| Every searchable place has exactly one vector, and no other place has one | 2,179 / 2,179 ✅ |
-| The text each vector was made from is the text in the database now | 2,179 / 2,179 ✅ |
-| Each vector is byte-for-byte what Param 2 returned for that text | 2,179 / 2,179 ✅ |
-| Vectors are 2,048-d, finite and unit length | ✅ |
-| Every searchable place has coordinates and a licensed, linked source | ✅ |
-| Typing a place's name in an Indian language finds that place first | 30 / 30 in every language with names (Santali 29 / 30, Manipuri 14 / 14) ✅ |
+32 Mumbai test queries in English, Hindi, Marathi and Hinglish, run with the live website's default settings. Some
+examples (all 32: [`evaluation/README.md`](evaluation/README.md#2-mumbai-test-queries-what-drishti-returned)):
 
-**b) Search finds the right place** (Mumbai pilot, 32 queries in English, Hindi, Marathi and Hinglish):
-Hit@1 **0.656**, Hit@5 **0.906**, Hit@10 **0.969**, MRR **0.775**: the right place came first for 21 of 32 queries and
-was in the top 10 for 31 of 32.
+| Language | Test query | Right answer | Drishti returned (top 3) | Drishti: rank of right answer | Keyword search: rank |
+|---|---|---|---|---|---|
+| Hindi | समुद्र के बीच एक दरगाह जहाँ तक एक पतले रास्ते से पैदल जाते हैं, ज्वार आने पर रास्ता डूब जाता है<br>*(A dargah in the middle of the sea, reached on foot by a thin path that goes under water when the tide comes in)* | Haji Ali Dargah | Haji Ali Dargah, Gorai Beach, Marvé Beach | ✅ 1st | not found |
+| Hindi | समुद्र किनारे चट्टानों पर एक पुराना पुर्तगाली किला, वहाँ से समुद्र पर बना लंबा पुल दिखता है<br>*(An old Portuguese fort on rocks by the sea, from where you can see a long bridge built over the sea)* | Bandra Fort | Bandra Fort, Bandstand Promenade, Sion Hillock Fort | ✅ 1st | not found |
+| Marathi | समुद्राजवळच्या टेकडीवरचे जुने शिवमंदिर, श्रीरामांनी वाळूचे लिंग केले अशी कथा<br>*(An old Shiva temple on a hill near the sea, with the story that Lord Rama made a lingam of sand)* | Walkeshwar Temple | Walkeshwar Temple, Khar Danda, Lalbaugcha Raja | ✅ 1st | not found |
+| English | A long curved seafront road where people sit on the sea wall in the evening and the street lights look like a necklace at night | Marine Drive | Marine Drive, Bandstand Promenade, Coastal Road Promenade | ✅ 1st | 1 |
+| Hindi | एक विशाल सुनहरी पगोडा जैसी गुंबद वाली इमारत, ध्यान केंद्र, शहर के उत्तर में समुद्र के पास<br>*(A huge golden pagoda-like domed building, a meditation centre, by the sea in the north of the city)* | Global Vipassana Pagoda | Global Vipassana Pagoda, Raudat Tahera, Antilia | ✅ 1st | not found |
+| Hindi | बहुत बड़ा गोथिक शैली का पुराना रेलवे स्टेशन जो विश्व धरोहर स्थल है<br>*(A very big, old Gothic-style railway station that is a World Heritage Site)* | Chhatrapati Shivaji Maharaj Terminus | Western Railway Headquarters, Chhatrapati Shivaji Maharaj Terminus, Victorian Gothic and Art Deco Ensembles of Mumbai | 🟡 2nd | not found |
+| English | A lake inside the city with green hills around it, crocodiles in the water and a promenade for walks | Powai Lake | Tulsi Lake, Coastal Road Promenade, Vihar Lake | ❌ 4th | 2 |
+| Hinglish | bachpan mein ek park gaye the jahan bachchon ke khelne ke liye ek bahut bada joota bana tha, pahadi ke upar<br>*(As a child we went to a park on a hill with a very big shoe built for children to play in)* | Kamala Nehru Park | Shivaji Park, Jogger's Park, Hakone Games Park | ❌ 9th | 22 |
 
-**c) All 22 languages** (10 Mumbai queries per language, 230 queries):
+Two misses: Powai Lake loses to Tulsi and Vihar lakes, which also have hills and crocodiles; and the romanised Hindi
+(Hinglish) query about the giant shoe ranks Kamala Nehru Park 9th, although its text does describe the shoe-shaped
+"Boot House". Hinglish is the weakest language in this test.
 
-| | Hit@1 | Hit@3 | MRR |
-|---|---|---|---|
-| **Param 2 (Drishti)**, average over the 22 languages | **0.51** | **0.78** | **0.66** |
-| Keyword search on the same places, average over the 22 languages | 0.09 | – | 0.14 |
-| Param 2, English | 0.80 | 1.00 | 0.88 |
-| Keyword search, English | 0.90 | – | 0.93 |
+### b) How often it was right
 
-Keyword search only works when the query shares words with the English source text, so it fails in almost every Indian
-language; Param 2 matches meaning across scripts. Per-language table: [`evaluation/languages22/README.md`](evaluation/languages22/README.md).
-Every query with its English meaning, the expected place and the top 3 results:
-[`QUERIES_AND_RESULTS.md`](evaluation/languages22/QUERIES_AND_RESULTS.md).
+![Mumbai test queries: Drishti vs keyword search](evaluation/charts/mumbai_scores.svg)
 
-**d) Param 2 against keyword, fuzzy and regex search** (62 multilingual queries, same places and filters; live index
-`v20261217T080943Z`, [`baseline_comparison.json`](evaluation/baseline_comparison.json)):
+| 32 Mumbai test queries | Hit@1 | Hit@3 | Hit@5 | Hit@10 | MRR |
+|---|---|---|---|---|---|
+| **Drishti (Param 2)** | **0.66** | **0.88** | **0.91** | **0.97** | **0.78** |
+| Keyword search | 0.31 | 0.47 | 0.50 | 0.53 | 0.40 |
 
-| Method | Hit@1 | Hit@5 | Hit@10 | MRR |
-|---|---|---|---|---|
-| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.348** |
-| BM25 keyword ranking | 0.113 | 0.210 | 0.258 | 0.160 |
-| TF-IDF keyword matching | 0.097 | 0.210 | 0.242 | 0.152 |
-| Fuzzy character matching | 0.032 | 0.145 | 0.226 | 0.091 |
-| Regex name matching | 0.000 | 0.000 | 0.016 | 0.003 |
+Drishti put the right place **first for 21 of 32 queries** and in the **top 10 for 31 of 32**. The one it never found
+(Banganga Tank) is not searchable in our data: its source text is too short.
 
-Param 2 ranks the right place higher than BM25 in 36 of 62 queries; BM25 is higher in 8. These queries are harder than
-the Mumbai set: half are realistic memories from travel blogs, and many of their places are not in the data.
+**All 22 Indian languages.** The same kind of test, with 10 Mumbai queries written in each of the 22 scheduled languages
+(220 queries; every query with its English meaning and results:
+[`QUERIES_AND_RESULTS.md`](evaluation/languages22/QUERIES_AND_RESULTS.md)):
 
-**e) Why searches fail: mostly coverage.** On realistic memories paraphrased from public travel blogs, we examined every
-Recall query whose right place was not in the top 5 (38 queries): **21 were places not in our data at all**, and 5 more
-were in the data without enough text to be searchable. Only 1 was a language-understanding failure
-([failure analysis](evaluation/web_sourced/failure_analysis_v1.json)). Coverage is the main limit, which is why our aim
-(section 4) depends on more local data.
+![22 languages: average scores](evaluation/charts/languages22_average.svg)
 
-**Where ranking still misses:** similar places can outrank the target. "Gateway of India" queries often return the Ferry
-Wharf next to it; Powai Lake loses to Tulsi and Vihar lakes, which also have hills and crocodiles; and a query about the
-Siddhivinayak temple's Tuesday crowds usually returns a Hanuman temple. Very short queries such as "a place to meditate"
-can tie, so the site suggests adding details.
+### c) Comparison with keyword search
 
-**f) Gibberish and off-topic text get no results.** A simple rule check (no model) refuses keyboard mashing, repeated
-characters and repeated words before any API call; after embedding, if even the best match anywhere scores below 0.52,
-the site says the text doesn't look like a place description and offers "show closest places anyway". On our test set
-this refused **0 of 305 real queries**, 27 of 30 gibberish and 10 of 12 off-topic inputs
-([results](evaluation/nonsense_floor_results.json)).
+Same places, same filters, same queries; only the scoring changes.
 
-**Caveats:** the test queries were written by the team with AI help and were not checked by native speakers (lowest
-confidence for Bodo, Kashmiri, Manipuri and Santali). There was no independent user study.
+![Mumbai test queries by language](evaluation/charts/mumbai_by_language.svg)
+
+Keyword search finds the right place only when the query shares words with the place's (English) description. It is
+close to Drishti in English, but in Hindi and Marathi it found **nothing**; across the 22 Indian languages its MRR is
+0.14 against Drishti's 0.66.
+
+![Drishti vs non-AI search methods](evaluation/charts/methods_mrr.svg)
+
+On a harder mixed set of 62 queries (half are paraphrased real travel memories from public blogs, many about places that
+are not in our data), Drishti also beats every non-AI method, including BM25, the standard search-engine ranking. It
+ranked the right place higher than BM25 for 36 queries; BM25 was higher for 8.
+
+**Caveats:** the test queries were written by the team with AI help and were not checked by native speakers; there was
+no independent user study. Where searches fail, it is mostly because the place is not in our data
+([details](evaluation/METHOD.md)).
 
 ## 10. Run it
 

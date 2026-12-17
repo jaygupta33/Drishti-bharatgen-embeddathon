@@ -1,0 +1,683 @@
+{
+ "created_at": "2026-12-17T14:10:38+00:00",
+ "index_version": "v20261217T080943Z",
+ "eligible_places": 172,
+ "settings": "Mumbai scope, places + towns (website defaults)",
+ "summary": {
+  "all": {
+   "drishti": {
+    "n": 32,
+    "hit@1": 0.656,
+    "hit@3": 0.875,
+    "hit@5": 0.906,
+    "hit@10": 0.969,
+    "mrr": 0.775
+   },
+   "keyword": {
+    "n": 32,
+    "hit@1": 0.312,
+    "hit@3": 0.469,
+    "hit@5": 0.5,
+    "hit@10": 0.531,
+    "mrr": 0.403
+   }
+  },
+  "en": {
+   "drishti": {
+    "n": 14,
+    "hit@1": 0.714,
+    "hit@3": 0.929,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 0.827
+   },
+   "keyword": {
+    "n": 14,
+    "hit@1": 0.571,
+    "hit@3": 0.929,
+    "hit@5": 0.929,
+    "hit@10": 1.0,
+    "mrr": 0.758
+   }
+  },
+  "hi": {
+   "drishti": {
+    "n": 8,
+    "hit@1": 0.625,
+    "hit@3": 1.0,
+    "hit@5": 1.0,
+    "hit@10": 1.0,
+    "mrr": 0.812
+   },
+   "keyword": {
+    "n": 8,
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "mr": {
+   "drishti": {
+    "n": 6,
+    "hit@1": 0.667,
+    "hit@3": 0.833,
+    "hit@5": 0.833,
+    "hit@10": 0.833,
+    "mrr": 0.75
+   },
+   "keyword": {
+    "n": 6,
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@5": 0.0,
+    "hit@10": 0.0,
+    "mrr": 0.0
+   }
+  },
+  "hinglish": {
+   "drishti": {
+    "n": 4,
+    "hit@1": 0.5,
+    "hit@3": 0.5,
+    "hit@5": 0.5,
+    "hit@10": 1.0,
+    "mrr": 0.553
+   },
+   "keyword": {
+    "n": 4,
+    "hit@1": 0.5,
+    "hit@3": 0.5,
+    "hit@5": 0.75,
+    "hit@10": 0.75,
+    "mrr": 0.574
+   }
+  }
+ },
+ "rows": [
+  {
+   "id": "mum_001",
+   "language": "en",
+   "mode": "recall",
+   "query": "A white mosque and tomb out in the sea that you reach by walking along a narrow path which goes under water at high tide",
+   "english_meaning": "A white mosque and tomb out in the sea that you reach by walking along a narrow path which goes under water at high tide",
+   "correct": [
+    "Haji Ali Dargah"
+   ],
+   "drishti_top3": [
+    "Haji Ali Dargah",
+    "Raudat Tahera",
+    "Ambu Island"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Haji Ali Dargah",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_002",
+   "language": "hi",
+   "mode": "recall",
+   "query": "समुद्र के बीच एक दरगाह जहाँ तक एक पतले रास्ते से पैदल जाते हैं, ज्वार आने पर रास्ता डूब जाता है",
+   "english_meaning": "A dargah in the middle of the sea, reached on foot by a thin path that goes under water when the tide comes in",
+   "correct": [
+    "Haji Ali Dargah"
+   ],
+   "drishti_top3": [
+    "Haji Ali Dargah",
+    "Gorai Beach",
+    "Marvé Beach"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Dalal Street",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_003",
+   "language": "mr",
+   "mode": "recall",
+   "query": "समुद्राजवळच्या टेकडीच्या पायथ्याशी पायऱ्या असलेला जुना पवित्र तलाव, भोवती लहान देवळं आणि बदकं",
+   "english_meaning": "An old holy tank with steps at the foot of a hill near the sea, small temples and ducks around it",
+   "correct": [
+    "Banganga Tank"
+   ],
+   "drishti_top3": [
+    "Bandra Talao",
+    "Gorai Beach",
+    "Jama Masjid"
+   ],
+   "drishti_rank": null,
+   "keyword_top1": "Victorian Gothic and Art Deco Ensembles of Mumbai",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_004",
+   "language": "en",
+   "mode": "recall",
+   "query": "Buddhist caves cut into the rock inside a forest within the city, with monks' cells and a big pillared prayer hall; we walked up through the national park",
+   "english_meaning": "Buddhist caves cut into the rock inside a forest within the city, with monks' cells and a big pillared prayer hall; we walked up through the national park",
+   "correct": [
+    "Kanheri Caves"
+   ],
+   "drishti_top3": [
+    "Kanheri Caves",
+    "Mandapeshwar Caves",
+    "Mahakali Caves"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Mandapeshwar Caves",
+   "keyword_rank": 2
+  },
+  {
+   "id": "mum_005",
+   "language": "hinglish",
+   "mode": "recall",
+   "query": "jungle ke andar pahadi pe purani gufaayein thi, Buddh bhikshuon ke rehne ke kamre aur ek bada stupa wala hall",
+   "english_meaning": "Old caves on a hill inside a jungle, with rooms where Buddhist monks lived and a big hall with a stupa",
+   "correct": [
+    "Kanheri Caves"
+   ],
+   "drishti_top3": [
+    "Kanheri Caves",
+    "Mandapeshwar Caves",
+    "Mahakali Caves"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Kanheri Caves",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_006",
+   "language": "en",
+   "mode": "recall",
+   "query": "Small ancient Buddhist rock-cut caves in the middle of a crowded suburb, surrounded by buildings and slums",
+   "english_meaning": "Small ancient Buddhist rock-cut caves in the middle of a crowded suburb, surrounded by buildings and slums",
+   "correct": [
+    "Mahakali Caves"
+   ],
+   "drishti_top3": [
+    "Mahakali Caves",
+    "Kanheri Caves",
+    "Mandapeshwar Caves"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Mandapeshwar Caves",
+   "keyword_rank": 2
+  },
+  {
+   "id": "mum_007",
+   "language": "hi",
+   "mode": "recall",
+   "query": "शहर के बीच ज़मीन के नीचे बनी पुरानी हिंदू गुफा, अंदर शिव और देवी की मूर्तियाँ, ऊपर से घर और सड़कें",
+   "english_meaning": "An old Hindu cave under the ground in the middle of the city, Shiva and goddess statues inside, houses and roads above",
+   "correct": [
+    "Jogeshwari Caves"
+   ],
+   "drishti_top3": [
+    "Mandapeshwar Caves",
+    "Jogeshwari Caves",
+    "Mahakali Caves"
+   ],
+   "drishti_rank": 2,
+   "keyword_top1": "Victorian Gothic and Art Deco Ensembles of Mumbai",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_008",
+   "language": "en",
+   "mode": "discover",
+   "query": "A huge stone archway on the waterfront where tourist boats leave for an island",
+   "english_meaning": "A huge stone archway on the waterfront where tourist boats leave for an island",
+   "correct": [
+    "Gateway of India"
+   ],
+   "drishti_top3": [
+    "Gateway of India",
+    "Ferry Wharf",
+    "Bandstand Promenade"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Gateway of India",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_009",
+   "language": "hi",
+   "mode": "discover",
+   "query": "बहुत बड़ा गोथिक शैली का पुराना रेलवे स्टेशन जो विश्व धरोहर स्थल है",
+   "english_meaning": "A very big, old Gothic-style railway station that is a World Heritage Site",
+   "correct": [
+    "Chhatrapati Shivaji Maharaj Terminus"
+   ],
+   "drishti_top3": [
+    "Western Railway Headquarters",
+    "Chhatrapati Shivaji Maharaj Terminus",
+    "Victorian Gothic and Art Deco Ensembles of Mumbai"
+   ],
+   "drishti_rank": 2,
+   "keyword_top1": "Our Lady of the Immaculate Conception Church",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_010",
+   "language": "mr",
+   "mode": "recall",
+   "query": "विद्यापीठाच्या आवारातील उंच घड्याळाचा मनोरा, गॉथिक शैलीची दगडी इमारत",
+   "english_meaning": "A tall clock tower on a university campus, a Gothic-style stone building",
+   "correct": [
+    "Rajabai Clock Tower"
+   ],
+   "drishti_top3": [
+    "Rajabai Clock Tower",
+    "Cowasji Jehangir Convocation Hall",
+    "Victorian Gothic and Art Deco Ensembles of Mumbai"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Our Lady of the Immaculate Conception Church",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_011",
+   "language": "en",
+   "mode": "discover",
+   "query": "A long curved seafront road where people sit on the sea wall in the evening and the street lights look like a necklace at night",
+   "english_meaning": "A long curved seafront road where people sit on the sea wall in the evening and the street lights look like a necklace at night",
+   "correct": [
+    "Marine Drive"
+   ],
+   "drishti_top3": [
+    "Marine Drive",
+    "Bandstand Promenade",
+    "Coastal Road Promenade"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Marine Drive",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_012",
+   "language": "hinglish",
+   "mode": "discover",
+   "query": "sham ko beach pe bhel puri khane aur sunset dekhne wali jagah, sheher ke beech",
+   "english_meaning": "A place in the city to eat bhel puri on the beach and watch the sunset in the evening",
+   "correct": [
+    "Juhu Beach",
+    "Girgaon Chowpatty"
+   ],
+   "drishti_top3": [
+    "Juhu Beach",
+    "Manori Beach",
+    "Marvé Beach"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Girgaon Chowpatty",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_013",
+   "language": "hi",
+   "mode": "recall",
+   "query": "समुद्र किनारे चट्टानों पर एक पुराना पुर्तगाली किला, वहाँ से समुद्र पर बना लंबा पुल दिखता है",
+   "english_meaning": "An old Portuguese fort on rocks by the sea, from where you can see a long bridge built over the sea",
+   "correct": [
+    "Bandra Fort"
+   ],
+   "drishti_top3": [
+    "Bandra Fort",
+    "Bandstand Promenade",
+    "Sion Hillock Fort"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": null,
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_014",
+   "language": "en",
+   "mode": "recall",
+   "query": "A hilltop church where a big fair happens in September and people bring wax offerings shaped like body parts",
+   "english_meaning": "A hilltop church where a big fair happens in September and people bring wax offerings shaped like body parts",
+   "correct": [
+    "Basilica of Our Lady of the Mount"
+   ],
+   "drishti_top3": [
+    "Ramakrishna Mission, Khar",
+    "Basilica of Our Lady of the Mount",
+    "Tiphaereth Israel Synagogue"
+   ],
+   "drishti_rank": 2,
+   "keyword_top1": "Basilica of Our Lady of the Mount",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_015",
+   "language": "en",
+   "mode": "recall",
+   "query": "A very famous Ganesh temple in the city where people queue for hours, especially on Tuesdays",
+   "english_meaning": "A very famous Ganesh temple in the city where people queue for hours, especially on Tuesdays",
+   "correct": [
+    "Shri Siddhivinayak Temple"
+   ],
+   "drishti_top3": [
+    "Ghanteshwar Temple",
+    "Shri Siddhivinayak Temple",
+    "Walkeshwar Temple"
+   ],
+   "drishti_rank": 2,
+   "keyword_top1": "Shri Siddhivinayak Temple",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_016",
+   "language": "mr",
+   "mode": "recall",
+   "query": "दक्षिण मुंबईतील टेकडीवरचे जुने शंकराचे मंदिर, पायऱ्या चढून वर जावे लागते",
+   "english_meaning": "An old Shiva temple on a hill in South Mumbai that you reach by climbing steps",
+   "correct": [
+    "Babulnath Mandir"
+   ],
+   "drishti_top3": [
+    "Babulnath Mandir",
+    "Walkeshwar Temple",
+    "Tower of Silence"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Ghanteshwar Temple",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_017",
+   "language": "en",
+   "mode": "discover",
+   "query": "A lake inside the city with green hills around it, crocodiles in the water and a promenade for walks",
+   "english_meaning": "A lake inside the city with green hills around it, crocodiles in the water and a promenade for walks",
+   "correct": [
+    "Powai Lake"
+   ],
+   "drishti_top3": [
+    "Tulsi Lake",
+    "Coastal Road Promenade",
+    "Vihar Lake"
+   ],
+   "drishti_rank": 4,
+   "keyword_top1": "Vihar Lake",
+   "keyword_rank": 2
+  },
+  {
+   "id": "mum_018",
+   "language": "hi",
+   "mode": "discover",
+   "query": "शहर के अंदर बड़ा जंगल वाला राष्ट्रीय उद्यान जहाँ पुरानी बौद्ध गुफाएँ भी हैं",
+   "english_meaning": "A big forested national park inside the city that also has old Buddhist caves",
+   "correct": [
+    "Kanheri Caves",
+    "Sanjay Gandhi National Park"
+   ],
+   "drishti_top3": [
+    "Kanheri Caves",
+    "Joseph Baptista Gardens",
+    "Colaba Woods"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Sir Cowasji Jehangir Public Hall",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_019",
+   "language": "en",
+   "mode": "recall",
+   "query": "A hilltop garden with hedges cut into animal shapes, across the road from a children's park",
+   "english_meaning": "A hilltop garden with hedges cut into animal shapes, across the road from a children's park",
+   "correct": [
+    "Hanging Gardens",
+    "Kamala Nehru Park"
+   ],
+   "drishti_top3": [
+    "Hanging Gardens",
+    "Joseph Baptista Gardens",
+    "Colaba Woods"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Hanging Gardens",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_020",
+   "language": "hinglish",
+   "mode": "recall",
+   "query": "bachpan mein ek park gaye the jahan bachchon ke khelne ke liye ek bahut bada joota bana tha, pahadi ke upar",
+   "english_meaning": "As a child we went to a park on a hill with a very big shoe built for children to play in",
+   "correct": [
+    "Kamala Nehru Park"
+   ],
+   "drishti_top3": [
+    "Shivaji Park",
+    "Jogger's Park",
+    "Hakone Games Park"
+   ],
+   "drishti_rank": 9,
+   "keyword_top1": "EsselWorld",
+   "keyword_rank": 22
+  },
+  {
+   "id": "mum_021",
+   "language": "en",
+   "mode": "discover",
+   "query": "A big museum in an Indo-Saracenic building with a dome, ancient sculptures and miniature paintings, set in a garden",
+   "english_meaning": "A big museum in an Indo-Saracenic building with a dome, ancient sculptures and miniature paintings, set in a garden",
+   "correct": [
+    "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+   ],
+   "drishti_top3": [
+    "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+    "Dr. Bhau Daji Lad Mumbai City Museum",
+    "Jehangir Art Gallery"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_022",
+   "language": "mr",
+   "mode": "discover",
+   "query": "शहरातील सर्वात जुने संग्रहालय, व्हिक्टोरियन इमारत, प्राणीसंग्रहालयाच्या बागेच्या आवारात",
+   "english_meaning": "The oldest museum in the city, a Victorian building, inside the zoo garden",
+   "correct": [
+    "Dr. Bhau Daji Lad Mumbai City Museum"
+   ],
+   "drishti_top3": [
+    "Veermata Jijabai Bhosale Udyan",
+    "Dr. Bhau Daji Lad Mumbai City Museum",
+    "Victorian Gothic and Art Deco Ensembles of Mumbai"
+   ],
+   "drishti_rank": 2,
+   "keyword_top1": "Our Lady of the Immaculate Conception Church",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_023",
+   "language": "en",
+   "mode": "discover",
+   "query": "A small art gallery where contemporary artists hold exhibitions, next to the big city museum",
+   "english_meaning": "A small art gallery where contemporary artists hold exhibitions, next to the big city museum",
+   "correct": [
+    "Jehangir Art Gallery"
+   ],
+   "drishti_top3": [
+    "Jehangir Art Gallery",
+    "National Gallery of Modern Art",
+    "Sir Cowasji Jehangir Public Hall"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "National Gallery of Modern Art",
+   "keyword_rank": 9
+  },
+  {
+   "id": "mum_024",
+   "language": "hi",
+   "mode": "recall",
+   "query": "एक विशाल सुनहरी पगोडा जैसी गुंबद वाली इमारत, ध्यान केंद्र, शहर के उत्तर में समुद्र के पास",
+   "english_meaning": "A huge golden pagoda-like domed building, a meditation centre, by the sea in the north of the city",
+   "correct": [
+    "Global Vipassana Pagoda"
+   ],
+   "drishti_top3": [
+    "Global Vipassana Pagoda",
+    "Raudat Tahera",
+    "Antilia"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Our Lady of the Immaculate Conception Church",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_025",
+   "language": "en",
+   "mode": "recall",
+   "query": "An old ornate fountain with a statue of a Roman goddess at a busy junction in the business district",
+   "english_meaning": "An old ornate fountain with a statue of a Roman goddess at a busy junction in the business district",
+   "correct": [
+    "Flora Fountain"
+   ],
+   "drishti_top3": [
+    "Flora Fountain",
+    "Wellington Fountain",
+    "Hutatma Chowk"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Hutatma Chowk",
+   "keyword_rank": 2
+  },
+  {
+   "id": "mum_026",
+   "language": "hinglish",
+   "mode": "discover",
+   "query": "samundar kinare purane kile ke khandhar jahan se lamba pul dikhta hai, sunset ke liye",
+   "english_meaning": "Ruins of an old fort by the sea from where a long bridge is visible, a place for sunsets",
+   "correct": [
+    "Mahim Fort",
+    "Bandra Fort",
+    "Worli Fort"
+   ],
+   "drishti_top3": [
+    "Bandstand Promenade",
+    "Marine Drive",
+    "Sassoon Docks"
+   ],
+   "drishti_rank": 10,
+   "keyword_top1": "Mehboob Studio",
+   "keyword_rank": 4
+  },
+  {
+   "id": "mum_027",
+   "language": "mr",
+   "mode": "recall",
+   "query": "समुद्राजवळच्या टेकडीवरचे जुने शिवमंदिर, श्रीरामांनी वाळूचे लिंग केले अशी कथा",
+   "english_meaning": "An old Shiva temple on a hill near the sea, with the story that Lord Rama made a lingam of sand",
+   "correct": [
+    "Walkeshwar Temple"
+   ],
+   "drishti_top3": [
+    "Walkeshwar Temple",
+    "Khar Danda",
+    "Lalbaugcha Raja"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": null,
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_028",
+   "language": "en",
+   "mode": "recall",
+   "query": "A market of narrow lanes full of antiques, old gramophones, brass items and second-hand everything",
+   "english_meaning": "A market of narrow lanes full of antiques, old gramophones, brass items and second-hand everything",
+   "correct": [
+    "Chor Bazaar, Mumbai"
+   ],
+   "drishti_top3": [
+    "Chor Bazaar, Mumbai",
+    "Crawford Market",
+    "Dava Bazaar"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Chor Bazaar, Mumbai",
+   "keyword_rank": 1
+  },
+  {
+   "id": "mum_029",
+   "language": "hi",
+   "mode": "discover",
+   "query": "पुराना बड़ा बाज़ार जहाँ नक्काशी वाली पत्थर की ब्रिटिश इमारत में फल, सब्ज़ी और पक्षी बिकते हैं",
+   "english_meaning": "An old big market in a carved stone British building where fruit, vegetables and birds are sold",
+   "correct": [
+    "Crawford Market"
+   ],
+   "drishti_top3": [
+    "Chor Bazaar, Mumbai",
+    "Crawford Market",
+    "Dava Bazaar"
+   ],
+   "drishti_rank": 2,
+   "keyword_top1": "Our Lady of the Immaculate Conception Church",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_030",
+   "language": "en",
+   "mode": "discover",
+   "query": "A quiet beach in the far north-west of the city with rocks and tide pools, less crowded than the famous ones",
+   "english_meaning": "A quiet beach in the far north-west of the city with rocks and tide pools, less crowded than the famous ones",
+   "correct": [
+    "Aksa Beach",
+    "Gorai Beach",
+    "Marvé Beach"
+   ],
+   "drishti_top3": [
+    "Manori Beach",
+    "Juhu Beach",
+    "Marvé Beach"
+   ],
+   "drishti_rank": 3,
+   "keyword_top1": "Ghanteshwar Temple",
+   "keyword_rank": 2
+  },
+  {
+   "id": "mum_031",
+   "language": "mr",
+   "mode": "recall",
+   "query": "शहराच्या नावाशी जोडलेले जुने देवीचे मंदिर, गर्दीच्या बाजारपेठेत",
+   "english_meaning": "An old goddess temple linked to the city's name, in a crowded market area",
+   "correct": [
+    "Mumba Devi Temple"
+   ],
+   "drishti_top3": [
+    "Mumba Devi Temple",
+    "Shree Marubai Gavdevi Mandir",
+    "Chor Bazaar, Mumbai"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Jogger's Park",
+   "keyword_rank": null
+  },
+  {
+   "id": "mum_032",
+   "language": "hi",
+   "mode": "recall",
+   "query": "एक पुरानी हवेली जो अब संग्रहालय है, जहाँ गांधीजी मुंबई आने पर ठहरते थे",
+   "english_meaning": "An old mansion that is now a museum, where Gandhi stayed when he came to Mumbai",
+   "correct": [
+    "Mani Bhavan Gandhi Sangrahalaya"
+   ],
+   "drishti_top3": [
+    "Mani Bhavan Gandhi Sangrahalaya",
+    "Lok Bhavan",
+    "Gowalia Tank"
+   ],
+   "drishti_rank": 1,
+   "keyword_top1": "Sir Cowasji Jehangir Public Hall",
+   "keyword_rank": null
+  }
+ ]
+}

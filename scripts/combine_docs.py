@@ -12,7 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 APPENDICES = [
     ("docs/param2_capability_evaluation.md", "Param 2 capability evaluation (all experiments)"),
-    ("evaluation/README.md", "Evaluation method and results"),
+    ("evaluation/README.md", "Evaluation results"),
+    ("evaluation/METHOD.md", "Evaluation method and details"),
     ("docs/model_calls.md", "Every model call"),
     ("docs/limitations.md", "Limitations and design decisions"),
     ("docs/licenses.md", "Data and software licences"),
