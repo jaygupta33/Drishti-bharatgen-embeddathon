@@ -4,7 +4,7 @@ The official tokenizer is gated on Hugging Face (licence acceptance required), s
 own `usage.prompt_tokens` (per single-text request); character targets are estimated from a calibration request.
 
 Method: for each target length L, two documents are built from the SAME prefix of real, verified place descriptions
-(Pata's own embedded texts: Wikivoyage/Wikipedia, licensed) and differ ONLY in a final clue sentence:
+(Drishti's own embedded texts: Wikivoyage/Wikipedia, licensed) and differ ONLY in a final clue sentence:
   doc_island : prefix + "This small temple stands on a rocky island and is reached only by a ferry boat."
   doc_steps  : prefix + "This small temple stands on a bare hilltop and is reached by about five hundred rock-cut steps."
 and one query (with the production query instruction) "a temple on an island that we reached by ferry boat".
@@ -82,7 +82,7 @@ def main():
            "documented_max_tokens": 2048, "tokenizer": "official tokenizer gated on Hugging Face; counts are API-reported",
            "chars_per_token_calibration": round(cpt, 3), "query": QUERY, "query_instruction": config.PARAM2_QUERY_INSTRUCTION,
            "clue_a": CLUE_A, "clue_b": CLUE_B, "rows": rows,
-           "note": "Documents are real place descriptions from Pata's index plus one synthetic clue sentence; this is a "
+           "note": "Documents are real place descriptions from Drishti's index plus one synthetic clue sentence; this is a "
                    "diagnostic of the endpoint, not an evaluation of user queries."}
     (ROOT / "evaluation" / "context_length_results.json").write_text(json.dumps(out, indent=1))
 

@@ -1,6 +1,6 @@
-# Every model call in Pata
+# Every model call in Drishti
 
-**The only model Pata uses is BharatGen Param 2 Embedding** (`param2-embedding`). Every call goes through one adapter,
+**The only model Drishti uses is BharatGen Param 2 Embedding** (`param2-embedding`). Every call goes through one adapter,
 `backend/app/services/param2.py` → `Param2Client`. No other module talks to a model. Check:
 `grep -rnE "openai|anthropic|gemini|transformers|sentence_transformers|/embeddings" backend scripts frontend/src`
 (the only hit for `/embeddings` is the adapter).
@@ -8,7 +8,7 @@
 ## API contract (documented by BharatGen and verified on the endpoint: `docs/param2_capability_evaluation.md`)
 - `POST {PARAM2_API_BASE_URL}/embeddings`, `Authorization: Bearer <key>`, body `{"model": "param2-embedding", "input": [str], "instruction"?: str, "dimensions"?: int}`.
   The adapter refuses any other request field.
-- Response `data[].embedding`: **2048 floats, L2-normalised**. Pata re-normalises anyway and rejects wrong dimensions.
+- Response `data[].embedding`: **2048 floats, L2-normalised**. Drishti re-normalises anyway and rejects wrong dimensions.
   `usage.prompt_tokens` and `usage.cost` (0.0001 per token) are reported per request.
 - **Queries** are sent with the documented retrieval instruction `Retrieve text based on user query.` (adds 7 tokens);
   **documents** are sent without one, as the model card specifies. Adopted after a dev experiment and confirmed on held-out.

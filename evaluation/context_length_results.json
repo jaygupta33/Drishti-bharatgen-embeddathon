@@ -100,7 +100,7 @@
    "suspected_truncation": true
   }
  ],
- "note": "Documents are real place descriptions from Pata's index plus one synthetic clue sentence; this is a diagnostic of the endpoint, not an evaluation of user queries.",
+ "note": "Documents are real place descriptions from Drishti's index plus one synthetic clue sentence; this is a diagnostic of the endpoint, not an evaluation of user queries.",
  "chars_per_token_by_script": {
   "en": {
    "chars_per_token": 3.367
@@ -125,6 +125,6 @@
    "prompt_tokens_with_instruction": 663,
    "chars_per_token": 2.524
   },
-  "note": "API-reported usage.prompt_tokens for one request per script (query instruction adds 7 tokens, subtracted). Hindi/Marathi/Tamil from Wikipedia leads in Pata's sources; Hinglish sample is assistant-written (synthetic)."
+  "note": "API-reported usage.prompt_tokens for one request per script (query instruction adds 7 tokens, subtracted). Hindi/Marathi/Tamil from Wikipedia leads in Drishti's sources; Hinglish sample is assistant-written (synthetic)."
  }
 }

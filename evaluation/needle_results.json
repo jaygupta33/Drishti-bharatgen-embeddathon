@@ -1,6 +1,6 @@
 {
  "created_at": "2026-12-16T20:24:52+00:00",
- "label": "SYNTHETIC DIAGNOSTIC: constructed clue sentences and assistant-written queries; real place descriptions used only as neutral distractor text. Not user memories, not an evaluation of Pata's data.",
+ "label": "SYNTHETIC DIAGNOSTIC: constructed clue sentences and assistant-written queries; real place descriptions used only as neutral distractor text. Not user memories, not an evaluation of Drishti's data.",
  "query_instruction": "Retrieve text based on user query.",
  "candidates_per_query": 8,
  "chance_mrr": 0.34,

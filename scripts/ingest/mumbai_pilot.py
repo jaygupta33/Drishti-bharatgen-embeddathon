@@ -2,7 +2,7 @@
 source-backed candidate places from Wikipedia pages about Mumbai attractions and heritage structures.
 
   python scripts/ingest/mumbai_pilot.py candidates [--append]
-Candidates: linked articles with coordinates + Wikidata IDs, inside the Greater Mumbai boundary, not already in Pata.
+Candidates: linked articles with coordinates + Wikidata IDs, inside the Greater Mumbai boundary, not already in Drishti.
 Also reuses already-collected state list links (wp_list_candidates.json) that fall inside the boundary.
 """
 from __future__ import annotations

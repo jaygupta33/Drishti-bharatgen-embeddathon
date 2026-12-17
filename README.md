@@ -67,21 +67,24 @@ places in 8 states, with a deeper Mumbai pilot (185 places), and **most local pl
 Our evaluation (section 9) shows the rest of the system works: the data is indexed accurately, Param 2 finds the right
 place across all 22 languages, and when a search fails, the most common reason is that the place is not in the data.
 
-## 5. Future plans
+## 5. Future plans and vision
 
-1. **Local coverage, town by town.** Partner with a places-data provider or a city or state open-data programme, or
-   license a commercial places dataset, so every temple, market, park, ghat and stall in a town has a description to search.
-2. **Community descriptions.** Let residents describe their own local places in their own language (moderated, with
-   consent and a clear licence). Each description makes that place findable by everyone else.
-3. **All of India.** Extend from 8 states and the Mumbai pilot to every state and union territory, starting with the
-   cities where open data is richest.
-4. **Native-speaker review** of the interface and test queries in all 22 languages. Today 3 languages have the full
-   interface and 16 have the core screens.
-5. **Easier input**, within the competition's single-model rule: guidance for the phone keyboard's own voice typing, and a
-   mobile-first layout.
-6. **Road distance and travel time** instead of straight-line distance, using an open routing engine on OpenStreetMap.
-7. **HTTPS and a proper domain**, so "use my location" works on phones, and a calibrated "no good match" signal.
-8. **Independent evaluation** with real memories collected from users with consent, rather than team-written queries.
+**The vision: Param 2 embeddings inside India's large maps and places platforms.** The search engine is ready; what it
+needs is data. Integrated with a places platform such as the **Google Places API**, which already lists almost every
+shop, temple, park and market in India, the same Drishti pipeline (place descriptions → Param 2 → cosine search) would
+make *every* local place searchable by description, in all 22 languages, without changing the model or the ranking.
+
+1. **Integrate a large places data source** (for example the Google Places API, under a licence that allows embedding
+   its descriptions), so everyday local places, not just famous ones, can be found by description.
+2. **Local coverage, town by town**, also through city and state open-data programmes (data.gov.in, heritage lists).
+3. **Community descriptions:** residents describe their own local places in their own language (moderated, with
+   consent and a clear licence), making them findable by everyone.
+4. **All of India:** extend from 8 states and the Mumbai pilot to every state and union territory.
+5. **Native-speaker review** of the interface and test queries in all 22 languages (today 3 languages have the full
+   interface and 16 the core screens).
+6. **Road distance and travel time** with an open routing engine on OpenStreetMap, plus HTTPS so "use my location"
+   works on phones.
+7. **Independent evaluation** with real memories collected from users with consent.
 
 ## 6. How it works
 

@@ -1,4 +1,4 @@
-"""Pata API. The only model call path is services.param2 (BharatGen Param 2 Embedding)."""
+"""Drishti API. The only model call path is services.param2 (BharatGen Param 2 Embedding)."""
 from __future__ import annotations
 
 import time

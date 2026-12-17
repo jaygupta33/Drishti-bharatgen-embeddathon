@@ -1,4 +1,4 @@
-"""The ONLY model path in Pata: BharatGen Param 2 Embedding via the official API.
+"""The ONLY model path in Drishti: BharatGen Param 2 Embedding via the official API.
 
 API contract used (verified by a live smoke test on 2026-12-16, not invented):
   POST {PARAM2_API_BASE_URL}/embeddings

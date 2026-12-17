@@ -39,8 +39,8 @@ working name, Pata.*
 
 ## 1. What Drishti is, in one minute
 
-Drishti is a **multilingual geographical discovery platform with a focused Mumbai pilot and existing coverage across
-eight Indian states**. You describe a place in your own words and language, and Drishti shows the public places whose
+Drishti is a **multilingual geographical discovery platform with a focused Mumbai pilot and coverage across eight
+Indian states**. You describe a place in your own words and language, and Drishti shows the public places whose
 descriptions mean the most similar thing. It works for places you *want to experience* and for places you *remember
 but can't name*.
 
@@ -421,17 +421,17 @@ Metrics, in plain words:
 ### 8.1 Param 2 against non-AI search (62 queries, same data and filters)
 | Method | Hit@1 | Hit@5 | MRR |
 |---|---|---|---|
-| **Param 2 (Drishti)** | **0.274** | **0.484** | **0.366** |
-| BM25 (search-engine keyword ranking) | 0.129 | 0.210 | 0.167 |
-| TF-IDF keywords | 0.113 | 0.210 | 0.160 |
-| Fuzzy character matching | 0.048 | 0.177 | 0.103 |
+| **Param 2 (Drishti)** | **0.242** | **0.484** | **0.350** |
+| BM25 (search-engine keyword ranking) | 0.113 | 0.210 | 0.161 |
+| TF-IDF keywords | 0.097 | 0.210 | 0.152 |
+| Fuzzy character matching | 0.032 | 0.145 | 0.096 |
 | Regex name matching | 0.000 | 0.000 | 0.003 |
-| Random | 0.002 | 0.007 | 0.006 |
+| Random | 0.001 | 0.007 | 0.006 |
 
-- Param 2 is better on 36 queries and BM25 on 7 (p = 9×10⁻⁶).
-- The gap comes from **Hindi, Marathi and Tamil**: keyword search scores MRR 0.01–0.07 there, against 0.27–0.34 for
+- Param 2 is better on 36 queries and BM25 on 8 (p = 3×10⁻⁵). Live index `v20261217T080943Z`.
+- The gap comes from **Hindi, Marathi and Tamil**: keyword search scores MRR 0.01–0.07 there, against 0.24–0.35 for
   Param 2.
-- On English, BM25 is slightly better (0.68 vs 0.61, n=11).
+- On English, BM25 is slightly better (0.64 vs 0.56, n=11).
 
 ### 8.2 Mumbai pilot (32 queries; en 14, hi 8, mr 6, Hinglish 4; team-written, not independent)
 | Index · scope | Hit@1 | Hit@5 | Hit@10 | MRR |
@@ -718,7 +718,7 @@ All numbers below were measured on the competition endpoint. Nothing in this doc
 it says so. Dev and held-out results are kept apart: every configuration choice was **fixed on dev before the held-out
 queries were scored**, and the fixed decision was committed first (git history shows the order).
 
-Model: **BharatGen Param 2 Embedding** (`param2-embedding`). This is the only model Pata uses. Ranking is direct cosine
+Model: **BharatGen Param 2 Embedding** (`param2-embedding`). This is the only model Drishti uses. Ranking is direct cosine
 similarity with a stable ID tie-break, after filters the user confirms. There is no re-ranker, no fusion and no second
 model.
 
@@ -838,7 +838,7 @@ Readings:
   little because everything is diluted.
 - Cross-language matching (Hindi, Marathi, Tamil and Hinglish queries against English documents) stays well above
   chance. Tamil and Hinglish are weakest.
-- This is a synthetic diagnostic. It does not measure Pata's real data.
+- This is a synthetic diagnostic. It does not measure Drishti's real data.
 
 ### 5. Place description length (Priority 4)
 
@@ -929,7 +929,7 @@ Setup: production index (1,246 vectors) with production query encoding.
 | 512 | 2.6 MB | 0.005 ms | 0.415 | 0.652 | 0.217 | 0.367 |
 | 256 | 1.3 MB | 0.003 ms | 0.353 | 0.522 | 0.194 | 0.367 |
 
-Marathi suffers most from truncation (dev Hit@5 0.6 → 0.0 at 256). Search time and memory are negligible at Pata's
+Marathi suffers most from truncation (dev Hit@5 0.6 → 0.0 at 256). Search time and memory are negligible at Drishti's
 scale, so **2048 stays**.
 
 ### 7. Long Memory Search (Priority 5)
@@ -963,7 +963,7 @@ scale, so **2048 stays**.
 | ~1,000 tokens of narrative, then memory | 3,544 | 0.021 | 0.043 | 0.149 | 0.041 |
 
 This is a clear negative result. One embedding of a long memory is dominated by whatever most of the text is about.
-Pata may not use an LLM to extract clues, or fusion or re-ranking. So the honest response is guidance:
+Drishti may not use an LLM to extract clues, or fusion or re-ranking. So the honest response is guidance:
 - For memories over 400 characters, the page now advises that details about the place itself help, that personal
   narrative does not, and that the most distinctive details should come first.
 - Real long memories usually contain several place details, so this synthetic setting is a pessimistic bound. It is
@@ -985,7 +985,7 @@ API-reported prompt tokens logged in `model_calls`:
 | experiment_param2_probe | 92 |
 | **Experiments total** | **≈340k** |
 
-All Pata calls to date total 982k tokens (index builds: 638k).
+When these experiments were run, all calls totalled 982k tokens (index builds 638k). Current totals: `docs/model_calls.md`.
 
 ### 9. Limitations
 
@@ -1005,55 +1005,55 @@ All Pata calls to date total 982k tokens (index builds: 638k).
 Script: `scripts/experiments/baselines_compare.py` → `evaluation/baseline_comparison.json`. It makes no model calls.
 
 Only the scoring method changes. Everything else is identical:
-- The live index's 2,129 places.
+- The live index `v20261217T080943Z` (2,179 places; re-run 17 Dec after the Mumbai enrichment).
 - The same 62 Discover and Recall queries with a searchable target (seed and web-sourced, all splits).
 - The same user-confirmed filters and default place kinds.
 - The same stable tie-break and the same metrics.
 
 The keyword methods index every name and alias in every language, which is more text than Param 2 sees, to give them
 their best chance. A place with no keyword overlap counts as not retrieved. No other embedding model is compared,
-because Pata may use only Param 2.
+because Drishti may use only Param 2.
 
 All queries (n=62):
 
 | Method (no other AI model) | Hit@1 | Hit@5 | Hit@10 | Hit@20 | MRR |
 |---|---|---|---|---|---|
-| **Param 2 Embedding (Pata)** | **0.274** | **0.484** | **0.516** | **0.581** | **0.366** |
-| BM25 (standard search-engine ranking) | 0.129 | 0.210 | 0.258 | 0.290 | 0.167 |
-| TF-IDF keyword matching | 0.113 | 0.210 | 0.242 | 0.274 | 0.160 |
-| Fuzzy character-trigram matching | 0.048 | 0.177 | 0.226 | 0.323 | 0.103 |
+| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.581** | **0.350** |
+| BM25 (standard search-engine ranking) | 0.113 | 0.210 | 0.258 | 0.274 | 0.161 |
+| TF-IDF keyword matching | 0.097 | 0.210 | 0.242 | 0.274 | 0.152 |
+| Fuzzy character-trigram matching | 0.032 | 0.145 | 0.226 | 0.323 | 0.096 |
 | Regex name/alias matching | 0.000 | 0.000 | 0.016 | 0.032 | 0.003 |
-| Random order (exact expectation) | 0.002 | 0.007 | 0.015 | 0.028 | 0.006 |
+| Random order (exact expectation) | 0.001 | 0.007 | 0.014 | 0.027 | 0.006 |
 
 **Dev vs held-out MRR:**
 
 | Method | Dev (n=22) | Held-out (n=40) |
 |---|---|---|
-| Param 2 | 0.537 | 0.273 |
-| BM25 | 0.196 | 0.150 |
+| Param 2 | 0.536 | 0.248 |
+| BM25 | 0.198 | 0.140 |
 | Regex name matching | 0.005 | 0.001 |
 
 **Per query:**
-- Param 2 vs BM25: Param 2 ranks the right place higher in 36 queries, BM25 in 7, and 19 tie (two-sided sign test
-  p = 9×10⁻⁶).
-- Held-out only: 20 vs 6 (p = 0.009).
+- Param 2 vs BM25: Param 2 ranks the right place higher in 36 queries, BM25 in 8, and 18 tie (two-sided sign test
+  p = 3×10⁻⁵).
+- Held-out only: 20 vs 7 (p = 0.02).
 
 **By query language (MRR):**
 
 | Language | n | Param 2 | BM25 | Regex |
 |---|---|---|---|---|
-| English | 11 | 0.607 | **0.682** | 0.000 |
-| Hindi | 23 | **0.344** | 0.010 | 0.000 |
-| Marathi | 16 | **0.271** | 0.065 | 0.000 |
-| Tamil | 8 | **0.315** | 0.017 | 0.000 |
-| Hinglish | 4 | 0.318 | 0.351 | 0.040 |
+| English | 11 | 0.560 | **0.640** | 0.000 |
+| Hindi | 23 | **0.345** | 0.012 | 0.000 |
+| Marathi | 16 | **0.240** | 0.065 | 0.000 |
+| Tamil | 8 | **0.316** | 0.021 | 0.000 |
+| Hinglish | 4 | 0.316 | 0.354 | 0.040 |
 
-By mode (MRR): Recall 0.387 vs BM25 0.190. Discover 0.225 vs 0.006 (n=8).
+By mode (MRR): Recall 0.369 vs BM25 0.184. Discover 0.227 vs 0.005 (n=8).
 
 By query set (Hit@5): seed 0.786 vs BM25 0.464. Web-sourced 0.235 vs BM25 0.000.
 
 **Readings:**
-- **Keyword and regex search almost never work for Pata's real use.** People describing a place in Hindi, Marathi or
+- **Keyword and regex search almost never work for Drishti's real use.** People describing a place in Hindi, Marathi or
   Tamil share no words with English place descriptions, so BM25 nearly never finds the right place. Regex name matching
   fails by design: in Recall the user doesn't know the name.
 - Param 2's multilingual embeddings carry the meaning across scripts.
@@ -1228,7 +1228,7 @@ claims a strong match. FAR/FRR are not reported because no threshold was frozen.
 
 *Verbatim from `docs/model_calls.md`.*
 
-**The only model Pata uses is BharatGen Param 2 Embedding** (`param2-embedding`). Every call goes through one adapter,
+**The only model Drishti uses is BharatGen Param 2 Embedding** (`param2-embedding`). Every call goes through one adapter,
 `backend/app/services/param2.py` → `Param2Client`. No other module talks to a model. Check:
 `grep -rnE "openai|anthropic|gemini|transformers|sentence_transformers|/embeddings" backend scripts frontend/src`
 (the only hit for `/embeddings` is the adapter).
@@ -1236,7 +1236,7 @@ claims a strong match. FAR/FRR are not reported because no threshold was frozen.
 ### API contract (documented by BharatGen and verified on the endpoint: `docs/param2_capability_evaluation.md`)
 - `POST {PARAM2_API_BASE_URL}/embeddings`, `Authorization: Bearer <key>`, body `{"model": "param2-embedding", "input": [str], "instruction"?: str, "dimensions"?: int}`.
   The adapter refuses any other request field.
-- Response `data[].embedding`: **2048 floats, L2-normalised**. Pata re-normalises anyway and rejects wrong dimensions.
+- Response `data[].embedding`: **2048 floats, L2-normalised**. Drishti re-normalises anyway and rejects wrong dimensions.
   `usage.prompt_tokens` and `usage.cost` (0.0001 per token) are reported per request.
 - **Queries** are sent with the documented retrieval instruction `Retrieve text based on user query.` (adds 7 tokens);
   **documents** are sent without one, as the model card specifies. Adopted after a dev experiment and confirmed on held-out.
@@ -1344,10 +1344,10 @@ Measured numbers are in [`evaluation/`](evaluation/README.md).
 
 *Verbatim from `docs/licenses.md`.*
 
-| Source | What Pata stores | License | Obligation and how Pata meets it |
+| Source | What Drishti stores | License | Obligation and how Drishti meets it |
 |---|---|---|---|
 | Wikivoyage (en) | Listing text, destination lead/Understand excerpts, coordinates | CC BY-SA 4.0 | Every excerpt links to the exact page revision (`oldid`) with "Wikivoyage contributors". Redistributed derived text stays CC BY-SA. |
-| Wikipedia (en) | Introduction excerpts (capped) | CC BY-SA 4.0 | Revision link + "Wikipedia contributors". |
+| Wikipedia (English and Indian-language editions) | Introduction and section excerpts (capped) | CC BY-SA 4.0 | Revision link + "Wikipedia contributors". |
 | Wikidata | QIDs, class, coordinates, multilingual labels/aliases, elevation, image filename | CC0 1.0 | No obligation. Credited anyway. |
 | OpenStreetMap | Named nearby features (type, name, osm id) and computed distances | ODbL 1.0 | "© OpenStreetMap contributors" shown on the map and pages. The SQLite file contains a derived database: if distributed, it must be offered under ODbL (see note). |
 | Wikimedia Commons | Thumbnail URL, file page, author, license | Per file | Shown only if the license is CC0, PD or CC BY / BY-SA. Author and license shown with the photo. Unknown licenses are rejected. |
@@ -1370,7 +1370,7 @@ and a failed-request queue. **All fetching started after 18:00 IST on 16 Dec 202
 | Source | What we take | License / attribution | How it is used | Code |
 |---|---|---|---|---|
 | **Wikivoyage** (en) | Destination pages for 8 states (40 longest per state), their lead, "Understand" section and See/Do listings, pinned to a revision | CC BY-SA 4.0, "Wikivoyage contributors", revision link per excerpt | Main experiential text; listings become places | `scripts/ingest/wikivoyage.py` |
-| **Wikidata** | Entities for destinations and listings (labels/aliases in 16 languages, P31 class, P625 coords, P2044 elevation, sitelinks). **Expansion:** SPARQL by state (P131*) × category group (worship, forts/palaces, caves, water, nature, heritage incl. ASI monuments), only items with coordinates and an English Wikipedia article, ranked by sitelinks | CC0 | Identity, coordinates, multilingual names, category | `scripts/ingest/wikidata.py`, `wikidata_expand.py` |
+| **Wikidata** | Entities for destinations and listings (labels/aliases in 15 languages, extended on 17 Dec to Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Santali and Sindhi; P31 class, P625 coords, P2044 elevation, sitelinks). **Expansion:** SPARQL by state (P131*) × category group (worship, forts/palaces, caves, water, nature, heritage incl. ASI monuments), only items with coordinates and an English Wikipedia article, ranked by sitelinks | CC0 | Identity, coordinates, multilingual names, category | `scripts/ingest/wikidata.py`, `wikidata_expand.py` |
 | **Wikipedia** (en) | Lead paragraph (intro extract) of linked articles, with revision | CC BY-SA 4.0 | Adds description text for places with thin Wikivoyage text | `scripts/ingest/wikipedia.py` |
 | **OpenStreetMap** via Overpass | Named features in 0.1° cells around each place: water, waterfalls, peaks, forts, worship, beaches, caves, museums, coastline… | ODbL 1.0, © OpenStreetMap contributors | Three-state facts by straight-line distance, "Mapped nearby" list, multilingual aliases (QID or same name within 200 m). **Not** in the embedded text | `scripts/ingest/osm.py` (`--build-from-cache`) |
 | **Wikimedia Commons** | One photo per place, only CC0 / PD / CC BY / CC BY-SA, with author and license | Per file | Display only | `scripts/ingest/commons.py` |
@@ -1456,9 +1456,9 @@ eligibility rules, or on **filters the user sees and controls**.
 | Filters | `Filters`: origin+radius (haversine), categories, states, kinds, bbox, exclude ids | Masks only, never weights |
 | Recall | `main.py::_recall_view`, `services/refinement.py`, `services/sessions.py` | Pool of 200 (chosen on dev). Unknowns are never removed. Region "sure/unsure" is a view, not a hidden filter |
 | Facts | `services/taxonomy.py`, `scripts/build_places.py::attributes_for` | Yes from category or OSM geometry within a distance. No only from conservative category exclusions. Missing data = unknown |
-| Location detection | `services/locations.py` | Dictionary of the 8 state names (EN/HI/MR/TA) plus indexed town names and aliases. Uncertainty words → "uncertain". Suggestion only |
+| Location detection | `services/locations.py` | The 8 state names plus place and town names and their aliases from Wikidata and OpenStreetMap in 20 Indian languages. Uncertainty words → "uncertain". Suggestion only |
 | Feature switches | `config.FEATURES` | `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION` |
-| Frontend | `frontend/src` (React 19 + Vite + Leaflet) | Discover / Recall / Place Twin / About. EN/HI/MR UI strings written by hand |
+| Frontend | `frontend/src` (React 19 + Vite + Leaflet) | Discover / Recall / Place Twin, with a start screen of places. Full interface in English, Hindi and Marathi; core strings in 16 more languages |
 
 ### Data model (SQLite `data/pata.sqlite`)
 `places` (id, name, category, state, destination, lat/lon, coord_source, wikidata_id, osm_id, coverage_tier, embed_text +hash,

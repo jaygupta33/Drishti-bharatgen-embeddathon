@@ -1,6 +1,6 @@
 """Priority 3: needle-in-a-haystack diagnostic for Param 2 Embedding (SYNTHETIC DIAGNOSTIC, not user data).
 
-Documents: real, licensed place descriptions from Pata's index on neutral topics (museums, parks; filtered so they do
+Documents: real, licensed place descriptions from Drishti's index on neutral topics (museums, parks; filtered so they do
 not mention any clue word) used as fixed distractor text, plus ONE synthetic identifying clue sentence inserted at the
 beginning, middle or end. Lengths ~128 / 512 / 1024 / 1800 tokens (API-reported counts are recorded).
 Candidate set for every (length, position): 4 clue documents (each with a different filler and a different clue) +
@@ -149,7 +149,7 @@ def main():
                 "mean_target_minus_control": round(float(np.mean([x["target_minus_control"] for x in sel])), 4)}
     out = {"created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "label": "SYNTHETIC DIAGNOSTIC: constructed clue sentences and assistant-written queries; real place "
-                    "descriptions used only as neutral distractor text. Not user memories, not an evaluation of Pata's data.",
+                    "descriptions used only as neutral distractor text. Not user memories, not an evaluation of Drishti's data.",
            "query_instruction": instr, "candidates_per_query": 8, "chance_mrr": round(float(np.mean([1 / r for r in range(1, 9)])), 3),
            "by_length_position": {f"{L}/{p}": agg([x for x in results if x["length"] == L and x["position"] == p])
                                   for L in LENGTHS for p in POSITIONS},

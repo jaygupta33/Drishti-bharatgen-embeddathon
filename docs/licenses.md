@@ -1,9 +1,9 @@
 # Data and software licenses
 
-| Source | What Pata stores | License | Obligation and how Pata meets it |
+| Source | What Drishti stores | License | Obligation and how Drishti meets it |
 |---|---|---|---|
 | Wikivoyage (en) | Listing text, destination lead/Understand excerpts, coordinates | CC BY-SA 4.0 | Every excerpt links to the exact page revision (`oldid`) with "Wikivoyage contributors". Redistributed derived text stays CC BY-SA. |
-| Wikipedia (en) | Introduction excerpts (capped) | CC BY-SA 4.0 | Revision link + "Wikipedia contributors". |
+| Wikipedia (English and Indian-language editions) | Introduction and section excerpts (capped) | CC BY-SA 4.0 | Revision link + "Wikipedia contributors". |
 | Wikidata | QIDs, class, coordinates, multilingual labels/aliases, elevation, image filename | CC0 1.0 | No obligation. Credited anyway. |
 | OpenStreetMap | Named nearby features (type, name, osm id) and computed distances | ODbL 1.0 | "© OpenStreetMap contributors" shown on the map and pages. The SQLite file contains a derived database: if distributed, it must be offered under ODbL (see note). |
 | Wikimedia Commons | Thumbnail URL, file page, author, license | Per file | Shown only if the license is CC0, PD or CC BY / BY-SA. Author and license shown with the photo. Unknown licenses are rejected. |

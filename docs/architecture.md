@@ -29,9 +29,9 @@ eligibility rules, or on **filters the user sees and controls**.
 | Filters | `Filters`: origin+radius (haversine), categories, states, kinds, bbox, exclude ids | Masks only, never weights |
 | Recall | `main.py::_recall_view`, `services/refinement.py`, `services/sessions.py` | Pool of 200 (chosen on dev). Unknowns are never removed. Region "sure/unsure" is a view, not a hidden filter |
 | Facts | `services/taxonomy.py`, `scripts/build_places.py::attributes_for` | Yes from category or OSM geometry within a distance. No only from conservative category exclusions. Missing data = unknown |
-| Location detection | `services/locations.py` | Dictionary of the 8 state names (EN/HI/MR/TA) plus indexed town names and aliases. Uncertainty words → "uncertain". Suggestion only |
+| Location detection | `services/locations.py` | The 8 state names plus place and town names and their aliases from Wikidata and OpenStreetMap in 20 Indian languages. Uncertainty words → "uncertain". Suggestion only |
 | Feature switches | `config.FEATURES` | `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION` |
-| Frontend | `frontend/src` (React 19 + Vite + Leaflet) | Discover / Recall / Place Twin / About. EN/HI/MR UI strings written by hand |
+| Frontend | `frontend/src` (React 19 + Vite + Leaflet) | Discover / Recall / Place Twin, with a start screen of places. Full interface in English, Hindi and Marathi; core strings in 16 more languages |
 
 ## Data model (SQLite `data/pata.sqlite`)
 `places` (id, name, category, state, destination, lat/lon, coord_source, wikidata_id, osm_id, coverage_tier, embed_text +hash,

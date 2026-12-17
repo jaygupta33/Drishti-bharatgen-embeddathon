@@ -28,8 +28,8 @@ working name, Pata.*
 
 ## 1. What Drishti is, in one minute
 
-Drishti is a **multilingual geographical discovery platform with a focused Mumbai pilot and existing coverage across
-eight Indian states**. You describe a place in your own words and language, and Drishti shows the public places whose
+Drishti is a **multilingual geographical discovery platform with a focused Mumbai pilot and coverage across eight
+Indian states**. You describe a place in your own words and language, and Drishti shows the public places whose
 descriptions mean the most similar thing. It works for places you *want to experience* and for places you *remember
 but can't name*.
 
@@ -410,17 +410,17 @@ Metrics, in plain words:
 ### 8.1 Param 2 against non-AI search (62 queries, same data and filters)
 | Method | Hit@1 | Hit@5 | MRR |
 |---|---|---|---|
-| **Param 2 (Drishti)** | **0.274** | **0.484** | **0.366** |
-| BM25 (search-engine keyword ranking) | 0.129 | 0.210 | 0.167 |
-| TF-IDF keywords | 0.113 | 0.210 | 0.160 |
-| Fuzzy character matching | 0.048 | 0.177 | 0.103 |
+| **Param 2 (Drishti)** | **0.242** | **0.484** | **0.350** |
+| BM25 (search-engine keyword ranking) | 0.113 | 0.210 | 0.161 |
+| TF-IDF keywords | 0.097 | 0.210 | 0.152 |
+| Fuzzy character matching | 0.032 | 0.145 | 0.096 |
 | Regex name matching | 0.000 | 0.000 | 0.003 |
-| Random | 0.002 | 0.007 | 0.006 |
+| Random | 0.001 | 0.007 | 0.006 |
 
-- Param 2 is better on 36 queries and BM25 on 7 (p = 9×10⁻⁶).
-- The gap comes from **Hindi, Marathi and Tamil**: keyword search scores MRR 0.01–0.07 there, against 0.27–0.34 for
+- Param 2 is better on 36 queries and BM25 on 8 (p = 3×10⁻⁵). Live index `v20261217T080943Z`.
+- The gap comes from **Hindi, Marathi and Tamil**: keyword search scores MRR 0.01–0.07 there, against 0.24–0.35 for
   Param 2.
-- On English, BM25 is slightly better (0.68 vs 0.61, n=11).
+- On English, BM25 is slightly better (0.64 vs 0.56, n=11).
 
 ### 8.2 Mumbai pilot (32 queries; en 14, hi 8, mr 6, Hinglish 4; team-written, not independent)
 | Index · scope | Hit@1 | Hit@5 | Hit@10 | MRR |

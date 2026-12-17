@@ -3,7 +3,7 @@
 Systematic, category-based selection: list pages are found by title keywords (temples, forts, monuments, caves, lakes,
 dams, peaks, beaches, museums, palaces ...) per covered state (data/processed/wp_list_pages.json); evaluation place names
 are never used. Every linked article that has coordinates and a Wikidata item is a candidate; coordinates must fall
-inside the state's padded extent (from places Pata already has in that state) so links to other states are dropped.
+inside the state's padded extent (from places Drishti already has in that state) so links to other states are dropped.
 New candidates are appended to wd_expand_selected.json (group "wikipedia_list") without removing earlier selections,
 then the normal pipeline runs: wikidata_expand.py entities -> wikipedia.py -> commons.py -> build_places.py.
 """

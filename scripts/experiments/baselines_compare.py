@@ -5,7 +5,7 @@ Discover and Recall; Twin is reported separately), the same user-confirmed filte
 eligibility mask), the same stable id tie-break and the same metrics (rank within top 50).
 
 Methods (only the scoring changes):
-  param2      Param 2 Embedding: cosine(query vector with the documented instruction, place vector)   <- Pata
+  param2      Param 2 Embedding: cosine(query vector with the documented instruction, place vector)   <- Drishti
   bm25        Okapi BM25 (k1=1.5, b=0.75) over word tokens of the embedded place text + ALL names/aliases
   tfidf       TF-IDF keyword overlap (the evaluate.py keyword baseline), same text
   char3       character-trigram TF-IDF cosine ("fuzzy" matching), same text
@@ -13,7 +13,7 @@ Methods (only the scoring changes):
               in the query as a whole phrase (2 points), or its town/destination name does (1 point)
   random      expected value of a random ordering of the eligible places (exact, analytic)
 Lexical methods get all multilingual aliases (more than Param 2's document text contains) to give them their best
-chance. No method is combined with another (Pata's ranking is Param 2 only).
+chance. No method is combined with another (Drishti's ranking is Param 2 only).
 
 Output: evaluation/baseline_comparison.json
 """

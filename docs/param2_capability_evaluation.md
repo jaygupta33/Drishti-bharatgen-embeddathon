@@ -1,10 +1,10 @@
-# Param 2 Embedding: capability evaluation for Pata
+# Param 2 Embedding: capability evaluation for Drishti
 
 All numbers below were measured on the competition endpoint. Nothing in this document comes from the model card unless
 it says so. Dev and held-out results are kept apart: every configuration choice was **fixed on dev before the held-out
 queries were scored**, and the fixed decision was committed first (git history shows the order).
 
-Model: **BharatGen Param 2 Embedding** (`param2-embedding`). This is the only model Pata uses. Ranking is direct cosine
+Model: **BharatGen Param 2 Embedding** (`param2-embedding`). This is the only model Drishti uses. Ranking is direct cosine
 similarity with a stable ID tie-break, after filters the user confirms. There is no re-ranker, no fusion and no second
 model.
 
@@ -124,7 +124,7 @@ Readings:
   little because everything is diluted.
 - Cross-language matching (Hindi, Marathi, Tamil and Hinglish queries against English documents) stays well above
   chance. Tamil and Hinglish are weakest.
-- This is a synthetic diagnostic. It does not measure Pata's real data.
+- This is a synthetic diagnostic. It does not measure Drishti's real data.
 
 ## 5. Place description length (Priority 4)
 
@@ -215,7 +215,7 @@ Setup: production index (1,246 vectors) with production query encoding.
 | 512 | 2.6 MB | 0.005 ms | 0.415 | 0.652 | 0.217 | 0.367 |
 | 256 | 1.3 MB | 0.003 ms | 0.353 | 0.522 | 0.194 | 0.367 |
 
-Marathi suffers most from truncation (dev Hit@5 0.6 → 0.0 at 256). Search time and memory are negligible at Pata's
+Marathi suffers most from truncation (dev Hit@5 0.6 → 0.0 at 256). Search time and memory are negligible at Drishti's
 scale, so **2048 stays**.
 
 ## 7. Long Memory Search (Priority 5)
@@ -249,7 +249,7 @@ scale, so **2048 stays**.
 | ~1,000 tokens of narrative, then memory | 3,544 | 0.021 | 0.043 | 0.149 | 0.041 |
 
 This is a clear negative result. One embedding of a long memory is dominated by whatever most of the text is about.
-Pata may not use an LLM to extract clues, or fusion or re-ranking. So the honest response is guidance:
+Drishti may not use an LLM to extract clues, or fusion or re-ranking. So the honest response is guidance:
 - For memories over 400 characters, the page now advises that details about the place itself help, that personal
   narrative does not, and that the most distinctive details should come first.
 - Real long memories usually contain several place details, so this synthetic setting is a pessimistic bound. It is
@@ -271,7 +271,7 @@ API-reported prompt tokens logged in `model_calls`:
 | experiment_param2_probe | 92 |
 | **Experiments total** | **≈340k** |
 
-All Pata calls to date total 982k tokens (index builds: 638k).
+When these experiments were run, all calls totalled 982k tokens (index builds 638k). Current totals: `docs/model_calls.md`.
 
 ## 9. Limitations
 
@@ -291,55 +291,55 @@ All Pata calls to date total 982k tokens (index builds: 638k).
 Script: `scripts/experiments/baselines_compare.py` → `evaluation/baseline_comparison.json`. It makes no model calls.
 
 Only the scoring method changes. Everything else is identical:
-- The live index's 2,129 places.
+- The live index `v20261217T080943Z` (2,179 places; re-run 17 Dec after the Mumbai enrichment).
 - The same 62 Discover and Recall queries with a searchable target (seed and web-sourced, all splits).
 - The same user-confirmed filters and default place kinds.
 - The same stable tie-break and the same metrics.
 
 The keyword methods index every name and alias in every language, which is more text than Param 2 sees, to give them
 their best chance. A place with no keyword overlap counts as not retrieved. No other embedding model is compared,
-because Pata may use only Param 2.
+because Drishti may use only Param 2.
 
 All queries (n=62):
 
 | Method (no other AI model) | Hit@1 | Hit@5 | Hit@10 | Hit@20 | MRR |
 |---|---|---|---|---|---|
-| **Param 2 Embedding (Pata)** | **0.274** | **0.484** | **0.516** | **0.581** | **0.366** |
-| BM25 (standard search-engine ranking) | 0.129 | 0.210 | 0.258 | 0.290 | 0.167 |
-| TF-IDF keyword matching | 0.113 | 0.210 | 0.242 | 0.274 | 0.160 |
-| Fuzzy character-trigram matching | 0.048 | 0.177 | 0.226 | 0.323 | 0.103 |
+| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.581** | **0.350** |
+| BM25 (standard search-engine ranking) | 0.113 | 0.210 | 0.258 | 0.274 | 0.161 |
+| TF-IDF keyword matching | 0.097 | 0.210 | 0.242 | 0.274 | 0.152 |
+| Fuzzy character-trigram matching | 0.032 | 0.145 | 0.226 | 0.323 | 0.096 |
 | Regex name/alias matching | 0.000 | 0.000 | 0.016 | 0.032 | 0.003 |
-| Random order (exact expectation) | 0.002 | 0.007 | 0.015 | 0.028 | 0.006 |
+| Random order (exact expectation) | 0.001 | 0.007 | 0.014 | 0.027 | 0.006 |
 
 **Dev vs held-out MRR:**
 
 | Method | Dev (n=22) | Held-out (n=40) |
 |---|---|---|
-| Param 2 | 0.537 | 0.273 |
-| BM25 | 0.196 | 0.150 |
+| Param 2 | 0.536 | 0.248 |
+| BM25 | 0.198 | 0.140 |
 | Regex name matching | 0.005 | 0.001 |
 
 **Per query:**
-- Param 2 vs BM25: Param 2 ranks the right place higher in 36 queries, BM25 in 7, and 19 tie (two-sided sign test
-  p = 9×10⁻⁶).
-- Held-out only: 20 vs 6 (p = 0.009).
+- Param 2 vs BM25: Param 2 ranks the right place higher in 36 queries, BM25 in 8, and 18 tie (two-sided sign test
+  p = 3×10⁻⁵).
+- Held-out only: 20 vs 7 (p = 0.02).
 
 **By query language (MRR):**
 
 | Language | n | Param 2 | BM25 | Regex |
 |---|---|---|---|---|
-| English | 11 | 0.607 | **0.682** | 0.000 |
-| Hindi | 23 | **0.344** | 0.010 | 0.000 |
-| Marathi | 16 | **0.271** | 0.065 | 0.000 |
-| Tamil | 8 | **0.315** | 0.017 | 0.000 |
-| Hinglish | 4 | 0.318 | 0.351 | 0.040 |
+| English | 11 | 0.560 | **0.640** | 0.000 |
+| Hindi | 23 | **0.345** | 0.012 | 0.000 |
+| Marathi | 16 | **0.240** | 0.065 | 0.000 |
+| Tamil | 8 | **0.316** | 0.021 | 0.000 |
+| Hinglish | 4 | 0.316 | 0.354 | 0.040 |
 
-By mode (MRR): Recall 0.387 vs BM25 0.190. Discover 0.225 vs 0.006 (n=8).
+By mode (MRR): Recall 0.369 vs BM25 0.184. Discover 0.227 vs 0.005 (n=8).
 
 By query set (Hit@5): seed 0.786 vs BM25 0.464. Web-sourced 0.235 vs BM25 0.000.
 
 **Readings:**
-- **Keyword and regex search almost never work for Pata's real use.** People describing a place in Hindi, Marathi or
+- **Keyword and regex search almost never work for Drishti's real use.** People describing a place in Hindi, Marathi or
   Tamil share no words with English place descriptions, so BM25 nearly never finds the right place. Regex name matching
   fails by design: in Recall the user doesn't know the name.
 - Param 2's multilingual embeddings carry the meaning across scripts.
