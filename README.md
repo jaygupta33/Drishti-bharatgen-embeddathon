@@ -1,11 +1,41 @@
 # Pata — Describe the place. Discover where it is.
 
-**BharatGen Embeddathon 2026 (Techfest 2026–27, IIT Bombay).** Pata helps people find public places in India by describing
-what they remember or want to experience, in their own language.
+**BharatGen Embeddathon 2026 (Techfest 2026–27, IIT Bombay).** Pata is a multilingual geographical discovery platform with a
+focused Mumbai pilot and existing coverage across eight Indian states. People find public places by describing what they
+remember or want to experience, in English, Hindi, Marathi, Tamil or Hinglish.
 
 > **The only AI model in Pata is BharatGen Param 2 Embedding.** Everything else is ordinary code (filters, geometry,
 > cosine similarity, rules) and openly licensed data. No LLMs, translation, vision, speech or re-ranking models.
 > See [`docs/model_calls.md`](docs/model_calls.md) for every call.
+
+**Ranking pipeline (unchanged):** user-confirmed eligibility filters → Param 2 embeddings → direct cosine similarity →
+stable ID tie-break. Results are always shown as *possible candidates*.
+
+## Mumbai pilot
+The interface opens on **Mumbai pilot** scope, with a visible switch to **All covered regions**.
+- **Scope rule.** "Mumbai" is an explicit geographical eligibility filter applied *before* cosine ranking. Nothing is
+  added to the query text.
+- **Boundary.** The filter uses the Greater Mumbai municipal boundary (OpenStreetMap relation 7888990, ODbL), which covers
+  the island city and suburbs.
+  - It excludes the wider Mumbai Metropolitan Region: Thane, Navi Mumbai and Mira-Bhayandar. It also excludes Lonavala,
+    Pune and Alibaug.
+  - Elephanta is treated as a separate nearby destination and is outside the scope.
+  - Shore points (beaches, sea forts, promenades) within 1.25 km of the coastline boundary are included, unless they fall
+    inside a neighbouring municipal corporation (`backend/app/services/geo_boundary.py`, tested).
+- **Coverage (live index `v20261217T080943Z`):**
+  - 220 public places in Greater Mumbai: **185 searchable** and 35 browse-only (too little source text).
+  - Coordinates: 3 approximate, shown with an uncertainty circle and no directions link.
+  - Neighbourhood filter by Wikivoyage district: South, Fort, South Central, Western Suburbs, North Central, North and
+    Eastern Suburbs. A category filter and Search This Map Area are also available.
+  - **This is not full coverage of Mumbai.** Places with no open, licensed source are missing.
+- **Data audit:** [`evaluation/mumbai/audit_live.json`](evaluation/mumbai/audit_live.json) counts photos, sources,
+  coordinates and description lengths.
+- **Showcase:** [`docs/demo_examples_mumbai.md`](docs/demo_examples_mumbai.md) has real API outputs, not pinned and not
+  an evaluation.
+  - A seaside evening walk returns Bandstand, Carter Road and the Coastal Road promenades.
+  - The Haji Ali causeway memory (English and Marathi) returns Haji Ali Dargah at rank 1.
+  - A multi-paragraph memory of forest caves returns Kanheri Caves at rank 1.
+  - A Marathi query for Gothic heritage buildings returns the Victorian Gothic and Art Deco Ensembles at rank 1.
 
 ## What it does
 | Workflow | Example | How |
@@ -55,7 +85,7 @@ Feature switches (`.env`): `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA
 
 ## Data and licenses
 Wikivoyage and Wikipedia text (CC BY-SA 4.0, linked to exact revisions), Wikidata (CC0), OpenStreetMap (ODbL, © OpenStreetMap
-contributors), Wikimedia Commons photos (per-file license; only CC0/PD/CC BY/BY-SA shown). Details: [`docs/licenses.md`](docs/licenses.md).
+contributors; includes the Greater Mumbai and neighbouring municipal boundaries), Wikimedia Commons photos (per-file license; only CC0/PD/CC BY/BY-SA shown). Details: [`docs/licenses.md`](docs/licenses.md).
 The built database is not committed. Rebuild it with the pipeline.
 
 ## Privacy
@@ -67,37 +97,31 @@ distance filtering and never sent to the model. Feedback is anonymous and never 
 New Discover/Recall searches return an explicit "Param 2 unavailable" state. **No fallback model.** Browsing, name lookup,
 filters, place details and Place Twin (stored vectors) keep working, if organizers allow us to keep the vectors.
 
-## Current status and measured results (real runs, 16 Dec 2026, ~22:30 IST)
-**Dataset** (`docs/data_sources.md`): 2,091 public places in 8 states (Maharashtra, Rajasthan, Kerala, Himachal Pradesh,
-Tamil Nadu, Goa, Karnataka, Uttarakhand). **1,260 are searchable** (embedded with Param 2) and 831 are browse-only: either
-under 160 chars of source text, or approximate position with no Wikidata identity (rule D1). Coordinates: 1,423 from
-Wikivoyage listings, 353 from Wikidata, 315 approximate (town centre, shown with a dashed uncertainty circle). There are
-6,158 non-English aliases and 757 licensed photos. OSM nearby features come from 325 of 461 map cells (31,125 features),
-because the public Overpass servers were overloaded. Systematic Wikidata expansion is running.
+## Coverage, evaluation and model use (17 Dec 2026, live index `v20261217T063519Z` → `v20261217T080943Z` at 13:42 IST)
 
-**Param 2 usage** (`GET /api/audit/model-calls`): 340 calls, ≈552k tokens, almost all for document indexing. Query latency
-median 552 ms, p95 1.7 s. See [`docs/model_calls.md`](docs/model_calls.md).
+**Dataset.** 3,076 public places in 8 states: Maharashtra 567, Kerala 535, Karnataka 481, Tamil Nadu 441, Rajasthan
+380, Uttarakhand 343, Himachal Pradesh 228 and Goa 101.
+- **2,179 are searchable** (embedded with Param 2). 897 are browse-only because they have too little source text or an
+  approximate position with no Wikidata identity.
+- 1,482 places have a licensed photo.
+- Sources: Wikivoyage, Wikipedia, Wikidata, OpenStreetMap and Wikimedia Commons. Licences: [`docs/licenses.md`](docs/licenses.md).
+- No Google Maps or review-site data.
 
-**Update, 17 Dec (Param 2 capability work, [`docs/param2_capability_evaluation.md`](docs/param2_capability_evaluation.md)):**
-- Queries now use Param 2's documented retrieval instruction. The decision was fixed on dev before testing; on held-out
-  queries it raised pooled Hit@5 from 0.200 to 0.433 and MRR from 0.148 to 0.276.
-- The endpoint's 2048-token input limit was verified: longer input is silently truncated. Recall now accepts long,
-  multi-paragraph memories (up to 5,000 chars) and refuses, rather than truncates, anything that reaches the limit.
-- 2048 dimensions are kept: smaller sizes lose accuracy, and memory or speed is not a constraint at Pata's scale.
-- Longer, source-backed place descriptions (about 1,024 tokens) improved a held-out pilot (MRR 0.210 to 0.335).
-- **Live index since 17 Dec, 12:10 IST: `v20261217T063519Z`.** It has 2,129 searchable places (up from 1,246) and uses
-  the longer descriptions. It was activated because end-to-end results improved against the previous index (both with
-  the instruction):
-  - Seed test: MRR 0.342 to 0.533, Hit@1 0.118 to 0.412.
-  - Web set (68 answerable): coverage 0.397 to 0.559; end-to-end Hit@5 0.147 to 0.162 and Hit@20 0.191 to 0.221. 13
-    queries got better and 5 got worse.
-  - Regressions: web test-split MRR 0.132 to 0.119, and two Marathi Discover queries now lose to generic town records.
-  - Record: `evaluation/index_decision_v20261217T063519Z.json`.
+**Param 2 capability work** ([`docs/param2_capability_evaluation.md`](docs/param2_capability_evaluation.md); every number
+comes from real requests):
+- **Instruction.** Queries use the documented instruction "Retrieve text based on user query." This was decided on dev
+  queries. On held-out queries it raised Hit@5 from 0.200 to 0.433 and MRR from 0.148 to 0.276.
+- **Long context.** The endpoint accepts at most 2,048 tokens and silently truncates longer input.
+  - Recall accepts multi-paragraph memories up to 5,000 characters and shows a token meter.
+  - It refuses rather than truncates input that reaches the limit.
+  - A needle-in-haystack test shows a specific detail dilutes as text grows.
+  - In a synthetic test, rambling narratives lowered MRR from 0.36 to 0.04–0.12, so the UI advises distinctive details.
+- **Description length.** Source-ordered place descriptions of about 1,024 tokens beat short ones on a held-out pilot
+  (MRR 0.210 → 0.335).
+- **Dimensions.** All 2,048 are kept; smaller sizes lost accuracy.
 
-  The table below is the earlier baseline.
-
-**Param 2 vs keyword, fuzzy and regex search.** This is the same index, queries and filters with only the scoring
-changed; see [`docs/param2_capability_evaluation.md`](docs/param2_capability_evaluation.md) §10.
+**Param 2 vs keyword, fuzzy and regex search** (same index, queries and filters; only scoring changes;
+§10 of the capability document):
 
 | Method (no other AI model) | Hit@1 | Hit@5 | Hit@10 | Hit@20 | MRR |
 |---|---|---|---|---|---|
@@ -108,29 +132,75 @@ changed; see [`docs/param2_capability_evaluation.md`](docs/param2_capability_eva
 | Regex name/alias matching | 0.000 | 0.000 | 0.016 | 0.032 | 0.003 |
 | Random order (exact expectation) | 0.002 | 0.007 | 0.015 | 0.028 | 0.006 |
 
-- Param 2 ranks the right place higher than BM25 in 36 of 62 queries; BM25 is higher in 7 (p = 9×10⁻⁶; held-out alone
-  20 vs 6, p = 0.009).
-- The gap comes from Hindi, Marathi and Tamil descriptions, where keyword search finds almost nothing (BM25 MRR
-  0.01–0.07 vs Param 2 0.27–0.34).
-- For English queries BM25 is slightly better (MRR 0.68 vs 0.61, n=11).
+- **Overall.** Param 2 ranks the right place higher than BM25 in 36 of 62 queries; BM25 is higher in 7 (p = 9×10⁻⁶).
+- **Where the gap comes from.** Hindi, Marathi and Tamil descriptions, where keyword search finds almost nothing.
+- **English.** BM25 is slightly better (MRR 0.68 vs 0.61, n=11).
 
-**Retrieval quality.** These are headline numbers on **held-out test splits**; dev numbers were used for decisions. Details
-are in [`evaluation/README.md`](evaluation/README.md).
+**Mumbai pilot evaluation** ([`evaluation/mumbai/`](evaluation/mumbai/)).
+- **Query set.**
+  - 32 queries: en 14, hi 8, mr 6 and Hinglish 4; Recall 20 and Discover 12.
+  - They were **constructed by the team with AI assistance**, are diagnostic only and are **not an independent
+    evaluation**.
+  - The set was frozen before the enriched candidate was evaluated. Caveat: its writer knew the list of candidate
+    places, and 3 queries target places that the enrichment added.
+- **Results** (end-to-end, n=32):
 
-| Set (test split, in-corpus only) | n | Hit@1 | Hit@5 | Hit@10 | MRR |
+| Index · scope | Hit@1 | Hit@5 | Hit@10 | MRR | Places eligible |
 |---|---|---|---|---|---|
-| Web-sourced: paraphrased public travelogues and advice threads (Hindi/Marathi/English/Tamil), names masked | 11 | 0.273 | 0.364 | 0.455 | 0.317 |
-| Seed: team-written before data was fetched | 17 | 0.059 | 0.294 | 0.412 | 0.184 |
+| Previous index · all regions | 0.219 | 0.531 | 0.656 | 0.354 | 2,078 |
+| Previous index · **Mumbai scope** | 0.594 | 0.844 | 0.875 | 0.701 | 123 |
+| Mumbai-enriched index · all regions | 0.344 | 0.656 | 0.812 | 0.486 | 2,126 |
+| **Mumbai-enriched index · Mumbai scope (live)** | **0.625** | **0.875** | **0.938** | **0.748** | 170 |
 
-By mode (web set, all splits, small n): Recall Hit@5 0.14 (n=14), Discover 0.33 (n=6), Twin Hit@1 0.50 (n=4). **Half of the
-remembered places in the web set are not in the dataset at all**, so coverage is the main limit. The evaluation queries are
-model-written paraphrases and labels are provisional. **No independent volunteer evaluation was done.** The no-match
-threshold could not be calibrated, so results are always shown as "possible candidates".
+- **Geo-filter benefit** (same index): MRR 0.354 → 0.701.
+- **Dataset expansion benefit** (same scope): MRR 0.701 → 0.748. This comes from coverage: 29 → 31 targets are
+  searchable. Rank changes among targets present in both indexes net to zero; 2 queries improved and 4 worsened, including
+  a Hinglish query that fell from rank 4 to 9.
+- **Pool and speed.** The Recall pool (top 200) contains the target for 94% of queries. Ranking takes about 1 ms; a
+  Param 2 query embedding takes a median 70 ms.
 
-**Open questions for organizers and the pre-start disclosure:** [`docs/organizer_questions.md`](docs/organizer_questions.md).
-Feature switches: `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION` (set to `0` to turn off).
-Status, limitations and offline behaviour: [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md),
-[`docs/limitations.md`](docs/limitations.md), [`docs/offline_mode.md`](docs/offline_mode.md),
+**Nationwide evaluation and regressions** (same procedure; decision record
+[`evaluation/index_decision_v20261217T080943Z.json`](evaluation/index_decision_v20261217T080943Z.json)):
+- **Web-sourced set** (paraphrased public travelogues and threads; 68 answerable):
+  - Coverage 0.559; end-to-end Hit@5 0.162 and MRR 0.108.
+  - The Mumbai activation left these unchanged at every cutoff.
+  - The earlier long-description activation had raised coverage from 0.397 to 0.559 and Hit@20 from 0.191 to 0.221.
+- **Seed set** (team-written before data was fetched; 30 in corpus):
+  - Hit@5 stayed at 0.733.
+  - **Regression: Hit@1 0.500 → 0.433 and MRR 0.595 → 0.561.** Two queries fell from rank 1 to 2:
+    - Marathi "Gateway of India" now loses to the adjacent Ferry Wharf listing by 0.0006.
+    - "Bibi ka Maqbara" loses to Raudat Tahera, a Mumbai mausoleum.
+- **Earlier regressions still present:** web test-split MRR 0.132 → 0.119 (long-description index), and two Marathi
+  Discover queries that lose to generic town records.
+- **Coverage is the main limit.** About half of the remembered places in the web set are not in the dataset.
+- **Limits of the evidence.** There was no independent volunteer evaluation, and the no-match threshold could not be
+  calibrated. Details: [`evaluation/README.md`](evaluation/README.md).
+
+**Model calls and tokens** (`GET /api/audit/model-calls`; logged without query text):
+- In total: about 1,000 calls and 2.30M tokens, as of 13:45 IST on 17 Dec.
+- Document indexing: 1.95M tokens across all builds. Of that, the Mumbai build used 370,192 tokens: 521 new or changed
+  texts, dry-run estimate about 340k, with 1,658 vectors reused.
+- Experiments and evaluation: about 0.34M.
+- Live searches: about 3.4k tokens (0.15%).
+- Every build is dry-run for cost first and embeds only new or changed text. See [`docs/model_calls.md`](docs/model_calls.md).
+
+**Limitations.** Coverage is partial (Mumbai and nationally). Local places with no open source are missing. Hinglish is
+barely measured. Long memories dilute. OSM nearby-feature data is partial (325 of 461 map cells). The demo runs locally
+and sessions are held in memory. See [`docs/limitations.md`](docs/limitations.md).
+
+**Disclosures and open questions.**
+- **Pre-start work.** Part of the implementation was written before the official start, and two early test requests
+  were sent to the API. This is documented rather than hidden, and git history and timestamps are preserved.
+- **Not yet confirmed.** Organizer approval is unresolved for:
+  - that pre-start work;
+  - Place Twin's use of stored vectors;
+  - keeping vectors after the API window.
+
+  See [`docs/organizer_questions.md`](docs/organizer_questions.md).
+
+**Controls.** Feature switches: `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION` (set to `0` to turn off).
+**Rollback.** Write `v20261217T063519Z` to `data/index/CURRENT` and restore `data/baseline/pata_before_mumbai_20261217.sqlite`.
+**More detail:** [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md), [`docs/offline_mode.md`](docs/offline_mode.md),
 [`docs/architecture.md`](docs/architecture.md).
 
 ## Credits

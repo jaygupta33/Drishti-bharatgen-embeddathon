@@ -3,7 +3,7 @@
  "candidate": "v20261217T080943Z",
  "previous": "v20261217T063519Z",
  "rollback": "write v20261217T063519Z to data/index/CURRENT and restore data/baseline/pata_before_mumbai_20261217.sqlite",
- "change": "Mumbai pilot data: Wikivoyage districts Mumbai/South Central and Mumbai/North Central, 22 Greater Mumbai places from the Wikipedia attraction and heritage lists (Wikidata type filter), full-article (~1024 token) descriptions for the 461 places whose articles were missing from the cache at the previous build. 521 texts embedded (~340k tokens); 1,658 vectors reused.",
+ "change": "Mumbai pilot data: Wikivoyage districts Mumbai/South Central and Mumbai/North Central, 22 Greater Mumbai places from the Wikipedia attraction and heritage lists (Wikidata type filter), full-article (~1024 token) descriptions for the 461 places whose articles were missing from the cache at the previous build. 521 texts embedded (dry-run estimate ~340k tokens; actual 370,192 tokens in 33 calls); 1,658 vectors reused.",
  "query_encoding": "documented query instruction, both arms", "filters": "product defaults, both arms",
  "rule": "activate only if the Mumbai pilot improves without unacceptable nationwide regressions (brief, 17 Dec)",
  "mumbai_benchmark": {
