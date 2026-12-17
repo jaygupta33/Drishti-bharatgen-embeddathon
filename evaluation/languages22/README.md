@@ -1,38 +1,93 @@
-# 22-language probe (17 Dec 2026)
+# All 22 scheduled languages: search, names and interface (17 Dec 2026)
 
-Two Mumbai queries in each of the 22 Eighth Schedule languages plus English, ranked by the production pipeline (Mumbai scope,
-default kinds, direct cosine over 158 eligible places). **A probe, not a benchmark:** only 2 queries per language, both fairly
-distinctive; the queries were written by the team with AI help, and translations marked *low* have not been checked by a speaker.
-Q1 "a popular beach with many food stalls" → Juhu Beach or Girgaon Chowpatty. Q2 "a white dargah in the sea, reached by a narrow
-walkway that goes under water at high tide" → Haji Ali Dargah. Queries: `probe_queries.json`; raw output: `results.json`;
-script: `scripts/experiments/languages22_probe.py` (46 Param 2 calls, purpose `experiment_languages22`).
+## 1. Search evaluation (10 Mumbai queries per language)
 
-| Language | Translation confidence | Q1 rank | Q2 rank |
-|---|---|---|---|
-| English | high | 1 | 1 |
-| Assamese | medium | 1 | 1 |
-| Bengali | high | 1 | 1 |
-| Bodo | low | 11 | 1 |
-| Dogri | medium | 2 | 1 |
-| Gujarati | high | 1 | 1 |
-| Hindi | high | 1 | 1 |
-| Kannada | high | 1 | 1 |
-| Kashmiri | low | 2 | 3 |
-| Konkani | medium | 1 | 2 |
-| Maithili | medium | 1 | 1 |
-| Malayalam | high | 1 | 1 |
-| Manipuri (Bengali script) | low | 1 | 1 |
-| Marathi | high | 1 | 2 |
-| Nepali | high | 1 | 1 |
-| Odia | medium | 1 | 1 |
-| Punjabi | high | 1 | 3 |
-| Sanskrit | medium | 1 | 1 |
-| Santali (Ol Chiki) | low | 7 | 1 |
-| Sindhi | medium | 3 | 1 |
-| Tamil | high | 1 | 2 |
-| Telugu | high | 1 | 1 |
-| Urdu | high | 1 | 2 |
+Eight queries adapted from the Mumbai benchmark plus the two probe queries, each written in English and all 22 Eighth Schedule
+languages (230 queries). Production ranking: Mumbai scope, "Everything" kinds (Marine Drive is filed as an activity),
+direct Param 2 cosine over 185 searchable places. Keyword = the evaluation-only token-overlap baseline from `scripts/evaluate.py` on the
+same places. **Caveats:** queries were written by the team with AI help and not checked by speakers (confidence column);
+10 queries per language is small; the same 10 meanings are reused across languages. Script:
+`scripts/experiments/languages22_eval.py`; queries: `eval_queries.py`, `probe_queries.json`; raw: `eval_results.json`.
 
-**Result (22 languages, 44 queries):** target at rank 1 in 33, in the top 3 in 42.
-The two misses (Bodo Q1 rank 11, Santali Q1 rank 7) are both in low-confidence translations, so they may reflect translation errors
-rather than the model.
+| Language | Query confidence | Param 2 Hit@1 | Param 2 Hit@3 | Param 2 MRR | Keyword Hit@1 | Keyword MRR |
+|---|---|---|---|---|---|---|
+| English | high | 0.8 | 1.0 | 0.88 | 0.9 | 0.93 |
+| Hindi | high | 0.7 | 0.9 | 0.80 | 0.0 | 0.05 |
+| Marathi | high | 0.4 | 0.9 | 0.67 | 0.0 | 0.06 |
+| Tamil | high | 0.5 | 0.8 | 0.68 | 0.0 | 0.05 |
+| Telugu | high | 0.6 | 0.8 | 0.70 | 0.1 | 0.17 |
+| Kannada | high | 0.5 | 0.7 | 0.64 | 0.0 | 0.06 |
+| Malayalam | high | 0.5 | 0.8 | 0.66 | 0.1 | 0.13 |
+| Bengali | high | 0.5 | 0.8 | 0.66 | 0.2 | 0.22 |
+| Gujarati | high | 0.6 | 0.9 | 0.76 | 0.1 | 0.13 |
+| Punjabi | high | 0.6 | 0.9 | 0.72 | 0.1 | 0.17 |
+| Odia | medium | 0.5 | 0.8 | 0.64 | 0.2 | 0.22 |
+| Assamese | medium | 0.4 | 0.8 | 0.60 | 0.1 | 0.17 |
+| Nepali | high | 0.6 | 0.8 | 0.69 | 0.0 | 0.08 |
+| Urdu | high | 0.6 | 0.9 | 0.74 | 0.1 | 0.21 |
+| Sanskrit | medium | 0.7 | 0.7 | 0.77 | 0.1 | 0.14 |
+| Konkani | medium | 0.4 | 0.8 | 0.62 | 0.0 | 0.08 |
+| Maithili | medium | 0.6 | 0.8 | 0.72 | 0.0 | 0.05 |
+| Dogri | medium | 0.5 | 0.9 | 0.68 | 0.0 | 0.08 |
+| Sindhi | medium | 0.5 | 0.8 | 0.65 | 0.3 | 0.32 |
+| Kashmiri | low | 0.3 | 0.7 | 0.50 | 0.3 | 0.32 |
+| Bodo | low | 0.4 | 0.5 | 0.50 | 0.0 | 0.10 |
+| Manipuri (Bengali script) | low | 0.6 | 0.8 | 0.71 | 0.1 | 0.13 |
+| Santali (Ol Chiki) | low | 0.2 | 0.4 | 0.37 | 0.1 | 0.13 |
+
+**Average over the 22 languages:** Param 2 Hit@1 0.51, Hit@3 0.78, MRR 0.66; keyword Hit@1 0.09, MRR 0.14. English: Param 2 MRR 0.88, keyword MRR 0.93.
+
+- Keyword search only works when the query shares words with the English source text, so it fails in almost every Indian
+  language; Param 2 carries the meaning across scripts.
+- Weakest: Santali, Bodo, Kashmiri (all low-confidence translations, so partly translation error) and Sanskrit/Kannada on Hit@3.
+- Most-missed targets: Powai Lake (loses to Tulsi Lake, Vihar Lake and Coastal Road Promenade; the other two lakes also have
+  hills and crocodiles) and Gateway of India (loses to Ferry Wharf, where island boats actually leave).
+
+## 2. Place names in each language (name lookup)
+
+Wikidata labels and aliases (CC0). The first fetch requested 15 of the 22 languages; on 17 Dec we fetched Bodo, Dogri, Kashmiri,
+Konkani, Maithili, Manipuri, Santali and Sindhi (`scripts/ingest/wikidata_more_names.py`, applied by `scripts/apply_more_names.py`;
+621 names). Names are used for lookup and place-name detection only; the embedded text and index are unchanged.
+Lookup test: up to 30 random Wikidata labels per language typed into name lookup (`name_lookup_results.json`).
+
+| Language | Places with a name | Lookup: right place first |
+|---|---|---|
+| Assamese | 170 | 30/30 |
+| Bengali | 625 | 30/30 |
+| Bodo | 0 | no names on Wikidata |
+| Dogri | 0 | no names on Wikidata |
+| Gujarati | 383 | 30/30 |
+| Hindi | 1051 | 30/30 |
+| Kannada | 725 | 30/30 |
+| Kashmiri | 180 | 30/30 |
+| Konkani | 66 | 30/30 |
+| Maithili | 118 | 30/30 |
+| Malayalam | 791 | 30/30 |
+| Manipuri | 14 | 14/14 |
+| Marathi | 560 | 30/30 |
+| Nepali | 163 | 30/30 |
+| Odia | 221 | 30/30 |
+| Punjabi | 453 | 30/30 |
+| Sanskrit | 230 | 30/30 |
+| Santali | 111 | 29/30 |
+| Sindhi | 33 | 30/30 |
+| Tamil | 1197 | 30/30 |
+| Telugu | 711 | 30/30 |
+| Urdu | 512 | 30/30 |
+
+Exact Wikidata spellings are found; a user's own spelling often is not (lookup is substring matching, no transliteration).
+
+## 3. Interface languages
+
+| Level | Languages |
+|---|---|
+| Full interface | English, Hindi, Marathi |
+| Core interface (search, filters, buttons, hints, privacy notice where translated, Recall questions); the rest in English | Tamil, Telugu, Kannada, Malayalam, Bengali, Gujarati, Punjabi, Odia, Assamese, Nepali, Urdu, Sindhi, Konkani, Maithili, Dogri, Sanskrit |
+| Not offered (team could not write them reliably) | Bodo, Kashmiri, Manipuri, Santali |
+
+All 16 added languages were written by the team with AI help and **need review by native speakers**. Searching works in all 22
+languages regardless of the interface language. Files: `frontend/src/i18n_more.ts`, `backend/app/services/questions_more.py`.
+
+## 4. Earlier probe (2 queries per language)
+
+See `probe_queries.json` / `results.json`: target first in 33 of 44, top 3 in 42.

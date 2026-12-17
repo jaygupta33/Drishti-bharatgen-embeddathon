@@ -1,3 +1,4 @@
+import { MORE_LANGS } from './i18n_more'
 import { useEffect, useState } from 'react'
 import { api } from './api'
 import PlaceDetail from './components/PlaceDetail'
@@ -66,6 +67,11 @@ export default function App() {
         </button>
         <div className="lang" role="group" aria-label="Interface language">
           {(['en', 'hi', 'mr'] as Lang[]).map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l === 'en' ? 'EN' : l === 'hi' ? 'हिं' : 'मरा'}</button>)}
+          <select className={'more-langs' + (['en', 'hi', 'mr'].includes(lang) ? '' : ' on')} aria-label="More languages" title="More languages (partly translated, not yet reviewed by native speakers)"
+            value={['en', 'hi', 'mr'].includes(lang) ? '' : lang} onChange={e => e.target.value && setLang(e.target.value as Lang)}>
+            <option value="">+16</option>
+            {MORE_LANGS.map(m => <option key={m.code} value={m.code}>{m.name} · {m.english}</option>)}
+          </select>
         </div>
       </header>
 

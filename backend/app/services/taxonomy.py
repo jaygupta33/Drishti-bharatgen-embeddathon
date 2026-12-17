@@ -95,6 +95,8 @@ QUESTIONS = [
                              "mr": "ते लेणी किंवा गुहा होते का?"}},
     {"key": "museum", "text": {"en": "Was it a museum?", "hi": "क्या वह कोई संग्रहालय था?", "mr": "ते संग्रहालय होते का?"}},
 ]
+from .questions_more import merge as _merge_more_questions  # noqa: E402
+_merge_more_questions(QUESTIONS)
 QUESTION_KEYS = [q["key"] for q in QUESTIONS]
 
 

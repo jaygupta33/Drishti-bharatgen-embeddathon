@@ -37,7 +37,7 @@ export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { 
       <form className="searchbox" onSubmit={e => { e.preventDefault(); setHideDetected(false); run() }}>
         <label htmlFor="dq" className="big-label">{t('discoverHint', lang)}</label>
         <div className="row">
-          <textarea id="dq" rows={2} maxLength={1000} value={q} onChange={e => setQ(e.target.value)}
+          <textarea id="dq" dir="auto" rows={2} maxLength={1000} value={q} onChange={e => setQ(e.target.value)}
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); setHideDetected(false); run() } }} />
           <button type="submit" disabled={busy}>{busy ? t('searching', lang) : t('search', lang)}</button>
         </div>

@@ -308,3 +308,8 @@ footer { border-top-color: var(--line); }
 .hint { background: var(--warn-bg); border: 1px solid var(--warn-line); border-left: 4px solid var(--primary); border-radius: var(--radius);
   padding: .55rem .8rem; margin: .4rem 0; font-size: .9rem; animation: rise .25s ease both; }
 .hint b { font-weight: 800; }
+
+/* "+16" language picker next to EN / हिं / मरा */
+.more-langs { font: inherit; font-size: .8rem; font-weight: 700; border: 1px solid var(--line); border-radius: 999px;
+  padding: .2rem .4rem; background: var(--surface, #fff); color: var(--ink); max-width: 7.5rem; cursor: pointer; }
+.more-langs.on { background: var(--primary); color: #1c2026; border-color: var(--primary); }

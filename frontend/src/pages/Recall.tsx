@@ -73,7 +73,7 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
       <form className="searchbox" onSubmit={e => { e.preventDefault(); setHideDetected(false); run() }}>
         <label htmlFor="rq" className="big-label">{t('recallHint', lang)}</label>
         <div className="row">
-          <textarea id="rq" rows={q.length > 300 ? 8 : 3} maxLength={MAX_RECALL_CHARS} value={q} onChange={e => setQ(e.target.value)}
+          <textarea id="rq" dir="auto" rows={q.length > 300 ? 8 : 3} maxLength={MAX_RECALL_CHARS} value={q} onChange={e => setQ(e.target.value)}
             aria-describedby="rq-len"
             onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); setHideDetected(false); run() } }} />
           <button type="submit" disabled={busy}>{busy ? t('searching', lang) : t('search', lang)}</button>

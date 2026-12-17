@@ -1,6 +1,6 @@
 # Drishti (दृष्टि): everything in one file
 
-*Generated 17 Dec 2026, 15:56 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
+*Generated 17 Dec 2026, 16:16 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
 Part 2 is the current status and to-do list; Part 3 is how to run it; the appendices are the detailed documents
 copied verbatim. Drishti was called **Pata** until 17 Dec 2026, so older documents in the appendices use that name.*
 
@@ -199,7 +199,10 @@ Opens from any card or marker and slides in from the right. It shows:
   - In dark mode the index card becomes dark paper and the map tiles are darkened, while markers keep their colours.
 - **Animations:** cards rise in one by one and lift on hover; the details drawer slides in. All motion is switched off
   when the system asks for reduced motion.
-- **Languages:** EN / हिं / मरा for the whole interface, including the privacy notice and the questions.
+- **Languages:** EN / हिं / मरा for the whole interface, plus a "+16" picker with core strings in Tamil, Telugu, Kannada,
+  Malayalam, Bengali, Gujarati, Punjabi, Odia, Assamese, Nepali, Urdu, Sindhi, Konkani, Maithili, Dogri and Sanskrit
+  (untranslated strings fall back to English; Recall questions are in all 19). Text boxes switch direction automatically for
+  Urdu and Sindhi.
 - **Accessibility:**
   - Keyboard focus rings, ARIA labels, and radio-group semantics for the scope switch.
   - The map zooms on scroll only after you click it, so scrolling the page never zooms the map.
@@ -451,11 +454,18 @@ Metrics, in plain words:
 - **Seed set:** team-written before the data was fetched; 30 in the dataset.
   - Hit@1 0.433, Hit@5 0.733, MRR 0.561.
 
-### 8.3a 22-language probe (17 Dec)
-Two Mumbai queries (a popular beach with food stalls; the dargah in the sea) in all 22 Eighth Schedule languages:
-the right place was **1st in 33 of 44 queries and in the top 3 in 42**. The two misses (Bodo, Santali) are in translations
-not checked by a speaker. Only 2 queries per language, so this shows the model *can* work in every language, not how
-well. Details: `evaluation/languages22/README.md`.
+### 8.3a All 22 scheduled languages (17 Dec)
+Ten Mumbai queries in English and every Eighth Schedule language (230 queries; written by the team with AI help, not
+checked by speakers). Mumbai scope, all kinds, direct cosine:
+- **Average over the 22 languages: Param 2 Hit@1 0.51, Hit@3 0.78, MRR 0.66.** The keyword baseline on the same
+  queries: Hit@1 0.09, MRR 0.14. English: Param 2 MRR 0.88, keyword 0.93.
+- Best: Hindi (MRR 0.80), Sanskrit 0.77, Gujarati 0.76, Urdu 0.74. Weakest: Santali 0.37, Bodo 0.50, Kashmiri 0.50,
+  all three in translations we are least sure of.
+- Most-missed: Powai Lake (other Mumbai lakes also have hills and crocodiles) and Gateway of India (Ferry Wharf, where
+  island boats leave, often wins).
+- **Names:** Wikidata names now exist for 20 of the 22 languages (Bodo and Dogri have none). Typing an exact name
+  finds the right place first in 30/30 sampled names per language (Santali 29/30, Manipuri 14/14).
+- Full tables: `evaluation/languages22/README.md`.
 
 ### 8.4 Known regressions (disclosed)
 - **Mumbai index:**
@@ -518,7 +528,7 @@ well. Details: `evaluation/languages22/README.md`.
 | **Facts for questions** | Rule-based (name keywords, OSM proximity); can be wrong or missing | No model allowed to read text for facts | Curated facts; Wikidata properties |
 | **Photos** | 1,482 of 3,076 places have one | Only reusable licences are shown | More Commons matching |
 | **Transliterated text** | Hindi written in Tamil (or other non-native) script, e.g. "ஏக் ஈஸி ஜகா ஜஹான் பே ஹம் தியான் கர் சாகே", gives unrelated results | Param 2 reads Tamil script as Tamil; the words aren't Tamil. Transliteration models are not allowed | Write in Tamil, Hindi (Devanagari) or Hinglish (Latin letters) |
-| **Languages** | UI in 3 languages (English, Hindi, Marathi). Queries benchmarked in 4 (English, Hindi, Marathi, Tamil) plus Hinglish; the other 18 of the 22 scheduled languages only probed with 2 queries each (33/44 first, 42/44 top 3) | Time and data | Native-speaker test sets |
+| **Languages** | Interface fully in 3 languages, core strings in 16 more (not yet reviewed by speakers); Bodo, Kashmiri, Manipuri, Santali not offered. Search measured in all 22 with only 10 team-written queries each | Time; no native speakers on the team | Native-speaker review and test sets |
 | **Evaluation** | No independent user study; paraphrased and team-written queries | Time | A volunteer study |
 | **OSM features** | 325 of 461 map cells fetched | Public Overpass servers overloaded | Refetch or a self-hosted extract |
 | **Deployment** | Local demo only; sessions in memory; single process | Hackathon scope | Cloud deployment with a session store |
@@ -761,6 +771,17 @@ These are local routes, not provider endpoints.
 - **Fix (display only, ranking untouched):** in Mumbai scope, when location detection finds Mumbai, show a hint with a
   "Remove it and search again" button that visibly removes the city word (and a linking word) from the box and searches.
   The redundant "Search near Mumbai?" chip is hidden in that case. `frontend/src/components/CityNameHint.tsx`.
+
+### 2.1d All 22 scheduled languages (17 Dec, ~16:00–16:30 IST)
+- **Search:** 10 Mumbai queries in English and all 22 languages (230 Param 2 calls, purpose `experiment_languages22`).
+  22-language average Param 2 Hit@1 0.51 / Hit@3 0.78 / MRR 0.66 vs keyword 0.09 / MRR 0.14. Queries team-written with AI
+  help, not speaker-checked. `evaluation/languages22/README.md`.
+- **Names:** fetched Wikidata names for Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Santali, Sindhi (621 added; lookup
+  and detection only, index unchanged). 20 of 22 languages now have names; Bodo and Dogri have none on Wikidata. DB backup
+  `data/baseline/pata_before_more_names_20261217.sqlite`.
+- **Interface:** "+16" language picker; core strings and Recall questions in 16 more languages (`frontend/src/i18n_more.ts`,
+  `backend/app/services/questions_more.py`), rest falls back to English. Bodo, Kashmiri, Manipuri, Santali not offered.
+  **Needs native-speaker review.**
 
 ## 2.2 Nationwide list expansion: stopped
 The 1,650-place nationwide Wikipedia-list candidate was not activated and is no longer pursued, as the Mumbai brief

@@ -1,5 +1,6 @@
 // Hand-written UI strings (no machine translation at runtime). Hindi/Marathi should be reviewed by fluent speakers.
-export type Lang = 'en' | 'hi' | 'mr'
+import { MORE, type MoreLang } from './i18n_more'
+export type Lang = 'en' | 'hi' | 'mr' | MoreLang
 const S = {
   tagline: { en: 'Describe the place. Discover where it is.', hi: 'जगह का वर्णन कीजिए। पता लगाइए वह कहाँ है।', mr: 'ठिकाण वर्णन करा. ते कुठे आहे ते शोधा.' },
   discover: { en: 'Discover', hi: 'खोजें', mr: 'शोधा' },
@@ -120,7 +121,10 @@ const S = {
   missingExample: { en: 'missing-place example', hi: 'अनुपलब्ध जगह का उदाहरण', mr: 'नसलेल्या ठिकाणाचे उदाहरण' },
 } as const
 export type Key = keyof typeof S
-export const t = (k: Key, l: Lang) => S[k][l] ?? S[k].en
+// English, Hindi and Marathi are complete; the 16 languages in i18n_more.ts cover the most visible strings and fall back
+// to English for the rest.
+export const t = (k: Key, l: Lang): string =>
+  (S[k] as Record<string, string>)[l] ?? MORE[l as MoreLang]?.[k] ?? S[k].en
 
 export const EXAMPLES: Record<'discover' | 'recall', { text: string; lang: string; missing?: boolean }[]> = {
   discover: [

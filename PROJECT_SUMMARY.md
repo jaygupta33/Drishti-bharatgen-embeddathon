@@ -216,6 +216,17 @@ Detailed documents:
   "Remove it and search again" button that visibly removes the city word (and a linking word) from the box and searches.
   The redundant "Search near Mumbai?" chip is hidden in that case. `frontend/src/components/CityNameHint.tsx`.
 
+### 2.1d All 22 scheduled languages (17 Dec, ~16:00–16:30 IST)
+- **Search:** 10 Mumbai queries in English and all 22 languages (230 Param 2 calls, purpose `experiment_languages22`).
+  22-language average Param 2 Hit@1 0.51 / Hit@3 0.78 / MRR 0.66 vs keyword 0.09 / MRR 0.14. Queries team-written with AI
+  help, not speaker-checked. `evaluation/languages22/README.md`.
+- **Names:** fetched Wikidata names for Bodo, Dogri, Kashmiri, Konkani, Maithili, Manipuri, Santali, Sindhi (621 added; lookup
+  and detection only, index unchanged). 20 of 22 languages now have names; Bodo and Dogri have none on Wikidata. DB backup
+  `data/baseline/pata_before_more_names_20261217.sqlite`.
+- **Interface:** "+16" language picker; core strings and Recall questions in 16 more languages (`frontend/src/i18n_more.ts`,
+  `backend/app/services/questions_more.py`), rest falls back to English. Bodo, Kashmiri, Manipuri, Santali not offered.
+  **Needs native-speaker review.**
+
 ## 2.2 Nationwide list expansion: stopped
 The 1,650-place nationwide Wikipedia-list candidate was not activated and is no longer pursued, as the Mumbai brief
 asked. Only Greater Mumbai places from the lists were kept.
