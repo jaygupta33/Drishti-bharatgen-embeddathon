@@ -176,10 +176,29 @@ Readings:
   (L1800) nothing more is gained, regressions increase, and the needle test shows the dilution.
 - Native-language Wikipedia leads did not help, so they are not adopted.
 
-**Status:** L1024 met its pre-registered confirmation rule. A full candidate index with L1024 descriptions is being
-built (`scripts/apply_long_descriptions.py` on a database copy, then `build_index.py --no-activate`). It will replace
-production only if the full evaluation against the production baseline improves; see `PROJECT_STATUS.md` for the
-outcome.
+**Status:** L1024 met its pre-registered confirmation rule. A full index was then built:
+- 2,129 places, including the coverage expansion.
+- L1024 text was used wherever the English Wikipedia article had been downloaded; 464 places whose articles were not
+  downloaded before the deadline keep the short text.
+- Cost: 945,914 tokens.
+
+It was evaluated against the production index, both with the query instruction:
+
+| | Production v20261216T164408Z | **New v20261217T063519Z** |
+|---|---|---|
+| Seed dev, in corpus: Hit@1 / Hit@5 / MRR (n=13) | 0.538 / 0.923 / 0.692 | **0.692 / 0.923 / 0.790** |
+| Seed test, in corpus: Hit@1 / Hit@5 / Hit@20 / MRR (n=17) | 0.118 / 0.588 / 0.882 / 0.342 | **0.412 / 0.706** / 0.824 / **0.533** |
+| Web v1.1 coverage of answerable targets (n=68) | 0.397 | **0.559** |
+| Web end-to-end Hit@1 / Hit@5 / Hit@20 / MRR | 0.074 / 0.147 / 0.191 / 0.104 | 0.059 / **0.162 / 0.221 / 0.108** |
+| Web end-to-end MRR: dev / validation / test | 0.105 / 0.015 / 0.132 | **0.120 / 0.045** / 0.119 |
+| Web end-to-end Recall Hit@5 · Discover Hit@5 | 0.075 · 0.273 | **0.113** · 0.182 |
+
+- Per query on the web set, 13 got better and 5 got worse.
+- Two seed targets were merged into Wikidata records with new IDs (same name and coordinates) and were remapped.
+- **Activated 17 Dec, 12:35 IST.** The previous index stays on disk for rollback.
+- **Regressions:** two Marathi Discover queries now lose to generic town records (Pune, Panhalekaji), and seed test
+  Hit@20 fell slightly.
+- Record: `evaluation/index_decision_v20261217T063519Z.json`.
 
 ## 6. Embedding dimension (Priority 6): keep 2048
 

@@ -102,6 +102,13 @@ candidate built with the old short descriptions):
 The expansion candidate raised coverage but not end-to-end accuracy, so it was **not activated**. The newly covered
 places had thin or history-only text, which is what the description pilot addresses.
 
+**Activated 17 Dec, 12:35 IST: `v20261217T063519Z`** (2,129 places, ~1,024-token descriptions). End-to-end web results
+improved:
+- Coverage 0.559; Hit@5 0.162, Hit@20 0.221, MRR 0.108.
+- Seed test MRR 0.342 → 0.533.
+
+Regressions and all numbers: `index_decision_v20261217T063519Z.json` and `docs/param2_capability_evaluation.md` §5.
+
 ## Running
 ```bash
 .venv/bin/python evaluation/web_sourced/build_web_eval.py                     # rebuild records, manifest, leakage report

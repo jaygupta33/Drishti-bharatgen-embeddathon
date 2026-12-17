@@ -84,8 +84,17 @@ median 552 ms, p95 1.7 s. See [`docs/model_calls.md`](docs/model_calls.md).
 - The endpoint's 2048-token input limit was verified: longer input is silently truncated. Recall now accepts long,
   multi-paragraph memories (up to 5,000 chars) and refuses, rather than truncates, anything that reaches the limit.
 - 2048 dimensions are kept: smaller sizes lose accuracy, and memory or speed is not a constraint at Pata's scale.
-- Longer, source-backed place descriptions (about 1,024 tokens) improved a held-out pilot (MRR 0.210 to 0.335). A full
-  candidate index is being evaluated. The table below is the earlier baseline without the instruction.
+- Longer, source-backed place descriptions (about 1,024 tokens) improved a held-out pilot (MRR 0.210 to 0.335).
+- **Live index since 17 Dec, 12:35 IST: `v20261217T063519Z`.** It has 2,129 searchable places (up from 1,246) and uses
+  the longer descriptions. It was activated because end-to-end results improved against the previous index (both with
+  the instruction):
+  - Seed test: MRR 0.342 to 0.533, Hit@1 0.118 to 0.412.
+  - Web set (68 answerable): coverage 0.397 to 0.559; end-to-end Hit@5 0.147 to 0.162 and Hit@20 0.191 to 0.221. 13
+    queries got better and 5 got worse.
+  - Regressions: web test-split MRR 0.132 to 0.119, and two Marathi Discover queries now lose to generic town records.
+  - Record: `evaluation/index_decision_v20261217T063519Z.json`.
+
+  The table below is the earlier baseline.
 
 **Retrieval quality.** These are headline numbers on **held-out test splits**; dev numbers were used for decisions. Details
 are in [`evaluation/README.md`](evaluation/README.md).

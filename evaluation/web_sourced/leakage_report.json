@@ -4,268 +4,268 @@
  "rows": [
   {
    "query_id": "web_re_001",
-   "max_6gram_containment": 0.019,
-   "closest_doc": "wd-Q15233884",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.107,
+   "closest_doc": "src:wd-Q2426825",
+   "longest_common_substring": 13,
    "flag": false
   },
   {
    "query_id": "web_re_002",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.108,
+   "closest_doc": "src:wd-Q13413791",
+   "longest_common_substring": 12,
    "flag": false
   },
   {
    "query_id": "web_re_003",
-   "max_6gram_containment": 0.006,
-   "closest_doc": "wd-Q273030",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.115,
+   "closest_doc": "src:wd-Q864862",
+   "longest_common_substring": 14,
    "flag": false
   },
   {
    "query_id": "web_re_004",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
-   "flag": false
-  },
-  {
-   "query_id": "web_re_005",
-   "max_6gram_containment": 0.025,
-   "closest_doc": "src:wd-Q200019",
+   "max_6gram_containment": 0.07,
+   "closest_doc": "src:wd-Q2669054",
    "longest_common_substring": 8,
    "flag": false
   },
   {
+   "query_id": "web_re_005",
+   "max_6gram_containment": 0.14,
+   "closest_doc": "src:wd-Q3626515",
+   "longest_common_substring": 11,
+   "flag": false
+  },
+  {
    "query_id": "web_re_006",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.105,
+   "closest_doc": "src:wd-Q253851",
+   "longest_common_substring": 8,
    "flag": false
   },
   {
    "query_id": "web_re_007",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.125,
+   "closest_doc": "src:wd-Q836531",
+   "longest_common_substring": 19,
    "flag": false
   },
   {
    "query_id": "web_re_008",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.147,
+   "closest_doc": "src:wd-Q24930625",
+   "longest_common_substring": 9,
    "flag": false
   },
   {
    "query_id": "web_re_009",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.116,
+   "closest_doc": "src:wd-Q836531",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_010",
-   "max_6gram_containment": 0.009,
-   "closest_doc": "wd-Q273030",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.124,
+   "closest_doc": "src:wd-Q14547483",
+   "longest_common_substring": 14,
    "flag": false
   },
   {
    "query_id": "web_re_011",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.157,
+   "closest_doc": "src:wd-Q7852108",
+   "longest_common_substring": 15,
    "flag": false
   },
   {
    "query_id": "web_re_012",
-   "max_6gram_containment": 0.009,
-   "closest_doc": "src:wd-Q200019",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.094,
+   "closest_doc": "src:wd-Q172691",
+   "longest_common_substring": 13,
    "flag": false
   },
   {
    "query_id": "web_re_013",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.128,
+   "closest_doc": "src:wd-Q1756158",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_re_014",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.125,
+   "closest_doc": "src:wd-Q7680413",
+   "longest_common_substring": 14,
    "flag": false
   },
   {
    "query_id": "web_re_015",
-   "max_6gram_containment": 0.009,
-   "closest_doc": "wd-Q2426825",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.111,
+   "closest_doc": "src:wd-Q7353282",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_re_016",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.112,
+   "closest_doc": "src:wd-Q24930625",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_017",
-   "max_6gram_containment": 0.01,
-   "closest_doc": "wd-Q2426825",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.18,
+   "closest_doc": "src:wd-Q24952483",
+   "longest_common_substring": 12,
    "flag": false
   },
   {
    "query_id": "web_re_018",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.09,
+   "closest_doc": "src:wd-Q3533921",
+   "longest_common_substring": 15,
    "flag": false
   },
   {
    "query_id": "web_re_019",
-   "max_6gram_containment": 0.016,
-   "closest_doc": "wd-Q6431119",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.194,
+   "closest_doc": "src:wd-Q2502406",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_020",
-   "max_6gram_containment": 0.013,
-   "closest_doc": "wd-Q15233884",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.127,
+   "closest_doc": "src:wd-Q12451198",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_021",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.085,
+   "closest_doc": "src:wd-Q1520200",
+   "longest_common_substring": 9,
    "flag": false
   },
   {
    "query_id": "web_re_022",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.258,
+   "closest_doc": "src:wd-Q7334956",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_023",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.119,
+   "closest_doc": "src:wd-Q8671219",
+   "longest_common_substring": 15,
    "flag": false
   },
   {
    "query_id": "web_re_024",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.139,
+   "closest_doc": "src:wd-Q15040941",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_re_025",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.15,
+   "closest_doc": "src:wd-Q4838092",
+   "longest_common_substring": 18,
    "flag": false
   },
   {
    "query_id": "web_re_026",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.098,
+   "closest_doc": "src:wd-Q15040941",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_027",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.073,
+   "closest_doc": "src:wd-Q28408082",
+   "longest_common_substring": 8,
    "flag": false
   },
   {
    "query_id": "web_re_028",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.066,
+   "closest_doc": "src:wd-Q8531005",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_re_029",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.074,
+   "closest_doc": "src:wd-Q15252736",
+   "longest_common_substring": 9,
    "flag": false
   },
   {
    "query_id": "web_re_030",
-   "max_6gram_containment": 0.008,
-   "closest_doc": "wd-Q85769387",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.186,
+   "closest_doc": "src:wd-Q7338999",
+   "longest_common_substring": 17,
    "flag": false
   },
   {
    "query_id": "web_re_031",
-   "max_6gram_containment": 0.009,
-   "closest_doc": "wd-Q85769387",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.157,
+   "closest_doc": "src:wd-Q28174179",
+   "longest_common_substring": 15,
    "flag": false
   },
   {
    "query_id": "web_re_032",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.117,
+   "closest_doc": "src:wd-Q1333283",
+   "longest_common_substring": 19,
    "flag": false
   },
   {
    "query_id": "web_re_033",
-   "max_6gram_containment": 0.019,
-   "closest_doc": "wd-Q5071047",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.125,
+   "closest_doc": "src:wd-Q6355601",
+   "longest_common_substring": 13,
    "flag": false
   },
   {
    "query_id": "web_re_034",
-   "max_6gram_containment": 0.009,
-   "closest_doc": "wd-Q2426825",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.098,
+   "closest_doc": "src:wd-Q7275290",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_re_035",
-   "max_6gram_containment": 0.015,
-   "closest_doc": "src:wv-77cdd151d4c8",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.068,
+   "closest_doc": "src:wd-Q15040937",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_036",
-   "max_6gram_containment": 0.016,
-   "closest_doc": "wd-Q12061085",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.089,
+   "closest_doc": "src:wd-Q301996",
+   "longest_common_substring": 13,
    "flag": false
   },
   {
    "query_id": "web_re_037",
-   "max_6gram_containment": 0.007,
-   "closest_doc": "wd-Q55605098",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.086,
+   "closest_doc": "src:wd-Q7710235",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_re_038",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.119,
+   "closest_doc": "src:wd-Q13111039",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
@@ -284,72 +284,72 @@
   },
   {
    "query_id": "web_di_041",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.13,
+   "closest_doc": "src:wd-Q4932603",
+   "longest_common_substring": 12,
    "flag": false
   },
   {
    "query_id": "web_di_042",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.111,
+   "closest_doc": "src:wd-Q16508414",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_di_043",
-   "max_6gram_containment": 0.051,
-   "closest_doc": "wd-Q297511",
-   "longest_common_substring": 9,
+   "max_6gram_containment": 0.218,
+   "closest_doc": "src:wd-Q16893050",
+   "longest_common_substring": 12,
    "flag": false
   },
   {
    "query_id": "web_di_044",
-   "max_6gram_containment": 0.04,
-   "closest_doc": "wd-Q297511",
-   "longest_common_substring": 9,
+   "max_6gram_containment": 0.099,
+   "closest_doc": "src:wd-Q4932603",
+   "longest_common_substring": 8,
    "flag": false
   },
   {
    "query_id": "web_di_045",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.156,
+   "closest_doc": "src:wd-Q1929511",
+   "longest_common_substring": 12,
    "flag": false
   },
   {
    "query_id": "web_di_046",
-   "max_6gram_containment": 0.021,
-   "closest_doc": "wd-Q15233884",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.177,
+   "closest_doc": "src:wd-Q301996",
+   "longest_common_substring": 16,
    "flag": false
   },
   {
    "query_id": "web_di_047",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.169,
+   "closest_doc": "src:wd-Q88667786",
+   "longest_common_substring": 13,
    "flag": false
   },
   {
    "query_id": "web_di_048",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.09,
+   "closest_doc": "src:wd-Q2723631",
+   "longest_common_substring": 9,
    "flag": false
   },
   {
    "query_id": "web_di_049",
-   "max_6gram_containment": 0.009,
-   "closest_doc": "wd-Q85769387",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.167,
+   "closest_doc": "src:wd-Q4932603",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_di_050",
-   "max_6gram_containment": 0.018,
-   "closest_doc": "wd-Q55615608",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.138,
+   "closest_doc": "src:wd-Q4932603",
+   "longest_common_substring": 18,
    "flag": false
   },
   {
@@ -368,37 +368,37 @@
   },
   {
    "query_id": "web_di_053",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.15,
+   "closest_doc": "src:wd-Q463437",
+   "longest_common_substring": 18,
    "flag": false
   },
   {
    "query_id": "web_tw_054",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.165,
+   "closest_doc": "src:wd-Q463526",
+   "longest_common_substring": 17,
    "flag": false
   },
   {
    "query_id": "web_tw_055",
-   "max_6gram_containment": 0.024,
-   "closest_doc": "src:wv-77cdd151d4c8",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.155,
+   "closest_doc": "src:wd-Q463273",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_tw_056",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.231,
+   "closest_doc": "src:wd-Q463437",
+   "longest_common_substring": 18,
    "flag": false
   },
   {
    "query_id": "web_tw_057",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.195,
+   "closest_doc": "src:wd-Q301996",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
@@ -410,100 +410,100 @@
   },
   {
    "query_id": "web_re_059",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.126,
+   "closest_doc": "src:wd-Q12977948",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_re_060",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.138,
+   "closest_doc": "src:wd-Q5052661",
+   "longest_common_substring": 17,
    "flag": false
   },
   {
    "query_id": "web_re_061",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.131,
+   "closest_doc": "src:wd-Q3533901",
+   "longest_common_substring": 9,
    "flag": false
   },
   {
    "query_id": "web_re_062",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.121,
+   "closest_doc": "src:wd-Q3534498",
+   "longest_common_substring": 9,
    "flag": false
   },
   {
    "query_id": "web_re_063",
-   "max_6gram_containment": 0.005,
-   "closest_doc": "wd-Q1352",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.15,
+   "closest_doc": "src:wd-Q15040922",
+   "longest_common_substring": 14,
    "flag": false
   },
   {
    "query_id": "web_re_064",
-   "max_6gram_containment": 0.007,
-   "closest_doc": "wd-Q1659902",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.143,
+   "closest_doc": "src:wd-Q24738391",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_re_065",
-   "max_6gram_containment": 0.017,
-   "closest_doc": "wd-Q1659902",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.195,
+   "closest_doc": "src:wd-Q7809341",
+   "longest_common_substring": 17,
    "flag": false
   },
   {
    "query_id": "web_re_066",
-   "max_6gram_containment": 0.005,
-   "closest_doc": "wd-Q1659902",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.155,
+   "closest_doc": "src:wd-Q24738391",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_067",
-   "max_6gram_containment": 0.007,
-   "closest_doc": "wd-Q1659902",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.109,
+   "closest_doc": "src:wd-Q3524627",
+   "longest_common_substring": 11,
    "flag": false
   },
   {
    "query_id": "web_re_068",
-   "max_6gram_containment": 0.008,
-   "closest_doc": "wd-Q1659902",
-   "longest_common_substring": 6,
+   "max_6gram_containment": 0.187,
+   "closest_doc": "src:wd-Q3533841",
+   "longest_common_substring": 20,
    "flag": false
   },
   {
    "query_id": "web_re_069",
-   "max_6gram_containment": 0.0,
-   "closest_doc": null,
-   "longest_common_substring": 0,
+   "max_6gram_containment": 0.114,
+   "closest_doc": "src:wd-Q9885",
+   "longest_common_substring": 12,
    "flag": false
   },
   {
    "query_id": "web_re_070",
-   "max_6gram_containment": 0.017,
-   "closest_doc": "wd-Q1659902",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.125,
+   "closest_doc": "src:wd-Q3536493",
+   "longest_common_substring": 10,
    "flag": false
   },
   {
    "query_id": "web_re_071",
-   "max_6gram_containment": 0.01,
-   "closest_doc": "wd-Q1659902",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.125,
+   "closest_doc": "src:wd-Q3524627",
+   "longest_common_substring": 14,
    "flag": false
   },
   {
    "query_id": "web_re_072",
-   "max_6gram_containment": 0.01,
-   "closest_doc": "wd-Q1659902",
-   "longest_common_substring": 7,
+   "max_6gram_containment": 0.062,
+   "closest_doc": "src:wd-Q913399",
+   "longest_common_substring": 8,
    "flag": false
   }
  ]

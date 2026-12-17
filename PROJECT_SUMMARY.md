@@ -1,6 +1,6 @@
 # Pata: project summary (done and to do)
 
-*Written 17 Dec 2026, ~02:40 IST. Deadline: 17 Dec 2026, **18:00 IST**, when API access also ends. Feature freeze is
+*Updated 17 Dec 2026, ~12:40 IST. Deadline: 17 Dec 2026, **18:00 IST**, when API access also ends. Feature freeze is
 planned for about **15:00 IST**.*
 
 Pata is a BharatGen Embeddathon 2026 entry. It helps people find public places in India by **describing** them, in
@@ -37,14 +37,14 @@ Detailed documents:
 - **Sources:** Wikivoyage, Wikipedia, Wikidata, OpenStreetMap and Wikimedia Commons, all openly licensed, with licence
   and revision stored per source.
 - **States:** Maharashtra, Kerala, Tamil Nadu, Rajasthan, Karnataka, Uttarakhand, Himachal Pradesh, Goa.
-- **Live index** (`v20261216T164408Z`): **1,246 searchable places**.
-- **Database:** 2,770 places, of which 1,906 have enough text to be searchable (rich) and 864 are browse-only. It also
-  holds 14,471 names and aliases in several languages.
+- **Live index** (`v20261217T063519Z`, activated 12:35 IST): **2,129 searchable places** (previously 1,246).
+- **Database:** 3,010 places, of which 2,129 are searchable and 881 are browse-only.
+- **Searchable by state:** Maharashtra 399, Kerala 351, Karnataka 348, Tamil Nadu 306, Rajasthan 259, Uttarakhand 226,
+  Himachal Pradesh 159, Goa 81.
 - **Coverage expansion:**
   - The systematic Wikidata search (state × category) now saves results as they arrive and falls back to one query per
     district when a query times out.
-  - 242 more places were selected tonight, mainly Karnataka (40 → 150) and Goa (0 → 39). No earlier place was dropped.
-    Their downloads are running.
+  - 242 more places were added overnight, mainly Karnataka (40 → 150) and Goa (0 → 39). No earlier place was dropped.
 - **Text in other languages:** Hindi, Marathi and Tamil Wikipedia intros were downloaded (2,350). Tested, they gave no
   gain, so they are not used for search.
 
@@ -54,7 +54,7 @@ Detailed documents:
 | **Query instruction** (documented `"Retrieve text based on user query."`) | Dev MRR 0.352 → 0.489. **Held-out Hit@5 0.200 → 0.433, MRR 0.148 → 0.276**. Generic "hub" records appear less often | **Adopted in production** (fixed on dev before held-out) |
 | **Context length** | Limit is 2,048 tokens. Longer input returns HTTP 200 but is **silently truncated** | Recall refuses inputs that reach the limit |
 | **Needle in a haystack** (synthetic, 5 languages) | One detail is found well above chance at every length, but its weight fades as text grows. Tamil and Hinglish queries are weakest | Informs description length and memory guidance |
-| **Description length** (60-place pilot) | ~1,024-token source-backed descriptions: dev MRR 0.488 → 0.553; **held-out 0.210 → 0.335** (17 queries better, 6 worse; Hindi 0.19 → 0.46). 128 tokens is worse; 1,800 adds nothing | Chosen; **full index not built yet** (see §2) |
+| **Description length** (60-place pilot) | ~1,024-token source-backed descriptions: dev MRR 0.488 → 0.553; **held-out 0.210 → 0.335** (17 queries better, 6 worse; Hindi 0.19 → 0.46). 128 tokens is worse; 1,800 adds nothing | **Full index built and activated** (§1.4) |
 | **Dimensions** 2048/1024/512/256 (no API calls) | Every smaller size loses accuracy, Marathi most. Memory and speed don't matter at this scale | **Keep 2048** |
 | **Long vs short memories** (synthetic) | Surrounding a real memory with ~300 tokens of unrelated personal narrative cuts MRR 0.36 → 0.04–0.12 | Honest UI guidance; no workaround is allowed under the rules |
 
@@ -85,6 +85,21 @@ Detailed documents:
   **Coverage and description quality are the main limits.**
 - **Expansion index (1,906 places, short descriptions):** coverage rose to 0.515, but end-to-end accuracy did not
   improve, so it was **not activated**.
+- **Live index `v20261217T063519Z`** (2,129 places, ~1,024-token descriptions; activated because end-to-end results
+  improved):
+
+  | Metric | Before | Now |
+  |---|---|---|
+  | Seed test MRR | 0.342 | 0.533 |
+  | Seed test Hit@1 | 0.118 | 0.412 |
+  | Seed dev MRR | 0.692 | 0.790 |
+  | Web coverage | 0.397 | 0.559 |
+  | Web end-to-end Hit@5 | 0.147 | 0.162 |
+  | Web end-to-end Hit@20 | 0.191 | 0.221 |
+
+  - Web queries: 13 got better and 5 got worse.
+  - Regressions: web test-split MRR 0.132 → 0.119; two Marathi Discover queries now lose to generic town records.
+  - Record: `evaluation/index_decision_v20261217T063519Z.json`.
 
 ### 1.5 Compliance and security
 - One model adapter: `backend/app/services/param2.py`. It sends only the documented request fields, and every call is
@@ -95,7 +110,7 @@ Detailed documents:
 - GPS is never sent to the model.
 - **Disclosed:** code was written before the official start, and a two-request API smoke test ran at 16:57 IST. Git
   history is unmodified. Organizer clarification has been requested but **not received**.
-- **Token use:** about 982k tokens in total (index builds 638k, capability experiments about 340k).
+- **Token use:** about 1.93M tokens in total (index builds 1.58M, capability experiments about 340k).
 
 ### 1.6 Engineering
 - Backend: FastAPI, SQLite, NumPy. Frontend: React 19, Vite, TypeScript, Leaflet.
@@ -107,19 +122,13 @@ Detailed documents:
 
 ## 2. What is still to do
 
-### 2.1 In progress now (background)
-1. Downloading Wikipedia intros and Commons photos for the 242 new places.
-2. Downloading full English Wikipedia articles, which the ~1,024-token descriptions need. About half are done.
+### 2.1 Done since the last update
+- The full index with ~1,024-token descriptions was built (945,914 tokens), evaluated against production and **activated**.
 
-### 2.2 Next steps, in order
-| # | Step | Notes |
-|---|---|---|
-| 1 | Rebuild the place records with the new places | No API cost |
-| 2 | Write ~1,024-token descriptions into a **copy** of the database (`scripts/apply_long_descriptions.py`) | The live database and app are untouched |
-| 3 | Build a **candidate** index (`build_index.py --no-activate`), dry-run cost estimate first | **About 1.2M+ tokens**, more than everything used so far. **Needs confirmation that the key's limit can absorb it**; running out would also stop live searches |
-| 4 | Evaluate the candidate against the production baseline: seed and web sets, dev and held-out, coverage-aware | |
-| 5 | Activate it only if end-to-end results improve, then restart the server | Otherwise keep the current index and document why |
-| 6 | Final results update in README, `docs/PROJECT_STATUS.md` and `evaluation/README.md` | Partly done |
+### 2.2 Optional, only if time allows before the freeze
+- 464 searchable places still use short descriptions because their Wikipedia articles weren't downloaded in time
+  (the machine slept overnight). They could be fetched and re-embedded, re-embedding only the texts that changed,
+  followed by a re-evaluation.
 
 ### 2.3 Before submission (by ~15:00 IST freeze)
 - Final test run and a manual browser walkthrough of Discover, Recall (short and long memory) and Twin.
