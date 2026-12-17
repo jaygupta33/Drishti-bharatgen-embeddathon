@@ -1,7 +1,7 @@
 {
- "created_at": "2026-12-17T07:41:09+00:00",
- "index_version": "v20261217T063519Z",
- "n_places": 2129,
+ "created_at": "2026-12-17T12:51:41+00:00",
+ "index_version": "v20261217T080943Z",
+ "n_places": 2179,
  "query_instruction": "Retrieve text based on user query.",
  "model_calls": 0,
  "design": "Param 2 Embedding vs non-model retrieval baselines, on identical conditions (NO new model calls).\n\nHeld constant across methods: the live index's places (same ids), the same evaluation queries (seed + web-sourced,\nDiscover and Recall; Twin is reported separately), the same user-confirmed filters + product default kinds (the same\neligibility mask), the same stable id tie-break and the same metrics (rank within top 50).\n\nMethods (only the scoring changes):\n  param2      Param 2 Embedding: cosine(query vector with the documented instruction, place vector)   <- Pata\n  bm25        Okapi BM25 (k1=1.5, b=0.75) over word tokens of the embedded place text + ALL names/aliases\n  tfidf       TF-IDF keyword overlap (the evaluate.py keyword baseline), same text\n  char3       character-trigram TF-IDF cosine (\"fuzzy\" matching), same text\n  regex_name  regex/dictionary matching: a place scores if its name or any alias (any language, >= 4 chars) occurs\n              in the query as a whole phrase (2 points), or its town/destination name does (1 point)\n  random      expected value of a random ordering of the eligible places (exact, analytic)\nLexical methods get all multilingual aliases (more than Param 2's document text contains) to give them their best\nchance. No method is combined with another (Pata's ranking is Param 2 only).\n\nOutput: evaluation/baseline_comparison.json\n",
@@ -9,35 +9,35 @@
   "all": {
    "param2": {
     "n": 62,
-    "hit@1": 0.274,
+    "hit@1": 0.242,
     "hit@5": 0.484,
     "hit@10": 0.516,
     "hit@20": 0.581,
-    "mrr": 0.366
+    "mrr": 0.35
    },
    "bm25": {
     "n": 62,
-    "hit@1": 0.129,
+    "hit@1": 0.113,
     "hit@5": 0.21,
     "hit@10": 0.258,
-    "hit@20": 0.29,
-    "mrr": 0.167
+    "hit@20": 0.274,
+    "mrr": 0.161
    },
    "tfidf": {
     "n": 62,
-    "hit@1": 0.113,
+    "hit@1": 0.097,
     "hit@5": 0.21,
     "hit@10": 0.242,
     "hit@20": 0.274,
-    "mrr": 0.16
+    "mrr": 0.152
    },
    "char3": {
     "n": 62,
-    "hit@1": 0.048,
-    "hit@5": 0.177,
+    "hit@1": 0.032,
+    "hit@5": 0.145,
     "hit@10": 0.226,
     "hit@20": 0.323,
-    "mrr": 0.103
+    "mrr": 0.096
    },
    "regex_name": {
     "n": 62,
@@ -49,10 +49,10 @@
    },
    "random": {
     "n": 62,
-    "hit@1": 0.002,
+    "hit@1": 0.001,
     "hit@5": 0.007,
-    "hit@10": 0.015,
-    "hit@20": 0.028,
+    "hit@10": 0.014,
+    "hit@20": 0.027,
     "mrr": 0.006
    }
   },
@@ -63,7 +63,7 @@
     "hit@5": 0.727,
     "hit@10": 0.727,
     "hit@20": 0.818,
-    "mrr": 0.537
+    "mrr": 0.536
    },
    "bm25": {
     "n": 22,
@@ -71,7 +71,7 @@
     "hit@5": 0.318,
     "hit@10": 0.318,
     "hit@20": 0.318,
-    "mrr": 0.196
+    "mrr": 0.198
    },
    "tfidf": {
     "n": 22,
@@ -83,11 +83,11 @@
    },
    "char3": {
     "n": 22,
-    "hit@1": 0.045,
-    "hit@5": 0.182,
-    "hit@10": 0.227,
+    "hit@1": 0.0,
+    "hit@5": 0.091,
+    "hit@10": 0.182,
     "hit@20": 0.364,
-    "mrr": 0.107
+    "mrr": 0.065
    },
    "regex_name": {
     "n": 22,
@@ -101,43 +101,43 @@
     "n": 22,
     "hit@1": 0.002,
     "hit@5": 0.01,
-    "hit@10": 0.02,
-    "hit@20": 0.038,
-    "mrr": 0.009
+    "hit@10": 0.019,
+    "hit@20": 0.036,
+    "mrr": 0.008
    }
   },
   "heldout": {
    "param2": {
     "n": 40,
-    "hit@1": 0.2,
+    "hit@1": 0.15,
     "hit@5": 0.35,
     "hit@10": 0.4,
     "hit@20": 0.45,
-    "mrr": 0.273
+    "mrr": 0.248
    },
    "bm25": {
     "n": 40,
-    "hit@1": 0.125,
+    "hit@1": 0.1,
     "hit@5": 0.15,
     "hit@10": 0.225,
-    "hit@20": 0.275,
-    "mrr": 0.15
+    "hit@20": 0.25,
+    "mrr": 0.14
    },
    "tfidf": {
     "n": 40,
-    "hit@1": 0.125,
+    "hit@1": 0.1,
     "hit@5": 0.15,
     "hit@10": 0.2,
     "hit@20": 0.25,
-    "mrr": 0.149
+    "mrr": 0.137
    },
    "char3": {
     "n": 40,
     "hit@1": 0.05,
     "hit@5": 0.175,
-    "hit@10": 0.225,
+    "hit@10": 0.25,
     "hit@20": 0.3,
-    "mrr": 0.102
+    "mrr": 0.113
    },
    "regex_name": {
     "n": 40,
@@ -151,8 +151,8 @@
     "n": 40,
     "hit@1": 0.001,
     "hit@5": 0.006,
-    "hit@10": 0.012,
-    "hit@20": 0.023,
+    "hit@10": 0.011,
+    "hit@20": 0.022,
     "mrr": 0.005
    }
   }
@@ -161,35 +161,35 @@
   "seed": {
    "param2": {
     "n": 28,
-    "hit@1": 0.536,
+    "hit@1": 0.464,
     "hit@5": 0.786,
     "hit@10": 0.821,
     "hit@20": 0.893,
-    "mrr": 0.637
+    "mrr": 0.601
    },
    "bm25": {
     "n": 28,
-    "hit@1": 0.286,
+    "hit@1": 0.25,
     "hit@5": 0.464,
     "hit@10": 0.571,
-    "hit@20": 0.643,
-    "mrr": 0.367
+    "hit@20": 0.607,
+    "mrr": 0.354
    },
    "tfidf": {
     "n": 28,
-    "hit@1": 0.25,
+    "hit@1": 0.214,
     "hit@5": 0.464,
     "hit@10": 0.536,
     "hit@20": 0.571,
-    "mrr": 0.351
+    "mrr": 0.334
    },
    "char3": {
     "n": 28,
-    "hit@1": 0.107,
-    "hit@5": 0.286,
-    "hit@10": 0.357,
+    "hit@1": 0.071,
+    "hit@5": 0.214,
+    "hit@10": 0.321,
     "hit@20": 0.536,
-    "mrr": 0.18
+    "mrr": 0.146
    },
    "regex_name": {
     "n": 28,
@@ -215,7 +215,7 @@
     "hit@5": 0.235,
     "hit@10": 0.265,
     "hit@20": 0.324,
-    "mrr": 0.143
+    "mrr": 0.144
    },
    "bm25": {
     "n": 34,
@@ -237,9 +237,9 @@
     "n": 34,
     "hit@1": 0.0,
     "hit@5": 0.088,
-    "hit@10": 0.118,
+    "hit@10": 0.147,
     "hit@20": 0.147,
-    "mrr": 0.04
+    "mrr": 0.055
    },
    "regex_name": {
     "n": 34,
@@ -252,10 +252,10 @@
    "random": {
     "n": 34,
     "hit@1": 0.002,
-    "hit@5": 0.012,
-    "hit@10": 0.023,
-    "hit@20": 0.043,
-    "mrr": 0.01
+    "hit@5": 0.011,
+    "hit@10": 0.021,
+    "hit@20": 0.041,
+    "mrr": 0.009
    }
   }
  },
@@ -263,35 +263,35 @@
   "recall": {
    "param2": {
     "n": 54,
-    "hit@1": 0.296,
+    "hit@1": 0.259,
     "hit@5": 0.519,
     "hit@10": 0.537,
     "hit@20": 0.574,
-    "mrr": 0.387
+    "mrr": 0.369
    },
    "bm25": {
     "n": 54,
-    "hit@1": 0.148,
+    "hit@1": 0.13,
     "hit@5": 0.241,
     "hit@10": 0.296,
-    "hit@20": 0.333,
-    "mrr": 0.19
+    "hit@20": 0.315,
+    "mrr": 0.184
    },
    "tfidf": {
     "n": 54,
-    "hit@1": 0.13,
+    "hit@1": 0.111,
     "hit@5": 0.241,
     "hit@10": 0.278,
     "hit@20": 0.296,
-    "mrr": 0.183
+    "mrr": 0.174
    },
    "char3": {
     "n": 54,
-    "hit@1": 0.056,
-    "hit@5": 0.185,
-    "hit@10": 0.222,
+    "hit@1": 0.037,
+    "hit@5": 0.13,
+    "hit@10": 0.204,
     "hit@20": 0.315,
-    "mrr": 0.108
+    "mrr": 0.09
    },
    "regex_name": {
     "n": 54,
@@ -306,7 +306,7 @@
     "hit@1": 0.001,
     "hit@5": 0.003,
     "hit@10": 0.005,
-    "hit@20": 0.011,
+    "hit@20": 0.01,
     "mrr": 0.002
    }
   },
@@ -317,7 +317,7 @@
     "hit@5": 0.25,
     "hit@10": 0.375,
     "hit@20": 0.625,
-    "mrr": 0.225
+    "mrr": 0.227
    },
    "bm25": {
     "n": 8,
@@ -325,7 +325,7 @@
     "hit@5": 0.0,
     "hit@10": 0.0,
     "hit@20": 0.0,
-    "mrr": 0.006
+    "mrr": 0.005
    },
    "tfidf": {
     "n": 8,
@@ -338,10 +338,10 @@
    "char3": {
     "n": 8,
     "hit@1": 0.0,
-    "hit@5": 0.125,
-    "hit@10": 0.25,
+    "hit@5": 0.25,
+    "hit@10": 0.375,
     "hit@20": 0.375,
-    "mrr": 0.074
+    "mrr": 0.138
    },
    "regex_name": {
     "n": 8,
@@ -353,11 +353,11 @@
    },
    "random": {
     "n": 8,
-    "hit@1": 0.008,
-    "hit@5": 0.04,
-    "hit@10": 0.078,
-    "hit@20": 0.149,
-    "mrr": 0.033
+    "hit@1": 0.007,
+    "hit@5": 0.037,
+    "hit@10": 0.072,
+    "hit@20": 0.137,
+    "mrr": 0.031
    }
   }
  },
@@ -365,35 +365,35 @@
   "en": {
    "param2": {
     "n": 11,
-    "hit@1": 0.455,
+    "hit@1": 0.364,
     "hit@5": 0.818,
     "hit@10": 0.818,
     "hit@20": 0.909,
-    "mrr": 0.607
+    "mrr": 0.56
    },
    "bm25": {
+    "n": 11,
+    "hit@1": 0.455,
+    "hit@5": 0.909,
+    "hit@10": 0.909,
+    "hit@20": 0.909,
+    "mrr": 0.64
+   },
+   "tfidf": {
     "n": 11,
     "hit@1": 0.545,
     "hit@5": 0.909,
     "hit@10": 0.909,
-    "hit@20": 1.0,
-    "mrr": 0.682
-   },
-   "tfidf": {
-    "n": 11,
-    "hit@1": 0.636,
-    "hit@5": 0.909,
-    "hit@10": 0.909,
     "hit@20": 0.909,
-    "mrr": 0.725
+    "mrr": 0.679
    },
    "char3": {
     "n": 11,
-    "hit@1": 0.091,
-    "hit@5": 0.364,
-    "hit@10": 0.545,
+    "hit@1": 0.0,
+    "hit@5": 0.273,
+    "hit@10": 0.455,
     "hit@20": 0.727,
-    "mrr": 0.208
+    "mrr": 0.122
    },
    "regex_name": {
     "n": 11,
@@ -419,7 +419,7 @@
     "hit@5": 0.478,
     "hit@10": 0.522,
     "hit@20": 0.522,
-    "mrr": 0.344
+    "mrr": 0.345
    },
    "bm25": {
     "n": 23,
@@ -427,7 +427,7 @@
     "hit@5": 0.0,
     "hit@10": 0.087,
     "hit@20": 0.087,
-    "mrr": 0.01
+    "mrr": 0.012
    },
    "tfidf": {
     "n": 23,
@@ -440,10 +440,10 @@
    "char3": {
     "n": 23,
     "hit@1": 0.0,
-    "hit@5": 0.13,
+    "hit@5": 0.087,
     "hit@10": 0.13,
     "hit@20": 0.174,
-    "mrr": 0.047
+    "mrr": 0.051
    },
    "regex_name": {
     "n": 23,
@@ -455,8 +455,8 @@
    },
    "random": {
     "n": 23,
-    "hit@1": 0.001,
-    "hit@5": 0.003,
+    "hit@1": 0.0,
+    "hit@5": 0.002,
     "hit@10": 0.005,
     "hit@20": 0.01,
     "mrr": 0.002
@@ -469,7 +469,7 @@
     "hit@5": 0.5,
     "hit@10": 0.5,
     "hit@20": 0.75,
-    "mrr": 0.318
+    "mrr": 0.316
    },
    "bm25": {
     "n": 4,
@@ -477,7 +477,7 @@
     "hit@5": 0.5,
     "hit@10": 0.5,
     "hit@20": 0.75,
-    "mrr": 0.351
+    "mrr": 0.354
    },
    "tfidf": {
     "n": 4,
@@ -490,10 +490,10 @@
    "char3": {
     "n": 4,
     "hit@1": 0.0,
-    "hit@5": 0.25,
+    "hit@5": 0.0,
     "hit@10": 0.25,
     "hit@20": 0.25,
-    "mrr": 0.067
+    "mrr": 0.032
    },
    "regex_name": {
     "n": 4,
@@ -508,18 +508,18 @@
     "hit@1": 0.0,
     "hit@5": 0.002,
     "hit@10": 0.005,
-    "hit@20": 0.01,
+    "hit@20": 0.009,
     "mrr": 0.002
    }
   },
   "mr": {
    "param2": {
     "n": 16,
-    "hit@1": 0.188,
+    "hit@1": 0.125,
     "hit@5": 0.312,
     "hit@10": 0.375,
     "hit@20": 0.5,
-    "mrr": 0.271
+    "mrr": 0.24
    },
    "bm25": {
     "n": 16,
@@ -540,10 +540,10 @@
    "char3": {
     "n": 16,
     "hit@1": 0.062,
-    "hit@5": 0.125,
-    "hit@10": 0.188,
+    "hit@5": 0.188,
+    "hit@10": 0.25,
     "hit@20": 0.312,
-    "mrr": 0.105
+    "mrr": 0.138
    },
    "regex_name": {
     "n": 16,
@@ -556,10 +556,10 @@
    "random": {
     "n": 16,
     "hit@1": 0.004,
-    "hit@5": 0.021,
-    "hit@10": 0.041,
-    "hit@20": 0.079,
-    "mrr": 0.018
+    "hit@5": 0.02,
+    "hit@10": 0.038,
+    "hit@20": 0.073,
+    "mrr": 0.016
    }
   },
   "ta": {
@@ -569,7 +569,7 @@
     "hit@5": 0.375,
     "hit@10": 0.375,
     "hit@20": 0.375,
-    "mrr": 0.315
+    "mrr": 0.316
    },
    "bm25": {
     "n": 8,
@@ -577,7 +577,7 @@
     "hit@5": 0.0,
     "hit@10": 0.125,
     "hit@20": 0.125,
-    "mrr": 0.017
+    "mrr": 0.021
    },
    "tfidf": {
     "n": 8,
@@ -607,7 +607,7 @@
     "n": 8,
     "hit@1": 0.001,
     "hit@5": 0.003,
-    "hit@10": 0.007,
+    "hit@10": 0.006,
     "hit@20": 0.013,
     "mrr": 0.003
    }
@@ -616,17 +616,17 @@
  "head_to_head_vs_param2": {
   "bm25": {
    "param2_better": 36,
-   "tie": 19,
-   "baseline_better": 7
+   "tie": 18,
+   "baseline_better": 8
   },
   "tfidf": {
-   "param2_better": 38,
-   "tie": 17,
+   "param2_better": 37,
+   "tie": 18,
    "baseline_better": 7
   },
   "char3": {
-   "param2_better": 37,
-   "tie": 16,
+   "param2_better": 39,
+   "tie": 14,
    "baseline_better": 9
   },
   "regex_name": {
@@ -642,12 +642,12 @@
    "split": "dev",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": 1,
    "tfidf": 1,
-   "char3": 5,
+   "char3": 7,
    "regex_name": null
   },
   {
@@ -656,12 +656,12 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": null,
    "tfidf": null,
-   "char3": null,
+   "char3": 37,
    "regex_name": null
   },
   {
@@ -670,12 +670,12 @@
    "split": "test",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 1,
-   "bm25": 1,
-   "tfidf": 1,
-   "char3": 3,
+   "param2": 2,
+   "bm25": 2,
+   "tfidf": 2,
+   "char3": 4,
    "regex_name": null
   },
   {
@@ -684,12 +684,12 @@
    "split": "dev",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": 1,
    "tfidf": 1,
-   "char3": 1,
+   "char3": 3,
    "regex_name": null
   },
   {
@@ -698,12 +698,12 @@
    "split": "test",
    "lang": "hinglish",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
-   "bm25": 14,
+   "bm25": 12,
    "tfidf": 9,
-   "char3": 36,
+   "char3": null,
    "regex_name": 20
   },
   {
@@ -712,12 +712,12 @@
    "split": "dev",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
-   "bm25": 5,
+   "bm25": 4,
    "tfidf": 2,
-   "char3": 6,
+   "char3": 11,
    "regex_name": null
   },
   {
@@ -726,12 +726,12 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 22,
+   "param2": 23,
    "bm25": null,
    "tfidf": null,
-   "char3": 44,
+   "char3": 45,
    "regex_name": null
   },
   {
@@ -740,9 +740,9 @@
    "split": "dev",
    "lang": "hinglish",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 14,
+   "param2": 16,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -754,7 +754,7 @@
    "split": "test",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 3,
    "bm25": 1,
@@ -768,7 +768,7 @@
    "split": "dev",
    "lang": "ta",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 2,
    "bm25": null,
@@ -782,11 +782,11 @@
    "split": "test",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 2,
    "param2": 4,
-   "bm25": 19,
-   "tfidf": 35,
+   "bm25": 22,
+   "tfidf": 45,
    "char3": null,
    "regex_name": null
   },
@@ -796,7 +796,7 @@
    "split": "dev",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": null,
@@ -810,12 +810,12 @@
    "split": "test",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 42,
+   "param2": 44,
    "bm25": 2,
    "tfidf": 1,
-   "char3": 6,
+   "char3": 7,
    "regex_name": null
   },
   {
@@ -824,12 +824,12 @@
    "split": "dev",
    "lang": "ta",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": 37,
    "tfidf": null,
-   "char3": 13,
+   "char3": 12,
    "regex_name": null
   },
   {
@@ -838,9 +838,9 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 7,
+   "param2": 6,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -852,12 +852,12 @@
    "split": "dev",
    "lang": "hinglish",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": 1,
    "tfidf": 2,
-   "char3": 25,
+   "char3": 36,
    "regex_name": 9
   },
   {
@@ -866,12 +866,12 @@
    "split": "dev",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 2,
    "bm25": 4,
    "tfidf": 4,
-   "char3": 13,
+   "char3": 17,
    "regex_name": null
   },
   {
@@ -880,10 +880,10 @@
    "split": "test",
    "lang": "ta",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
-   "bm25": 9,
+   "bm25": 7,
    "tfidf": 9,
    "char3": 1,
    "regex_name": null
@@ -894,12 +894,12 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
-   "bm25": 8,
+   "bm25": 6,
    "tfidf": 23,
-   "char3": 4,
+   "char3": 3,
    "regex_name": null
   },
   {
@@ -908,7 +908,7 @@
    "split": "dev",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": 2,
@@ -922,7 +922,7 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 5,
    "bm25": null,
@@ -936,12 +936,12 @@
    "split": "dev",
    "lang": "mr",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": null,
    "tfidf": 25,
-   "char3": 18,
+   "char3": 17,
    "regex_name": null
   },
   {
@@ -950,12 +950,12 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": 9,
-   "tfidf": 19,
-   "char3": 36,
+   "tfidf": 16,
+   "char3": 31,
    "regex_name": null
   },
   {
@@ -964,12 +964,12 @@
    "split": "test",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 2,
    "bm25": 1,
    "tfidf": 1,
-   "char3": 47,
+   "char3": null,
    "regex_name": null
   },
   {
@@ -978,12 +978,12 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": null,
    "tfidf": null,
-   "char3": 18,
+   "char3": 16,
    "regex_name": null
   },
   {
@@ -992,12 +992,12 @@
    "split": "dev",
    "lang": "hinglish",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 5,
    "bm25": 3,
    "tfidf": 2,
-   "char3": 5,
+   "char3": 10,
    "regex_name": null
   },
   {
@@ -1006,12 +1006,12 @@
    "split": "test",
    "lang": "en",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 14,
+   "param2": 17,
    "bm25": 1,
    "tfidf": 1,
-   "char3": 13,
+   "char3": 14,
    "regex_name": null
   },
   {
@@ -1020,9 +1020,9 @@
    "split": "test",
    "lang": "mr",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 1,
+   "param2": 2,
    "bm25": 1,
    "tfidf": 2,
    "char3": 1,
@@ -1034,7 +1034,7 @@
    "split": "validation",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
@@ -1048,7 +1048,7 @@
    "split": "validation",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
@@ -1062,7 +1062,7 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
@@ -1076,9 +1076,9 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 45,
+   "param2": 48,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -1090,9 +1090,9 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 46,
+   "param2": 48,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -1104,7 +1104,7 @@
    "split": "validation",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
@@ -1118,7 +1118,7 @@
    "split": "validation",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 2,
    "bm25": null,
@@ -1132,9 +1132,9 @@
    "split": "dev",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 23,
+   "param2": 25,
    "bm25": null,
    "tfidf": null,
    "char3": 2,
@@ -1146,7 +1146,7 @@
    "split": "dev",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 5,
    "bm25": null,
@@ -1160,7 +1160,7 @@
    "split": "test",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 1,
    "bm25": null,
@@ -1174,12 +1174,12 @@
    "split": "validation",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
    "tfidf": null,
-   "char3": 5,
+   "char3": 6,
    "regex_name": null
   },
   {
@@ -1188,7 +1188,7 @@
    "split": "validation",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
@@ -1202,9 +1202,9 @@
    "split": "dev",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 28,
+   "param2": 31,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -1216,12 +1216,12 @@
    "split": "dev",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 2,
    "param2": 2,
    "bm25": null,
    "tfidf": null,
-   "char3": 37,
+   "char3": 32,
    "regex_name": null
   },
   {
@@ -1230,7 +1230,7 @@
    "split": "dev",
    "lang": "hi",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 5,
    "bm25": null,
@@ -1244,12 +1244,12 @@
    "split": "test",
    "lang": "mr",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": 2,
    "bm25": null,
    "tfidf": null,
-   "char3": null,
+   "char3": 47,
    "regex_name": null
   },
   {
@@ -1258,7 +1258,7 @@
    "split": "dev",
    "lang": "mr",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
@@ -1272,9 +1272,9 @@
    "split": "test",
    "lang": "mr",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 33,
+   "param2": 41,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -1286,12 +1286,12 @@
    "split": "test",
    "lang": "mr",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
    "tfidf": null,
-   "char3": 26,
+   "char3": 29,
    "regex_name": null
   },
   {
@@ -1300,7 +1300,7 @@
    "split": "test",
    "lang": "mr",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
@@ -1314,7 +1314,7 @@
    "split": "test",
    "lang": "mr",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
@@ -1328,9 +1328,9 @@
    "split": "test",
    "lang": "mr",
    "mode": "discover",
-   "eligible": 382,
+   "eligible": 418,
    "targets_eligible": 3,
-   "param2": 30,
+   "param2": 37,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -1342,9 +1342,9 @@
    "split": "dev",
    "lang": "mr",
    "mode": "discover",
-   "eligible": 382,
+   "eligible": 418,
    "targets_eligible": 1,
-   "param2": 17,
+   "param2": 19,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -1356,12 +1356,12 @@
    "split": "test",
    "lang": "mr",
    "mode": "discover",
-   "eligible": 382,
+   "eligible": 418,
    "targets_eligible": 1,
    "param2": 14,
    "bm25": null,
    "tfidf": null,
-   "char3": 6,
+   "char3": 2,
    "regex_name": null
   },
   {
@@ -1370,12 +1370,12 @@
    "split": "test",
    "lang": "mr",
    "mode": "discover",
-   "eligible": 382,
+   "eligible": 418,
    "targets_eligible": 3,
    "param2": null,
-   "bm25": 22,
+   "bm25": 23,
    "tfidf": 13,
-   "char3": 11,
+   "char3": 10,
    "regex_name": null
   },
   {
@@ -1384,12 +1384,12 @@
    "split": "test",
    "lang": "mr",
    "mode": "discover",
-   "eligible": 382,
+   "eligible": 418,
    "targets_eligible": 2,
-   "param2": 28,
+   "param2": 25,
    "bm25": null,
    "tfidf": null,
-   "char3": 3,
+   "char3": 2,
    "regex_name": null
   },
   {
@@ -1398,7 +1398,7 @@
    "split": "dev",
    "lang": "mr",
    "mode": "discover",
-   "eligible": 382,
+   "eligible": 418,
    "targets_eligible": 9,
    "param2": 1,
    "bm25": null,
@@ -1412,7 +1412,7 @@
    "split": "dev",
    "lang": "mr",
    "mode": "discover",
-   "eligible": 382,
+   "eligible": 418,
    "targets_eligible": 4,
    "param2": 2,
    "bm25": null,
@@ -1426,9 +1426,9 @@
    "split": "test",
    "lang": "mr",
    "mode": "discover",
-   "eligible": 382,
+   "eligible": 418,
    "targets_eligible": 2,
-   "param2": 10,
+   "param2": 8,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -1440,7 +1440,7 @@
    "split": "test",
    "lang": "ta",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 3,
    "param2": null,
    "bm25": null,
@@ -1454,7 +1454,7 @@
    "split": "dev",
    "lang": "ta",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 2,
    "param2": null,
    "bm25": null,
@@ -1468,9 +1468,9 @@
    "split": "test",
    "lang": "ta",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": null,
+   "param2": 36,
    "bm25": null,
    "tfidf": null,
    "char3": null,
@@ -1482,7 +1482,7 @@
    "split": "test",
    "lang": "ta",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
    "param2": null,
    "bm25": null,
@@ -1496,9 +1496,9 @@
    "split": "test",
    "lang": "ta",
    "mode": "recall",
-   "eligible": 2078,
+   "eligible": 2113,
    "targets_eligible": 1,
-   "param2": 48,
+   "param2": null,
    "bm25": null,
    "tfidf": null,
    "char3": null,

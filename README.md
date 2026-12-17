@@ -1,220 +1,247 @@
-# Drishti (दृष्टि) — Describe the place. Discover where it is.
+# Drishti (दृष्टि): describe a place in your own language and find where it is
 
-**Live demo: [http://drishti.3.26.159.123.nip.io](http://drishti.3.26.159.123.nip.io)** (also at [http://3.26.159.123](http://3.26.159.123)).
-Searches run on BharatGen Param 2 while API access is available; browsing and place details work at any time.
+| | |
+|---|---|
+| **Project name** | Drishti (दृष्टि, "sight" or "vision"). Earlier working name: Pata. |
+| **Live demo** | **[http://drishti.3.26.159.123.nip.io](http://drishti.3.26.159.123.nip.io)** (same site: [http://3.26.159.123](http://3.26.159.123)) |
+| **GitHub** | [github.com/jaygupta33/drishti-bharatgen-embeddathon](https://github.com/jaygupta33/drishti-bharatgen-embeddathon) |
+| **Languages tested on** | **All 22** scheduled languages of India, plus English ([results](evaluation/languages22/README.md)) |
+| **AI model** | **BharatGen Param 2 Embedding only.** No LLM, translation, speech, vision or re-ranking model ([every call](docs/model_calls.md)) |
+| **Hackathon** | BharatGen Embeddathon 2026 (Techfest 2026–27, IIT Bombay) |
 
-*Renamed from **Pata** on 17 Dec 2026. Git history, the repository folder and internal names (`PATA_*` environment
-variables, `scripts/`, the data-fetch User-Agent) keep the old name.*
+All documentation in one file: [`DRISHTI.md`](DRISHTI.md). Evaluation: [`evaluation/`](evaluation/README.md).
 
-**BharatGen Embeddathon 2026 (Techfest 2026–27, IIT Bombay).** Pata is a multilingual geographical discovery platform with a
-focused Mumbai pilot and existing coverage across eight Indian states. "Drishti" means *vision* or *sight*. People find public places by describing what they
-remember or want to experience, in English, Hindi, Marathi, Tamil or Hinglish.
+---
 
-> **The only AI model in Drishti is BharatGen Param 2 Embedding.** Everything else is ordinary code (filters, geometry,
-> cosine similarity, rules) and openly licensed data. No LLMs, translation, vision, speech or re-ranking models.
-> See [`docs/model_calls.md`](docs/model_calls.md) for every call. **All documentation in one file: [`DRISHTI.md`](DRISHTI.md).**
+## 1. The problem (use case)
 
-**Interface:** a flat "paper" style, following a redesign shared by the team:
-- **Look:** Nunito font (bundled, no Google Fonts request), a light grey desk with white paper cards, yellow primary
-  buttons and a white header whose tabs are underlined.
-- **Search box:** an index card with a red rule and ruled lines.
-- **Theme:** a light/dark toggle that follows the system setting until you choose. Map tiles are darkened in dark mode;
-  index cards stay paper-white.
-- **Motion:** turned off when the system asks for reduced motion.
-- **Start screen:** before any search, Discover shows the places in the current scope as photo cards and map markers,
-  with category chips (`GET /api/browse`).
-  - The list makes no model call and is **not ranked by AI**: photos first, then A to Z. The screen says so.
-  - Clicking a card or marker opens the place details. A search replaces this view.
+Most map and travel search in India expects you to **already know the exact name of a place, spelled in English**. That
+is not how people remember or ask about places:
 
-**Ranking pipeline (unchanged):** user-confirmed eligibility filters → Param 2 embeddings → direct cosine similarity →
-stable ID tie-break. Results are always shown as *possible candidates*.
+- *"बचपन में एक मंदिर गया था जो पहाड़ के ऊपर था और नीचे एक बड़ी झील थी"* (as a child I visited a temple on top of a hill with
+  a big lake below). They remember the experience, not the name.
+- *"मुंबई में समुद्र किनारे वाली मशहूर जगह जहाँ खाने के ठेले होते हैं"* (a famous seaside place in Mumbai with food stalls).
+  The answer is Juhu Beach, but the person doesn't type "Juhu Beach".
+- Someone who speaks Tamil, Bengali or Odia at home and finds it easier to describe a place in that language than in English.
 
-## Mumbai pilot
-The interface opens on **Mumbai pilot** scope, with a visible switch to **All covered regions**.
-- **Scope rule.** "Mumbai" is an explicit geographical eligibility filter applied *before* cosine ranking. Nothing is
-  added to the query text.
-- **Boundary.** The filter uses the Greater Mumbai municipal boundary (OpenStreetMap relation 7888990, ODbL), which covers
-  the island city and suburbs.
-  - It excludes the wider Mumbai Metropolitan Region: Thane, Navi Mumbai and Mira-Bhayandar. It also excludes Lonavala,
-    Pune and Alibaug.
-  - Elephanta is treated as a separate nearby destination and is outside the scope.
-  - Shore points (beaches, sea forts, promenades) within 1.25 km of the coastline boundary are included, unless they fall
-    inside a neighbouring municipal corporation (`backend/app/services/geo_boundary.py`, tested).
-- **Coverage (live index `v20261217T080943Z`):**
-  - 220 public places in Greater Mumbai: **185 searchable** and 35 browse-only (too little source text).
-  - Coordinates: 3 approximate, shown with an uncertainty circle and no directions link.
-  - Neighbourhood filter by Wikivoyage district: South, Fort, South Central, Western Suburbs, North Central, North and
-    Eastern Suburbs. A category filter and Search This Map Area are also available.
-  - **This is not full coverage of Mumbai.** Places with no open, licensed source are missing.
-- **Data audit:** [`evaluation/mumbai/audit_live.json`](evaluation/mumbai/audit_live.json) counts photos, sources,
-  coordinates and description lengths.
-- **Showcase:** [`docs/demo_examples_mumbai.md`](docs/demo_examples_mumbai.md) has real API outputs, not pinned and not
-  an evaluation.
-  - A seaside evening walk returns Bandstand, Carter Road and the Coastal Road promenades.
-  - The Haji Ali causeway memory (English and Marathi) returns Haji Ali Dargah at rank 1.
-  - A multi-paragraph memory of forest caves returns Kanheri Caves at rank 1.
-  - A Marathi query for Gothic heritage buildings returns the Victorian Gothic and Art Deco Ensembles at rank 1.
+A keyword search fails all three: the words in the question are not the words in the place's description, and often not
+even in the same script. **Drishti lets people across India describe a place in their own language, the way they
+experienced it, and shows the matching places on a map**, with the source text and a photo so they can check it is the
+right one. It also works the other way round: **mention a place you visited and Drishti finds where it is.**
 
-## What it does
-| Workflow | Example | How |
-|---|---|---|
-| **Discover** (default) | `मुंबई के पास कोई शांत जगह जहाँ झरना हो और ट्रेकिंग भी कर सकें।` + "from Mumbai, within 150 km" | Query → Param 2 → confirmed filters (origin + straight-line radius, type, state) → direct cosine ranking |
-| **Recall** | `बचपन में एक मंदिर गया था जो पहाड़ के ऊपर था और नीचे एक बड़ी झील थी। शायद राजस्थान में था।` | All indexed regions are searched by default. The remembered region is a view you can switch. Yes / No / Don't remember questions use only verified source facts. Unknowns are never removed. Undo and reset are available |
-| **Place Twin** | "like Manali, within 300 km of Mumbai" | Stored Param 2 vector of the reference place → cosine over eligible places (reference excluded). No new model call |
+**Example (live site, Mumbai):** "a popular beach with many food stalls" → 1. Juhu Beach, 2. Marvé Beach, 3. Girgaon
+Chowpatty. The same sentence found Juhu Beach first in Hindi, Marathi, Tamil and 14 other languages (17 of 22 tested).
 
-Confirmed filters: origin (GPS or a known place) + straight-line radius, type, Kind (default: places and towns), state, and
-"Search this map area". A place or state named in the text is only *suggested* ("Search near X?") and applies after a click.
-Every result shows its source excerpt (with revision link and license), mapped nearby features where OSM data exists,
-a three-state fact table (yes / no / unknown with method), a licensed photo or placeholder, an OSM link and a Google Maps directions link.
+## 2. What it does
 
-## Architecture
+Drishti turns every place's description, and your words, into Param 2 embeddings, then ranks places by how close their
+meaning is (cosine similarity), after the filters you choose (region, distance, type). Three ways to search:
+**Discover** (describe what you want: "a quiet waterfall with trekking near Mumbai"), **Recall** (describe a place you
+visited and answer yes / no / don't-remember questions to narrow it down) and **Place Twin** ("somewhere like Manali,
+within 300 km").
+
+## 3. Who it's for
+
+- **People who don't search in English**: the many Indians who are more comfortable in Hindi, Marathi, Tamil, Bengali,
+  Telugu or another Indian language, including mixed language such as Hinglish.
+- **People who remember an experience but not a name**: someone trying to find a temple, fort or beach they visited years
+  ago, or a place a relative described.
+- **Travellers and locals planning an outing** who know the kind of place they want ("a sea fort we can walk to at low
+  tide") but not where it is.
+- **Older users and first-time internet users**, for whom spelling an exact English name is the hardest part of search.
+
+## 4. Our aim, and why we are not there yet
+
+**Our main aim is for people to find everyday, local places and experiences in their own town, in their own language**,
+not only well-known travel destinations: the small temple by the lake, the chai stall near the station, the ghat where
+people gather in the evening, the park, the weekly market, the old library. Search should work for *"मेरे मोहल्ले में शाम
+को बैठने वाली शांत जगह"* (a quiet place to sit in the evening in my neighbourhood) as well as for the Gateway of India.
+
+**What stops us today is data, not the model.** Detailed information about small local places is held in commercial map
+and places databases such as the Google Places API. These are **charged per request**, and their terms limit storing and
+re-using their content, which an embedding index needs to do. Within a hackathon we could only use **open, freely
+licensed data** (Wikipedia, Wikivoyage, Wikidata, OpenStreetMap, Wikimedia Commons; section 8). Open data describes
+well-known places well but has little or no text for most neighbourhood places. So today Drishti covers 2,179 searchable
+places in 8 states, with a deeper Mumbai pilot (185 places), and **most local places in a town are not in the data yet**.
+
+Our evaluation (section 9) shows the rest of the system works: the data is indexed accurately, Param 2 finds the right
+place across all 22 languages, and when a search fails, the most common reason is that the place is not in the data.
+
+## 5. Future plans
+
+1. **Local coverage, town by town.** Partner with a places-data provider or a city or state open-data programme, or
+   license a commercial places dataset, so every temple, market, park, ghat and stall in a town has a description to search.
+2. **Community descriptions.** Let residents describe their own local places in their own language (moderated, with
+   consent and a clear licence). Each description makes that place findable by everyone else.
+3. **All of India.** Extend from 8 states and the Mumbai pilot to every state and union territory, starting with the
+   cities where open data is richest.
+4. **Native-speaker review** of the interface and test queries in all 22 languages. Today 3 languages have the full
+   interface and 16 have the core screens.
+5. **Easier input**, within the competition's single-model rule: guidance for the phone keyboard's own voice typing, and a
+   mobile-first layout.
+6. **Road distance and travel time** instead of straight-line distance, using an open routing engine on OpenStreetMap.
+7. **HTTPS and a proper domain**, so "use my location" works on phones, and a calibrated "no good match" signal.
+8. **Independent evaluation** with real memories collected from users with consent, rather than team-written queries.
+
+## 6. How it works
+
 ```
-Wikivoyage ─┐                                      ┌─ SQLite: places, aliases, sources(+license, revision),
-Wikidata  ──┼─ fetch (cached, resumable) ─ normalize ─ merge/dedupe ─ geo-enrich ─┤   attributes(3-state), landmarks, images
-Wikipedia ──┤                                      └─ standardized whole-place text ─ Param 2 ─ versioned NumPy index
-OSM/Commons ┘
-Query ─ Param 2 (query) ─┐
-Confirmed filters ───────┼─ eligibility mask ─ exact cosine top-K (stable id tie-break) ─ evidence + map + questions
-```
-- Backend: FastAPI + SQLite + NumPy (`backend/app`). Frontend: React + Vite + TypeScript + Leaflet (`frontend/`).
-- Ingestion: `scripts/ingest/{wikidata,wikivoyage,osm,wikipedia,commons}.py`, `scripts/build_places.py`, `scripts/audit.py`, `scripts/build_index.py`.
+Open data (Wikivoyage, Wikipedia, Wikidata, OpenStreetMap, Commons)
+  → fetch (cached, resumable) → normalise → merge and de-duplicate → one description text per place
+  → Param 2 Embedding (documents) → versioned NumPy index (2,179 × 2,048)
 
-## Run it
+Your words → Param 2 Embedding (query, with the documented retrieval instruction)
+Your filters (region, distance, type) → eligible places
+  → cosine similarity → stable ID tie-break → results with source text, licence, photo, map and directions
+```
+
+- **Ranking pipeline:** user-confirmed eligibility filters → Param 2 embeddings → direct cosine similarity → stable ID
+  tie-break. No keyword fusion, re-ranking or second model. Results are shown as *possible candidates*.
+- **Mumbai pilot:** the Greater Mumbai municipal boundary (OpenStreetMap relation 7888990) is a filter applied *before*
+  ranking; nothing is added to the query.
+- **Stack:** FastAPI + SQLite + NumPy (`backend/app`); React + Vite + TypeScript + Leaflet (`frontend/`).
+- **Interface languages:** English, Hindi and Marathi in full; 16 more (Tamil, Telugu, Kannada, Malayalam, Bengali,
+  Gujarati, Punjabi, Odia, Assamese, Nepali, Urdu, Sindhi, Konkani, Maithili, Dogri, Sanskrit) with core screens.
+  Search itself accepts any language.
+
+## 7. Model calls
+
+**The only model is BharatGen Param 2 Embedding** (`param2-embedding`, 2,048 dimensions), through one adapter:
+`backend/app/services/param2.py`. Full list with files and functions: [`docs/model_calls.md`](docs/model_calls.md).
+
+| # | When | What is sent | Result |
+|---|---|---|---|
+| 1 | Building the index (offline, only for places whose text changed) | Each place's description, up to about 1,024 tokens | One vector per place, stored in `data/index/` |
+| 2 | Each Discover search | The user's words, unchanged, with the instruction "Retrieve text based on user query." | One query vector, kept in memory only |
+| 3 | Each new Recall search | The user's memory (up to 5,000 characters; refused, never truncated, at the 2,048-token limit) | One query vector, kept 30 minutes for the session |
+| 4–6 | Evaluation and capability experiments only | Test queries and place texts | Metrics in `evaluation/` |
+
+**No model call** for Place Twin, refining with questions, filters, maps, distances, photos, name lookup or the start
+screen. **GPS never reaches the model.** Search text is never logged. About 1,650 calls and 2.3M tokens in total (local
+log, 17 Dec), almost all for building the index and for experiments.
+
+## 8. Places data and sources
+
+| | Count |
+|---|---|
+| Public places in the database | 3,076 in 8 states |
+| **Searchable** (enough text to embed) | **2,179** |
+| Browse-only (too little text, or only an approximate position) | 897 |
+| Searchable inside Greater Mumbai | 185 |
+| Places with a licensed photo | 1,482 |
+
+**Searchable places by state:** Maharashtra 449, Kerala 351, Karnataka 348, Tamil Nadu 306, Rajasthan 259, Uttarakhand
+226, Himachal Pradesh 159, Goa 81. **By kind:** places 1,833, towns and destinations 280, activities 53, neighbourhoods 13.
+
+| Source | What we use | Licence | Places |
+|---|---|---|---|
+| **Wikipedia** (English and Indian-language editions) | Article intros and sections, plus intros in Indian languages, each pinned to a revision | CC BY-SA 4.0 | 1,811 with an intro, 1,736 with article text, 1,016 with an Indian-language intro |
+| **Wikivoyage** (English) | Destination pages and their See / Do listings | CC BY-SA 4.0 | 1,635 listings, 282 destination pages |
+| **Wikidata** | Identity, coordinates, type, and place names in Indian languages | CC0 | 1,873 |
+| **OpenStreetMap** | Coordinates, nearby features (lakes, forts, beaches…), the Mumbai boundary | ODbL 1.0, © OpenStreetMap contributors | 1,916 |
+| **Wikimedia Commons** | One photo per place (CC0, public domain, CC BY or CC BY-SA only) | Per file | 1,482 |
+
+**Place names in Indian languages** (Wikidata, used for name lookup): Tamil 1,197 places, Hindi 1,051, Malayalam 791,
+Kannada 725, Telugu 711, Bengali 625, Marathi 560, Urdu 512, Punjabi 453, Gujarati 383, Sanskrit 230, Odia 221, Kashmiri
+180, Assamese 170, Nepali 163, Maithili 118, Santali 111, Konkani 66, Sindhi 33, Manipuri 14. Bodo and Dogri have none on
+Wikidata.
+
+**Not used:** Google Maps or Places data, review sites, scraped forums or any paid source. Every result links to its exact
+source revision and licence. Details: [`docs/data_sources.md`](docs/data_sources.md), [`docs/licenses.md`](docs/licenses.md).
+These counts come from [`evaluation/index_integrity_results.json`](evaluation/index_integrity_results.json).
+
+## 9. Evaluation and results
+
+Full details, every test query and how to re-run everything: **[`evaluation/README.md`](evaluation/README.md)**.
+
+**a) The data is indexed accurately** ([`evaluation/index_integrity.py`](evaluation/index_integrity.py), no model calls):
+
+| Check | Result |
+|---|---|
+| Every searchable place has exactly one vector, and no other place has one | 2,179 / 2,179 ✅ |
+| The text each vector was made from is the text in the database now | 2,179 / 2,179 ✅ |
+| Each vector is byte-for-byte what Param 2 returned for that text | 2,179 / 2,179 ✅ |
+| Vectors are 2,048-d, finite and unit length | ✅ |
+| Every searchable place has coordinates and a licensed, linked source | ✅ |
+| Typing a place's name in an Indian language finds that place first | 30 / 30 in every language with names (Santali 29 / 30, Manipuri 14 / 14) ✅ |
+
+**b) Search finds the right place** (Mumbai pilot, 32 queries in English, Hindi, Marathi and Hinglish):
+Hit@1 **0.625**, Hit@5 **0.875**, Hit@10 **0.938**, MRR **0.748**. (Hit@5 = the right place is in the top 5; MRR = 1 /
+rank of the right place, averaged.)
+
+**c) All 22 languages** (10 Mumbai queries per language, 230 queries):
+
+| | Hit@1 | Hit@3 | MRR |
+|---|---|---|---|
+| **Param 2 (Drishti)**, average over the 22 languages | **0.51** | **0.78** | **0.66** |
+| Keyword search on the same places, average over the 22 languages | 0.09 | – | 0.14 |
+| Param 2, English | 0.80 | 1.00 | 0.88 |
+| Keyword search, English | 0.90 | – | 0.93 |
+
+Keyword search only works when the query shares words with the English source text, so it fails in almost every Indian
+language; Param 2 matches meaning across scripts. Per-language table: [`evaluation/languages22/README.md`](evaluation/languages22/README.md).
+Every query with its English meaning, the expected place and the top 3 results:
+[`QUERIES_AND_RESULTS.md`](evaluation/languages22/QUERIES_AND_RESULTS.md).
+
+**d) Param 2 against keyword, fuzzy and regex search** (62 multilingual queries, same places and filters; live index
+`v20261217T080943Z`, [`baseline_comparison.json`](evaluation/baseline_comparison.json)):
+
+| Method | Hit@1 | Hit@5 | Hit@10 | MRR |
+|---|---|---|---|---|
+| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.350** |
+| BM25 keyword ranking | 0.113 | 0.210 | 0.258 | 0.161 |
+| TF-IDF keyword matching | 0.097 | 0.210 | 0.242 | 0.152 |
+| Fuzzy character matching | 0.032 | 0.145 | 0.226 | 0.096 |
+| Regex name matching | 0.000 | 0.000 | 0.016 | 0.003 |
+
+Param 2 ranks the right place higher than BM25 in 36 of 62 queries; BM25 is higher in 8. These queries are harder than
+the Mumbai set: half are realistic memories from travel blogs, and many of their places are not in the data.
+
+**e) Why searches fail: mostly coverage.** On realistic memories paraphrased from public travel blogs, we examined every
+Recall query whose right place was not in the top 5 (38 queries): **21 were places not in our data at all**, and 5 more
+were in the data without enough text to be searchable. Only 1 was a language-understanding failure
+([failure analysis](evaluation/web_sourced/failure_analysis_v1.json)). Coverage is the main limit, which is why our aim
+(section 4) depends on more local data.
+
+**Where ranking still misses:** similar places can outrank the target. "Gateway of India" queries often return the Ferry
+Wharf next to it; Powai Lake loses to Tulsi and Vihar lakes, which also have hills and crocodiles; and a query about the
+Siddhivinayak temple's Tuesday crowds usually returns a Hanuman temple. Very short queries such as "a place to meditate"
+can tie, so the site suggests adding details.
+
+**Caveats:** the test queries were written by the team with AI help and were not checked by native speakers (lowest
+confidence for Bodo, Kashmiri, Manipuri and Santali). There was no independent user study.
+
+## 10. Run it
+
 ```bash
-cp .env.example .env            # set PARAM2_API_KEY (server-side only), optionally PATA_CONTACT
-uv venv .venv && uv pip install --python .venv/bin/python fastapi 'uvicorn[standard]' httpx pydantic numpy mwparserfromhell python-dotenv pytest
+cp .env.example .env            # set PARAM2_API_KEY (server-side only)
+uv venv .venv && uv pip install --python .venv/bin/python -r deploy/requirements.txt mwparserfromhell pytest
 (cd frontend && npm install && npm run build)
 
-scripts/run_pipeline.sh                      # fetch → normalize → merge → enrich → audit  (resumable)
+scripts/run_pipeline.sh                      # fetch → normalise → merge → enrich → audit (resumable)
 .venv/bin/python scripts/build_index.py      # Param 2 document embeddings → data/index/
-.venv/bin/uvicorn backend.app.main:app --port 8765 --no-access-log   # API + built frontend at http://localhost:8765 (or scripts/serve.sh)
-# dev UI with hot reload: (cd frontend && npm run dev)  → http://localhost:5173 (proxies /api to :8765)
-.venv/bin/python -m pytest -q backend/tests
+bash scripts/serve.sh                        # API + website at http://localhost:8765
+.venv/bin/python -m pytest -q backend/tests  # 31 tests
+bash evaluation/run_evals.sh                 # evaluation (see evaluation/README.md)
 ```
-Environment variables: `PARAM2_API_BASE_URL`, `PARAM2_API_KEY`, `PARAM2_MODEL_ID` (default `param2-embedding`),
-`PARAM2_BATCH_SIZE` (16), `PATA_CONTACT` (sent in the User-Agent to Wikimedia/OSM, as their policies ask).
-Pipeline knobs: `STATES="Maharashtra,Kerala"`, `PER_STATE=40` (default, as used), `OSM_LIMIT=<cells>`. OSM can be assembled from a partial cache: `scripts/ingest/osm.py --build-from-cache`.
-Feature switches (`.env`): `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION`.
 
-## API (local routes, not provider endpoints)
-`GET /api/health` · `GET /api/coverage` · `GET /api/places?q=` (exact/prefix/substring name+alias lookup) · `GET /api/places/{id}` ·
-`POST /api/search/discover` · `POST /api/search/recall` · `POST /api/search/refine` · `POST /api/search/similar` ·
-`POST /api/compare` · `POST /api/feedback` · `GET /api/audit/model-calls`
+The database and index are not committed; the pipeline rebuilds them. To deploy on a server:
+`bash deploy/push.sh <host> <key.pem>` (nginx + systemd, per-IP rate limits; see `deploy/`).
 
-## Data and licenses
-Wikivoyage and Wikipedia text (CC BY-SA 4.0, linked to exact revisions), Wikidata (CC0), OpenStreetMap (ODbL, © OpenStreetMap
-contributors; includes the Greater Mumbai and neighbouring municipal boundaries), Wikimedia Commons photos (per-file license; only CC0/PD/CC BY/BY-SA shown). Details: [`docs/licenses.md`](docs/licenses.md).
-The built database is not committed. Rebuild it with the pipeline.
+## 11. Privacy
 
-## Privacy
-Users must acknowledge the disclosure before their first search: *"Your description is sent to BharatGen Param 2 to create a text embedding…"*.
-Query text is not logged or stored (access log off). Map tiles (OSM) and photos (Wikimedia) load from those servers, which see the user's IP. Recall sessions keep only the query vector in memory (30 min). GPS is optional, used only for
-distance filtering and never sent to the model. Feedback is anonymous and never changes the index. Public places only.
+Search text is sent to Param 2 to make an embedding, and users acknowledge this before their first search. It is never
+logged or stored. GPS is optional, used only for distance filters, and never sent to the model. Map tiles and photos load
+from OpenStreetMap and Wikimedia. Feedback is anonymous and never changes the index. Only public places are included.
 
-## When the API is unavailable or expired
-New Discover/Recall searches return an explicit "Param 2 unavailable" state. **No fallback model.** Browsing, name lookup,
-filters, place details and Place Twin (stored vectors) keep working, if organizers allow us to keep the vectors.
+## 12. Limitations
 
-## Coverage, evaluation and model use (17 Dec 2026, live index `v20261217T063519Z` → `v20261217T080943Z` at 13:42 IST)
-
-**Dataset.** 3,076 public places in 8 states: Maharashtra 567, Kerala 535, Karnataka 481, Tamil Nadu 441, Rajasthan
-380, Uttarakhand 343, Himachal Pradesh 228 and Goa 101.
-- **2,179 are searchable** (embedded with Param 2). 897 are browse-only because they have too little source text or an
-  approximate position with no Wikidata identity.
-- 1,482 places have a licensed photo.
-- Sources: Wikivoyage, Wikipedia, Wikidata, OpenStreetMap and Wikimedia Commons. Licences: [`docs/licenses.md`](docs/licenses.md).
-- No Google Maps or review-site data.
-
-**Param 2 capability work** ([`docs/param2_capability_evaluation.md`](docs/param2_capability_evaluation.md); every number
-comes from real requests):
-- **Instruction.** Queries use the documented instruction "Retrieve text based on user query." This was decided on dev
-  queries. On held-out queries it raised Hit@5 from 0.200 to 0.433 and MRR from 0.148 to 0.276.
-- **Long context.** The endpoint accepts at most 2,048 tokens and silently truncates longer input.
-  - Recall accepts multi-paragraph memories up to 5,000 characters and shows a token meter.
-  - It refuses rather than truncates input that reaches the limit.
-  - A needle-in-haystack test shows a specific detail dilutes as text grows.
-  - In a synthetic test, rambling narratives lowered MRR from 0.36 to 0.04–0.12, so the UI advises distinctive details.
-- **Description length.** Source-ordered place descriptions of about 1,024 tokens beat short ones on a held-out pilot
-  (MRR 0.210 → 0.335).
-- **Dimensions.** All 2,048 are kept; smaller sizes lost accuracy.
-
-**Param 2 vs keyword, fuzzy and regex search** (same index, queries and filters; only scoring changes;
-§10 of the capability document):
-
-| Method (no other AI model) | Hit@1 | Hit@5 | Hit@10 | Hit@20 | MRR |
-|---|---|---|---|---|---|
-| **Param 2 Embedding (Pata)** | **0.274** | **0.484** | **0.516** | **0.581** | **0.366** |
-| BM25 (standard search-engine ranking) | 0.129 | 0.210 | 0.258 | 0.290 | 0.167 |
-| TF-IDF keyword matching | 0.113 | 0.210 | 0.242 | 0.274 | 0.160 |
-| Fuzzy character-trigram matching | 0.048 | 0.177 | 0.226 | 0.323 | 0.103 |
-| Regex name/alias matching | 0.000 | 0.000 | 0.016 | 0.032 | 0.003 |
-| Random order (exact expectation) | 0.002 | 0.007 | 0.015 | 0.028 | 0.006 |
-
-- **Overall.** Param 2 ranks the right place higher than BM25 in 36 of 62 queries; BM25 is higher in 7 (p = 9×10⁻⁶).
-- **Where the gap comes from.** Hindi, Marathi and Tamil descriptions, where keyword search finds almost nothing.
-- **English.** BM25 is slightly better (MRR 0.68 vs 0.61, n=11).
-
-**Mumbai pilot evaluation** ([`evaluation/mumbai/`](evaluation/mumbai/)).
-- **Query set.**
-  - 32 queries: en 14, hi 8, mr 6 and Hinglish 4; Recall 20 and Discover 12.
-  - They were **constructed by the team with AI assistance**, are diagnostic only and are **not an independent
-    evaluation**.
-  - The set was frozen before the enriched candidate was evaluated. Caveat: its writer knew the list of candidate
-    places, and 3 queries target places that the enrichment added.
-- **Results** (end-to-end, n=32):
-
-| Index · scope | Hit@1 | Hit@5 | Hit@10 | MRR | Places eligible |
-|---|---|---|---|---|---|
-| Previous index · all regions | 0.219 | 0.531 | 0.656 | 0.354 | 2,078 |
-| Previous index · **Mumbai scope** | 0.594 | 0.844 | 0.875 | 0.701 | 123 |
-| Mumbai-enriched index · all regions | 0.344 | 0.656 | 0.812 | 0.486 | 2,126 |
-| **Mumbai-enriched index · Mumbai scope (live)** | **0.625** | **0.875** | **0.938** | **0.748** | 170 |
-
-- **Geo-filter benefit** (same index): MRR 0.354 → 0.701.
-- **Dataset expansion benefit** (same scope): MRR 0.701 → 0.748. This comes from coverage: 29 → 31 targets are
-  searchable. Rank changes among targets present in both indexes net to zero; 2 queries improved and 4 worsened, including
-  a Hinglish query that fell from rank 4 to 9.
-- **Pool and speed.** The Recall pool (top 200) contains the target for 94% of queries. Ranking takes about 1 ms; a
-  Param 2 query embedding takes a median 70 ms.
-
-**Nationwide evaluation and regressions** (same procedure; decision record
-[`evaluation/index_decision_v20261217T080943Z.json`](evaluation/index_decision_v20261217T080943Z.json)):
-- **Web-sourced set** (paraphrased public travelogues and threads; 68 answerable):
-  - Coverage 0.559; end-to-end Hit@5 0.162 and MRR 0.108.
-  - The Mumbai activation left these unchanged at every cutoff.
-  - The earlier long-description activation had raised coverage from 0.397 to 0.559 and Hit@20 from 0.191 to 0.221.
-- **Seed set** (team-written before data was fetched; 30 in corpus):
-  - Hit@5 stayed at 0.733.
-  - **Regression: Hit@1 0.500 → 0.433 and MRR 0.595 → 0.561.** Two queries fell from rank 1 to 2:
-    - Marathi "Gateway of India" now loses to the adjacent Ferry Wharf listing by 0.0006.
-    - "Bibi ka Maqbara" loses to Raudat Tahera, a Mumbai mausoleum.
-- **Earlier regressions still present:** web test-split MRR 0.132 → 0.119 (long-description index), and two Marathi
-  Discover queries that lose to generic town records.
-- **Coverage is the main limit.** About half of the remembered places in the web set are not in the dataset.
-- **Limits of the evidence.** There was no independent volunteer evaluation, and the no-match threshold could not be
-  calibrated. Details: [`evaluation/README.md`](evaluation/README.md).
-
-**Model calls and tokens** (`GET /api/audit/model-calls`; logged without query text):
-- In total: about 1,000 calls and 2.30M tokens, as of 13:45 IST on 17 Dec.
-- Document indexing: 1.95M tokens across all builds. Of that, the Mumbai build used 370,192 tokens: 521 new or changed
-  texts, dry-run estimate about 340k, with 1,658 vectors reused.
-- Experiments and evaluation: about 0.34M.
-- Live searches: about 3.4k tokens (0.15%).
-- Every build is dry-run for cost first and embeds only new or changed text. See [`docs/model_calls.md`](docs/model_calls.md).
-
-**Limitations.** Coverage is partial (Mumbai and nationally). Local places with no open source are missing. Hinglish is
-barely measured. Long memories dilute. OSM nearby-feature data is partial (325 of 461 map cells). The demo runs locally
-and sessions are held in memory. See [`docs/limitations.md`](docs/limitations.md).
-
-**Open questions.** Organizer approval is unresolved for:
-- Place Twin's use of stored vectors;
-- keeping vectors after the API window.
-
-**Controls.** Feature switches: `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION` (set to `0` to turn off).
-**Rollback.** Write `v20261217T063519Z` to `data/index/CURRENT` and restore `data/baseline/pata_before_mumbai_20261217.sqlite`.
-**More detail:** [`docs/offline_mode.md`](docs/offline_mode.md),
-[`docs/architecture.md`](docs/architecture.md).
+Coverage is partial (section 4), and small local places with no open source are missing. Hinglish is barely measured.
+Very long memories dilute the details that matter. Distances are straight-line. The test queries are not independent.
+See [`docs/limitations.md`](docs/limitations.md).
 
 ## Credits
-Data: Wikivoyage, Wikipedia, Wikidata, OpenStreetMap and Wikimedia Commons contributors. Software: FastAPI, NumPy, mwparserfromhell,
-React, Vite, Leaflet. Model: BharatGen Param 2 Embedding. AI coding assistants were used to write code; none run inside the product.
+
+**Data:** contributors to Wikipedia, Wikivoyage, Wikidata, OpenStreetMap and Wikimedia Commons (licences in section 8).
+**Model:** BharatGen Param 2 Embedding. **Software:** FastAPI, NumPy, SQLite, mwparserfromhell, React, Vite, Leaflet and
+nginx. **Built by:** Jay Gupta. AI coding assistants helped write code and test queries; none run inside the product.

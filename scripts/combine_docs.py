@@ -69,7 +69,7 @@ def main():
     summary = (ROOT / "PROJECT_SUMMARY.md").read_text()
     status = relink(section(summary, "## 2. Current status", None), "")
     readme = (ROOT / "README.md").read_text()
-    run = relink(section(readme, "## Run it", "## Data and licenses"), "")
+    run = relink(section(readme, "## 10. Run it", "## 11. Privacy"), "")
 
     out = [f"# Drishti (दृष्टि): everything in one file",
            "",

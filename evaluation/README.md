@@ -3,6 +3,55 @@
 Every number comes from real retrieval runs with direct cosine, the production ranking. Nothing here is fabricated or
 tuned on test data.
 
+## Start here (summary for judges, 17 Dec 2026, live index `v20261217T080943Z`)
+
+**What we tested, and the answer:**
+
+| Question | How | Result |
+|---|---|---|
+| Is the data indexed accurately? | `index_integrity.py` (no model calls) | **Yes.** 2,179 / 2,179 searchable places have exactly one vector; every vector was made from the place's current text and is byte-for-byte Param 2's output for it; all vectors 2,048-d and unit length; every place has coordinates and a licensed source. `index_integrity_results.json` |
+| Can people find a place by its name in their language? | Name lookup, 30 random names per language | **Yes.** Right place first 30 / 30 in every language with names (Santali 29 / 30, Manipuri 14 / 14). `languages22/name_lookup_results.json` |
+| Does describing a place find it? (Mumbai) | 32 queries, en / hi / mr / Hinglish | Hit@1 0.625, Hit@5 0.875, Hit@10 0.938, MRR 0.748. `mumbai/` |
+| Does it work in all 22 languages? | 10 queries × 22 languages + English (230) | Param 2 Hit@1 0.51, Hit@3 0.78, MRR 0.66 vs keyword Hit@1 0.09, MRR 0.14. `languages22/` |
+| Is Param 2 better than keyword search? | Same 62 queries, places and filters; only scoring changes | Param 2 MRR 0.350 vs BM25 0.161, TF-IDF 0.152, fuzzy 0.096, regex 0.003. `baseline_comparison.json` |
+| Why do searches fail? | Every failed web-memory Recall query (38) given one cause | **Coverage:** 21 places are not in the data, 5 lack searchable text; 1 language failure. `web_sourced/failure_analysis_v1.json` |
+
+**The main limit is coverage, not indexing or the model.** Open data (Wikipedia, Wikivoyage, Wikidata, OpenStreetMap,
+Commons) describes well-known places but has little text for small local places. The data that would cover them (for
+example the Google Places API) is paid and restricts storing its content. Sources and counts: the main
+[README, section 8](../README.md#8-places-data-and-sources) and `index_integrity_results.json`.
+
+**Test queries (all in this folder):**
+
+| File | What |
+|---|---|
+| `languages22/QUERIES_AND_RESULTS.md` | Every 22-language query with its English meaning, expected place, rank and top 3 |
+| `languages22/TEST_SHEET.md` | The same queries with a blank results column, for checking by hand on the live site |
+| `languages22/eval_queries.py`, `probe_queries.json`, `meditation_queries.json` | The 22-language queries as data |
+| `mumbai/benchmark_v1.jsonl` | The 32 Mumbai pilot queries with their target places |
+| `web_sourced/queries_web_v1.jsonl` | 58 + 14 memories paraphrased from public travel blogs (sources in `source_manifest.csv`) |
+
+**Evaluation scripts:**
+
+| Script | Model calls | Output |
+|---|---|---|
+| `evaluation/run_evals.sh` | none by default; `--api` re-runs the Param 2 searches | runs everything below |
+| `evaluation/index_integrity.py` | none | `index_integrity_results.json` |
+| `scripts/experiments/baselines_compare.py` | none (cached query vectors) | `baseline_comparison.json` |
+| `scripts/experiments/mumbai_eval.py` | 1 per query | `mumbai/results_*.json` |
+| `scripts/experiments/languages22_eval.py`, `languages22_probe.py` | 1 per query | `languages22/eval_results.json`, `results.json` |
+| `scripts/evaluate.py` | 1 per query (cached) | `results/report_*.json` |
+| `evaluation/web_sourced/build_web_eval.py`, `failure_analysis.py` | none | the web-sourced set and its failure analysis |
+
+The search and comparison scripts stay in `scripts/` because the tests and other scripts import them.
+
+**Caveats:** test queries were written by the team with AI help and not checked by native speakers; the web-sourced
+memories are AI paraphrases of real posts, not first-hand user queries; there was no independent user study.
+
+---
+
+## Detailed method and history
+
 ## Data sets
 | Set | File | n | Origin | Use |
 |---|---|---|---|---|

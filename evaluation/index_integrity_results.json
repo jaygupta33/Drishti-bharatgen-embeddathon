@@ -1,0 +1,154 @@
+{
+ "created_at": "2026-12-17T12:51:36+00:00",
+ "index_version": "v20261217T080943Z",
+ "model": "param2-embedding",
+ "model_calls_made": 0,
+ "all_checks_pass": true,
+ "checks": {
+  "one_vector_per_searchable_place": {
+   "searchable_places": 2179,
+   "vectors": 2179,
+   "duplicate_ids": 0,
+   "searchable_without_vector": 0,
+   "vector_for_browse_only_place": 0,
+   "vector_for_unknown_place": 0,
+   "pass": true
+  },
+  "vector_text_matches_database": {
+   "checked": 2179,
+   "mismatched": 0,
+   "pass": true
+  },
+  "vector_equals_param2_output": {
+   "checked": 2179,
+   "found_in_cache": 2179,
+   "byte_identical": 2179,
+   "max_abs_difference": 0.0,
+   "pass": true
+  },
+  "vectors_well_formed": {
+   "dim": 2048,
+   "expected_dim": 2048,
+   "finite": true,
+   "norm_min": 1.0,
+   "norm_max": 1.0,
+   "pass": true
+  },
+  "coordinates_and_licensed_sources": {
+   "searchable_without_coordinates": 0,
+   "searchable_without_licensed_source": 0,
+   "pass": true
+  }
+ },
+ "coverage": {
+  "places_total": 3076,
+  "searchable": 2179,
+  "browse_only": 897,
+  "searchable_by_state": {
+   "Maharashtra": 449,
+   "Kerala": 351,
+   "Karnataka": 348,
+   "Tamil Nadu": 306,
+   "Rajasthan": 259,
+   "Uttarakhand": 226,
+   "Himachal Pradesh": 159,
+   "Goa": 81
+  },
+  "searchable_by_kind": {
+   "place": 1833,
+   "destination": 280,
+   "activity": 53,
+   "area": 13
+  },
+  "searchable_in_greater_mumbai": 185,
+  "sources_by_kind_and_license": [
+   {
+    "kind": "openstreetmap",
+    "license": "ODbL 1.0",
+    "rows": 1916,
+    "places": 1916
+   },
+   {
+    "kind": "wikidata",
+    "license": "CC0 1.0",
+    "rows": 1873,
+    "places": 1873
+   },
+   {
+    "kind": "wikipedia_intro",
+    "license": "CC BY-SA 4.0",
+    "rows": 1811,
+    "places": 1811
+   },
+   {
+    "kind": "wikipedia_article",
+    "license": "CC BY-SA 4.0",
+    "rows": 1736,
+    "places": 1736
+   },
+   {
+    "kind": "wikivoyage_listing",
+    "license": "CC BY-SA 4.0",
+    "rows": 1647,
+    "places": 1635
+   },
+   {
+    "kind": "wikipedia_native_intro",
+    "license": "CC BY-SA 4.0",
+    "rows": 1250,
+    "places": 1016
+   },
+   {
+    "kind": "wikipedia_sections",
+    "license": "CC BY-SA 4.0",
+    "rows": 324,
+    "places": 324
+   },
+   {
+    "kind": "wikivoyage_lead",
+    "license": "CC BY-SA 4.0",
+    "rows": 282,
+    "places": 282
+   },
+   {
+    "kind": "wikivoyage_understand",
+    "license": "CC BY-SA 4.0",
+    "rows": 196,
+    "places": 196
+   }
+  ],
+  "places_with_licensed_photo": 1482,
+  "names_by_language_top": {
+   "en": 3076,
+   "ta": 1197,
+   "hi": 1051,
+   "ml": 791,
+   "kn": 725,
+   "te": 711,
+   "und": 638,
+   "bn": 625,
+   "mr": 560,
+   "ur": 512,
+   "pa": 453,
+   "gu": 383,
+   "sa": 230,
+   "or": 221,
+   "ks": 180,
+   "as": 170,
+   "ne": 163,
+   "mai": 118,
+   "sat": 111,
+   "gom": 66,
+   "sd": 33,
+   "etymology:wikidata": 18,
+   "mni": 14,
+   "fr": 10,
+   "zh": 9,
+   "ru": 7,
+   "de": 7,
+   "it": 5,
+   "pt": 4,
+   "cs": 3
+  }
+ }
+}
