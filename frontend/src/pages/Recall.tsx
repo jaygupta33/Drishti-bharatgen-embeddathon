@@ -1,8 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useContext, useMemo, useState } from 'react'
 import { api, ApiError } from '../api'
 import FilterBar, { emptyFilters, toApiFilters, type FilterState } from '../components/FilterBar'
 import Results, { DetectedChips, StateBanner } from '../components/Results'
-import { EXAMPLES, t, type Lang } from '../i18n'
+import { EXAMPLES, EXAMPLES_MUMBAI, t, type Lang } from '../i18n'
+import { ScopeContext } from '../scope'
 import type { Answer, BBox, Coverage, DetectedLocation, RecallResponse } from '../types'
 
 // Long Memory Search: Param 2 Embedding reads at most 2048 tokens (instruction included). 5000 characters stays
@@ -16,6 +17,7 @@ const estTokens = (s: string) => {
 }
 
 export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; coverage: Coverage | null; onOpen: (id: string) => void; gate: () => boolean }) {
+  const scope = useContext(ScopeContext)
   const [q, setQ] = useState('')
   const [f, setF] = useState<FilterState>(emptyFilters)
   const [region, setRegion] = useState('')
@@ -80,7 +82,7 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
         </p>
         {q.length > 400 && <p className="muted small long-tip">{t('longMemoryTip', lang)}</p>}
         <div className="examples"><span className="muted small">{t('examples', lang)}:</span>
-          {EXAMPLES.recall.map(x => <button type="button" key={x.text} onClick={() => { setQ(x.text); setHideDetected(false); run(x.text) }}><small>{x.lang}{x.missing ? ` · ${t('missingExample', lang)}` : ''}</small> {x.text}</button>)}
+          {(scope === 'mumbai' ? EXAMPLES_MUMBAI.recall as typeof EXAMPLES.recall : EXAMPLES.recall).map(x => <button type="button" key={x.text} onClick={() => { setQ(x.text); setHideDetected(false); run(x.text) }}><small>{x.lang}{x.missing ? ` · ${t('missingExample', lang)}` : ''}</small> {x.text}</button>)}
         </div>
         <div className="region-row">
           <label>{t('remembered', lang)}

@@ -1,11 +1,13 @@
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { api, ApiError } from '../api'
 import FilterBar, { emptyFilters, originOf, toApiFilters, type FilterState } from '../components/FilterBar'
 import Results, { DetectedChips, StateBanner } from '../components/Results'
-import { EXAMPLES, t, type Lang } from '../i18n'
+import { EXAMPLES, EXAMPLES_MUMBAI, t, type Lang } from '../i18n'
+import { ScopeContext } from '../scope'
 import type { BBox, Coverage, DetectedLocation, SearchResponse } from '../types'
 
 export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { lang: Lang; coverage: Coverage | null; onOpen: (id: string) => void; onSimilar?: (id: string) => void; gate: () => boolean }) {
+  const scope = useContext(ScopeContext)
   const [q, setQ] = useState('')
   const [f, setF] = useState<FilterState>(emptyFilters)
   const [res, setRes] = useState<SearchResponse | null>(null)
@@ -36,7 +38,7 @@ export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { 
           <button type="submit" disabled={busy}>{busy ? t('searching', lang) : t('search', lang)}</button>
         </div>
         <div className="examples"><span className="muted small">{t('examples', lang)}:</span>
-          {EXAMPLES.discover.map(x => <button type="button" key={x.text} onClick={() => { setQ(x.text); setHideDetected(false); run(x.text) }}><small>{x.lang}</small> {x.text}</button>)}
+          {(scope === 'mumbai' ? EXAMPLES_MUMBAI.discover as typeof EXAMPLES.discover : EXAMPLES.discover).map(x => <button type="button" key={x.text} onClick={() => { setQ(x.text); setHideDetected(false); run(x.text) }}><small>{x.lang}</small> {x.text}</button>)}
         </div>
       </form>
       <FilterBar lang={lang} f={f} set={setF} coverage={coverage} />

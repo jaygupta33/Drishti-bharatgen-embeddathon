@@ -120,3 +120,18 @@ export const EXAMPLES: Record<'discover' | 'recall', { text: string; lang: strin
     { text: 'पहाड़ों में बर्फ़ के बीच एक बहुत बड़ा बौद्ध मठ था, रंग-बिरंगे झंडे, अरुणाचल की यात्रा में देखा था', lang: 'Hindi', missing: true },
   ],
 }
+
+// Mumbai pilot examples (shown when the scope is "Mumbai pilot"). Each was run through the real API with Param 2 on
+// 17 Dec 2026 (docs/demo_examples_mumbai.md) and returned a plausible place. Showcase only, NOT evaluation data.
+export const EXAMPLES_MUMBAI = {
+  discover: [
+    { text: 'शाम को समुद्र किनारे टहलने की जगह, जहाँ लोग दीवार पर बैठकर सूरज डूबता देखते हैं', lang: 'Hindi' },
+    { text: 'A seaside promenade for an evening walk where people sit on the sea wall and watch the sunset', lang: 'English' },
+    { text: 'गॉथिक शैलीतील जुन्या दगडी इमारती आणि घड्याळाचा मनोरा', lang: 'Marathi' },
+  ],
+  recall: [
+    { text: 'समुद्रात एक दर्गा होता, तिथे जायला अरुंद रस्ता होता आणि भरतीच्या वेळी तो पाण्याखाली जातो', lang: 'Marathi' },
+    { text: 'A white mosque out in the sea that you reach by walking along a narrow causeway; at high tide the path goes under water', lang: 'English' },
+    { text: 'jungle ke beech pahadi pe purani Buddh gufaayein thi, pathar kaat ke banaye kamre aur ek bada hall', lang: 'Hinglish' },
+  ],
+}
