@@ -44,7 +44,7 @@ for lang, qs in EQ.Q.items():
         ks = np.array([sum(idf.get(t, 0) for t in qt & d) for d in docs])
         korder = [eids[i] for i in sorted(range(len(eids)), key=lambda i: (-ks[i], eids[i]))]
         rows.append({"lang": lang, "q": key, "param2": rank(order, targets[key]), "keyword": rank(korder, targets[key]),
-                     "top1": names[order[0]]})
+                     "top1": names[order[0]], "top3": [names[p] for p in order[:3]], "text": q})
     r = [x for x in rows if x["lang"] == lang]
     print(lang, "P2 hit1", sum(x["param2"] == 1 for x in r), "hit3", sum(x["param2"] <= 3 for x in r),
           "| KW hit1", sum(x["keyword"] == 1 for x in r), flush=True)

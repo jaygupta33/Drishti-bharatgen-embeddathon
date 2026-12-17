@@ -88,6 +88,8 @@ Exact Wikidata spellings are found; a user's own spelling often is not (lookup i
 All 16 added languages were written by the team with AI help and **need review by native speakers**. Searching works in all 22
 languages regardless of the interface language. Files: `frontend/src/i18n_more.ts`, `backend/app/services/questions_more.py`.
 
+Every query with its English meaning and top 3 results: [`QUERIES_AND_RESULTS.md`](QUERIES_AND_RESULTS.md).
+
 ## 4. Earlier probe (2 queries per language)
 
 See `probe_queries.json` / `results.json`: target first in 33 of 44, top 3 in 42.
