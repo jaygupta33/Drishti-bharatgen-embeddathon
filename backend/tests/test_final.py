@@ -357,3 +357,13 @@ def test_unclear_input_returns_no_results_and_makes_no_model_call(monkeypatch):
     assert r["state"] == "unclear_input" and r["results"] == [] and not called
     r = c.post("/api/search/recall", json={"query": "aaaaaaaa"}).json()
     assert r["state"] == "unclear_input" and r["next_questions"] == [] and not called
+
+
+def test_venues_listed_under_do_are_places_but_real_activities_stay_activities():
+    from backend.app.services.taxonomy import record_kind
+    for name in ["Coastal Road Promenade", "Mahalaxmi Racecourse", "Regal Cinema", "Prithvi Theatre", "Priyadarshini Space Planetarium"]:
+        assert record_kind(name, "activity", "do", False) == "place", name
+    for name in ["Stay at a Houseboat", "Nehru Trophy Snake Boat Races", "Gilbert Trail"]:
+        assert record_kind(name, "activity", "do", False) == "activity", name
+    from scripts.build_places import PLACE_CLASSES
+    assert {"promenade", "street", "movie theater"} <= PLACE_CLASSES and not {"festival", "airshow", "hiking trail"} & PLACE_CLASSES

@@ -134,7 +134,7 @@ log, 17 Dec), almost all for building the index and for experiments.
 | Places with a licensed photo | 1,482 |
 
 **Searchable places by state:** Maharashtra 449, Kerala 351, Karnataka 348, Tamil Nadu 306, Rajasthan 259, Uttarakhand
-226, Himachal Pradesh 159, Goa 81. **By kind:** places 1,833, towns and destinations 280, activities 53, neighbourhoods 13.
+226, Himachal Pradesh 159, Goa 81. **By kind:** places 1,859, towns and destinations 280, activities 27, neighbourhoods 13.
 
 | Source | What we use | Licence | Places |
 |---|---|---|---|
@@ -182,8 +182,8 @@ All scores run from 0 (never found) to 1 (always found). Higher is better.
 | Typing a place's name in an Indian language finds that place first | 30 / 30 in every language with names (Santali 29 / 30, Manipuri 14 / 14) ✅ |
 
 **b) Search finds the right place** (Mumbai pilot, 32 queries in English, Hindi, Marathi and Hinglish):
-Hit@1 **0.625**, Hit@5 **0.875**, Hit@10 **0.938**, MRR **0.748**: the right place came first for 20 of 32 queries and
-was in the top 10 for 30 of 32.
+Hit@1 **0.656**, Hit@5 **0.906**, Hit@10 **0.969**, MRR **0.775**: the right place came first for 21 of 32 queries and
+was in the top 10 for 31 of 32.
 
 **c) All 22 languages** (10 Mumbai queries per language, 230 queries):
 
@@ -204,10 +204,10 @@ Every query with its English meaning, the expected place and the top 3 results:
 
 | Method | Hit@1 | Hit@5 | Hit@10 | MRR |
 |---|---|---|---|---|
-| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.350** |
-| BM25 keyword ranking | 0.113 | 0.210 | 0.258 | 0.161 |
+| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.348** |
+| BM25 keyword ranking | 0.113 | 0.210 | 0.258 | 0.160 |
 | TF-IDF keyword matching | 0.097 | 0.210 | 0.242 | 0.152 |
-| Fuzzy character matching | 0.032 | 0.145 | 0.226 | 0.096 |
+| Fuzzy character matching | 0.032 | 0.145 | 0.226 | 0.091 |
 | Regex name matching | 0.000 | 0.000 | 0.016 | 0.003 |
 
 Param 2 ranks the right place higher than BM25 in 36 of 62 queries; BM25 is higher in 8. These queries are harder than

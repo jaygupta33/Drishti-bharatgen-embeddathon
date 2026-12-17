@@ -1,0 +1,480 @@
+{
+ "created_at": "2026-12-17T14:05:21+00:00",
+ "label": "after_place_reclass",
+ "index_version": "v20261217T080943Z",
+ "data_dir": "data",
+ "query_instruction": "Retrieve text based on user query.",
+ "benchmark": "evaluation/mumbai/benchmark_v1.jsonl (32 constructed diagnostic queries; not independent)",
+ "n_queries": 32,
+ "coverage": {
+  "in_dataset": 32,
+  "searchable": 31,
+  "searchable_inside_mumbai_scope": 31
+ },
+ "eligible_places": {
+  "all": 2139,
+  "mumbai": 172
+ },
+ "conditional_on_searchable": {
+  "all_regions": {
+   "n": 31,
+   "hit@1": 0.387,
+   "hit@5": 0.71,
+   "hit@10": 0.871,
+   "hit@20": 0.935,
+   "mrr": 0.534
+  },
+  "mumbai_scope": {
+   "n": 31,
+   "hit@1": 0.677,
+   "hit@5": 0.935,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "mrr": 0.8
+  }
+ },
+ "end_to_end": {
+  "all_regions": {
+   "n": 32,
+   "hit@1": 0.375,
+   "hit@5": 0.688,
+   "hit@10": 0.844,
+   "hit@20": 0.906,
+   "mrr": 0.518
+  },
+  "mumbai_scope": {
+   "n": 32,
+   "hit@1": 0.656,
+   "hit@5": 0.906,
+   "hit@10": 0.969,
+   "hit@20": 0.969,
+   "mrr": 0.775
+  }
+ },
+ "recall_pool_coverage_top200_mumbai": 0.969,
+ "by_language_mumbai_scope_end_to_end": {
+  "en": {
+   "n": 14,
+   "hit@1": 0.714,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "mrr": 0.827
+  },
+  "hi": {
+   "n": 8,
+   "hit@1": 0.625,
+   "hit@5": 1.0,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "mrr": 0.812
+  },
+  "hinglish": {
+   "n": 4,
+   "hit@1": 0.5,
+   "hit@5": 0.5,
+   "hit@10": 1.0,
+   "hit@20": 1.0,
+   "mrr": 0.553
+  },
+  "mr": {
+   "n": 6,
+   "hit@1": 0.667,
+   "hit@5": 0.833,
+   "hit@10": 0.833,
+   "hit@20": 0.833,
+   "mrr": 0.75
+  }
+ },
+ "latency_ms": {
+  "param2_embed_median": null,
+  "param2_embed_n": 0,
+  "rank_both_scopes_median": 1.49
+ },
+ "rows": [
+  {
+   "id": "mum_001",
+   "lang": "en",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_002",
+   "lang": "hi",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_003",
+   "lang": "mr",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": false,
+   "in_mumbai_scope": false,
+   "rank_all": null,
+   "eligible_all": 2139,
+   "rank_mumbai": null,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_004",
+   "lang": "en",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 5,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_005",
+   "lang": "hinglish",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 7,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_006",
+   "lang": "en",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 7,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_007",
+   "lang": "hi",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 16,
+   "eligible_all": 2139,
+   "rank_mumbai": 2,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_008",
+   "lang": "en",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 2,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_009",
+   "lang": "hi",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 2,
+   "eligible_all": 2139,
+   "rank_mumbai": 2,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_010",
+   "lang": "mr",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_011",
+   "lang": "en",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_012",
+   "lang": "hinglish",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 4,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_013",
+   "lang": "hi",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 8,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_014",
+   "lang": "en",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 6,
+   "eligible_all": 2139,
+   "rank_mumbai": 2,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_015",
+   "lang": "en",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 2,
+   "eligible_all": 2139,
+   "rank_mumbai": 2,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_016",
+   "lang": "mr",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 3,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_017",
+   "lang": "en",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 20,
+   "eligible_all": 2139,
+   "rank_mumbai": 4,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_018",
+   "lang": "hi",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_019",
+   "lang": "en",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_020",
+   "lang": "hinglish",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 38,
+   "eligible_all": 2139,
+   "rank_mumbai": 9,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_021",
+   "lang": "en",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_022",
+   "lang": "mr",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 2,
+   "eligible_all": 2139,
+   "rank_mumbai": 2,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_023",
+   "lang": "en",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 5,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_024",
+   "lang": "hi",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_025",
+   "lang": "en",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_026",
+   "lang": "hinglish",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 73,
+   "eligible_all": 2139,
+   "rank_mumbai": 10,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_027",
+   "lang": "mr",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 4,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_028",
+   "lang": "en",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_029",
+   "lang": "hi",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 2,
+   "eligible_all": 2139,
+   "rank_mumbai": 2,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_030",
+   "lang": "en",
+   "mode": "discover",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 9,
+   "eligible_all": 2139,
+   "rank_mumbai": 3,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_031",
+   "lang": "mr",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  },
+  {
+   "id": "mum_032",
+   "lang": "hi",
+   "mode": "recall",
+   "in_dataset": true,
+   "searchable": true,
+   "in_mumbai_scope": true,
+   "rank_all": 1,
+   "eligible_all": 2139,
+   "rank_mumbai": 1,
+   "eligible_mumbai": 172
+  }
+ ]
+}

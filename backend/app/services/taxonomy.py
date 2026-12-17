@@ -109,7 +109,8 @@ _ACTIVITY_NAME = re.compile(
     r"festival|show|camping|stay)s?\b(?!.*\b(fort|temple|lake|falls?|palace|beach|cave|museum)\b)", re.I)
 _DO_IMPERATIVE = re.compile(r"^(watch|climb|photo session|picnic|walk|take|go|ride|hike|trek|swim|enjoy|explore|visit|"
                             r"see|try|learn|join|attend|stroll|relax|experience)\b", re.I)
-_VENUE_NAME = re.compile(r"\b(stadium|maidan|ground|sports complex|club|gymkhana)\b", re.I)
+_VENUE_NAME = re.compile(r"\b(stadium|maidan|ground|sports complex|club|gymkhana|promenade|esplanade|race ?course|"
+                         r"cinema|theatre|theater|auditorium|planetarium)\b", re.I)
 PHYSICAL_CATEGORIES = {"waterfall", "beach", "dam", "lake", "stepwell", "fort", "palace", "gurudwara", "mosque",
                        "dargah", "church", "monastery", "temple", "cave", "museum", "tomb", "wildlife", "viewpoint",
                        "peak", "island", "river", "park", "market", "monument"}

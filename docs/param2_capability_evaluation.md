@@ -291,7 +291,8 @@ When these experiments were run, all calls totalled 982k tokens (index builds 63
 Script: `scripts/experiments/baselines_compare.py` → `evaluation/baseline_comparison.json`. It makes no model calls.
 
 Only the scoring method changes. Everything else is identical:
-- The live index `v20261217T080943Z` (2,179 places; re-run 17 Dec after the Mumbai enrichment).
+- The live index `v20261217T080943Z` (2,179 places; re-run 17 Dec after the Mumbai enrichment and the venue
+  reclassification).
 - The same 62 Discover and Recall queries with a searchable target (seed and web-sourced, all splits).
 - The same user-confirmed filters and default place kinds.
 - The same stable tie-break and the same metrics.
@@ -304,19 +305,19 @@ All queries (n=62):
 
 | Method (no other AI model) | Hit@1 | Hit@5 | Hit@10 | Hit@20 | MRR |
 |---|---|---|---|---|---|
-| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.581** | **0.350** |
-| BM25 (standard search-engine ranking) | 0.113 | 0.210 | 0.258 | 0.274 | 0.161 |
+| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.581** | **0.348** |
+| BM25 (standard search-engine ranking) | 0.113 | 0.210 | 0.258 | 0.274 | 0.160 |
 | TF-IDF keyword matching | 0.097 | 0.210 | 0.242 | 0.274 | 0.152 |
-| Fuzzy character-trigram matching | 0.032 | 0.145 | 0.226 | 0.323 | 0.096 |
+| Fuzzy character-trigram matching | 0.032 | 0.145 | 0.226 | 0.323 | 0.091 |
 | Regex name/alias matching | 0.000 | 0.000 | 0.016 | 0.032 | 0.003 |
-| Random order (exact expectation) | 0.001 | 0.007 | 0.014 | 0.027 | 0.006 |
+| Random order (exact expectation) | 0.001 | 0.007 | 0.013 | 0.026 | 0.006 |
 
 **Dev vs held-out MRR:**
 
 | Method | Dev (n=22) | Held-out (n=40) |
 |---|---|---|
-| Param 2 | 0.536 | 0.248 |
-| BM25 | 0.198 | 0.140 |
+| Param 2 | 0.536 | 0.244 |
+| BM25 | 0.198 | 0.139 |
 | Regex name matching | 0.005 | 0.001 |
 
 **Per query:**
@@ -329,12 +330,12 @@ All queries (n=62):
 | Language | n | Param 2 | BM25 | Regex |
 |---|---|---|---|---|
 | English | 11 | 0.560 | **0.640** | 0.000 |
-| Hindi | 23 | **0.345** | 0.012 | 0.000 |
+| Hindi | 23 | **0.337** | 0.012 | 0.000 |
 | Marathi | 16 | **0.240** | 0.065 | 0.000 |
-| Tamil | 8 | **0.316** | 0.021 | 0.000 |
+| Tamil | 8 | **0.316** | 0.019 | 0.000 |
 | Hinglish | 4 | 0.316 | 0.354 | 0.040 |
 
-By mode (MRR): Recall 0.369 vs BM25 0.184. Discover 0.227 vs 0.005 (n=8).
+By mode (MRR): Recall 0.365 vs BM25 0.183. Discover 0.227 vs 0.005 (n=8).
 
 By query set (Hit@5): seed 0.786 vs BM25 0.464. Web-sourced 0.235 vs BM25 0.000.
 

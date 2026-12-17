@@ -11,9 +11,9 @@ tuned on test data.
 |---|---|---|
 | Is the data indexed accurately? | `index_integrity.py` (no model calls) | **Yes.** 2,179 / 2,179 searchable places have exactly one vector; every vector was made from the place's current text and is byte-for-byte Param 2's output for it; all vectors 2,048-d and unit length; every place has coordinates and a licensed source. `index_integrity_results.json` |
 | Can people find a place by its name in their language? | Name lookup, 30 random names per language | **Yes.** Right place first 30 / 30 in every language with names (Santali 29 / 30, Manipuri 14 / 14). `languages22/name_lookup_results.json` |
-| Does describing a place find it? (Mumbai) | 32 queries, en / hi / mr / Hinglish | Hit@1 0.625, Hit@5 0.875, Hit@10 0.938, MRR 0.748. `mumbai/` |
+| Does describing a place find it? (Mumbai) | 32 queries, en / hi / mr / Hinglish | Hit@1 0.656, Hit@5 0.906, Hit@10 0.969, MRR 0.775. `mumbai/results_after_place_reclass.json` |
 | Does it work in all 22 languages? | 10 queries × 22 languages + English (230) | Param 2 Hit@1 0.51, Hit@3 0.78, MRR 0.66 vs keyword Hit@1 0.09, MRR 0.14. `languages22/` |
-| Is Param 2 better than keyword search? | Same 62 queries, places and filters; only scoring changes | Param 2 MRR 0.350 vs BM25 0.161, TF-IDF 0.152, fuzzy 0.096, regex 0.003. `baseline_comparison.json` |
+| Is Param 2 better than keyword search? | Same 62 queries, places and filters; only scoring changes | Param 2 MRR 0.348 vs BM25 0.160, TF-IDF 0.152, fuzzy 0.091, regex 0.003. `baseline_comparison.json` |
 | Does it refuse gibberish and off-topic text? | Rule check (no model) + a similarity floor of 0.52, on 305 real queries vs 30 gibberish and 12 off-topic inputs | Refuses **0 / 305** real queries; refuses 27 / 30 gibberish and 10 / 12 off-topic. A "show closest places anyway" button covers mistakes. `nonsense_floor_results.json` |
 | Why do searches fail? | Every failed web-memory Recall query (38) given one cause | **Coverage:** 21 places are not in the data, 5 lack searchable text; 1 language failure. `web_sourced/failure_analysis_v1.json` |
 

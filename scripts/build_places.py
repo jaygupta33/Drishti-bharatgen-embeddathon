@@ -31,6 +31,13 @@ from common import read_jsonl, write_jsonl  # noqa: E402
 P = config.PROCESSED_DIR
 APPROX_MAX_KM = 15
 AREA_CLASSES = {"neighborhood", "suburb"}  # Wikidata P31 labels that make a record kind "area"
+# Wikidata P31 labels of physical places that Wikivoyage lists under "Do" (17 Dec, user-approved): such records are
+# places (Marine Drive, Bandstand, theatres, racecourses), not activities, so the default "Places and towns" filter
+# includes them. Festivals, air shows, trails and organisations keep kind "activity".
+PLACE_CLASSES = {"thoroughfare", "promenade", "street", "esplanade", "performing arts center", "theatre building",
+                 "movie theater", "airport", "heliport", "commercial traffic aerodrome", "film studio", "cultural center",
+                 "horse racing venue", "Rathaus", "protected area", "built structure", "group of structures or buildings",
+                 "human settlement"}
 RICH_MIN_SOURCE_CHARS = 160  # chosen on the dev split only (2026-12-16)
 EMBED_OSM_SENTENCE = False  # see decision note where embed_text is built
 ELIGIBILITY_D1 = True  # see decision note where the tier is set
@@ -463,6 +470,8 @@ def main(points_only=False):
         # but outside the default "Places and towns" filter. Measured: Mumbai and nationwide metrics unchanged.
         if rkind == "place" and e and any(class_labels.get(c, "") in AREA_CLASSES for c in e.get("p31", [])):
             rkind = "area"
+        if rkind == "activity" and e and any(class_labels.get(c, "") in PLACE_CLASSES for c in e.get("p31", [])):
+            rkind = "place"
         elig_note = (None if tier == "rich" else
                      "approximate location without Wikidata identity (eligibility rule D1)" if d1_excluded else
                      f"under {RICH_MIN_SOURCE_CHARS} chars of source text")

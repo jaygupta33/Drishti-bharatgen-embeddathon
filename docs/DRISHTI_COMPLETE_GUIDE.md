@@ -410,15 +410,15 @@ Metrics, in plain words:
 ### 8.1 Param 2 against non-AI search (62 queries, same data and filters)
 | Method | Hit@1 | Hit@5 | MRR |
 |---|---|---|---|
-| **Param 2 (Drishti)** | **0.242** | **0.484** | **0.350** |
-| BM25 (search-engine keyword ranking) | 0.113 | 0.210 | 0.161 |
+| **Param 2 (Drishti)** | **0.242** | **0.484** | **0.348** |
+| BM25 (search-engine keyword ranking) | 0.113 | 0.210 | 0.160 |
 | TF-IDF keywords | 0.097 | 0.210 | 0.152 |
-| Fuzzy character matching | 0.032 | 0.145 | 0.096 |
+| Fuzzy character matching | 0.032 | 0.145 | 0.091 |
 | Regex name matching | 0.000 | 0.000 | 0.003 |
 | Random | 0.001 | 0.007 | 0.006 |
 
 - Param 2 is better on 36 queries and BM25 on 8 (p = 3×10⁻⁵). Live index `v20261217T080943Z`.
-- The gap comes from **Hindi, Marathi and Tamil**: keyword search scores MRR 0.01–0.07 there, against 0.24–0.35 for
+- The gap comes from **Hindi, Marathi and Tamil**: keyword search scores MRR 0.01–0.07 there, against 0.24–0.34 for
   Param 2.
 - On English, BM25 is slightly better (0.64 vs 0.56, n=11).
 
@@ -427,10 +427,13 @@ Metrics, in plain words:
 |---|---|---|---|---|
 | Old index · all regions | 0.219 | 0.531 | 0.656 | 0.354 |
 | Old index · Mumbai scope | 0.594 | 0.844 | 0.875 | 0.701 |
-| **Live index · Mumbai scope** | **0.625** | **0.875** | **0.938** | **0.748** |
+| Live index · Mumbai scope (before reclassifying venues) | 0.625 | 0.875 | 0.938 | 0.748 |
+| **Live index · Mumbai scope (live)** | **0.656** | **0.906** | **0.969** | **0.775** |
 
 - **The geographical filter roughly doubles accuracy.**
 - The new data adds coverage: two more targets are findable.
+- Reclassifying promenades, theatres and racecourses from "activity" to "place" (17 Dec) made Marine Drive findable
+  under the default filter: its query went from hidden to rank 1; two queries slipped (3 → 4 and 7 → 10).
 - The top-200 Recall pool contains the target in 94% of queries.
 - Ranking takes about 1 ms; a Param 2 query took a median of 70 ms in the evaluation run. Through the full web API the
   median was about 550 ms and p95 about 1.7 s, measured on 16 Dec.

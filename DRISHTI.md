@@ -421,15 +421,15 @@ Metrics, in plain words:
 ### 8.1 Param 2 against non-AI search (62 queries, same data and filters)
 | Method | Hit@1 | Hit@5 | MRR |
 |---|---|---|---|
-| **Param 2 (Drishti)** | **0.242** | **0.484** | **0.350** |
-| BM25 (search-engine keyword ranking) | 0.113 | 0.210 | 0.161 |
+| **Param 2 (Drishti)** | **0.242** | **0.484** | **0.348** |
+| BM25 (search-engine keyword ranking) | 0.113 | 0.210 | 0.160 |
 | TF-IDF keywords | 0.097 | 0.210 | 0.152 |
-| Fuzzy character matching | 0.032 | 0.145 | 0.096 |
+| Fuzzy character matching | 0.032 | 0.145 | 0.091 |
 | Regex name matching | 0.000 | 0.000 | 0.003 |
 | Random | 0.001 | 0.007 | 0.006 |
 
 - Param 2 is better on 36 queries and BM25 on 8 (p = 3×10⁻⁵). Live index `v20261217T080943Z`.
-- The gap comes from **Hindi, Marathi and Tamil**: keyword search scores MRR 0.01–0.07 there, against 0.24–0.35 for
+- The gap comes from **Hindi, Marathi and Tamil**: keyword search scores MRR 0.01–0.07 there, against 0.24–0.34 for
   Param 2.
 - On English, BM25 is slightly better (0.64 vs 0.56, n=11).
 
@@ -438,10 +438,13 @@ Metrics, in plain words:
 |---|---|---|---|---|
 | Old index · all regions | 0.219 | 0.531 | 0.656 | 0.354 |
 | Old index · Mumbai scope | 0.594 | 0.844 | 0.875 | 0.701 |
-| **Live index · Mumbai scope** | **0.625** | **0.875** | **0.938** | **0.748** |
+| Live index · Mumbai scope (before reclassifying venues) | 0.625 | 0.875 | 0.938 | 0.748 |
+| **Live index · Mumbai scope (live)** | **0.656** | **0.906** | **0.969** | **0.775** |
 
 - **The geographical filter roughly doubles accuracy.**
 - The new data adds coverage: two more targets are findable.
+- Reclassifying promenades, theatres and racecourses from "activity" to "place" (17 Dec) made Marine Drive findable
+  under the default filter: its query went from hidden to rank 1; two queries slipped (3 → 4 and 7 → 10).
 - The top-200 Recall pool contains the target in 94% of queries.
 - Ranking takes about 1 ms; a Param 2 query took a median of 70 ms in the evaluation run. Through the full web API the
   median was about 550 ms and p95 about 1.7 s, measured on 16 Dec.
@@ -1005,7 +1008,8 @@ When these experiments were run, all calls totalled 982k tokens (index builds 63
 Script: `scripts/experiments/baselines_compare.py` → `evaluation/baseline_comparison.json`. It makes no model calls.
 
 Only the scoring method changes. Everything else is identical:
-- The live index `v20261217T080943Z` (2,179 places; re-run 17 Dec after the Mumbai enrichment).
+- The live index `v20261217T080943Z` (2,179 places; re-run 17 Dec after the Mumbai enrichment and the venue
+  reclassification).
 - The same 62 Discover and Recall queries with a searchable target (seed and web-sourced, all splits).
 - The same user-confirmed filters and default place kinds.
 - The same stable tie-break and the same metrics.
@@ -1018,19 +1022,19 @@ All queries (n=62):
 
 | Method (no other AI model) | Hit@1 | Hit@5 | Hit@10 | Hit@20 | MRR |
 |---|---|---|---|---|---|
-| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.581** | **0.350** |
-| BM25 (standard search-engine ranking) | 0.113 | 0.210 | 0.258 | 0.274 | 0.161 |
+| **Param 2 Embedding (Drishti)** | **0.242** | **0.484** | **0.516** | **0.581** | **0.348** |
+| BM25 (standard search-engine ranking) | 0.113 | 0.210 | 0.258 | 0.274 | 0.160 |
 | TF-IDF keyword matching | 0.097 | 0.210 | 0.242 | 0.274 | 0.152 |
-| Fuzzy character-trigram matching | 0.032 | 0.145 | 0.226 | 0.323 | 0.096 |
+| Fuzzy character-trigram matching | 0.032 | 0.145 | 0.226 | 0.323 | 0.091 |
 | Regex name/alias matching | 0.000 | 0.000 | 0.016 | 0.032 | 0.003 |
-| Random order (exact expectation) | 0.001 | 0.007 | 0.014 | 0.027 | 0.006 |
+| Random order (exact expectation) | 0.001 | 0.007 | 0.013 | 0.026 | 0.006 |
 
 **Dev vs held-out MRR:**
 
 | Method | Dev (n=22) | Held-out (n=40) |
 |---|---|---|
-| Param 2 | 0.536 | 0.248 |
-| BM25 | 0.198 | 0.140 |
+| Param 2 | 0.536 | 0.244 |
+| BM25 | 0.198 | 0.139 |
 | Regex name matching | 0.005 | 0.001 |
 
 **Per query:**
@@ -1043,12 +1047,12 @@ All queries (n=62):
 | Language | n | Param 2 | BM25 | Regex |
 |---|---|---|---|---|
 | English | 11 | 0.560 | **0.640** | 0.000 |
-| Hindi | 23 | **0.345** | 0.012 | 0.000 |
+| Hindi | 23 | **0.337** | 0.012 | 0.000 |
 | Marathi | 16 | **0.240** | 0.065 | 0.000 |
-| Tamil | 8 | **0.316** | 0.021 | 0.000 |
+| Tamil | 8 | **0.316** | 0.019 | 0.000 |
 | Hinglish | 4 | 0.316 | 0.354 | 0.040 |
 
-By mode (MRR): Recall 0.369 vs BM25 0.184. Discover 0.227 vs 0.005 (n=8).
+By mode (MRR): Recall 0.365 vs BM25 0.183. Discover 0.227 vs 0.005 (n=8).
 
 By query set (Hit@5): seed 0.786 vs BM25 0.464. Web-sourced 0.235 vs BM25 0.000.
 
@@ -1078,9 +1082,9 @@ tuned on test data.
 |---|---|---|
 | Is the data indexed accurately? | `index_integrity.py` (no model calls) | **Yes.** 2,179 / 2,179 searchable places have exactly one vector; every vector was made from the place's current text and is byte-for-byte Param 2's output for it; all vectors 2,048-d and unit length; every place has coordinates and a licensed source. `index_integrity_results.json` |
 | Can people find a place by its name in their language? | Name lookup, 30 random names per language | **Yes.** Right place first 30 / 30 in every language with names (Santali 29 / 30, Manipuri 14 / 14). `languages22/name_lookup_results.json` |
-| Does describing a place find it? (Mumbai) | 32 queries, en / hi / mr / Hinglish | Hit@1 0.625, Hit@5 0.875, Hit@10 0.938, MRR 0.748. `mumbai/` |
+| Does describing a place find it? (Mumbai) | 32 queries, en / hi / mr / Hinglish | Hit@1 0.656, Hit@5 0.906, Hit@10 0.969, MRR 0.775. `mumbai/results_after_place_reclass.json` |
 | Does it work in all 22 languages? | 10 queries × 22 languages + English (230) | Param 2 Hit@1 0.51, Hit@3 0.78, MRR 0.66 vs keyword Hit@1 0.09, MRR 0.14. `languages22/` |
-| Is Param 2 better than keyword search? | Same 62 queries, places and filters; only scoring changes | Param 2 MRR 0.350 vs BM25 0.161, TF-IDF 0.152, fuzzy 0.096, regex 0.003. `baseline_comparison.json` |
+| Is Param 2 better than keyword search? | Same 62 queries, places and filters; only scoring changes | Param 2 MRR 0.348 vs BM25 0.160, TF-IDF 0.152, fuzzy 0.091, regex 0.003. `baseline_comparison.json` |
 | Does it refuse gibberish and off-topic text? | Rule check (no model) + a similarity floor of 0.52, on 305 real queries vs 30 gibberish and 12 off-topic inputs | Refuses **0 / 305** real queries; refuses 27 / 30 gibberish and 10 / 12 off-topic. A "show closest places anyway" button covers mistakes. `nonsense_floor_results.json` |
 | Why do searches fail? | Every failed web-memory Recall query (38) given one cause | **Coverage:** 21 places are not in the data, 5 lack searchable text; 1 language failure. `web_sourced/failure_analysis_v1.json` |
 
