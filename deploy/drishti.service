@@ -1,0 +1,16 @@
+[Unit]
+Description=Drishti (FastAPI + SQLite) on 127.0.0.1:8765
+After=network.target
+
+[Service]
+User=drishti
+WorkingDirectory=/opt/drishti
+EnvironmentFile=/opt/drishti/.env
+# --proxy-headers: the app's per-IP rate limit sees the real client IP from nginx, not 127.0.0.1
+ExecStart=/opt/drishti/.venv/bin/uvicorn backend.app.main:app --host 127.0.0.1 --port 8765 --no-access-log --proxy-headers --forwarded-allow-ips 127.0.0.1
+Restart=always
+RestartSec=3
+MemoryMax=700M
+
+[Install]
+WantedBy=multi-user.target
