@@ -45,6 +45,10 @@ FEATURES = {
 }
 
 MAX_QUERY_CHARS = 1000
+# "Not a place description" floor: if the best match over ALL places + towns (every region) scores below this, the
+# search shows a no-match message (with a "show anyway" button) instead of results. Measured 17 Dec on 305 real test
+# queries (lowest 0.545) vs 30 gibberish and 12 off-topic inputs (evaluation/nonsense_floor_results.json).
+NONSENSE_FLOOR = float(os.getenv("PATA_NONSENSE_FLOOR", "0.52"))
 # Long Memory Search (Recall): Param 2 Embedding's documented and verified input limit is 2048 tokens (query
 # instruction included); beyond it the endpoint silently truncates (evaluation/context_length_results.json).
 # Measured chars/token: en 3.36, hi 3.43, mr 3.53, ta 3.54, romanised Hinglish 2.52 -> 5000 chars stays under the

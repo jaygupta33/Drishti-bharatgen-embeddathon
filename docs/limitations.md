@@ -13,6 +13,7 @@ Measured numbers are in [`evaluation/`](../evaluation/README.md).
 | **Long memories dilute** | Recall accepts up to 5,000 characters, shows a token meter and refuses (never truncates) at the 2,048-token limit | Distinctive details matter more than length |
 | **Hinglish and romanised text** | The original text is sent unchanged | Barely measured; no transliteration (not allowed by the competition rules) |
 | **Negation and numbers** | Hard constraints are explicit controls (distance, type, region, yes/no answers); free text never becomes a hard filter | "No waterfall nearby" inside the text still influences the embedding |
+| **Gibberish detection is approximate** | Rule check + similarity floor 0.52 (0 of 305 real queries refused in testing); a "show anyway" button | Strings of Indian-script letters that are not words (e.g. "कखगघ चछजझ") can still score above the floor |
 | **No calibrated "no match" signal** | Results always say "possible candidates" | Needs more labelled queries to calibrate |
 | **Distances are straight-line** | Labelled as such, with a directions link | Road distance is a future plan |
 | **Evaluation is not independent** | Real numbers with per-language n; web queries leakage-checked | Test queries were written by the team with AI help; no user study yet |

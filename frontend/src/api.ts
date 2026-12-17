@@ -31,9 +31,9 @@ export const api = {
   lookup: (q: string, richOnly = false) => req<{ results: Card[] }>(`/api/places?q=${encodeURIComponent(q)}&limit=8&rich_only=${richOnly}`),
   browse: (scope: string, category = '') => req<{ total: number; order: string; results: Card[] }>(`/api/browse?scope=${scope}&category=${encodeURIComponent(category)}&limit=120`),
   place: (id: string) => req<Detail>(`/api/places/${encodeURIComponent(id)}`),
-  discover: (query: string, filters: Filters, lang: string) => req<SearchResponse>('/api/search/discover', { query, filters, lang, top_k: 12 }),
-  recall: (query: string, filters: Filters, region: string | null, region_certainty: string, lang: string) =>
-    req<RecallResponse>('/api/search/recall', { query, filters, region, region_certainty, lang, top_k: 10 }),
+  discover: (query: string, filters: Filters, lang: string, force = false) => req<SearchResponse>('/api/search/discover', { query, filters, lang, top_k: 12, force }),
+  recall: (query: string, filters: Filters, region: string | null, region_certainty: string, lang: string, force = false) =>
+    req<RecallResponse>('/api/search/recall', { query, filters, region, region_certainty, lang, top_k: 10, force }),
   refine: (session_id: string, answers: { key: string; answer: string; strict: boolean }[], view: string, lang: string) =>
     req<RecallResponse>('/api/search/refine', { session_id, answers, view, lang, top_k: 10 }),
   similar: (place_id: string, filters: Filters, same_category: boolean) =>

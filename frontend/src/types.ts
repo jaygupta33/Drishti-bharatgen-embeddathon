@@ -10,7 +10,7 @@ export type Card = {
   coord_approx: boolean; coord_source: string
   matched_name?: string; matched_language?: string; indexed?: boolean
 }
-export type ResultState = { state: 'strong' | 'possible' | 'no_reliable_match' | 'no_results'; message: string; calibrated?: boolean }
+export type ResultState = { state: 'strong' | 'possible' | 'no_reliable_match' | 'no_results' | 'unclear_input'; message: string; calibrated?: boolean; reason?: string }
 export type DetectedLocation = { type: 'state' | 'destination'; name: string; state: string; place_id: string | null; matched: string; certainty: 'stated' | 'uncertain' }
 export type SearchResponse = ResultState & {
   results: Card[]; eligible_count: number; indexed_count: number; distance_note?: string | null

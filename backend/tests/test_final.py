@@ -335,3 +335,25 @@ def test_area_kind_is_outside_default_kinds_but_allowed():
     from scripts import build_places
     assert build_places.AREA_CLASSES == {"neighborhood", "suburb"}
     assert 'rkind = "area"' in inspect.getsource(build_places.main)
+
+
+def test_input_check_refuses_obvious_junk_but_not_real_queries():
+    from backend.app.services.input_check import check_query
+    for junk in ["asdfghjkl", "aaaaaaa", "ठठठठठ", "test test test", "12345 !!!", "sdkfj lskdjf", "hhhhhh jjjjj"]:
+        assert check_query(junk) is not None, junk
+    for real in ["beach", "Juhu", "koi dhyan karne ki jagha", "शांत मंदिर", "கடற்கரை", "A popular beach with many food stalls.",
+                 "strengths of the fort walls", "rhythm of the waves", "dhyan", "Kanheri caves"]:
+        assert check_query(real) is None, real
+
+
+def test_unclear_input_returns_no_results_and_makes_no_model_call(monkeypatch):
+    from fastapi.testclient import TestClient
+    from backend.app import main
+    called = []
+    monkeypatch.setattr(main, "get_client", lambda: called.append(1))
+    monkeypatch.setattr(main.INDEX, "require", lambda: None)
+    c = TestClient(main.app)
+    r = c.post("/api/search/discover", json={"query": "asdfghjkl qwrtzp"}).json()
+    assert r["state"] == "unclear_input" and r["results"] == [] and not called
+    r = c.post("/api/search/recall", json={"query": "aaaaaaaa"}).json()
+    assert r["state"] == "unclear_input" and r["next_questions"] == [] and not called

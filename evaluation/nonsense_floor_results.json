@@ -1,0 +1,3010 @@
+{
+ "created_at": "2026-12-17T14:00:43+00:00",
+ "index_version": "v20261217T080943Z",
+ "note": "Gibberish and off-topic inputs were written by the team as a labelled test set. Real queries are the existing evaluation queries plus short real queries. Measurement only; no ranking change.",
+ "summary": {
+  "mumbai": {
+   "real": {
+    "n": 305,
+    "min": 0.4651,
+    "p05": 0.5006,
+    "median": 0.6167,
+    "max": 0.8292
+   },
+   "gibberish": {
+    "n": 30,
+    "min": 0.3626,
+    "p05": 0.3865,
+    "median": 0.4422,
+    "max": 0.5406
+   },
+   "off_topic": {
+    "n": 12,
+    "min": 0.2944,
+    "p05": 0.2944,
+    "median": 0.369,
+    "max": 0.5655
+   },
+   "floors": {
+    "0.30": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.083
+    },
+    "0.31": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.083
+    },
+    "0.32": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.083
+    },
+    "0.33": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.417
+    },
+    "0.34": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.417
+    },
+    "0.35": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.417
+    },
+    "0.36": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.417
+    },
+    "0.37": {
+     "real": 0.0,
+     "gibberish": 0.6,
+     "off_topic": 0.583
+    },
+    "0.38": {
+     "real": 0.0,
+     "gibberish": 0.6,
+     "off_topic": 0.75
+    },
+    "0.39": {
+     "real": 0.0,
+     "gibberish": 0.633,
+     "off_topic": 0.833
+    },
+    "0.40": {
+     "real": 0.0,
+     "gibberish": 0.667,
+     "off_topic": 0.833
+    },
+    "0.41": {
+     "real": 0.0,
+     "gibberish": 0.7,
+     "off_topic": 0.833
+    },
+    "0.42": {
+     "real": 0.0,
+     "gibberish": 0.7,
+     "off_topic": 0.833
+    },
+    "0.43": {
+     "real": 0.0,
+     "gibberish": 0.8,
+     "off_topic": 0.833
+    },
+    "0.44": {
+     "real": 0.0,
+     "gibberish": 0.833,
+     "off_topic": 0.833
+    },
+    "0.45": {
+     "real": 0.0,
+     "gibberish": 0.867,
+     "off_topic": 0.833
+    },
+    "0.46": {
+     "real": 0.0,
+     "gibberish": 0.9,
+     "off_topic": 0.833
+    }
+   }
+  },
+  "all": {
+   "real": {
+    "n": 305,
+    "min": 0.545,
+    "p05": 0.5884,
+    "median": 0.6429,
+    "max": 0.8292
+   },
+   "gibberish": {
+    "n": 30,
+    "min": 0.4166,
+    "p05": 0.4201,
+    "median": 0.4772,
+    "max": 0.5751
+   },
+   "off_topic": {
+    "n": 12,
+    "min": 0.3367,
+    "p05": 0.3367,
+    "median": 0.3918,
+    "max": 0.5655
+   },
+   "floors": {
+    "0.30": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.0
+    },
+    "0.31": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.0
+    },
+    "0.32": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.0
+    },
+    "0.33": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.0
+    },
+    "0.34": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.083
+    },
+    "0.35": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.083
+    },
+    "0.36": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.167
+    },
+    "0.37": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.167
+    },
+    "0.38": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.333
+    },
+    "0.39": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.5
+    },
+    "0.40": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.667
+    },
+    "0.41": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.667
+    },
+    "0.42": {
+     "real": 0.0,
+     "gibberish": 0.567,
+     "off_topic": 0.75
+    },
+    "0.43": {
+     "real": 0.0,
+     "gibberish": 0.667,
+     "off_topic": 0.833
+    },
+    "0.44": {
+     "real": 0.0,
+     "gibberish": 0.7,
+     "off_topic": 0.833
+    },
+    "0.45": {
+     "real": 0.0,
+     "gibberish": 0.7,
+     "off_topic": 0.833
+    },
+    "0.46": {
+     "real": 0.0,
+     "gibberish": 0.733,
+     "off_topic": 0.833
+    }
+   }
+  },
+  "rule_check": {
+   "real": "0/305",
+   "gibberish": "17/30",
+   "off_topic": "0/12"
+  }
+ },
+ "rows": [
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A white mosque and tomb out in the sea that you reach by walking along a narrow path which goes under water at high tide",
+   "rule_rejects": false,
+   "top1_mumbai": 0.594,
+   "top1_all": 0.594
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "समुद्र के बीच एक दरगाह जहाँ तक एक पतले रास्ते से पैदल जाते हैं, ज्वार आने पर रास्ता डूब जाता है",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6447,
+   "top1_all": 0.6447
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "समुद्राजवळच्या टेकडीच्या पायथ्याशी पायऱ्या असलेला जुना पवित्र तलाव, भोवती लहान देवळं आणि बदकं",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5859,
+   "top1_all": 0.6249
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "Buddhist caves cut into the rock inside a forest within the city, with monks' cells and a big pillared prayer hall; we walked up through the national park",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6432,
+   "top1_all": 0.6768
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "jungle ke andar pahadi pe purani gufaayein thi, Buddh bhikshuon ke rehne ke kamre aur ek bada stupa wala hall",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6308,
+   "top1_all": 0.6614
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "Small ancient Buddhist rock-cut caves in the middle of a crowded suburb, surrounded by buildings and slums",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6472,
+   "top1_all": 0.6629
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "शहर के बीच ज़मीन के नीचे बनी पुरानी हिंदू गुफा, अंदर शिव और देवी की मूर्तियाँ, ऊपर से घर और सड़कें",
+   "rule_rejects": false,
+   "top1_mumbai": 0.643,
+   "top1_all": 0.6686
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A huge stone archway on the waterfront where tourist boats leave for an island",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5991,
+   "top1_all": 0.602
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "बहुत बड़ा गोथिक शैली का पुराना रेलवे स्टेशन जो विश्व धरोहर स्थल है",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6325,
+   "top1_all": 0.6325
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "विद्यापीठाच्या आवारातील उंच घड्याळाचा मनोरा, गॉथिक शैलीची दगडी इमारत",
+   "rule_rejects": false,
+   "top1_mumbai": 0.608,
+   "top1_all": 0.608
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A long curved seafront road where people sit on the sea wall in the evening and the street lights look like a necklace at night",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5574,
+   "top1_all": 0.6199
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "sham ko beach pe bhel puri khane aur sunset dekhne wali jagah, sheher ke beech",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6292,
+   "top1_all": 0.6546
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "समुद्र किनारे चट्टानों पर एक पुराना पुर्तगाली किला, वहाँ से समुद्र पर बना लंबा पुल दिखता है",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6135,
+   "top1_all": 0.6588
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A hilltop church where a big fair happens in September and people bring wax offerings shaped like body parts",
+   "rule_rejects": false,
+   "top1_mumbai": 0.545,
+   "top1_all": 0.545
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A very famous Ganesh temple in the city where people queue for hours, especially on Tuesdays",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7148,
+   "top1_all": 0.7148
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "दक्षिण मुंबईतील टेकडीवरचे जुने शंकराचे मंदिर, पायऱ्या चढून वर जावे लागते",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6332,
+   "top1_all": 0.6399
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A lake inside the city with green hills around it, crocodiles in the water and a promenade for walks",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5793,
+   "top1_all": 0.6096
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "शहर के अंदर बड़ा जंगल वाला राष्ट्रीय उद्यान जहाँ पुरानी बौद्ध गुफाएँ भी हैं",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5824,
+   "top1_all": 0.6162
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A hilltop garden with hedges cut into animal shapes, across the road from a children's park",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6021,
+   "top1_all": 0.6021
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "bachpan mein ek park gaye the jahan bachchon ke khelne ke liye ek bahut bada joota bana tha, pahadi ke upar",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5786,
+   "top1_all": 0.6047
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A big museum in an Indo-Saracenic building with a dome, ancient sculptures and miniature paintings, set in a garden",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6762,
+   "top1_all": 0.6762
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "शहरातील सर्वात जुने संग्रहालय, व्हिक्टोरियन इमारत, प्राणीसंग्रहालयाच्या बागेच्या आवारात",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6205,
+   "top1_all": 0.6205
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A small art gallery where contemporary artists hold exhibitions, next to the big city museum",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5906,
+   "top1_all": 0.6512
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "एक विशाल सुनहरी पगोडा जैसी गुंबद वाली इमारत, ध्यान केंद्र, शहर के उत्तर में समुद्र के पास",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6269,
+   "top1_all": 0.6269
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "An old ornate fountain with a statue of a Roman goddess at a busy junction in the business district",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6163,
+   "top1_all": 0.6163
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "samundar kinare purane kile ke khandhar jahan se lamba pul dikhta hai, sunset ke liye",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5617,
+   "top1_all": 0.6703
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "समुद्राजवळच्या टेकडीवरचे जुने शिवमंदिर, श्रीरामांनी वाळूचे लिंग केले अशी कथा",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6307,
+   "top1_all": 0.652
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A market of narrow lanes full of antiques, old gramophones, brass items and second-hand everything",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6439,
+   "top1_all": 0.6439
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "पुराना बड़ा बाज़ार जहाँ नक्काशी वाली पत्थर की ब्रिटिश इमारत में फल, सब्ज़ी और पक्षी बिकते हैं",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6304,
+   "top1_all": 0.6304
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "A quiet beach in the far north-west of the city with rocks and tide pools, less crowded than the famous ones",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6046,
+   "top1_all": 0.6443
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "शहराच्या नावाशी जोडलेले जुने देवीचे मंदिर, गर्दीच्या बाजारपेठेत",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6556,
+   "top1_all": 0.6556
+  },
+  {
+   "label": "real",
+   "source": "mumbai_benchmark",
+   "text": "एक पुरानी हवेली जो अब संग्रहालय है, जहाँ गांधीजी मुंबई आने पर ठहरते थे",
+   "rule_rejects": false,
+   "top1_mumbai": 0.8292,
+   "top1_all": 0.8292
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6663,
+   "top1_all": 0.6806
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "A huge stone archway on the waterfront where tourist boats leave for an island.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6004,
+   "top1_all": 0.6049
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5573,
+   "top1_all": 0.6278
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "A very famous Ganesh temple where people stand in long queues, especially on Tuesdays.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6889,
+   "top1_all": 0.6889
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "A lake in the city with green hills around it, crocodiles in the water and a path for walking.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5866,
+   "top1_all": 0.6175
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5715,
+   "top1_all": 0.637
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6485,
+   "top1_all": 0.6485
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "An old house that is now a museum, where Gandhi used to stay.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.8114,
+   "top1_all": 0.8114
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शहर के अंदर जंगल में चट्टानों को काटकर बनी बौद्ध गुफाएँ, भिक्षुओं के कमरे और खंभों वाला एक बड़ा प्रार्थना कक्ष।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6397,
+   "top1_all": 0.6644
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्र किनारे पत्थर का एक विशाल मेहराबदार द्वार, जहाँ से पर्यटकों की नावें एक द्वीप के लिए निकलती हैं।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6186,
+   "top1_all": 0.6483
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्र के किनारे एक लंबी घुमावदार सड़क, जहाँ लोग शाम को समुद्री दीवार पर बैठते हैं; रात में स्ट्रीट लाइटें हार जैसी दिखती हैं।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5863,
+   "top1_all": 0.6374
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गणेश जी का एक बहुत प्रसिद्ध मंदिर, जहाँ लोग लंबी कतारों में खड़े रहते हैं, खासकर मंगलवार को।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6699,
+   "top1_all": 0.6699
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शहर में एक झील, चारों ओर हरी पहाड़ियाँ, पानी में मगरमच्छ और टहलने के लिए रास्ता।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5811,
+   "top1_all": 0.6393
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गुंबद वाली पुरानी इमारत में एक बड़ा संग्रहालय, प्राचीन मूर्तियाँ और लघु चित्र, चारों ओर बगीचा।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6077,
+   "top1_all": 0.6492
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "तंग गलियों वाला बाज़ार, पुरानी चीज़ें, पुराने ग्रामोफ़ोन, पीतल का सामान और सेकंड-हैंड माल से भरा।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6675,
+   "top1_all": 0.6675
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "एक पुराना घर जो अब संग्रहालय है, जहाँ गांधीजी ठहरा करते थे।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7981,
+   "top1_all": 0.7981
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शहरातील जंगलात खडक कोरून केलेली बौद्ध लेणी, भिक्षूंच्या खोल्या आणि खांबांचे मोठे प्रार्थनागृह.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.638,
+   "top1_all": 0.6579
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्रकिनारी दगडाची एक भव्य कमान, जिथून पर्यटकांच्या बोटी एका बेटाकडे जातात.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5918,
+   "top1_all": 0.6328
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्रालगतचा लांब वळणदार रस्ता, जिथे लोक संध्याकाळी समुद्राच्या भिंतीवर बसतात; रात्री दिवे हारासारखे दिसतात.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5871,
+   "top1_all": 0.632
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गणपतीचे एक अतिशय प्रसिद्ध मंदिर, जिथे लोक लांब रांगेत उभे राहतात, विशेषतः मंगळवारी.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6471,
+   "top1_all": 0.6471
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शहरातील एक तलाव, भोवती हिरव्या टेकड्या, पाण्यात मगरी आणि फिरण्यासाठी वाट.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5978,
+   "top1_all": 0.6397
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "घुमट असलेल्या जुन्या इमारतीतील मोठे संग्रहालय, प्राचीन शिल्पे आणि लघुचित्रे, भोवती बाग.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6185,
+   "top1_all": 0.6658
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "अरुंद गल्ल्यांचा बाजार, जुन्या वस्तू, जुने ग्रामोफोन, पितळेच्या वस्तू आणि सेकंड-हँड माल भरलेला.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.668,
+   "top1_all": 0.668
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "एक जुने घर जे आता संग्रहालय आहे, जिथे गांधीजी राहत असत.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.766,
+   "top1_all": 0.766
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "நகரத்திற்குள் உள்ள காட்டில் பாறையைக் குடைந்து செய்த பௌத்த குகைகள், துறவிகளின் அறைகள் மற்றும் தூண்கள் கொண்ட பெரிய பிரார்த்தனை மண்டபம்.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6225,
+   "top1_all": 0.6402
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "கடற்கரையில் உள்ள ஒரு பெரிய கல் வளைவு, அங்கிருந்து சுற்றுலாப் படகுகள் ஒரு தீவுக்குச் செல்கின்றன.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6109,
+   "top1_all": 0.6489
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "கடலோரம் உள்ள நீண்ட வளைந்த சாலை, மாலையில் மக்கள் கடல் சுவரில் அமர்வார்கள்; இரவில் தெருவிளக்குகள் ஒரு மாலை போலத் தெரியும்.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5858,
+   "top1_all": 0.6327
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "மிகவும் பிரபலமான ஒரு விநாயகர் கோவில், அங்கு மக்கள் நீண்ட வரிசையில் நிற்கிறார்கள், குறிப்பாக செவ்வாய்க்கிழமைகளில்.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6172,
+   "top1_all": 0.6219
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "நகரத்தில் உள்ள ஒரு ஏரி, சுற்றிலும் பச்சை மலைகள், நீரில் முதலைகள் மற்றும் நடப்பதற்கு ஒரு பாதை.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.548,
+   "top1_all": 0.6381
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "குவிமாடம் கொண்ட பழைய கட்டடத்தில் ஒரு பெரிய அருங்காட்சியகம், பழங்கால சிற்பங்கள் மற்றும் நுண்ணோவியங்கள், சுற்றிலும் தோட்டம்.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5957,
+   "top1_all": 0.6332
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "குறுகிய சந்துகள் கொண்ட ஒரு சந்தை, பழம்பொருட்கள், பழைய கிராமபோன்கள், பித்தளைப் பொருட்கள் மற்றும் பழைய பொருட்கள் நிறைந்தது.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6397,
+   "top1_all": 0.677
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "இப்போது அருங்காட்சியகமாக உள்ள ஒரு பழைய வீடு, காந்தி அங்கு தங்குவது வழக்கம்.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.74,
+   "top1_all": 0.74
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "నగరంలోని అడవిలో రాతిని తొలిచి చేసిన బౌద్ధ గుహలు, భిక్షువుల గదులు మరియు స్తంభాలతో కూడిన పెద్ద ప్రార్థనా మందిరం.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6084,
+   "top1_all": 0.6542
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "సముద్ర తీరంలో ఒక పెద్ద రాతి తోరణం, అక్కడి నుండి పర్యాటక పడవలు ఒక ద్వీపానికి బయలుదేరుతాయి.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5932,
+   "top1_all": 0.661
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "సముద్రం పక్కన ఒక పొడవైన వంపు రోడ్డు, సాయంత్రం ప్రజలు సముద్రపు గోడపై కూర్చుంటారు; రాత్రి వీధి దీపాలు హారంలా కనిపిస్తాయి.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5844,
+   "top1_all": 0.6372
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "చాలా ప్రసిద్ధమైన వినాయకుడి గుడి, అక్కడ ప్రజలు పొడవైన వరుసలలో నిలబడతారు, ముఖ్యంగా మంగళవారాలు.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6122,
+   "top1_all": 0.6373
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "నగరంలో ఒక సరస్సు, చుట్టూ పచ్చని కొండలు, నీటిలో మొసళ్లు మరియు నడవడానికి ఒక దారి.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5746,
+   "top1_all": 0.6121
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "గుమ్మటం ఉన్న పాత భవనంలో ఒక పెద్ద మ్యూజియం, ప్రాచీన శిల్పాలు మరియు సూక్ష్మ చిత్రాలు, చుట్టూ తోట.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.594,
+   "top1_all": 0.6563
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ఇరుకైన సందులతో కూడిన మార్కెట్, పురాతన వస్తువులు, పాత గ్రామఫోన్లు, ఇత్తడి వస్తువులు మరియు పాత సామాన్లతో నిండి ఉంటుంది.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.655,
+   "top1_all": 0.6679
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ఇప్పుడు మ్యూజియంగా ఉన్న ఒక పాత ఇల్లు, అక్కడ గాంధీజీ బస చేసేవారు.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7831,
+   "top1_all": 0.7831
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ನಗರದೊಳಗಿನ ಕಾಡಿನಲ್ಲಿ ಬಂಡೆಯನ್ನು ಕೊರೆದು ಮಾಡಿದ ಬೌದ್ಧ ಗುಹೆಗಳು, ಭಿಕ್ಷುಗಳ ಕೋಣೆಗಳು ಮತ್ತು ಕಂಬಗಳಿರುವ ದೊಡ್ಡ ಪ್ರಾರ್ಥನಾ ಮಂದಿರ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6282,
+   "top1_all": 0.6368
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ಸಮುದ್ರ ತೀರದಲ್ಲಿರುವ ದೊಡ್ಡ ಕಲ್ಲಿನ ಕಮಾನು, ಅಲ್ಲಿಂದ ಪ್ರವಾಸಿ ದೋಣಿಗಳು ಒಂದು ದ್ವೀಪಕ್ಕೆ ಹೊರಡುತ್ತವೆ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6076,
+   "top1_all": 0.6623
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ಸಮುದ್ರದ ಪಕ್ಕದ ಉದ್ದವಾದ ಬಾಗಿದ ರಸ್ತೆ, ಸಂಜೆ ಜನರು ಸಮುದ್ರದ ಗೋಡೆಯ ಮೇಲೆ ಕುಳಿತುಕೊಳ್ಳುತ್ತಾರೆ; ರಾತ್ರಿ ಬೀದಿ ದೀಪಗಳು ಹಾರದಂತೆ ಕಾಣುತ್ತವೆ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5833,
+   "top1_all": 0.6328
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ಬಹಳ ಪ್ರಸಿದ್ಧವಾದ ಗಣೇಶನ ದೇವಸ್ಥಾನ, ಅಲ್ಲಿ ಜನರು ಉದ್ದನೆಯ ಸಾಲುಗಳಲ್ಲಿ ನಿಲ್ಲುತ್ತಾರೆ, ವಿಶೇಷವಾಗಿ ಮಂಗಳವಾರ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6573,
+   "top1_all": 0.6573
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ನಗರದಲ್ಲಿರುವ ಒಂದು ಸರೋವರ, ಸುತ್ತಲೂ ಹಸಿರು ಬೆಟ್ಟಗಳು, ನೀರಿನಲ್ಲಿ ಮೊಸಳೆಗಳು ಮತ್ತು ನಡೆಯಲು ಒಂದು ದಾರಿ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5797,
+   "top1_all": 0.6312
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ಗುಮ್ಮಟವಿರುವ ಹಳೆಯ ಕಟ್ಟಡದಲ್ಲಿ ದೊಡ್ಡ ವಸ್ತುಸಂಗ್ರಹಾಲಯ, ಪ್ರಾಚೀನ ಶಿಲ್ಪಗಳು ಮತ್ತು ಕಿರುಚಿತ್ರಕಲೆಗಳು, ಸುತ್ತಲೂ ಉದ್ಯಾನ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6183,
+   "top1_all": 0.6624
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ಕಿರಿದಾದ ಓಣಿಗಳ ಮಾರುಕಟ್ಟೆ, ಪುರಾತನ ವಸ್ತುಗಳು, ಹಳೆಯ ಗ್ರಾಮಫೋನ್‌ಗಳು, ಹಿತ್ತಾಳೆ ವಸ್ತುಗಳು ಮತ್ತು ಹಳೆಯ ಸಾಮಾನುಗಳಿಂದ ತುಂಬಿದೆ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.634,
+   "top1_all": 0.634
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ಈಗ ವಸ್ತುಸಂಗ್ರಹಾಲಯವಾಗಿರುವ ಒಂದು ಹಳೆಯ ಮನೆ, ಅಲ್ಲಿ ಗಾಂಧೀಜಿ ತಂಗುತ್ತಿದ್ದರು.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7914,
+   "top1_all": 0.7914
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "നഗരത്തിനുള്ളിലെ കാട്ടിൽ പാറ തുരന്നുണ്ടാക്കിയ ബുദ്ധ ഗുഹകൾ, സന്യാസിമാരുടെ മുറികളും തൂണുകളുള്ള വലിയ പ്രാർത്ഥനാ ഹാളും.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6311,
+   "top1_all": 0.6365
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "കടൽത്തീരത്ത് ഒരു വലിയ കൽകമാനം, അവിടെനിന്ന് വിനോദസഞ്ചാരികളുടെ ബോട്ടുകൾ ഒരു ദ്വീപിലേക്ക് പോകുന്നു.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6255,
+   "top1_all": 0.6621
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "കടലിനരികിലെ നീണ്ട വളഞ്ഞ റോഡ്, വൈകുന്നേരം ആളുകൾ കടൽഭിത്തിയിൽ ഇരിക്കും; രാത്രി തെരുവുവിളക്കുകൾ ഒരു മാല പോലെ കാണാം.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5939,
+   "top1_all": 0.6382
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "വളരെ പ്രശസ്തമായ ഒരു ഗണപതി ക്ഷേത്രം, അവിടെ ആളുകൾ നീണ്ട ക്യൂവിൽ നിൽക്കുന്നു, പ്രത്യേകിച്ച് ചൊവ്വാഴ്ചകളിൽ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6522,
+   "top1_all": 0.6522
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "നഗരത്തിലെ ഒരു തടാകം, ചുറ്റും പച്ച കുന്നുകൾ, വെള്ളത്തിൽ മുതലകൾ, നടക്കാൻ ഒരു പാത.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5632,
+   "top1_all": 0.6067
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "താഴികക്കുടമുള്ള പഴയ കെട്ടിടത്തിൽ ഒരു വലിയ മ്യൂസിയം, പുരാതന ശില്പങ്ങളും മിനിയേച്ചർ ചിത്രങ്ങളും, ചുറ്റും പൂന്തോട്ടം.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5899,
+   "top1_all": 0.6569
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ഇടുങ്ങിയ ഇടവഴികളുള്ള ഒരു ചന്ത, പുരാവസ്തുക്കൾ, പഴയ ഗ്രാമഫോണുകൾ, പിച്ചള സാധനങ്ങൾ, പഴയ സാധനങ്ങൾ നിറഞ്ഞത്.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6234,
+   "top1_all": 0.6234
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ഇപ്പോൾ മ്യൂസിയമായ ഒരു പഴയ വീട്, അവിടെ ഗാന്ധിജി താമസിക്കാറുണ്ടായിരുന്നു.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7836,
+   "top1_all": 0.7836
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "শহরের ভেতরের জঙ্গলে পাথর কেটে তৈরি বৌদ্ধ গুহা, ভিক্ষুদের ঘর আর স্তম্ভওয়ালা একটি বড় প্রার্থনা কক্ষ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6259,
+   "top1_all": 0.6552
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "সমুদ্রের ধারে পাথরের একটি বিশাল তোরণ, যেখান থেকে পর্যটকদের নৌকা একটি দ্বীপে যায়।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5757,
+   "top1_all": 0.6439
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "সমুদ্রের ধারে একটি লম্বা বাঁকানো রাস্তা, সন্ধ্যায় লোকেরা সমুদ্রের দেয়ালে বসে; রাতে রাস্তার আলো হারের মতো দেখায়।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.573,
+   "top1_all": 0.6283
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "গণেশের একটি খুব বিখ্যাত মন্দির, যেখানে লোকেরা লম্বা লাইনে দাঁড়ায়, বিশেষ করে মঙ্গলবারে।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6696,
+   "top1_all": 0.6696
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "শহরের মধ্যে একটি হ্রদ, চারপাশে সবুজ পাহাড়, জলে কুমির আর হাঁটার জন্য একটি পথ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5789,
+   "top1_all": 0.6345
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "গম্বুজওয়ালা পুরোনো ভবনে একটি বড় জাদুঘর, প্রাচীন ভাস্কর্য আর ক্ষুদ্র চিত্রকলা, চারপাশে বাগান।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6468,
+   "top1_all": 0.667
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "সরু গলির একটি বাজার, পুরোনো জিনিস, পুরোনো গ্রামোফোন, পিতলের জিনিস আর পুরোনো মালপত্রে ভরা।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6504,
+   "top1_all": 0.6504
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "একটি পুরোনো বাড়ি যা এখন জাদুঘর, যেখানে গান্ধীজি থাকতেন।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7894,
+   "top1_all": 0.7894
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "શહેરની અંદરના જંગલમાં ખડક કોતરીને બનાવેલી બૌદ્ધ ગુફાઓ, ભિક્ષુઓના ઓરડા અને થાંભલાવાળો મોટો પ્રાર્થના ખંડ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6345,
+   "top1_all": 0.6438
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "દરિયાકિનારે પથ્થરનો એક વિશાળ કમાનવાળો દરવાજો, જ્યાંથી પ્રવાસીઓની હોડીઓ એક ટાપુ તરફ જાય છે.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6023,
+   "top1_all": 0.6259
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "દરિયા કિનારે એક લાંબો વળાંકવાળો રસ્તો, જ્યાં લોકો સાંજે દરિયાની દીવાલ પર બેસે છે; રાત્રે સ્ટ્રીટ લાઇટ હાર જેવી દેખાય છે.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5824,
+   "top1_all": 0.6364
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ગણપતિનું એક ખૂબ પ્રખ્યાત મંદિર, જ્યાં લોકો લાંબી કતારમાં ઊભા રહે છે, ખાસ કરીને મંગળવારે.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6437,
+   "top1_all": 0.6437
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "શહેરમાં એક તળાવ, ચારે બાજુ લીલી ટેકરીઓ, પાણીમાં મગર અને ચાલવા માટે રસ્તો.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5911,
+   "top1_all": 0.637
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ઘુમ્મટવાળી જૂની ઇમારતમાં એક મોટું સંગ્રહાલય, પ્રાચીન શિલ્પો અને લઘુચિત્રો, આસપાસ બગીચો.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5917,
+   "top1_all": 0.6541
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "સાંકડી ગલીઓવાળું બજાર, એન્ટિક વસ્તુઓ, જૂના ગ્રામોફોન, પિત્તળની વસ્તુઓ અને જૂના સામાનથી ભરેલું.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6492,
+   "top1_all": 0.6492
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "એક જૂનું ઘર જે હવે સંગ્રહાલય છે, જ્યાં ગાંધીજી રોકાતા હતા.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7949,
+   "top1_all": 0.7949
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ਸ਼ਹਿਰ ਦੇ ਅੰਦਰ ਜੰਗਲ ਵਿੱਚ ਚੱਟਾਨ ਕੱਟ ਕੇ ਬਣਾਈਆਂ ਬੋਧੀ ਗੁਫ਼ਾਵਾਂ, ਭਿਕਸ਼ੂਆਂ ਦੇ ਕਮਰੇ ਅਤੇ ਥੰਮ੍ਹਾਂ ਵਾਲਾ ਇੱਕ ਵੱਡਾ ਪ੍ਰਾਰਥਨਾ ਹਾਲ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6415,
+   "top1_all": 0.6531
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ਸਮੁੰਦਰ ਕੰਢੇ ਪੱਥਰ ਦਾ ਇੱਕ ਵਿਸ਼ਾਲ ਮਹਿਰਾਬੀ ਦਰਵਾਜ਼ਾ, ਜਿੱਥੋਂ ਸੈਲਾਨੀਆਂ ਦੀਆਂ ਕਿਸ਼ਤੀਆਂ ਇੱਕ ਟਾਪੂ ਵੱਲ ਜਾਂਦੀਆਂ ਹਨ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6313,
+   "top1_all": 0.6454
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ਸਮੁੰਦਰ ਦੇ ਨਾਲ ਇੱਕ ਲੰਮੀ ਮੁੜਵੀਂ ਸੜਕ, ਜਿੱਥੇ ਲੋਕ ਸ਼ਾਮ ਨੂੰ ਸਮੁੰਦਰੀ ਕੰਧ ਤੇ ਬੈਠਦੇ ਹਨ; ਰਾਤ ਨੂੰ ਗਲੀ ਦੀਆਂ ਬੱਤੀਆਂ ਹਾਰ ਵਰਗੀਆਂ ਲੱਗਦੀਆਂ ਹਨ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5726,
+   "top1_all": 0.6231
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ਗਣੇਸ਼ ਜੀ ਦਾ ਇੱਕ ਬਹੁਤ ਮਸ਼ਹੂਰ ਮੰਦਰ, ਜਿੱਥੇ ਲੋਕ ਲੰਮੀਆਂ ਕਤਾਰਾਂ ਵਿੱਚ ਖੜ੍ਹੇ ਹੁੰਦੇ ਹਨ, ਖ਼ਾਸ ਕਰਕੇ ਮੰਗਲਵਾਰ ਨੂੰ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6868,
+   "top1_all": 0.6868
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ਸ਼ਹਿਰ ਵਿੱਚ ਇੱਕ ਝੀਲ, ਆਲੇ-ਦੁਆਲੇ ਹਰੀਆਂ ਪਹਾੜੀਆਂ, ਪਾਣੀ ਵਿੱਚ ਮਗਰਮੱਛ ਅਤੇ ਤੁਰਨ ਲਈ ਇੱਕ ਰਸਤਾ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5958,
+   "top1_all": 0.6318
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ਗੁੰਬਦ ਵਾਲੀ ਪੁਰਾਣੀ ਇਮਾਰਤ ਵਿੱਚ ਇੱਕ ਵੱਡਾ ਅਜਾਇਬ ਘਰ, ਪ੍ਰਾਚੀਨ ਮੂਰਤੀਆਂ ਅਤੇ ਛੋਟੇ ਚਿੱਤਰ, ਆਲੇ-ਦੁਆਲੇ ਬਾਗ਼।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6003,
+   "top1_all": 0.6521
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ਤੰਗ ਗਲੀਆਂ ਵਾਲਾ ਬਾਜ਼ਾਰ, ਪੁਰਾਣੀਆਂ ਚੀਜ਼ਾਂ, ਪੁਰਾਣੇ ਗ੍ਰਾਮੋਫ਼ੋਨ, ਪਿੱਤਲ ਦਾ ਸਮਾਨ ਅਤੇ ਸੈਕੰਡ-ਹੈਂਡ ਮਾਲ ਨਾਲ ਭਰਿਆ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6642,
+   "top1_all": 0.6642
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ਇੱਕ ਪੁਰਾਣਾ ਘਰ ਜੋ ਹੁਣ ਅਜਾਇਬ ਘਰ ਹੈ, ਜਿੱਥੇ ਗਾਂਧੀ ਜੀ ਠਹਿਰਦੇ ਸਨ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7886,
+   "top1_all": 0.7886
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ସହର ଭିତରେ ଜଙ୍ଗଲରେ ପଥର କାଟି ତିଆରି ବୌଦ୍ଧ ଗୁମ୍ଫା, ଭିକ୍ଷୁମାନଙ୍କ ବଖରା ଏବଂ ସ୍ତମ୍ଭ ଥିବା ଏକ ବଡ଼ ପ୍ରାର୍ଥନା ହଲ୍।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.635,
+   "top1_all": 0.6538
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ସମୁଦ୍ର କୂଳରେ ପଥରର ଏକ ବିଶାଳ ତୋରଣ, ଯେଉଁଠାରୁ ପର୍ଯ୍ୟଟକଙ୍କ ଡଙ୍ଗା ଏକ ଦ୍ୱୀପକୁ ଯାଏ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5815,
+   "top1_all": 0.6451
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ସମୁଦ୍ର କଡ଼ରେ ଏକ ଲମ୍ବା ବଙ୍କା ରାସ୍ତା, ସନ୍ଧ୍ୟାରେ ଲୋକମାନେ ସମୁଦ୍ର କାନ୍ଥ ଉପରେ ବସନ୍ତି; ରାତିରେ ରାସ୍ତା ଆଲୁଅ ହାର ପରି ଦେଖାଯାଏ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5932,
+   "top1_all": 0.6429
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ଗଣେଶଙ୍କର ଏକ ବହୁତ ପ୍ରସିଦ୍ଧ ମନ୍ଦିର, ଯେଉଁଠି ଲୋକମାନେ ଲମ୍ବା ଧାଡ଼ିରେ ଠିଆ ହୁଅନ୍ତି, ବିଶେଷକରି ମଙ୍ଗଳବାର।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6622,
+   "top1_all": 0.6622
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ସହରରେ ଏକ ହ୍ରଦ, ଚାରିପାଖେ ସବୁଜ ପାହାଡ଼, ପାଣିରେ କୁମ୍ଭୀର ଏବଂ ଚାଲିବା ପାଇଁ ଏକ ରାସ୍ତା।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5641,
+   "top1_all": 0.612
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ଗମ୍ବୁଜ ଥିବା ପୁରୁଣା କୋଠାରେ ଏକ ବଡ଼ ସଂଗ୍ରହାଳୟ, ପ୍ରାଚୀନ ମୂର୍ତ୍ତି ଏବଂ କ୍ଷୁଦ୍ର ଚିତ୍ର, ଚାରିପାଖେ ବଗିଚା।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6052,
+   "top1_all": 0.6712
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ସରୁ ଗଳି ଥିବା ଏକ ବଜାର, ପୁରାତନ ଜିନିଷ, ପୁରୁଣା ଗ୍ରାମୋଫୋନ୍, ପିତ୍ତଳ ଜିନିଷ ଓ ପୁରୁଣା ମାଲରେ ଭରା।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6739,
+   "top1_all": 0.6739
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ଏକ ପୁରୁଣା ଘର ଯାହା ଏବେ ସଂଗ୍ରହାଳୟ, ଯେଉଁଠି ଗାନ୍ଧିଜୀ ରହୁଥିଲେ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7965,
+   "top1_all": 0.7965
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "চহৰৰ ভিতৰৰ হাবিত শিল কাটি নিৰ্মাণ কৰা বৌদ্ধ গুহা, ভিক্ষুসকলৰ কোঠা আৰু খুঁটা থকা এটা ডাঙৰ প্ৰাৰ্থনা কক্ষ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6291,
+   "top1_all": 0.6553
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "সাগৰৰ পাৰত শিলৰ এটা বিশাল তোৰণ, য'ৰ পৰা পৰ্যটকৰ নাওবোৰ এটা দ্বীপলৈ যায়।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5946,
+   "top1_all": 0.6531
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "সাগৰৰ কাষত এটা দীঘল বেঁকা ৰাস্তা, সন্ধিয়া মানুহে সাগৰৰ দেৱালত বহে; ৰাতি পথৰ লাইটবোৰ হাৰৰ দৰে দেখা যায়।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.592,
+   "top1_all": 0.6441
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "গণেশৰ এটা অতি বিখ্যাত মন্দিৰ, য'ত মানুহে দীঘল শাৰীত থিয় হয়, বিশেষকৈ মঙলবাৰে।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6816,
+   "top1_all": 0.6816
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "চহৰৰ ভিতৰত এটা হ্ৰদ, চাৰিওফালে সেউজীয়া পাহাৰ, পানীত কুম্ভীৰ আৰু খোজ কাঢ়িবলৈ এটা পথ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5773,
+   "top1_all": 0.6336
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "গম্বুজ থকা পুৰণি অট্টালিকাত এটা ডাঙৰ সংগ্ৰহালয়, প্ৰাচীন ভাস্কৰ্য আৰু ক্ষুদ্ৰ চিত্ৰ, চাৰিওফালে বাগিচা।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6211,
+   "top1_all": 0.6499
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ঠেক গলিৰ এখন বজাৰ, পুৰণি সামগ্ৰী, পুৰণি গ্ৰামোফোন, পিতলৰ বস্তু আৰু পুৰণি মালেৰে ভৰা।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.655,
+   "top1_all": 0.655
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "এটা পুৰণি ঘৰ যিটো এতিয়া সংগ্ৰহালয়, য'ত গান্ধীজী থাকিছিল।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7902,
+   "top1_all": 0.7902
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "सहरभित्रको जङ्गलमा चट्टान काटेर बनाइएका बौद्ध गुफाहरू, भिक्षुहरूका कोठा र खम्बा भएको ठूलो प्रार्थना कक्ष।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6566,
+   "top1_all": 0.6793
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्र किनारमा ढुङ्गाको एउटा विशाल तोरण, जहाँबाट पर्यटकका डुङ्गाहरू एउटा टापुतिर जान्छन्।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6103,
+   "top1_all": 0.625
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्रको छेउमा एउटा लामो घुमाउरो सडक, जहाँ मानिसहरू साँझ समुद्री पर्खालमा बस्छन्; रातमा सडकबत्तीहरू माला जस्तै देखिन्छन्।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5847,
+   "top1_all": 0.6427
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गणेशको एउटा धेरै प्रसिद्ध मन्दिर, जहाँ मानिसहरू लामो लाइनमा उभिन्छन्, विशेषगरी मङ्गलबार।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6637,
+   "top1_all": 0.6637
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "सहरमा एउटा ताल, वरिपरि हरिया पहाडहरू, पानीमा गोही र हिँड्नका लागि बाटो।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5703,
+   "top1_all": 0.6253
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गुम्बज भएको पुरानो भवनमा एउटा ठूलो संग्रहालय, प्राचीन मूर्तिहरू र लघुचित्रहरू, वरिपरि बगैँचा।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6169,
+   "top1_all": 0.6577
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "साँघुरा गल्लीहरू भएको बजार, पुराना सामान, पुराना ग्रामोफोन, पित्तलका सामान र सेकेन्ड-ह्यान्ड मालले भरिएको।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6709,
+   "top1_all": 0.6709
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "एउटा पुरानो घर जुन अहिले संग्रहालय हो, जहाँ गान्धीजी बस्ने गर्थे।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7932,
+   "top1_all": 0.7932
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "شہر کے اندر جنگل میں چٹان کاٹ کر بنائی گئی بدھ غاریں، بھکشوؤں کے کمرے اور ستونوں والا ایک بڑا عبادت خانہ۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6326,
+   "top1_all": 0.6388
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "سمندر کے کنارے پتھر کا ایک بہت بڑا محرابی دروازہ، جہاں سے سیاحوں کی کشتیاں ایک جزیرے کی طرف جاتی ہیں۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.618,
+   "top1_all": 0.6234
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "سمندر کے ساتھ ایک لمبی خمدار سڑک، جہاں لوگ شام کو سمندری دیوار پر بیٹھتے ہیں؛ رات کو سڑک کی بتیاں ہار جیسی لگتی ہیں۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.584,
+   "top1_all": 0.6266
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "گنیش جی کا ایک بہت مشہور مندر، جہاں لوگ لمبی قطاروں میں کھڑے ہوتے ہیں، خاص طور پر منگل کو۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6856,
+   "top1_all": 0.6856
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "شہر میں ایک جھیل، چاروں طرف ہری پہاڑیاں، پانی میں مگرمچھ اور چلنے کے لیے ایک راستہ۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5858,
+   "top1_all": 0.6314
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "گنبد والی پرانی عمارت میں ایک بڑا عجائب گھر، قدیم مجسمے اور چھوٹی تصویریں، چاروں طرف باغ۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6049,
+   "top1_all": 0.6519
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "تنگ گلیوں والا بازار، نوادرات، پرانے گراموفون، پیتل کی چیزیں اور پرانے سامان سے بھرا ہوا۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6584,
+   "top1_all": 0.6584
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ایک پرانا گھر جو اب عجائب گھر ہے، جہاں گاندھی جی ٹھہرا کرتے تھے۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7918,
+   "top1_all": 0.7918
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "नगरस्य अन्तः वने शिलां खनित्वा निर्मिताः बौद्धगुहाः, भिक्षूणां प्रकोष्ठाः स्तम्भयुक्तः महान् प्रार्थनाकक्षः च।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6471,
+   "top1_all": 0.6614
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्रतटे शिलामयं विशालं तोरणम्, यतः पर्यटकानां नौकाः द्वीपं प्रति गच्छन्ति।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5974,
+   "top1_all": 0.6453
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्रस्य समीपे दीर्घः वक्रः मार्गः, यत्र जनाः सायङ्काले समुद्रभित्तौ उपविशन्ति; रात्रौ मार्गदीपाः हारः इव दृश्यन्ते।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5822,
+   "top1_all": 0.6411
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गणेशस्य अतीव प्रसिद्धं मन्दिरम्, यत्र जनाः दीर्घपङ्क्तिषु तिष्ठन्ति, विशेषतः मङ्गलवासरे।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6781,
+   "top1_all": 0.6781
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "नगरे एकः सरोवरः, परितः हरिताः पर्वताः, जले मकराः, भ्रमणाय मार्गः च।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6141,
+   "top1_all": 0.6461
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गुम्बजयुक्ते प्राचीने भवने महत् सङ्ग्रहालयम्, प्राचीनाः मूर्तयः लघुचित्राणि च, परितः उद्यानम्।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6261,
+   "top1_all": 0.657
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "सङ्कीर्णवीथीनाम् आपणः, पुरातनवस्तुभिः, प्राचीनग्रामोफोनैः, पित्तलवस्तुभिः पुरातनद्रव्यैः च पूर्णः।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5774,
+   "top1_all": 0.5774
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "एकं प्राचीनं गृहं यत् इदानीं सङ्ग्रहालयम् अस्ति, यत्र गान्धिमहोदयः निवसति स्म।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7862,
+   "top1_all": 0.7862
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शारांतल्या रानांत फातर कोरून केल्लीं बौद्ध गुंफा, भिक्षूंच्यो कुडी आनी खांब आशिल्लो व्हडलो प्रार्थना सालो.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6214,
+   "top1_all": 0.6461
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "दर्यादेगेर फातराची एक व्हडली कमान, थंयच्यान पर्यटकांच्यो बोटी एका जुंव्याक वतात.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6342,
+   "top1_all": 0.6524
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "दर्या कुशीक एक लांब वळणाचो रस्तो, थंय लोक सांजेचे दर्याच्या वण्टीर बसतात; रातीं दिवे हारा सारके दिसतात.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5906,
+   "top1_all": 0.6334
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गणपतीचें एक भोव प्रसिद्ध देवूळ, थंय लोक लांब रांगेंत उबे रावतात, खास करून मंगळारा.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6463,
+   "top1_all": 0.6495
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शारांतलें एक तळें, भोंवतणी पाचवे दोंगर, उदकांत मगरी आनी भोंवपाक एक वाट.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5897,
+   "top1_all": 0.6394
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "घुमट आशिल्ल्या पोरन्या इमारतींत एक व्हडलें वस्तुसंग्रहालय, पुर्विल्ल्यो मूर्ती आनी ल्हान चित्रां, भोंवतणी बाग.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5905,
+   "top1_all": 0.652
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "अरूंद गल्ल्यांचो बाजार, पोरन्यो वस्तू, पोरने ग्रामोफोन, पितळेच्यो वस्तू आनी जुनो माल हांणी भरिल्लो.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6538,
+   "top1_all": 0.6538
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "एक पोरनें घर जें आतां वस्तुसंग्रहालय आसा, थंय गांधीजी रावताले.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7839,
+   "top1_all": 0.7839
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शहरक भीतर जंगल मे पाथर काटि क' बनाओल बौद्ध गुफा, भिक्षु सभक कोठरी आ खम्भा बला एकटा पैघ प्रार्थना कक्ष।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.637,
+   "top1_all": 0.6657
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्रक कात मे पाथरक एकटा विशाल तोरण, जतय सँ पर्यटकक नाव एकटा द्वीप दिस जाइत अछि।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5795,
+   "top1_all": 0.6358
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुद्रक कात मे एकटा नमहर घुमावदार सड़क, जतय लोक साँझ मे समुद्रक देबाल पर बैसैत अछि; राति मे सड़कक बत्ती हार जकाँ देखाइत अछि।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5861,
+   "top1_all": 0.6454
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गणेशक एकटा बहुत प्रसिद्ध मंदिर, जतय लोक नमहर पाँती मे ठाढ़ रहैत अछि, खास क' मंगल दिन।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.686,
+   "top1_all": 0.686
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शहर मे एकटा झील, चारू कात हरियर पहाड़ी, पानि मे घड़ियाल आ टहलबाक लेल एकटा बाट।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5774,
+   "top1_all": 0.6285
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गुम्बज बला पुरान भवन मे एकटा पैघ संग्रहालय, प्राचीन मूर्ति आ लघु चित्र, चारू कात बगीचा।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.612,
+   "top1_all": 0.6517
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "पातर गली बला बजार, पुरान वस्तु, पुरान ग्रामोफोन, पीतरक समान आ पुरान माल सँ भरल।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6574,
+   "top1_all": 0.6574
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "एकटा पुरान घर जे आब संग्रहालय अछि, जतय गांधीजी ठहरैत छलाह।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7946,
+   "top1_all": 0.7946
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शैहर दे अंदर जंगल च पत्थर कट्टियै बनाई दियां बौद्ध गुफां, भिक्षुएं दे कमरे ते खंभें आह्ला इक बड्डा प्रार्थना हाल।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6379,
+   "top1_all": 0.6808
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुंदर कंढै पत्थर दा इक बड्डा मेहराबी दरवाजा, जित्थुआं सैलानियें दियां किश्तियां इक टापू पासै जंदियां न।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6202,
+   "top1_all": 0.6364
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "समुंदर दे कंढै इक लम्मी मुड़दी सड़क, जित्थै लोक संञां गी समुंदरी कंध उप्पर बौंदे न; रातीं सड़क दियां बत्तियां हार आंगर लगदियां न।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5827,
+   "top1_all": 0.6241
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गणेश जी दा इक बड़ा मशहूर मंदर, जित्थै लोक लम्मी कतारें च खड़ोंदे न, खास करियै मंगलवार गी।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6777,
+   "top1_all": 0.6777
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "शैहर च इक झील, चौंह् पासै हरियां पहाड़ियां, पानी च मगरमच्छ ते टैह्लने आस्तै इक रस्ता।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6148,
+   "top1_all": 0.6616
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गुंबद आह्ली पराना इमारत च इक बड्डा अजायबघर, प्राचीन मूर्तियां ते निक्कियां तस्वीरां, चौंह् पासै बगीचा।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6167,
+   "top1_all": 0.6528
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "भीड़ी गलियें आह्ला बजार, पराना समान, पराने ग्रामोफोन, पित्तल दियां चीजां ते पराने माल कन्नै भरोचे दा।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6603,
+   "top1_all": 0.6603
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "इक पराना घर जेह्ड़ा हून अजायबघर ऐ, जित्थै गांधी जी ठैह्रदे हे।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7856,
+   "top1_all": 0.7856
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "شهر جي اندر ٻيلي ۾ پٿر کوٽي ٺهيل ٻڌ غار، ڀڪشن جا ڪمرا ۽ ٿنڀن وارو هڪ وڏو عبادت هال.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6005,
+   "top1_all": 0.6363
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "سمنڊ جي ڪناري تي پٿر جو هڪ وڏو محراب وارو دروازو، جتان سياحن جون ٻيڙيون هڪ ٻيٽ ڏانهن وڃن ٿيون.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6082,
+   "top1_all": 0.625
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "سمنڊ جي ڪناري هڪ ڊگهو ور وڪڙ وارو رستو، جتي ماڻهو شام جو سمنڊ جي ڀت تي ويهن ٿا؛ رات جو روڊ جون بتيون هار وانگر لڳن ٿيون.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5731,
+   "top1_all": 0.6288
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "گڻيش جو هڪ تمام مشهور مندر، جتي ماڻهو ڊگهين قطارن ۾ بيهن ٿا، خاص ڪري اڱاري تي.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6342,
+   "top1_all": 0.6587
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "شهر ۾ هڪ ڍنڍ، چوڌاري سائيون ٽڪريون، پاڻيءَ ۾ مانگر مڇ ۽ گهمڻ لاءِ هڪ رستو.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.576,
+   "top1_all": 0.6028
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "گنبذ واري پراڻي عمارت ۾ هڪ وڏو عجائب گهر، قديم مجسما ۽ ننڍيون تصويرون، چوڌاري باغ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6037,
+   "top1_all": 0.6558
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "سوڙهين گهٽين وارو بازار، پراڻيون شيون، پراڻا گراموفون، پيتل جو سامان ۽ پراڻو مال سان ڀريل.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6415,
+   "top1_all": 0.6452
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "هڪ پراڻو گهر جيڪو هاڻي عجائب گهر آهي، جتي گانڌي جي رهندو هو.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5814,
+   "top1_all": 0.6175
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "شہرٕ اندر جنگلس منٛز کٔنۍ ژٹِتھ بنیمژٕ بودھ غار، بِکشوَن ہٕنزٕ کُٹھ تہٕ تھمن وول اکھ بوڑ عبادت ہال۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6084,
+   "top1_all": 0.6438
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "سمندرٕ بٹھِ پیٹھ کٔنِہ ہُنٛد اکھ بوڑ محراب، یتہِ پیٹھٕ سیاحن ہٕنزٕ ناوٕ اکِس جزیرس کُن گژھان چھےٚ۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6247,
+   "top1_all": 0.655
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "سمندرٕ کِنارِ اکھ زیٖٹھ وَلِتھ وَتھ، یتھ پیٹھ لُکھ شامس سمندرٕ دیوارِ پیٹھ بیہان چھِ؛ رٲژ ہٕنزٕ وَتِہ بَتِہ چھےٚ ہارٕ ہیوٚو باسان۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.622,
+   "top1_all": 0.6685
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "گنیشُن اکھ واریاہ مشہور مندر، یتھ منٛز لُکھ زیٖٹھن قطارن منٛز ووٚتھان چھِ، خاص کٔرِتھ بۄموارس۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6985,
+   "top1_all": 0.6985
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "شہرس منٛز اکھ نَاگ، چۄپارِ سبز پہاڑ، آبس منٛز نٔگرٕمٔچھ تہٕ پَکنہٕ خٲطرٕ اکھ وَتھ۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5963,
+   "top1_all": 0.6531
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "گنبدٕ والہِ پرانہِ عمارتس منٛز اکھ بوڑ عجائب گھر، قدیم مجسمہٕ تہٕ لۄکٕٹ تصویرٕ، چۄپارِ باغ۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6273,
+   "top1_all": 0.6561
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "تنگ گلین وول بازار، پرانہٕ چیز، پرانہٕ گراموفون، پیتلٕچ چیز تہٕ پرٲن سامان سٟتۍ بٔرِتھ۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6154,
+   "top1_all": 0.6154
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "اکھ پرون گرٕ یُس وۄنۍ عجائب گھر چھُ، یتھ منٛز گاندھی جی روزان اوس۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7609,
+   "top1_all": 0.7609
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "नगरनि गेजेराव हाग्रायाव हाथायखौ खोमोर्नानै बानायनाय बौद्ध गुफाफोर, भिख्खुफोरनि खथाफोर आरो खाम्फा थानाय मोनसे गेदेर प्रार्थना खथा।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.622,
+   "top1_all": 0.657
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "सागोर बिथाव हाथायनि मोनसे गेदेर दरजा, जेराव निफ्राय फोरोमखां नावफोरा मोनसे द्वीपआव थांनो।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6634,
+   "top1_all": 0.6634
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "सागोरनि बिथाव मोनसे गोलाव बेंखा लामा, जेराव सुबुंफोरा बेलासिनाव सागोरनि देवालआव जिरायो; हरनि समाव लामानि बात्तिफोरा माला बादि नुयो।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6134,
+   "top1_all": 0.6134
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गनेशनि मोनसे जोबोद मुंदांखा मन्दिर, जेराव सुबुंफोरा गोलाव सारियाव सोलोंयो, जोबोदनो मंगलबारआव।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.686,
+   "top1_all": 0.686
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "नगरआव मोनसे बिल, बिखौ गिदिंनानै गोथां हाजोफोर, दैयाव मोगोर आरो थाबायनो मोनसे लामा।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5472,
+   "top1_all": 0.6002
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गुम्बज थानाय गोजाम न'आव मोनसे गेदेर जादुघर, गोजाम मुर्तिफोर आरो फिसा सावगारिफोर, बिखौ गिदिंनानै बागान।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5059,
+   "top1_all": 0.5715
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "गुसु गलिफोर थानाय मोनसे हाट, गोजाम मुवाफोर, गोजाम ग्रामोफोनफोर, पितलनि मुवाफोर आरो गोजाम मालफोरजों आबुं।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5677,
+   "top1_all": 0.584
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "मोनसे गोजाम न' जेवहा दा जादुघर, जेराव गान्धीजिआ थाखायो।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.714,
+   "top1_all": 0.714
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "সহরগী মনুংদা লৈবা লমদা নুং খাওদুনা শেমবা বৌদ্ধ গুহাশিং, ভিক্ষুশিংগী কোঠাশিং অমসুং য়ুম্ফম লৈবা অচৌবা প্রার্থনা হল অমা।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6346,
+   "top1_all": 0.6677
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "সমুদ্রগী মপানদা নুংগী অচৌবা তোরণ অমা, মফম অদুদগী পর্যটকশিংগী হিশিং দ্বীপ অমদা চৎলি।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6125,
+   "top1_all": 0.6435
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "সমুদ্রগী মনাক্তা লৈবা অশাংবা কোয়বা লম্বী অমা, মফম অদুদা মীয়াম্না নুমিদাংবৈরমদা সমুদ্রগী ফাকদা ফমগনি; অহিংদা লম্বীগী মমৈশিং লৈরাংগী মালা মান্নই।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6434,
+   "top1_all": 0.6656
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "গণেশগী য়াম্না মশকখ্রবা লাইশঙ অমা, মফম অদুদা মীয়াম্না অশাংবা লাইনদা লেপ্লি, খুদক্তা মঙ্গলবারদা।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.668,
+   "top1_all": 0.668
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "সহরদা লৈবা পাত অমা, মরোমদা অশংবা চিংশিং, ঈশিংদা মগর অমসুং চৎনবগীদমক লম্বী অমা।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5804,
+   "top1_all": 0.5833
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "গম্বুজ লৈবা অরাইবা য়ুম অমদা অচৌবা মিউজিয়াম অমা, অরিবা মূর্তিশিং অমসুং অপিকপা লাইশিং, মরোমদা বাগান।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5756,
+   "top1_all": 0.6333
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "অপিকপা গলিশিং লৈবা কৈথেল অমা, অরিবা পোত্শক, অরিবা গ্রামোফোনশিং, পিতলগী পোত্শকশিং অমসুং অরিবা পোত্শকশিংনা থলবা।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5448,
+   "top1_all": 0.5692
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "হৌজিক মিউজিয়াম ওইরবা অরিবা য়ুম অমা, মফম অদুদা গান্ধীজীনা লৈরম্লি।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.7831,
+   "top1_all": 0.7831
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ᱱᱟᱜᱟᱨ ᱵᱷᱤᱛᱨᱤ ᱵᱤᱨ ᱨᱮ ᱫᱷᱤᱨᱤ ᱠᱚᱨᱚᱢ ᱛᱮ ᱵᱮᱱᱟᱣ ᱵᱩᱫᱷ ᱜᱩᱯᱷᱟ, ᱵᱷᱤᱠᱷᱭᱩ ᱠᱚᱣᱟᱜ ᱠᱩᱴᱤᱢ ᱟᱨ ᱠᱷᱟᱢᱵᱟ ᱢᱮᱱᱟᱜ ᱢᱤᱫᱴᱟᱹᱝ ᱢᱟᱨᱟᱝ ᱯᱨᱟᱨᱛᱷᱚᱱᱟ ᱦᱚᱞ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.618,
+   "top1_all": 0.6377
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ᱥᱟᱢᱩᱫᱽᱨᱚ ᱫᱷᱟᱨᱮ ᱨᱮ ᱫᱷᱤᱨᱤ ᱨᱮᱭᱟᱜ ᱢᱤᱫᱴᱟᱹᱝ ᱢᱟᱨᱟᱝ ᱫᱩᱣᱟᱨ, ᱚᱱᱰᱮ ᱠᱷᱚᱱ ᱯᱚᱨᱡᱚᱴᱚᱠ ᱠᱚᱣᱟᱜ ᱰᱚᱝᱜᱟ ᱢᱤᱫᱴᱟᱹᱝ ᱫᱤᱯ ᱛᱮ ᱥᱮᱱᱚᱜ ᱠᱟᱱᱟ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5791,
+   "top1_all": 0.6142
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ᱥᱟᱢᱩᱫᱽᱨᱚ ᱫᱷᱟᱨᱮ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱡᱮᱞᱮᱧ ᱵᱟᱝᱠᱟ ᱦᱚᱨ, ᱚᱱᱰᱮ ᱦᱚᱲ ᱠᱚ ᱧᱤᱫᱟᱹ ᱥᱟᱢᱩᱫᱽᱨᱚ ᱵᱟᱹᱲᱤᱡ ᱨᱮ ᱫᱩᱲᱩᱯ ᱠᱟᱱᱟ ᱠᱚ; ᱧᱤᱫᱟᱹ ᱦᱚᱨ ᱵᱟᱛᱤ ᱦᱟᱨ ᱞᱮᱠᱟ ᱧᱮᱞᱚᱜ ᱠᱟᱱᱟ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5533,
+   "top1_all": 0.592
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ᱜᱚᱬᱮᱥ ᱨᱮᱭᱟᱜ ᱢᱤᱫᱴᱟᱹᱝ ᱟᱹᱰᱤ ᱧᱩᱛᱩᱢᱟᱱ ᱢᱚᱱᱫᱤᱨ, ᱚᱱᱰᱮ ᱦᱚᱲ ᱠᱚ ᱡᱮᱞᱮᱧ ᱛᱟᱹᱞᱤ ᱨᱮ ᱛᱤᱝᱜᱩ ᱠᱟᱱᱟ ᱠᱚ, ᱢᱟᱝᱜᱟᱞ ᱢᱟᱦᱟᱸ ᱨᱮ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.627,
+   "top1_all": 0.6315
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ᱱᱟᱜᱟᱨ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱫᱟᱦ, ᱜᱩᱴ ᱥᱮᱫ ᱦᱟᱹᱨᱭᱟᱹᱲ ᱵᱩᱨᱩ, ᱫᱟᱜ ᱨᱮ ᱠᱟᱹᱢᱵᱷᱤᱨ ᱟᱨ ᱥᱮᱱ ᱞᱟᱹᱜᱤᱫ ᱦᱚᱨ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5808,
+   "top1_all": 0.6295
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ᱜᱩᱢᱵᱚᱡ ᱢᱮᱱᱟᱜ ᱢᱟᱨᱮ ᱚᱲᱟᱜ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱢᱟᱨᱟᱝ ᱡᱟᱫᱩᱜᱷᱚᱨ, ᱢᱟᱨᱮ ᱢᱩᱨᱛᱤ ᱟᱨ ᱦᱩᱰᱤᱧ ᱪᱤᱛᱟᱹᱨ, ᱜᱩᱴ ᱥᱮᱫ ᱵᱟᱜᱟᱱ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5686,
+   "top1_all": 0.6425
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ᱦᱤᱨᱤᱧ ᱜᱟᱞᱤ ᱢᱮᱱᱟᱜ ᱦᱟᱴ, ᱢᱟᱨᱮ ᱡᱤᱱᱤᱥ, ᱢᱟᱨᱮ ᱜᱽᱨᱟᱢᱚᱯᱷᱚᱱ, ᱯᱤᱛᱚᱞ ᱡᱤᱱᱤᱥ ᱟᱨ ᱢᱟᱨᱮ ᱢᱟᱞ ᱛᱮ ᱯᱮᱨᱮᱡ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5551,
+   "top1_all": 0.5884
+  },
+  {
+   "label": "real",
+   "source": "languages22",
+   "text": "ᱢᱤᱫᱴᱟᱹᱝ ᱢᱟᱨᱮ ᱚᱲᱟᱜ ᱡᱟᱦᱟᱸ ᱫᱚ ᱱᱤᱛᱚᱜ ᱡᱟᱫᱩᱜᱷᱚᱨ, ᱚᱱᱰᱮ ᱜᱟᱸᱫᱷᱤ ᱡᱤ ᱛᱟᱦᱮᱸ ᱠᱟᱱ ᱛᱟᱦᱮᱸᱫ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5988,
+   "top1_all": 0.6163
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "A popular beach with many food stalls.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6619,
+   "top1_all": 0.6619
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "A white dargah in the sea, reached by a narrow walkway that goes under water at high tide.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6764,
+   "top1_all": 0.6764
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "বহুতো খাদ্যৰ দোকান থকা এখন জনপ্ৰিয় সাগৰৰ পাৰ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6133,
+   "top1_all": 0.6219
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "সাগৰৰ মাজত এটা বগা দৰগাহ, য'লৈ এটা ঠেক বাটেৰে যাব লাগে, যিটো জোৱাৰৰ সময়ত পানীৰ তলত ডুব যায়।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6721,
+   "top1_all": 0.6721
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "অনেক খাবারের দোকানসহ একটি জনপ্রিয় সমুদ্রসৈকত।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6196,
+   "top1_all": 0.6223
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "সমুদ্রের মধ্যে একটি সাদা দরগাহ, যেখানে একটি সরু পথ দিয়ে যেতে হয়, যা জোয়ারের সময় পানির নিচে ডুবে যায়।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6227,
+   "top1_all": 0.6227
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "गोबां जाहोनाय दोकान थानाय मोनसे मुंदांखा सागोर बिथा।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6333,
+   "top1_all": 0.6333
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "सागोरनि गेजेराव मोनसे गुफुर दरगाह, जेरावनि गोसोम लामाजों थांनो जायो, जायखौ जोआर समाव दैनि सिंआव गोग्लैयो।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6235,
+   "top1_all": 0.6235
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "इक मशहूर समुंदरी कंढा जित्थै खाने दे मते स्टॉल न।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6352,
+   "top1_all": 0.6373
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "समुंदर च इक चिट्टी दरगाह, जित्थै इक भीड़ी पगडंडी कन्नै जंदे न, जेह्ड़ी ज्वार बेल्लै पानी च डुब्बी जंदी ऐ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6133,
+   "top1_all": 0.6232
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ઘણા ખાણીપીણીના સ્ટોલ ધરાવતો એક લોકપ્રિય દરિયાકિનારો.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6237,
+   "top1_all": 0.6238
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "દરિયામાં એક સફેદ દરગાહ, જ્યાં સાંકડા રસ્તેથી જવાય છે, જે ભરતી વખતે પાણીમાં ડૂબી જાય છે.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6137,
+   "top1_all": 0.6137
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "एक मशहूर समुद्र तट जहाँ खाने के बहुत सारे स्टॉल हैं।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6384,
+   "top1_all": 0.6384
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "समुद्र में एक सफ़ेद दरगाह, जहाँ एक सँकरे रास्ते से जाते हैं, जो ज्वार के समय पानी में डूब जाता है।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6397,
+   "top1_all": 0.6397
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ಅನೇಕ ಆಹಾರ ಮಳಿಗೆಗಳಿರುವ ಜನಪ್ರಿಯ ಸಮುದ್ರ ತೀರ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6238,
+   "top1_all": 0.624
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ಸಮುದ್ರದಲ್ಲಿರುವ ಬಿಳಿಯ ದರ್ಗಾ, ಅಲ್ಲಿಗೆ ಕಿರಿದಾದ ದಾರಿಯಲ್ಲಿ ಹೋಗಬೇಕು, ಅದು ಉಬ್ಬರದ ಸಮಯದಲ್ಲಿ ನೀರಿನಲ್ಲಿ ಮುಳುಗುತ್ತದೆ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6193,
+   "top1_all": 0.6193
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "اکھ مشہور سمندری بٹھ یتھ پیٹھ کھیٚنہٕ چیٖزن ہٕنزٕ واریاہ دُکانہٕ چھےٚ۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6474,
+   "top1_all": 0.6577
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "سمندرس منٛز اکھ سفید درگاہ، یتھ تام اکھ تنگ وَتھ چھےٚ گژھان، یۄس جوارس وِزِ آبس منٛز ڈوبان چھےٚ۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5686,
+   "top1_all": 0.5701
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "खूब खाणाचे स्टॉल आशिल्लें एक प्रसिद्ध दर्यादेगें.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6208,
+   "top1_all": 0.6208
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "दर्यांत एक धवो दर्गा, थंय एका अरूंद वाटेन वतात, जी भरतीच्या वेळार उदकाखाला बुडटा.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5583,
+   "top1_all": 0.5648
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "एकटा प्रसिद्ध समुद्र तट जतय खाना-पीनाक बहुत रास दोकान अछि।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6394,
+   "top1_all": 0.6394
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "समुद्र मे एकटा उज्जर दरगाह, जतय एकटा पातर बाट सँ जाइत छी, जे ज्वारक समय पानि मे डूबि जाइत अछि।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6291,
+   "top1_all": 0.6291
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ധാരാളം ഭക്ഷണശാലകളുള്ള ഒരു പ്രശസ്തമായ കടൽത്തീരം.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6209,
+   "top1_all": 0.6209
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "കടലിലുള്ള ഒരു വെളുത്ത ദർഗ, ഇടുങ്ങിയ ഒരു വഴിയിലൂടെ അവിടെ എത്താം, അത് വേലിയേറ്റ സമയത്ത് വെള്ളത്തിനടിയിലാകും.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6118,
+   "top1_all": 0.6118
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "চিনজাক ফাওবা দুকান য়াম্না লৈবা, মীয়াম্না পাম্বা সমুদ্রগী মপান অমা।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5906,
+   "top1_all": 0.6136
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "সমুদ্রগী মনুংদা লৈবা অঙৌবা দরগাহ অমা, লম্বী অপিকপা অমনা চৎলি, মসি জোয়ারগী মতমদা ঈশিংগী মখাদা ডুবি।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5926,
+   "top1_all": 0.5926
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "खाण्याचे अनेक स्टॉल असलेला एक लोकप्रिय समुद्रकिनारा.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6287,
+   "top1_all": 0.6287
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "समुद्रात एक पांढरा दर्गा, तिथे एका अरुंद वाटेने जातात, जी भरतीच्या वेळी पाण्याखाली जाते.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5749,
+   "top1_all": 0.5811
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "धेरै खानेकुराका पसलहरू भएको एउटा लोकप्रिय समुद्री किनार।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6168,
+   "top1_all": 0.6179
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "समुद्रमा एउटा सेतो दरगाह, जहाँ साँघुरो बाटोबाट जानुपर्छ, जुन ज्वारभाटाको बेला पानीमुनि डुब्छ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6259,
+   "top1_all": 0.6259
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ଅନେକ ଖାଦ୍ୟ ଷ୍ଟଲ ଥିବା ଏକ ଲୋକପ୍ରିୟ ସମୁଦ୍ର କୂଳ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6217,
+   "top1_all": 0.6257
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ସମୁଦ୍ର ମଧ୍ୟରେ ଏକ ଧଳା ଦରଗାହ, ଯେଉଁଠିକୁ ଏକ ସରୁ ରାସ୍ତାରେ ଯିବାକୁ ପଡ଼େ, ଯାହା ଜୁଆର ସମୟରେ ପାଣି ତଳେ ବୁଡ଼ିଯାଏ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6316,
+   "top1_all": 0.6316
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ਬਹੁਤ ਸਾਰੇ ਖਾਣੇ ਦੇ ਸਟਾਲਾਂ ਵਾਲਾ ਇੱਕ ਮਸ਼ਹੂਰ ਸਮੁੰਦਰੀ ਕੰਢਾ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6308,
+   "top1_all": 0.6308
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ਸਮੁੰਦਰ ਵਿੱਚ ਇੱਕ ਚਿੱਟੀ ਦਰਗਾਹ, ਜਿੱਥੇ ਇੱਕ ਤੰਗ ਰਸਤੇ ਰਾਹੀਂ ਜਾਂਦੇ ਹਨ, ਜੋ ਜਵਾਰ ਵੇਲੇ ਪਾਣੀ ਹੇਠ ਡੁੱਬ ਜਾਂਦਾ ਹੈ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6346,
+   "top1_all": 0.6346
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "बहुभिः भोजनापणैः युक्तं प्रसिद्धं समुद्रतटम्।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6406,
+   "top1_all": 0.6406
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "समुद्रे एकं श्वेतं दरगाहस्थानम्, यत्र सङ्कीर्णेन मार्गेण गम्यते, यः ज्वारकाले जले निमज्जति।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6235,
+   "top1_all": 0.6235
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ᱟᱹᱰᱤ ᱡᱚᱢ ᱫᱚᱠᱟᱱ ᱢᱮᱱᱟᱜ-ᱟ ᱢᱤᱫᱴᱟᱹᱝ ᱧᱩᱛᱩᱢᱟᱱ ᱥᱟᱢᱩᱫᱽᱨᱚ ᱫᱷᱟᱨᱮ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5816,
+   "top1_all": 0.5942
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ᱥᱟᱢᱩᱫᱽᱨᱚ ᱛᱟᱞᱟ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱯᱩᱸᱰ ᱫᱚᱨᱜᱟᱦ, ᱚᱱᱰᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱦᱤᱨᱤᱧ ᱦᱚᱨ ᱛᱮ ᱥᱮᱱᱚᱜ ᱠᱟᱱᱟ, ᱡᱟᱦᱟᱸ ᱫᱚ ᱡᱩᱣᱟᱨ ᱚᱠᱛᱚ ᱨᱮ ᱫᱟᱜ ᱞᱟᱛᱟᱨ ᱨᱮ ᱰᱩᱵᱟᱹᱜ ᱠᱟᱱᱟ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5883,
+   "top1_all": 0.5969
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "گهڻن کاڌي جي اسٽالن وارو هڪ مشهور سمنڊ جو ڪنارو.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5251,
+   "top1_all": 0.5477
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "سمنڊ ۾ هڪ اڇي درگاهه، جتي هڪ سوڙهي رستي سان وڃبو آهي، جيڪو ڀرتيءَ وقت پاڻيءَ هيٺ ٻڏي ويندو آهي.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5923,
+   "top1_all": 0.6161
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "பல உணவுக் கடைகள் உள்ள ஒரு பிரபலமான கடற்கரை.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6118,
+   "top1_all": 0.6118
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "கடலில் ஒரு வெள்ளை தர்கா, அங்கு ஒரு குறுகிய பாதை வழியாக செல்ல வேண்டும், அது அலை ஏற்றத்தின் போது நீரில் மூழ்கிவிடும்.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5872,
+   "top1_all": 0.5872
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "చాలా ఆహార దుకాణాలు ఉన్న ఒక ప్రసిద్ధ సముద్ర తీరం.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6147,
+   "top1_all": 0.6147
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "సముద్రంలో ఒక తెల్లని దర్గా, అక్కడికి ఒక ఇరుకైన దారి గుండా వెళ్ళాలి, అది ఆటుపోట్ల సమయంలో నీటిలో మునిగిపోతుంది.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5794,
+   "top1_all": 0.5794
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "ایک مشہور ساحل سمندر جہاں کھانے کے بہت سے اسٹال ہیں۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6333,
+   "top1_all": 0.6351
+  },
+  {
+   "label": "real",
+   "source": "probe",
+   "text": "سمندر میں ایک سفید درگاہ، جہاں ایک تنگ راستے سے جاتے ہیں، جو جوار کے وقت پانی میں ڈوب جاتا ہے۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5944,
+   "top1_all": 0.5944
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "A quiet place where we can meditate.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4888,
+   "top1_all": 0.6376
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "एक शांत जगह जहाँ हम ध्यान कर सकें।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.492,
+   "top1_all": 0.6369
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "एक शांत जागा जिथे आपण ध्यान करू शकतो.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5124,
+   "top1_all": 0.6531
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "நாம் அமைதியாக தியானம் செய்யக்கூடிய ஒரு இடம்.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5072,
+   "top1_all": 0.6486
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "మనం ప్రశాంతంగా ధ్యానం చేసుకోగల ఒక స్థలం.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5126,
+   "top1_all": 0.6494
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "ನಾವು ಶಾಂತವಾಗಿ ಧ್ಯಾನ ಮಾಡಬಹುದಾದ ಒಂದು ಸ್ಥಳ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5007,
+   "top1_all": 0.6437
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "നമുക്ക് ശാന്തമായി ധ്യാനിക്കാൻ കഴിയുന്ന ഒരു സ്ഥലം.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4959,
+   "top1_all": 0.6309
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "একটি শান্ত জায়গা যেখানে আমরা ধ্যান করতে পারি।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5019,
+   "top1_all": 0.6468
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "એક શાંત જગ્યા જ્યાં આપણે ધ્યાન કરી શકીએ.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4967,
+   "top1_all": 0.6391
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "ਇੱਕ ਸ਼ਾਂਤ ਥਾਂ ਜਿੱਥੇ ਅਸੀਂ ਧਿਆਨ ਲਗਾ ਸਕੀਏ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.471,
+   "top1_all": 0.6129
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "ଏକ ଶାନ୍ତ ସ୍ଥାନ ଯେଉଁଠି ଆମେ ଧ୍ୟାନ କରିପାରିବା।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4818,
+   "top1_all": 0.6261
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "এখন শান্ত ঠাই য'ত আমি ধ্যান কৰিব পাৰোঁ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4927,
+   "top1_all": 0.6234
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "एउटा शान्त ठाउँ जहाँ हामी ध्यान गर्न सक्छौँ।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4976,
+   "top1_all": 0.6397
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "ایک پُرسکون جگہ جہاں ہم مراقبہ کر سکیں۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.517,
+   "top1_all": 0.6536
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "शान्तं स्थानं यत्र वयं ध्यानं कर्तुं शक्नुमः।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4651,
+   "top1_all": 0.6053
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "एक शांत सुवात थंय आमी ध्यान करूं येता.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4833,
+   "top1_all": 0.628
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "एकटा शांत स्थान जतय हम सभ ध्यान क' सकी।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4848,
+   "top1_all": 0.6258
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "इक शांत थाह्‌र जित्थै अस ध्यान करी सकचै।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4919,
+   "top1_all": 0.632
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "هڪ پُرسڪون جاءِ جتي اسين ڌيان ڪري سگهون.",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5352,
+   "top1_all": 0.5913
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "اکھ پُرسکون جاے یتھ منٛز أسۍ دیان کٔرِتھ ہیکو۔",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5067,
+   "top1_all": 0.5875
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "मोनसे गोजोन जायगा जेराव जोंनो ध्यान खालामनो हायो।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5062,
+   "top1_all": 0.6479
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "ঐখোয়না ধ্যান তৌবা ঙম্বা শান্ত ওইবা মফম অমা।",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5006,
+   "top1_all": 0.6423
+  },
+  {
+   "label": "real",
+   "source": "meditation",
+   "text": "ᱢᱤᱫᱴᱟᱹᱝ ᱥᱟᱹᱱᱛᱤ ᱡᱟᱭᱜᱟ ᱚᱠᱟᱨᱮ ᱟᱵᱚ ᱫᱷᱭᱟᱱ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4657,
+   "top1_all": 0.56
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "beach",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6224,
+   "top1_all": 0.6539
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "temple",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5893,
+   "top1_all": 0.614
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "Juhu",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6549,
+   "top1_all": 0.6549
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "fort",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6952,
+   "top1_all": 0.6952
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "mandir",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6428,
+   "top1_all": 0.6428
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "dargah",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6625,
+   "top1_all": 0.7064
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "museum",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6166,
+   "top1_all": 0.6682
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "a quiet park",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5528,
+   "top1_all": 0.6247
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "koi dhyan karne ki jagha",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4786,
+   "top1_all": 0.5768
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "samudra kinara",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5759,
+   "top1_all": 0.6485
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "पुराना किला",
+   "rule_rejects": false,
+   "top1_mumbai": 0.638,
+   "top1_all": 0.638
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "शांत मंदिर",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5542,
+   "top1_all": 0.6555
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "கடற்கரை",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6247,
+   "top1_all": 0.6693
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "गणपती मंदिर",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6162,
+   "top1_all": 0.6703
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "lake with crocodiles",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5906,
+   "top1_all": 0.6117
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "place to watch sunset",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4772,
+   "top1_all": 0.6948
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "old market",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6063,
+   "top1_all": 0.6063
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "waterfall near Mumbai",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6427,
+   "top1_all": 0.7002
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "church",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6011,
+   "top1_all": 0.6246
+  },
+  {
+   "label": "real",
+   "source": "short_real",
+   "text": "caves",
+   "rule_rejects": false,
+   "top1_mumbai": 0.6549,
+   "top1_all": 0.6623
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "asdfghjkl",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4554,
+   "top1_all": 0.4826
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "qwerty uiop",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3626,
+   "top1_all": 0.4284
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "sdkfj sdkfj lskdjf",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4166,
+   "top1_all": 0.4721
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "zxcvbnm zxcv",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4586,
+   "top1_all": 0.4586
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "aaaaaaaaaa",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4635,
+   "top1_all": 0.4763
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "hhhhhh jjjjj",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4841,
+   "top1_all": 0.5287
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "xyz xyz xyz",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4326,
+   "top1_all": 0.4326
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "bla bla bla bla",
+   "rule_rejects": true,
+   "top1_mumbai": 0.417,
+   "top1_all": 0.4618
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "lorem ipsum dolor sit amet consectetur",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4389,
+   "top1_all": 0.5005
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "jfkdls ruiewo pqmz",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4556,
+   "top1_all": 0.4772
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "kjhgf poiuy lkjhg",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4557,
+   "top1_all": 0.5041
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "ठठठठठ",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4855,
+   "top1_all": 0.5566
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "कखगघ चछजझ टठडढ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5335,
+   "top1_all": 0.5751
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "क्ष्त्र ज्ञ्प घ्ढ",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4762,
+   "top1_all": 0.5147
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "ஙஞண நமய ஙஞண",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4592,
+   "top1_all": 0.5202
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "ధఫభ ఝఞట",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5406,
+   "top1_all": 0.5484
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "12345 67890",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4064,
+   "top1_all": 0.4521
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "!!!???...",
+   "rule_rejects": true,
+   "top1_mumbai": 0.3915,
+   "top1_all": 0.4166
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "abc def ghi jkl",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4239,
+   "top1_all": 0.4536
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "test test test",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4445,
+   "top1_all": 0.4445
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "hello",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3974,
+   "top1_all": 0.4274
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "hi there",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3865,
+   "top1_all": 0.4201
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "ok",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4077,
+   "top1_all": 0.4817
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "asdf asdf hjkl",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4422,
+   "top1_all": 0.4815
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "mnbvcxz lkjhgfdsa",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4397,
+   "top1_all": 0.4632
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "ppppp qqqqq rrrrr",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4128,
+   "top1_all": 0.4604
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "nnnnnnnnnnnn",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4606,
+   "top1_all": 0.4948
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "random text here",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4273,
+   "top1_all": 0.4319
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "the the the the",
+   "rule_rejects": true,
+   "top1_mumbai": 0.4572,
+   "top1_all": 0.4895
+  },
+  {
+   "label": "gibberish",
+   "source": "gibberish",
+   "text": "qwe rty uio pas dfg",
+   "rule_rejects": false,
+   "top1_mumbai": 0.4254,
+   "top1_all": 0.4808
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "my laptop is not turning on",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3235,
+   "top1_all": 0.3546
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "what is the price of bitcoin today",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3821,
+   "top1_all": 0.3821
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "write a poem about love",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3245,
+   "top1_all": 0.3918
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "how to cook pasta",
+   "rule_rejects": false,
+   "top1_mumbai": 0.2944,
+   "top1_all": 0.3761
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "मेरा फोन खराब हो गया है",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3607,
+   "top1_all": 0.3805
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "what is 2 plus 2",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3755,
+   "top1_all": 0.3925
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "the quick brown fox jumps over the lazy dog",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3214,
+   "top1_all": 0.3771
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "I need a job in software",
+   "rule_rejects": false,
+   "top1_mumbai": 0.329,
+   "top1_all": 0.3367
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "who won the cricket match yesterday",
+   "rule_rejects": false,
+   "top1_mumbai": 0.5655,
+   "top1_all": 0.5655
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "tell me a joke",
+   "rule_rejects": false,
+   "top1_mumbai": 0.369,
+   "top1_all": 0.427
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "माझा अभ्यास झाला नाही",
+   "rule_rejects": false,
+   "top1_mumbai": 0.3748,
+   "top1_all": 0.4103
+  },
+  {
+   "label": "off_topic",
+   "source": "off_topic",
+   "text": "my name is Rahul and I like football",
+   "rule_rejects": false,
+   "top1_mumbai": 0.489,
+   "top1_all": 0.5356
+  }
+ ]
+}

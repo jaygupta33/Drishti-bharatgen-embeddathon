@@ -15,6 +15,7 @@ from pydantic import BaseModel, Field, field_validator, model_validator
 
 from . import config
 from .services import locations, places, refinement, sessions
+from .services.input_check import MESSAGE as UNCLEAR_MESSAGE, check_query
 from .services.param2 import InputTooLong, Param2Unavailable, get_client
 from .services.retrieval import INDEX, Filters, IndexUnavailable, calibration, result_state
 from .services.taxonomy import CATEGORY_LABELS, QUESTIONS
@@ -92,6 +93,7 @@ class QueryIn(BaseModel):
     filters: FilterIn = FilterIn()
     top_k: int = Field(default=10, ge=1, le=config.MAX_TOP_K)
     lang: str = "en"
+    force: bool = False  # "show closest places anyway" after an unclear-input message
 
     @field_validator("query")
     @classmethod
@@ -267,16 +269,38 @@ def place(pid: str):
     return d
 
 
+def _best_anywhere(scores) -> float:
+    """Best score over places + towns in every region: independent of the user's filters, so the floor means the same
+    thing whatever scope is selected. Used only to decide whether to show results at all, never to rank."""
+    m, _ = INDEX.eligible(Filters(kinds=["place", "destination"], scope="all"))
+    return float(np.max(np.where(m, scores, -1.0))) if m.any() else 1.0
+
+
+def _unclear(reason: str, mask, recall: bool = False) -> dict:
+    out = {"results": [], "state": "unclear_input", "reason": reason, "message": UNCLEAR_MESSAGE, "calibrated": False,
+           "eligible_count": int(mask.sum()), "indexed_count": len(INDEX.ids), "detected_locations": [],
+           "distance_note": None}
+    if recall:
+        out.update({"session_id": "", "view": "global", "pool_size": 0, "remaining": 0, "removed_by_strict_clues": 0,
+                    "region": None, "region_certainty": None, "region_indexed_count": None, "next_questions": []})
+    return out
+
+
 @app.post("/api/search/discover")
 def discover(body: QueryIn, request: Request):
     rate_limit(request)
     INDEX.require()
     f = to_filters(body.filters)
     mask, dist = INDEX.eligible(f)
+    reason = None if body.force else check_query(body.query)
+    if reason:
+        return _unclear(reason, mask)
     t0 = time.perf_counter()
     q = get_client().embed_query(body.query, purpose="query_discover", instruction=config.PARAM2_QUERY_INSTRUCTION)
     t1 = time.perf_counter()
     scores = INDEX.scores(q)
+    if not body.force and _best_anywhere(scores) < config.NONSENSE_FLOOR:
+        return _unclear("low_similarity", mask)
     res = ranked_cards(scores, mask, dist, body.top_k)
     return {"results": res, "eligible_count": int(mask.sum()), "indexed_count": len(INDEX.ids),
             "detected_locations": locations.detect(body.query) if config.FEATURES["location_detection"] else [],
@@ -332,8 +356,13 @@ def recall(body: RecallIn, request: Request):
     rate_limit(request)
     INDEX.require()
     f = to_filters(body.filters)
+    reason = None if body.force else check_query(body.query)
+    if reason:
+        return _unclear(reason, INDEX.eligible(f)[0], recall=True)
     q, n_tokens = get_client().embed_query_checked(body.query, purpose="query_recall",
                                                    instruction=config.PARAM2_QUERY_INSTRUCTION)
+    if not body.force and _best_anywhere(INDEX.scores(q)) < config.NONSENSE_FLOOR:
+        return _unclear("low_similarity", INDEX.eligible(f)[0], recall=True)
     meta = {"origin": f.origin, "radius_km": f.radius_km, "categories": f.categories, "states": f.states,
             "kinds": f.kinds, "bbox": f.bbox, "scope": f.scope, "neighbourhoods": f.neighbourhoods,
             "pool_size": body.pool_size,

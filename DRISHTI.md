@@ -1081,6 +1081,7 @@ tuned on test data.
 | Does describing a place find it? (Mumbai) | 32 queries, en / hi / mr / Hinglish | Hit@1 0.625, Hit@5 0.875, Hit@10 0.938, MRR 0.748. `mumbai/` |
 | Does it work in all 22 languages? | 10 queries × 22 languages + English (230) | Param 2 Hit@1 0.51, Hit@3 0.78, MRR 0.66 vs keyword Hit@1 0.09, MRR 0.14. `languages22/` |
 | Is Param 2 better than keyword search? | Same 62 queries, places and filters; only scoring changes | Param 2 MRR 0.350 vs BM25 0.161, TF-IDF 0.152, fuzzy 0.096, regex 0.003. `baseline_comparison.json` |
+| Does it refuse gibberish and off-topic text? | Rule check (no model) + a similarity floor of 0.52, on 305 real queries vs 30 gibberish and 12 off-topic inputs | Refuses **0 / 305** real queries; refuses 27 / 30 gibberish and 10 / 12 off-topic. A "show closest places anyway" button covers mistakes. `nonsense_floor_results.json` |
 | Why do searches fail? | Every failed web-memory Recall query (38) given one cause | **Coverage:** 21 places are not in the data, 5 lack searchable text; 1 language failure. `web_sourced/failure_analysis_v1.json` |
 
 **The main limit is coverage, not indexing or the model.** Open data (Wikipedia, Wikivoyage, Wikidata, OpenStreetMap,
@@ -1106,6 +1107,7 @@ example the Google Places API) is paid and restricts storing its content. Source
 | `evaluation/index_integrity.py` | none | `index_integrity_results.json` |
 | `scripts/experiments/baselines_compare.py` | none (cached query vectors) | `baseline_comparison.json` |
 | `scripts/experiments/mumbai_eval.py` | 1 per query | `mumbai/results_*.json` |
+| `scripts/experiments/nonsense_floor_eval.py` | 1 per query | `nonsense_floor_results.json` |
 | `scripts/experiments/languages22_eval.py`, `languages22_probe.py` | 1 per query | `languages22/eval_results.json`, `results.json` |
 | `scripts/evaluate.py` | 1 per query (cached) | `results/report_*.json` |
 | `evaluation/web_sourced/build_web_eval.py`, `failure_analysis.py` | none | the web-sourced set and its failure analysis |
@@ -1316,6 +1318,7 @@ Measured numbers are in [`evaluation/`](evaluation/README.md).
 | **Long memories dilute** | Recall accepts up to 5,000 characters, shows a token meter and refuses (never truncates) at the 2,048-token limit | Distinctive details matter more than length |
 | **Hinglish and romanised text** | The original text is sent unchanged | Barely measured; no transliteration (not allowed by the competition rules) |
 | **Negation and numbers** | Hard constraints are explicit controls (distance, type, region, yes/no answers); free text never becomes a hard filter | "No waterfall nearby" inside the text still influences the embedding |
+| **Gibberish detection is approximate** | Rule check + similarity floor 0.52 (0 of 305 real queries refused in testing); a "show anyway" button | Strings of Indian-script letters that are not words (e.g. "कखगघ चछजझ") can still score above the floor |
 | **No calibrated "no match" signal** | Results always say "possible candidates" | Needs more labelled queries to calibrate |
 | **Distances are straight-line** | Labelled as such, with a directions link | Road distance is a future plan |
 | **Evaluation is not independent** | Real numbers with per-language n; web queries leakage-checked | Test queries were written by the team with AI help; no user study yet |

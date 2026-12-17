@@ -224,6 +224,12 @@ Wharf next to it; Powai Lake loses to Tulsi and Vihar lakes, which also have hil
 Siddhivinayak temple's Tuesday crowds usually returns a Hanuman temple. Very short queries such as "a place to meditate"
 can tie, so the site suggests adding details.
 
+**f) Gibberish and off-topic text get no results.** A simple rule check (no model) refuses keyboard mashing, repeated
+characters and repeated words before any API call; after embedding, if even the best match anywhere scores below 0.52,
+the site says the text doesn't look like a place description and offers "show closest places anyway". On our test set
+this refused **0 of 305 real queries**, 27 of 30 gibberish and 10 of 12 off-topic inputs
+([results](evaluation/nonsense_floor_results.json)).
+
 **Caveats:** the test queries were written by the team with AI help and were not checked by native speakers (lowest
 confidence for Bodo, Kashmiri, Manipuri and Santali). There was no independent user study.
 

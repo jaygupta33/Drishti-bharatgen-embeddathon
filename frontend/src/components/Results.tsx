@@ -4,7 +4,13 @@ import type { BBox, Card, DetectedLocation, ResultState } from '../types'
 import MapView from './MapView'
 import PlaceCard from './PlaceCard'
 
-export function StateBanner({ s }: { s: ResultState }) {
+export function StateBanner({ s, lang, onForce }: { s: ResultState; lang?: Lang; onForce?: () => void }) {
+  if (s.state === 'unclear_input') {
+    return <div className="state no_reliable_match" role="status">
+      <p>{t('unclearInput', lang ?? 'en')}</p>
+      {onForce && <button type="button" className="ghost small" onClick={onForce}>{t('showAnyway', lang ?? 'en')}</button>}
+    </div>
+  }
   return <div className={`state ${s.state}`} role="status">{s.message}</div>
 }
 

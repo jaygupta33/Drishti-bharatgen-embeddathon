@@ -35,10 +35,10 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
   const qLabels = useMemo(() => Object.fromEntries(answers.map(a => [a.key, `${a.text} → ${a.answer === 'yes' ? t('yes', lang) : t('no', lang)}`])), [answers, lang])
 
   const [hideDetected, setHideDetected] = useState(false)
-  const run = async (text = q, filters = f, reg = region, cert = certainty) => {
+  const run = async (text = q, filters = f, reg = region, cert = certainty, force = false) => {
     if (!gate() || text.trim().length < 2) return
     setBusy(true); setErr(null); setAnswers([]); setNote(null)
-    try { setRes(await api.recall(text, toApiFilters({ ...filters, state: '' }), reg || null, cert, lang)); setSearched(text) }
+    try { setRes(await api.recall(text, toApiFilters({ ...filters, state: '' }), reg || null, cert, lang, force)); setSearched(text) }
     catch (e) { setErr((e as ApiError).message); setRes(null) } finally { setBusy(false) }
   }
   const applyDetected = async (d: DetectedLocation) => {
@@ -105,8 +105,8 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
       {res && <Results lang={lang} cards={res.results} onOpen={onOpen} qLabels={qLabels} onConfirm={pid => confirm(pid, 'this_is_the_place')} onSearchArea={searchArea}
         header={<>
           {!hideDetected && !region && <DetectedChips lang={lang} found={(res.detected_locations || []).filter(d => d !== mentionsScopeCity(res.detected_locations, scope))} onApply={applyDetected} onDismiss={() => setHideDetected(true)} />}
-          <StateBanner s={res} />
-          {mentionsScopeCity(res.detected_locations, scope) && <CityNameHint lang={lang} hit={mentionsScopeCity(res.detected_locations, scope)!} query={searched}
+          <StateBanner s={res} lang={lang} onForce={() => run(searched, f, region, certainty, true)} />
+          {res.state !== 'unclear_input' && <>{mentionsScopeCity(res.detected_locations, scope) && <CityNameHint lang={lang} hit={mentionsScopeCity(res.detected_locations, scope)!} query={searched}
             onFix={text => { setQ(text); run(text) }} />}
           <QueryHint lang={lang} query={searched} cards={res.results} />
           <div className="refine">
@@ -139,7 +139,7 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
             </div>}
             <p><button className="ghost" onClick={() => confirm(null, 'not_found')}>{t('notFound', lang)}</button></p>
             {note && <p className="muted small" role="status">{note}</p>}
-          </div>
+          </div></>}
         </>} />}
     </section>
   )
