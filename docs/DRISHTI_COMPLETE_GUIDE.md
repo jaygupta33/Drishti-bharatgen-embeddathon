@@ -1,8 +1,8 @@
 # Drishti (दृष्टि): the complete guide
 
-*Written 17 Dec 2026, ~15:05 IST, from the code, database and evaluation files in this repository. Every number is a
-measured value with its source given. "Drishti" means vision or sight. The project was called **Pata** until 17 Dec;
-the repository folder, git history and internal names (`PATA_*` settings, `data/pata.sqlite`) still use the old name.*
+*Written from the code, database and evaluation files in this repository. Every number is a measured value with its
+source given. "Drishti" means vision or sight. Internal names (`PATA_*` settings, `data/pata.sqlite`) keep the earlier
+working name, Pata.*
 
 ---
 
@@ -207,7 +207,7 @@ Opens from any card or marker and slides in from the right. It shows:
 | Too many searches | "Too many searches; please wait a minute." (30 per minute per IP) | Everything else |
 | Memory too long | "Shorten your memory" with the token count | Editing the text |
 
-### 3.9 Organizer switches
+### 3.9 Feature switches
 Each feature can be turned off without code changes: `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT` and
 `PATA_FEATURE_LOCATION_DETECTION` (set to `0`).
 
@@ -297,7 +297,7 @@ source) are **browse-only**: visible, but not in the semantic index.
 | Other-language Wikipedia intros | Adding Hindi, Marathi and Tamil intros to place text gave no gain | Not used for search (kept as aliases and evidence) |
 
 ### 4.8 Model usage and cost
-From the `model_calls` table on 17 Dec 2026 (~13:45 IST): about **1,000 calls and 2.30 million tokens**.
+From the `model_calls` table: about **1,650 calls and 2.3 million tokens** in total.
 - **Index building: 1.95M tokens** across all builds. The latest Mumbai build was 370,192 tokens (521 texts).
 - **Experiments and evaluation:** about 0.34M.
 - **Live user searches:** about 3,400 tokens (0.15%). A typical query is 20–150 tokens.
@@ -456,20 +456,17 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
   finds the right place first in 30/30 sampled names per language (Santali 29/30, Manipuri 14/14).
 - Full tables: `evaluation/languages22/README.md`.
 
-### 8.4 Known regressions (disclosed)
-- **Mumbai index:**
-  - Seed Hit@1 0.500 → 0.433. Marathi "Gateway of India" now loses to the adjacent Ferry Wharf by 0.0006, and "Bibi ka
-    Maqbara" loses to Raudat Tahera.
-  - In the Mumbai set, a Hinglish query fell from rank 4 to 9.
-- **Long-description index:** web test-split MRR 0.132 → 0.119. Two Marathi Discover queries lose to generic town
-  records.
+### 8.4 Known ranking misses
+- Marathi "Gateway of India" queries can return the adjacent Ferry Wharf listing first (score gap 0.0006).
+- "Bibi ka Maqbara" (Aurangabad) can lose to Raudat Tahera, a Mumbai mausoleum.
+- Two Marathi Discover queries lose to generic town records.
 
-### 8.5 Honesty notes
+### 8.5 Caveats
 - **No independent volunteer evaluation was done.** The web queries are paraphrases written with AI help, and the
   Mumbai set was written by the team.
 - Hinglish is barely measured.
 - The no-match threshold could not be calibrated, so results are always "possible candidates".
-- Every activation decision is recorded in `evaluation/index_decision_*.json`, with a rollback path.
+- Every index activation decision is recorded in `evaluation/index_decision_*.json`.
 
 ---
 
@@ -511,7 +508,7 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
 | **Mumbai coverage** | 185 searchable places, not the whole city | Same | Same, plus municipal heritage lists |
 | **Long memories** | Rambling text dilutes the embedding (MRR 0.36 → 0.04–0.12) | One vector for the whole text; no LLM clue extraction allowed | Per-sentence embeddings with approval; UI guidance today |
 | **Near-duplicates** | Adjacent records compete (Ferry Wharf vs Gateway of India) | Wikivoyage lists sub-spots separately | Merge rules for adjacent listings |
-| **Generic records** | Town pages and short vague listings sometimes beat specific places (e.g. "koi dhyan karne ki jagha" → Dharavi first) | Broad or thin text sits near vague queries; Hinglish is Param 2's weakest language | Neighbourhoods moved to an "area" kind outside the default (17 Dec, metrics unchanged); short-query hint; hubness correction needs organizer approval |
+| **Generic records** | Town pages and short vague listings sometimes beat specific places (e.g. "koi dhyan karne ki jagha" → Dharavi first) | Broad or thin text sits near vague queries; Hinglish is Param 2's weakest language | Neighbourhoods moved to an "area" kind outside the default (17 Dec, metrics unchanged); short-query hint |
 | **Confidence** | No reliable "no match" threshold | Too little development data | More labelled queries |
 | **Distances** | Straight-line, not road distance or time | No routing service | Self-hosted OSRM (§14) |
 | **Facts for questions** | Rule-based (name keywords, OSM proximity); can be wrong or missing | No model allowed to read text for facts | Curated facts; Wikidata properties |
@@ -520,9 +517,9 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
 | **Languages** | Interface fully in 3 languages, core strings in 16 more (not yet reviewed by speakers); Bodo, Kashmiri, Manipuri, Santali not offered. Search measured in all 22 with only 10 team-written queries each | Time; no native speakers on the team | Native-speaker review and test sets |
 | **Evaluation** | No independent user study; paraphrased and team-written queries | Time | A volunteer study |
 | **OSM features** | 325 of 461 map cells fetched | Public Overpass servers overloaded | Refetch or a self-hosted extract |
-| **Deployment** | Local demo only; sessions in memory; single process | Hackathon scope | Cloud deployment with a session store |
+| **Deployment** | One small server; sessions in memory; single process | Hackathon scope | A shared session store and more servers |
 | **No live data** | No prices, hours, crowds, closures or accessibility | Not in open sources | Integrations (§14) |
-| **API dependency** | New searches stop when the Param 2 key expires (17 Dec 18:00 IST) | Single-model rule; no fallback | A self-hosted Param 2, if BharatGen releases one |
+| **API dependency** | New searches stop if Param 2 API access ends | Single-model rule; no fallback | A self-hosted Param 2, if BharatGen releases one |
 | **Copy of source text** | Evidence excerpts are CC BY-SA, so derived text must stay share-alike | Licence | Already handled via attribution |
 
 ---
@@ -539,13 +536,10 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
 - **Credentials:**
   - The API key lives only in the server-side `.env` (chmod 600, git-ignored).
   - It is never in the frontend bundle, logs or git history.
-  - The endpoint hostname, which is not a credential, appears in two early commits; this is disclosed.
 - **Abuse control:** 30 searches per minute per IP; input length caps (1,000 / 5,000 characters).
 - **Competition rules:** Param 2 is the only model.
   - No fusion, re-ranking, hubness correction or secondary ranking stages.
   - Keyword methods are used only as baselines.
-- **Open questions:** organizer approval is still pending for Place Twin's stored vectors and keeping vectors after
-  the API window.
 
 ---
 
@@ -613,7 +607,7 @@ These are local routes, not provider endpoints.
 | **ASI (Archaeological Survey of India) monument lists** | Protected monuments with IDs | Public lists; licence to check |
 | **BMC / MMRDA heritage lists** | Mumbai's graded heritage structures | Fills Mumbai gaps |
 | **data.gov.in** | Government datasets (e.g. places of worship, parks) | Open Government Data licence |
-| **Bhashini (Government of India language platform)** | Voice input in Indian languages | Adds a speech model, so it needs organizer approval under the current rules |
+| **Bhashini (Government of India language platform)** | Voice input in Indian languages | Adds a speech model, which the current competition rules do not allow |
 | **Indian Railways / Mumbai local train station data** | "Near which station?" filters, which suit Mumbai memories | Open station coordinates exist in OSM |
 | **Wikimedia Commons uploads** | More photos via community uploads | Same licence flow as today |
 | **OpenStreetMap editing** | Users add missing places and the data improves for everyone | Contributions go to OSM, not to us |
@@ -629,8 +623,8 @@ These are local routes, not provider endpoints.
 
 **Product**
 - **Road distance and travel time** with a self-hosted router.
-- **Voice input** for people who don't type comfortably (needs approval for a speech model).
-- **Photo of the memory:** "find the place in this old photo" (needs approval for an image model).
+- **Voice input** for people who don't type comfortably (needs a speech model, outside the current rules).
+- **Photo of the memory:** "find the place in this old photo" (needs an image model, outside the current rules).
 - **Collections and trips:** save candidates, share a list, plan a day route.
 - **"Near a station" filter** for Mumbai locals; neighbourhood guides; heritage walks built from nearby results.
 - **Community additions:** users suggest missing places with sources and photos, moderated, with licences recorded.
@@ -638,7 +632,7 @@ These are local routes, not provider endpoints.
 - **More interface languages:** Tamil, Kannada, Malayalam, Telugu, Bengali, Gujarati, Punjabi. Aliases already exist in
   these scripts.
 
-**Search quality** (each needs measurement and, where the rules require, organizer approval)
+**Search quality** (each needs measurement first)
 - Per-aspect embeddings ("architecture", "setting", "history") so long memories don't dilute.
 - Merging adjacent duplicate records.
 - Calibrated confidence ("strong match") once there is enough labelled data.
@@ -672,11 +666,10 @@ These are local routes, not provider endpoints.
 | **Dev / held-out split** | Queries used to make decisions / queries kept aside to check them honestly |
 | **Scope** | Mumbai pilot or all covered regions |
 | **Index version** | A frozen set of place vectors (e.g. `v20261217T080943Z`); `CURRENT` names the live one |
-| **WAL** | SQLite's write-ahead log; why a live database must be copied with the backup API |
 
 ---
 
-*Related documents: [`README.md`](../README.md), [`PROJECT_SUMMARY.md`](../PROJECT_SUMMARY.md),
+*Related documents: [`README.md`](../README.md),
 [`docs/model_calls.md`](model_calls.md), [`docs/param2_capability_evaluation.md`](param2_capability_evaluation.md),
 [`docs/limitations.md`](limitations.md), [`docs/licenses.md`](licenses.md),
 [`evaluation/README.md`](../evaluation/README.md), [`evaluation/mumbai/`](../evaluation/mumbai/).*

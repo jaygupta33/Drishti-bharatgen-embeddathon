@@ -29,37 +29,36 @@
 place-name detection, filters, map-area search, distances, maps, photos, evidence, name lookup, feedback or the start-screen browse list.
 GPS coordinates never reach the model.
 
-## Totals (from the `model_calls` table, 17 Dec 2026, 02:40 IST)
+## Totals (from the `model_calls` table, local log)
 | purpose | calls | texts | prompt tokens |
 |---|---|---|---|
-| index_documents | 216 | 3434 | 638,016 |
+| index_documents | 336 | 5343 | 1,954,122 |
 | experiment_description_pilot | 15 | 198 | 132,136 |
 | experiment_long_memory | 188 | 188 | 97,212 |
 | experiment_needle_docs | 16 | 64 | 53,812 |
 | evaluation_ablation_documents | 8 | 102 | 31,342 |
+| experiment_languages22 | 575 | 575 | 21,604 |
 | experiment_context_length | 14 | 14 | 16,140 |
 | experiment_query_instruction | 121 | 121 | 4,910 |
 | evaluation_query | 107 | 107 | 3,422 |
+| query_discover | 125 (5 not ok) | 125 | 2,978 |
 | experiment_tokenizer_ratio | 4 | 4 | 2,828 |
-| query_recall | 35 (1 not ok) | 35 | 777 |
+| query_recall | 67 (1 not ok) | 67 | 2,346 |
+| evaluation_query_mumbai | 32 | 32 | 1,079 |
 | experiment_needle_query | 20 | 20 | 544 |
 | experiment_instruction_latency | 20 | 20 | 544 |
-| query_discover | 22 | 22 | 441 |
 | experiment_param2_probe | 3 | 6 | 92 |
-| **total** | **789** | | **982,216** |
+| query_discover_diagnosis | 1 | 1 | 20 |
+| **total** | **1,652** | | **2,325,131** |
 
-Live summary: `GET /api/audit/model-calls`. Current totals (17 Dec, ~13:45 IST): about 1,000 calls, 2.30M tokens (see DRISHTI_COMPLETE_GUIDE.md §4.8).
-
-## Compliance timeline
-- Official start: 16 Dec 2026, 18:00 IST. First logged Param 2 call: 18:17 IST. First public-data download: 18:00:27 IST.
-- API access ends 17 Dec 2026, 18:00 IST. After that, new searches fail with an explicit message, as described below.
+Live summary: `GET /api/audit/model-calls`.
 
 ## Quota practice
 - Estimate before spending: `build_index.py --dry-run` prints how many texts need embedding and how many are cached.
 - A content-hash cache (`data/cache/embeddings.sqlite`) prevents re-embedding unchanged text. Rebuilding with a different
   text variant that was already embedded costs zero tokens.
 - The OSM sentence was removed from embedded text (decision on dev splits), so OSM refreshes no longer trigger re-embedding.
-- When the key's quota is exhausted, the provider returns an error. Pata reports "Param 2 unavailable (key rejected or
+- When the key's quota is exhausted, the provider returns an error. Drishti reports "Param 2 unavailable (key rejected or
   quota exhausted)" and **does not** switch models. The key lives only in the server-side `.env`, which the user updates.
 
 ## Logging

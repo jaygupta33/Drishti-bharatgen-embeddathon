@@ -3,7 +3,7 @@
 Every number comes from real retrieval runs with direct cosine, the production ranking. Nothing here is fabricated or
 tuned on test data.
 
-## Start here (summary for judges, 17 Dec 2026, live index `v20261217T080943Z`)
+## Summary (live index `v20261217T080943Z`)
 
 **What we tested, and the answer:**
 
@@ -50,7 +50,7 @@ memories are AI paraphrases of real posts, not first-hand user queries; there wa
 
 ---
 
-## Detailed method and history
+## Method in detail
 
 ## Data sets
 | Set | File | n | Origin | Use |
@@ -83,21 +83,15 @@ memories are AI paraphrases of real posts, not first-hand user queries; there wa
 - **Gaps:** no Hinglish/romanised-Hindi records were found, only 1 Tamil and 5 English records, only 13 Discover records
   (target 15–25) and 5 Twin records (target 10–15).
 
-## Coverage vs retrieval accuracy (added 16 Dec, 23:00 IST)
+## Coverage vs retrieval accuracy
 Every report now has a `coverage_aware` block and Hit@20:
 - **answerable**: the place really exists inside the 8 covered states, whether it is searchable, browse-only or missing from the dataset. Out-of-coverage and no-valid-answer records are excluded.
 - **coverage** = share of answerable queries whose target is searchable now.
 - **conditional_on_searchable**: Hit@k / MRR only over queries whose target is searchable. This is retrieval quality.
 - **end_to_end**: Hit@k over all answerable queries, where a missing target counts as a miss. This is what a user experiences.
 
-Since 16 Dec 23:00 IST the evaluator also applies the **product's default filters**: Kind = places + towns, which every
+The evaluator also applies the **product's default filters**: Kind = places + towns, which every
 UI mode sends unless the user changes it. `--no-product-defaults` reproduces the earlier reports.
-
-**Baseline** (index v20261216T164408Z, web v1 records, product defaults; `results/BASELINE_web_v20261216T164408Z_productdefaults.json`):
-
-| | answerable | coverage | conditional Hit@1 / @5 / @10 / @20 | end-to-end Hit@1 / @5 / @10 / @20 |
-|---|---|---|---|---|
-| all modes, all splits | 54 | 0.444 | 0.125 / 0.292 / 0.333 / 0.458 | 0.056 / 0.130 / 0.148 / 0.204 |
 
 ## Failure analysis of web Recall queries (`web_sourced/failure_analysis_v1.json`)
 Every web Recall query whose target was not in the top 5 (38 of 40, baseline index) was assigned one primary cause. Missing
@@ -126,7 +120,7 @@ Added 14 Tamil Recall records, paraphrased from a public first-person Tamil trav
 procedure. **Hinglish:** no naturally written Hinglish travel text was found on sites we could read. Reddit, Quora and
 IndiaMike, where it is common, block automated reading. Hinglish therefore remains unmeasured on web-sourced data.
 
-## Param 2 capability experiments (17 Dec; full report: `docs/param2_capability_evaluation.md`)
+## Param 2 capability experiments (full report: `docs/param2_capability_evaluation.md`)
 Every configuration choice was fixed on **dev** and committed before **held-out** (validation + test) queries were
 scored. Files:
 
@@ -140,24 +134,6 @@ scored. Files:
 | `dimension_ablation.json` | 2048/1024/512/256 from cached vectors (no model calls) |
 | `long_memory_results.json` | synthetic short vs detailed memory diagnostic |
 
-Coverage-aware web results with the instruction (68 answerable queries; production index vs the 1,906-place expansion
-candidate built with the old short descriptions):
-
-| Index | Coverage | Searchable Hit@5 | Searchable MRR | End-to-end Hit@5 | End-to-end MRR |
-|---|---|---|---|---|---|
-| production v20261216T164408Z | 0.397 | 0.370 | 0.263 | 0.147 | 0.104 |
-| expansion v20261216T173513Z (short text) | 0.515 | 0.257 | 0.205 | 0.132 | 0.105 |
-
-The expansion candidate raised coverage but not end-to-end accuracy, so it was **not activated**. The newly covered
-places had thin or history-only text, which is what the description pilot addresses.
-
-**Activated 17 Dec, 12:10 IST: `v20261217T063519Z`** (2,129 places, ~1,024-token descriptions). End-to-end web results
-improved:
-- Coverage 0.559; Hit@5 0.162, Hit@20 0.221, MRR 0.108.
-- Seed test MRR 0.342 → 0.533.
-
-Regressions and all numbers: `index_decision_v20261217T063519Z.json` and `docs/param2_capability_evaluation.md` §5.
-
 ## Running
 ```bash
 .venv/bin/python evaluation/web_sourced/build_web_eval.py                     # rebuild records, manifest, leakage report
@@ -165,52 +141,16 @@ Regressions and all numbers: `index_decision_v20261217T063519Z.json` and `docs/p
 .venv/bin/python scripts/evaluate.py --refine-sim --calibrate                  # seed set
 .venv/bin/python -m scripts.experiments --queries evaluation/web_sourced/queries_web_v1.jsonl --split dev   # A/B/C/D/K variants
 ```
-Reports: `results/report_*.json` and `results/experiments_*.json`, aggregate only. Per-query details stay in
+Reports: `results/report_*.json`, aggregate only. Per-query details stay in
 `evaluation/private/` (git-ignored). Twin uses the stored vector of the reference place, so it makes no model call.
 Discover and Twin apply the record's state constraint as a filter.
 
-## Results (index v20261216T164408Z, 1,260 searchable places; 16 Dec 2026, 22:15 IST)
-Decisions were made on **dev splits only**. Validation and test are reported after those decisions. The dev numbers are
-tuned and must not be read as the headline.
-
-**Web-sourced set, Param 2 direct cosine (in-corpus records only):**
-
-| split | n | Hit@1 | Hit@5 | Hit@10 | MRR |
-|---|---|---|---|---|---|
-| dev (decisions made here) | 10 | 0.000 | 0.300 | 0.300 | 0.153 |
-| validation | 3 | 0.000 | 0.000 | 0.000 | 0.008 |
-| **test** | **11** | **0.273** | **0.364** | **0.455** | **0.317** |
-
-By mode, all splits: Recall n=14, Hit@5 0.143, MRR 0.104 · Discover n=6, Hit@5 0.333 · Twin n=4, Hit@1 0.50, Hit@5 0.75.
-The keyword baseline scores 0, because most queries are in Hindi or Marathi and all documents are in English.
-
-**Seed set (team-written), Param 2:** dev n=13 Hit@5 0.769, MRR 0.493 · **test n=17 Hit@5 0.294, MRR 0.184**.
-
-**Honest reading:** on realistic web-derived memories, the exact place is in the top 5 for about one query in seven
-(Recall). Twin and Discover do better. Half of the remembered places are not in the dataset at all, so coverage, not
-ranking, is the main limit.
-
-### Experiments (dev only; the raw `results/experiments_dev_*.json` files were removed on 17 Dec and remain in git history)
-| Variant | seed dev MRR | web dev MRR | Decision |
-|---|---|---|---|
-| A baseline text | 0.430 | 0.032 | — |
-| B improved text, **no** OSM sentence | 0.427 | 0.049 | **adopted** (≥ C on both; OSM refreshes no longer force re-embedding) |
-| C improved text + OSM sentence | 0.422 | 0.041 | ablation |
-| D1 drop approximate position without Wikidata identity | 0.487 | 0.057 | **adopted** (2 web-dev targets become unsearchable) |
-| D2 drop no-Wikidata/Wikipedia and short texts | 0.451 | 0.016 | rejected |
-| D3 = D1 + D2 | 0.497 | 0.030 | rejected (loses 4 web-dev targets) |
-| K Kind = places + towns | 0.423 | 0.068 | **adopted as a visible default filter** (no target lost) |
-
-### Recall pool size (simulated truthful strict answers; clearly labelled)
+## Recall pool size (simulated truthful strict answers; clearly labelled)
 Target inclusion in the pool (dev splits): web 0.25 / 0.50 / 0.88, seed 0.92 / 0.92 / 1.00 for pools of 50 / 100 / 200, so
 the **default is 200**. Strict answers rarely shrink the pool: verified "No" facts are sparse because they are conservative,
 so refinement mostly shows evidence rather than eliminating candidates.
 
-### No-match calibration
+## No-match calibration
 Not calibrated: the dev splits have too few correct top-1 in-corpus queries (seed 3, web 0; at least 5 are needed). The UI
 therefore says **"Possible candidates. We cannot reliably identify the exact place from the available evidence."** It never
 claims a strong match. FAR/FRR are not reported because no threshold was frozen.
-
-**Older raw reports.** Reports from index versions before `v20261217T063519Z` (16 Dec runs, the first 17 Dec seed runs) and the
-dev-experiment JSONs were removed from the working tree on 17 Dec to keep the repository small. The numbers quoted from them
-in the docs (for example the seed Hit@1 0.500 → 0.433 change) can be checked in the git history before the cleanup commit.

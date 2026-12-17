@@ -12,23 +12,20 @@ and a failed-request queue. **All fetching started after 18:00 IST on 16 Dec 202
 | **OpenStreetMap** via Overpass | Named features in 0.1° cells around each place: water, waterfalls, peaks, forts, worship, beaches, caves, museums, coastline… | ODbL 1.0, © OpenStreetMap contributors | Three-state facts by straight-line distance, "Mapped nearby" list, multilingual aliases (QID or same name within 200 m). **Not** in the embedded text | `scripts/ingest/osm.py` (`--build-from-cache`) |
 | **Wikimedia Commons** | One photo per place, only CC0 / PD / CC BY / CC BY-SA, with author and license | Per file | Display only | `scripts/ingest/commons.py` |
 
-## Current counts (16 Dec 2026, 22:30 IST; `data/processed/audit_report.json`)
-- 2,091 places: **1,260 searchable** + 831 browse-only. Of the browse-only, 667 have under 160 chars of source text and 164
-  fall under rule D1 (approximate position with no Wikidata identity).
-- Searchable by state: Maharashtra 263, Kerala 212, Karnataka 203, Tamil Nadu 163, Rajasthan 145, Himachal 114, Uttarakhand 110, Goa 50.
-- Coordinates: 1,423 Wikivoyage, 353 Wikidata, 315 approximate (town centre). Approximate places get no directions link,
-  no OSM facts, and a dashed uncertainty circle on the map.
-- 757 places with a licensed photo. 6,158 non-English aliases. OSM: 31,125 features from 325 of 461 cells (133 pending,
-  3 failed). The Overpass servers were overloaded, so collection continues in background passes.
-- Verified facts (yes / no): worship 435/300, lake 532/–, forest 631/–, hills 327/–, sea 307/–, river 285/–, fort 120/124,
-  museum 108/740, waterfall 67/–, cave 30/392. A "–" means geography can only be yes or unknown, because missing OSM data
-  is not evidence of absence.
+## Current counts (live index `v20261217T080943Z`; `evaluation/index_integrity_results.json`)
+- 3,076 places: **2,179 searchable** + 897 browse-only (under 160 characters of source text, or positioned only at a town
+  centre without a Wikidata identity).
+- Searchable by state: Maharashtra 449, Kerala 351, Karnataka 348, Tamil Nadu 306, Rajasthan 259, Uttarakhand 226,
+  Himachal Pradesh 159, Goa 81. Greater Mumbai: 185.
+- Coordinates of searchable places: 1,213 Wikidata, 960 Wikivoyage, 6 approximate (town centre). Approximate places get
+  no directions link, no OSM facts and a dashed uncertainty circle on the map.
+- 1,482 places with a licensed photo. Place names in 20 of the 22 scheduled languages (Bodo and Dogri have none on Wikidata).
 
-## Coverage expansion (in progress)
+## How coverage was expanded
 `wikidata_expand.py discover → select (≤40 per group, ≤150 per state, existing QIDs excluded) → entities → wikipedia → commons`,
-then `build_places.py` and `build_index.py`. Selection is systematic, by state × category × sitelinks. **Places missing from
-the evaluation sets are diagnostics: they are never added one by one.** Some Wikidata SPARQL groups time out on the public
-endpoint. The script retries those one class at a time and records any group that still fails.
+then `build_places.py` and `build_index.py`. Selection is systematic, by state × category × sitelinks, plus a Mumbai pilot
+from Wikipedia's lists of Mumbai attractions and heritage structures. **Places missing from the evaluation sets are never
+added one by one.**
 
 ## What is not used
 No scraped reviews, no Google data, no proprietary maps, no machine translation, and no Reddit or other forum text in the
