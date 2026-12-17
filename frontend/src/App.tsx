@@ -7,6 +7,7 @@ import Discover from './pages/Discover'
 import Recall from './pages/Recall'
 import Twin from './pages/Twin'
 import type { Card, Coverage } from './types'
+import { ScopeContext, getScope, setScopeGlobal, type Scope } from './scope'
 
 type Tab = 'discover' | 'recall' | 'twin' | 'about'
 
@@ -14,6 +15,8 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('discover')
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('pata.lang') as Lang) || 'en')
   const [coverage, setCoverage] = useState<Coverage | null>(null)
+  const [scope, setScope] = useState<Scope>(getScope())
+  const changeScope = (s: Scope) => { setScopeGlobal(s); setScope(s) }
   const [health, setHealth] = useState<Awaited<ReturnType<typeof api.health>> | null>(null)
   const [detail, setDetail] = useState<string | null>(null)
   const [twinRef, setTwinRef] = useState<Card | null>(null)
@@ -66,16 +69,29 @@ export default function App() {
           <button onClick={() => { setAck(true); setNeedAck(false); sessionStorage.setItem('pata.ack', '1') }}>{t('understood', lang)}</button>
         </div>
       )}
+      {tab !== 'about' && (
+        <div className="scope-row" role="radiogroup" aria-label={t('scopeLabel', lang)}>
+          <span className="small muted">{t('scopeLabel', lang)}:</span>
+          <div className="seg">
+            <button role="radio" aria-checked={scope === 'mumbai'} className={scope === 'mumbai' ? 'on' : ''} onClick={() => changeScope('mumbai')}>{t('scopeMumbai', lang)}</button>
+            <button role="radio" aria-checked={scope === 'all'} className={scope === 'all' ? 'on' : ''} onClick={() => changeScope('all')}>{t('scopeAll', lang)}</button>
+          </div>
+        </div>
+      )}
       {coverage && tab !== 'about' && (
-        <p className="coverage-line">{t('coverageLine', lang).replace('{n}', String(coverage.indexed_vectors)).replace('{states}', coverage.states.filter(s => s.rich > 0).map(s => s.state).join(', '))} <button className="linkish" onClick={() => setTab('about')}>{t('howItWorks', lang)}</button></p>
+        <p className="coverage-line">{scope === 'mumbai' && coverage.mumbai
+          ? t('mumbaiLine', lang).replace('{n}', String(coverage.mumbai.searchable))
+          : t('coverageLine', lang).replace('{n}', String(coverage.indexed_vectors)).replace('{states}', coverage.states.filter(s => s.rich > 0).map(s => s.state).join(', '))} <button className="linkish" onClick={() => setTab('about')}>{t('howItWorks', lang)}</button></p>
       )}
 
+      <ScopeContext.Provider value={scope}>
       <main>
         <div hidden={tab !== 'discover'}><Discover lang={lang} coverage={coverage} onOpen={setDetail} onSimilar={twinOn ? openSimilar : undefined} gate={gate} /></div>
         <div hidden={tab !== 'recall'}><Recall lang={lang} coverage={coverage} onOpen={setDetail} gate={gate} /></div>
         <div hidden={tab !== 'twin' || !twinOn}><Twin lang={lang} coverage={coverage} onOpen={setDetail} initial={twinRef} /></div>
         {tab === 'about' && <About coverage={coverage} />}
       </main>
+      </ScopeContext.Provider>
       {detail && <PlaceDetail id={detail} lang={lang} onClose={() => setDetail(null)} onSimilar={twinOn ? openSimilar : undefined} />}
       <footer>Pata · BharatGen Embeddathon 2026 prototype · Data: Wikivoyage, Wikipedia (CC BY-SA), Wikidata (CC0), © OpenStreetMap contributors (ODbL), Wikimedia Commons · Distances are straight-line.</footer>
     </div>

@@ -1,6 +1,7 @@
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
+import { MUMBAI_CENTRE, ScopeContext } from '../scope'
 import { Circle, CircleMarker, MapContainer, TileLayer, Tooltip, useMap } from 'react-leaflet'
 import { t, type Lang } from '../i18n'
 import type { BBox, Card } from '../types'
@@ -11,19 +12,22 @@ const APPROX_RADIUS_M = 4000
 
 function Fit({ points, token }: { points: [number, number][]; token: unknown }) {
   const map = useMap()
+  const scope = useContext(ScopeContext)
   useEffect(() => {
     // The map can mount before its panel has its final size; re-measure and
     // re-fit whenever the container resizes, otherwise fitBounds uses a stale size.
     const fit = () => {
       map.invalidateSize()
-      if (points.length === 1) map.setView(points[0], 11)
+      if (points.length === 0 && scope === 'mumbai') map.setView(MUMBAI_CENTRE, 11)
+      else if (points.length === 0) map.setView([21.5, 78.9], 5)
+      else if (points.length === 1) map.setView(points[0], 11)
       else if (points.length > 1) map.fitBounds(L.latLngBounds(points), { padding: [30, 30], maxZoom: 12 })
     }
     fit()
     const ro = new ResizeObserver(() => fit())
     ro.observe(map.getContainer())
     return () => ro.disconnect()
-  }, [token]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [token, scope]) // eslint-disable-line react-hooks/exhaustive-deps
   return null
 }
 

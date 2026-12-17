@@ -83,6 +83,8 @@ class FilterIn(BaseModel):
     states: list[str] | None = Field(default=None, max_length=40)
     kinds: list[Literal["destination", "place", "activity"]] | None = Field(default=None, max_length=3)
     bbox: BBox | None = None
+    scope: Literal["mumbai", "all"] = "all"  # Mumbai pilot = verified Greater Mumbai boundary (an eligibility filter)
+    neighbourhoods: list[str] | None = Field(default=None, max_length=20)
 
 
 class QueryIn(BaseModel):
@@ -151,7 +153,8 @@ def to_filters(f: FilterIn) -> Filters:
         raise HTTPException(400, {"code": "radius_without_origin", "message": "A radius needs an origin (your location or a known place)."})
     bbox = (f.bbox.south, f.bbox.west, f.bbox.north, f.bbox.east) if f.bbox else None
     return Filters(origin=origin, radius_km=f.radius_km, categories=f.categories, states=f.states,
-                   kinds=f.kinds or None, bbox=bbox)
+                   kinds=f.kinds or None, bbox=bbox, scope=None if f.scope == "all" else f.scope,
+                   neighbourhoods=f.neighbourhoods or None)
 
 
 def ranked_cards(scores, mask, dist, top_k, answers=None):
@@ -198,7 +201,27 @@ def coverage():
             "index_version": INDEX.version,
             "states": states, "categories": cats, "sources": sources, "places_with_licensed_image": imgs,
             "places_with_mapped_nearby_features": with_lm, "built_at": built[0] if built else None,
-            "calibration": calibration()}
+            "calibration": calibration(), "mumbai": mumbai_coverage(db)}
+
+
+def mumbai_coverage(db):
+    """Actual counts inside the verified Greater Mumbai boundary (OSM relation 7888990)."""
+    from .services.geo_boundary import available, in_mumbai
+    if not available():
+        return None
+    rows = db.execute("SELECT place_id, lat, lon, coverage_tier, category, destination, coord_source FROM places "
+                      "WHERE lat BETWEEN 18.8 AND 19.4 AND lon BETWEEN 72.7 AND 73.1").fetchall()
+    rows = [r for r in rows if in_mumbai(r["lat"], r["lon"])]
+    searchable = set(INDEX.ids) if INDEX.loaded else set()
+    s_rows = [r for r in rows if r["place_id"] in searchable]
+    cnt = lambda key, rs: sorted(((k, sum(1 for r in rs if r[key] == k)) for k in {r[key] for r in rs}), key=lambda x: -x[1])  # noqa: E731
+    return {"boundary": "Greater Mumbai (Municipal Corporation of Greater Mumbai), OpenStreetMap relation 7888990",
+            "total_places": len(rows), "searchable": len(s_rows),
+            "browse_only": len(rows) - len(s_rows),
+            "approximate_coordinates": sum(1 for r in rows if (r["coord_source"] or "").startswith("approx")),
+            "centre": [19.076, 72.8777], "bounds": [[18.892, 72.776], [19.269, 72.982]],
+            "neighbourhoods": [{"name": k, "searchable": v} for k, v in cnt("destination", s_rows) if k and k.startswith("Mumbai/")],
+            "categories": [{"category": k, "label": CATEGORY_LABELS.get(k, k), "searchable": v} for k, v in cnt("category", s_rows)]}
 
 
 @app.get("/api/questions")

@@ -12,8 +12,11 @@ export const KIND_OPTIONS: { value: string; kinds: string[] | null; label: 'kind
   { value: 'place', kinds: ['place'], label: 'kindPlace' },
   { value: 'activity', kinds: ['activity'], label: 'kindActivity' },
 ]
-export type FilterState = { originMode: 'none' | 'gps' | 'place'; gps: { lat: number; lon: number } | null; originPlace: Card | null; radius: string; category: string; state: string; kind: string; bbox: BBox | null }
+export type FilterState = { originMode: 'none' | 'gps' | 'place'; gps: { lat: number; lon: number } | null; originPlace: Card | null; radius: string; category: string; state: string; kind: string; bbox: BBox | null; neighbourhood?: string }
 export const emptyFilters: FilterState = { originMode: 'none', gps: null, originPlace: null, radius: '', category: '', state: '', kind: 'places_towns', bbox: null }
+
+import { ScopeContext, getScope } from '../scope'
+import { useContext } from 'react'
 
 export function toApiFilters(f: FilterState): Filters {
   const out: Filters = {}
@@ -26,6 +29,8 @@ export function toApiFilters(f: FilterState): Filters {
   const k = KIND_OPTIONS.find(o => o.value === f.kind)
   if (k?.kinds) out.kinds = k.kinds
   if (f.bbox) out.bbox = f.bbox
+  out.scope = getScope()
+  if (out.scope === 'mumbai' && f.neighbourhood) out.neighbourhoods = [f.neighbourhood]
   return out
 }
 export function originOf(f: FilterState) {
@@ -56,6 +61,7 @@ export function PlacePicker({ lang, value, onChange, richOnly = false, requireIn
 }
 
 export default function FilterBar({ lang, f, set, coverage, showRadius = true, showState = true }: { lang: Lang; f: FilterState; set: (f: FilterState) => void; coverage: Coverage | null; showRadius?: boolean; showState?: boolean }) {
+  const scope = useContext(ScopeContext)
   const [gpsErr, setGpsErr] = useState<string | null>(null)
   const [gpsBusy, setGpsBusy] = useState(false)
   const askGps = () => {
@@ -92,7 +98,13 @@ export default function FilterBar({ lang, f, set, coverage, showRadius = true, s
           {KIND_OPTIONS.map(o => <option key={o.value} value={o.value}>{t(o.label, lang)}</option>)}
         </select>
       </label>
-      {showState && <label>{t('state', lang)}
+      {scope === 'mumbai' && coverage?.mumbai && <label>{t('neighbourhood', lang)}
+        <select value={f.neighbourhood ?? ''} onChange={e => set({ ...f, neighbourhood: e.target.value })}>
+          <option value="">{t('anyNeighbourhood', lang)}</option>
+          {coverage.mumbai.neighbourhoods.map(n => <option key={n.name} value={n.name}>{n.name.replace('Mumbai/', '')} ({n.searchable})</option>)}
+        </select>
+      </label>}
+      {showState && scope !== 'mumbai' && <label>{t('state', lang)}
         <select value={f.state} onChange={e => set({ ...f, state: e.target.value })}>
           <option value="">{t('anyState', lang)}</option>
           {coverage?.states.map(s => <option key={s.state} value={s.state}>{s.state} ({s.rich})</option>)}

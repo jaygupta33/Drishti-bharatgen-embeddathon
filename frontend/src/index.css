@@ -142,3 +142,5 @@ button.small, .ghost.small { font-size: .85rem; padding: .2rem .6rem; }
 
 .len-meter { margin: .25rem 0 0; }
 .len-meter.warn { color: #9a3412; font-weight: 600; }
+
+.scope-row { display: flex; gap: .5rem; align-items: center; margin: .5rem 0 0; flex-wrap: wrap; }

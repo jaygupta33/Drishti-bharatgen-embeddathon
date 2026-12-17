@@ -38,6 +38,7 @@ export type Filters = {
   origin?: { lat: number; lon: number } | null; origin_place_id?: string | null
   radius_km?: number | null; categories?: string[] | null; states?: string[] | null
   kinds?: string[] | null; bbox?: BBox | null
+  scope?: 'mumbai' | 'all'; neighbourhoods?: string[] | null
 }
 export type BBox = { south: number; west: number; north: number; east: number }
 export type Coverage = {
@@ -46,4 +47,6 @@ export type Coverage = {
   sources: { kind: string; license: string; attribution: string; records: number }[]
   places_with_licensed_image: number; places_with_mapped_nearby_features: number; built_at: string | null
   calibration: Record<string, unknown> | null
+  mumbai?: { boundary: string; total_places: number; searchable: number; browse_only: number; approximate_coordinates: number
+    centre: [number, number]; neighbourhoods: { name: string; searchable: number }[]; categories: { category: string; label: string; searchable: number }[] } | null
 }

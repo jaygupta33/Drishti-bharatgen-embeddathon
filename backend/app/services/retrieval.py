@@ -30,6 +30,8 @@ class Filters:
     exclude_ids: list[str] | None = None
     kinds: list[str] | None = None  # record kinds: destination | place | activity (user-visible Kind filter)
     bbox: tuple[float, float, float, float] | None = None  # (south, west, north, east): "Search this area"
+    scope: str | None = None  # "mumbai" = inside the verified Greater Mumbai boundary (geo_boundary.py); None = all
+    neighbourhoods: list[str] | None = None  # Wikivoyage district pages, e.g. "Mumbai/South"
 
 
 class VectorIndex:
@@ -53,8 +55,10 @@ class VectorIndex:
                 if vecs.shape != (len(ids), manifest["dim"]):
                     raise IndexUnavailable("Index vectors and ids are misaligned; refusing to serve.")
                 conn = connect()
+                has_dest = any(c[1] == "destination" for c in conn.execute("PRAGMA table_info(places)"))
                 rows = {r["place_id"]: r for r in conn.execute(
-                    "SELECT place_id, lat, lon, category, state, embed_text_hash, record_kind FROM places")}
+                    "SELECT place_id, lat, lon, category, state, embed_text_hash, record_kind"
+                    + (", destination" if has_dest else ", '' AS destination") + " FROM places")}
                 conn.close()
                 stale = [i for i, h in zip(ids, manifest["text_hashes"]) if i not in rows or rows[i]["embed_text_hash"] != h]
                 stale_set = set(stale)
@@ -67,6 +71,9 @@ class VectorIndex:
                 self.cat = np.array([rows[i]["category"] for i in self.ids], dtype=object)
                 self.state = np.array([rows[i]["state"] for i in self.ids], dtype=object)
                 self.kind = np.array([rows[i]["record_kind"] or "place" for i in self.ids], dtype=object)
+                self.dest = np.array([rows[i]["destination"] or "" for i in self.ids], dtype=object)
+                from .geo_boundary import in_mumbai
+                self.in_mumbai = in_mumbai(self.lat, self.lon) if len(self.ids) else np.zeros(0, bool)
                 self.id_rank = np.argsort(np.argsort(np.array(self.ids, dtype=object)))
                 self.manifest = manifest
                 self.version = manifest["index_version"]
@@ -102,6 +109,10 @@ class VectorIndex:
         if f.bbox is not None:
             s_, w_, n_, e_ = f.bbox
             mask &= (self.lat >= s_) & (self.lat <= n_) & (self.lon >= w_) & (self.lon <= e_)
+        if f.scope == "mumbai":
+            mask &= self.in_mumbai
+        if f.neighbourhoods:
+            mask &= np.isin(self.dest, f.neighbourhoods)
         if f.exclude_ids:
             for pid in f.exclude_ids:
                 if pid in self.pos:
