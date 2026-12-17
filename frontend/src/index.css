@@ -28,7 +28,7 @@
   --sand: #16191f; --paper: #1d2128; --surface: #1d2128; --line: #2c313b; --line-soft: #252a33; --input: #3a404c;
   --ink: #e6e8ec; --muted: #9aa2af; --green: #e6e8ec; --green-d: #e6e8ec; --solid: #e6e8ec;
   --primary: #ffd43b; --primary-ink: #16191f; --primary-hover: #ffe066;
-  --accent: #ff6b6b; --accent-soft: #4a2226; --rule: #d9404a; --lines: #c9d8f0; --card-paper: #f4f4f1; --card-ink: #1c2026;
+  --accent: #ff6b6b; --accent-soft: #4a2226; --rule: #e5484d; --lines: #2b3546; --card-paper: #1d2128; --card-ink: #e6e8ec;
   --ok: #4cc38a; --bad: #ff6b6b; --unk: #e5c35a;
   --chip: #252a33; --nearby: #b4bcc8; --soft: #252a33; --ph: #252a33; --ph-ink: #5f6672;
   --warn-bg: #2e2a17; --warn-line: #5c4e1a; --ok-bg: #16302a; --ok-line: #285a47; --maybe-bg: #2e2a17; --maybe-line: #5c4e1a;
@@ -226,11 +226,11 @@ button:active:not(:disabled) { transform: translateY(1px); }
   background-attachment: local; border: none; border-radius: 0; line-height: 36px; font-size: 1.15rem; font-weight: 600;
   padding: 0 .2rem; color: var(--card-ink); min-height: 108px; }
 .searchbox textarea:focus { box-shadow: none; outline: none; }
-.searchbox textarea::placeholder { color: #8a929e; }
-.searchbox .muted, .searchbox .small { color: #5b6370; }
-.searchbox select, .searchbox input { background: #fff; color: var(--card-ink); border-color: #cdd2d8; }
-.searchbox .examples button { background: #fff; color: var(--card-ink); border-color: #d7dbe0; }
-.searchbox .examples button:hover { background: #f1f3f5; }
+.searchbox textarea::placeholder { color: var(--muted); }
+.searchbox .muted, .searchbox .small { color: var(--muted); }
+.searchbox select, .searchbox input { background: var(--surface); color: var(--card-ink); border-color: var(--input); }
+.searchbox .examples button { background: var(--surface); color: var(--card-ink); border-color: var(--line); }
+.searchbox .examples button:hover { background: var(--soft); }
 textarea:focus, input:focus, select:focus { border-color: var(--ink); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ink) 15%, transparent); outline: none; }
 
 /* panels and result cards: white paper, thin border, soft card shadow */
@@ -276,3 +276,30 @@ footer { border-top-color: var(--line); }
   header { position: static; padding: .6rem 1rem; }
   nav { align-self: auto; } nav button { padding: .4rem .1rem; }
 }
+
+/* dark mode: the index card gets a faint border so it lifts off the dark desk */
+:root[data-theme="dark"] .searchbox { border: 1px solid var(--line); }
+
+/* start screen: browse places on a map before searching */
+.explore { margin-top: .4rem; }
+.explore-head { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; align-items: end; justify-content: space-between; margin: .4rem 0 .8rem; }
+.explore-head h2 { margin: 0; font-size: 1.35rem; }
+.explore-head p { margin: .1rem 0 0; max-width: 60ch; }
+.cat-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.cat-chips button { border-radius: 999px; font-weight: 700; font-size: .85rem; padding: .3rem .75rem; background: var(--surface); border: 1px solid var(--line); }
+.cat-chips button.on { background: var(--primary); color: var(--primary-ink); border-color: var(--primary); }
+.cat-chips .n { font-weight: 600; opacity: .6; margin-left: .15rem; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .75rem; align-content: start;
+  max-height: calc(100vh - 6rem); overflow: auto; padding: 2px 4px 4px 2px; }
+.tile { display: flex; flex-direction: column; padding: 0; text-align: left; overflow: hidden; border-radius: var(--radius-card);
+  border: 1px solid var(--line); background: var(--surface); box-shadow: var(--card-shadow); animation: rise .3s ease both;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+.tile:hover, .tile.selected { transform: translateY(-2px); box-shadow: var(--shadow-lift); border-color: var(--ink); background: var(--surface); }
+.tile img, .tile .ph { width: 100%; height: 120px; object-fit: cover; border-radius: 0; display: flex; }
+.tile .ph { align-items: center; justify-content: center; font-size: 1.6rem; }
+.tile-body { display: flex; flex-direction: column; gap: .25rem; padding: .55rem .7rem .7rem; }
+.tile-body b { font-weight: 800; line-height: 1.25; }
+.tile-meta { font-size: .78rem; color: var(--muted); }
+.tile-meta .chip { font-size: .72rem; margin: 0 .2rem 0 0; }
+.credit { font-size: .66rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 860px) { .tiles { max-height: none; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }

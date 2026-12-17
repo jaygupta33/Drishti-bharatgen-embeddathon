@@ -238,6 +238,26 @@ def list_places(q: str = "", limit: int = 10, rich_only: bool = False):
     return {"results": [places.card(r[0]) for r in rows]}
 
 
+@app.get("/api/browse")
+def browse(scope: Literal["mumbai", "all"] = "mumbai", category: str = "", limit: int = 120):
+    """Browse searchable places in a scope, for the start screen. No model call and no relevance ranking:
+    places with a licensed photo come first, then alphabetical order."""
+    limit = max(1, min(limit, 250))
+    INDEX.load() if not INDEX.loaded else None
+    db = places.db()
+    rows = db.execute("SELECT p.place_id, p.name, p.lat, p.lon, p.category, "
+                      "EXISTS(SELECT 1 FROM images i WHERE i.place_id=p.place_id) AS has_img FROM places p "
+                      "WHERE p.coverage_tier='rich' AND p.record_kind IN ('place','destination') "
+                      + ("AND p.category=? " if category else ""), ((category,) if category else ())).fetchall()
+    rows = [r for r in rows if INDEX.loaded and r["place_id"] in INDEX.pos]
+    if scope == "mumbai":
+        from .services.geo_boundary import in_mumbai
+        rows = [r for r in rows if in_mumbai(r["lat"], r["lon"])]
+    rows.sort(key=lambda r: (-r["has_img"], r["name"].lower(), r["place_id"]))
+    return {"total": len(rows), "order": "photo first, then A to Z (not a relevance ranking)",
+            "results": [places.card(r["place_id"]) for r in rows[:limit]]}
+
+
 @app.get("/api/places/{pid}")
 def place(pid: str):
     d = places.detail(pid)

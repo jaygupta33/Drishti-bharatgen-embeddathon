@@ -18,6 +18,10 @@ remember or want to experience, in English, Hindi, Marathi, Tamil or Hinglish.
 - **Theme:** a light/dark toggle that follows the system setting until you choose. Map tiles are darkened in dark mode;
   index cards stay paper-white.
 - **Motion:** turned off when the system asks for reduced motion.
+- **Start screen:** before any search, Discover shows the places in the current scope as photo cards and map markers,
+  with category chips (`GET /api/browse`).
+  - The list makes no model call and is **not ranked by AI**: photos first, then A to Z. The screen says so.
+  - Clicking a card or marker opens the place details. A search replaces this view.
 
 **Ranking pipeline (unchanged):** user-confirmed eligibility filters → Param 2 embeddings → direct cosine similarity →
 stable ID tie-break. Results are always shown as *possible candidates*.

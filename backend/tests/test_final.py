@@ -313,3 +313,13 @@ def test_recall_session_keeps_scope_filter():
     from backend.app import main
     src = inspect.getsource(main)
     assert '"scope": f.scope' in src and 'scope=meta.get("scope")' in src
+
+
+def test_browse_makes_no_model_call_and_is_not_ranked():
+    """Start-screen browse: no Param 2 call, deterministic photo-first then A-Z order, scope respected."""
+    import inspect
+    from backend.app import main
+    src = inspect.getsource(main.browse)
+    assert "embed" not in src and "get_client" not in src
+    assert "has_img" in src and 'r["name"].lower()' in src
+    assert "in_mumbai" in src

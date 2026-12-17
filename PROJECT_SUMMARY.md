@@ -184,6 +184,11 @@ Detailed documents:
   - Removed the About & coverage page. Data credits stay in the footer and on every result.
   - Restyled to the flat "paper" look from the team's redesign patches. Nunito is bundled with the app. The search box
     is an index card, buttons are yellow and the header tabs are underlined.
+- **About 15:00 IST:**
+  - The dark-mode index card is now dark paper; it was bright white.
+  - New start screen: "Explore Greater Mumbai" shows 170 searchable places as photo cards with category chips and map
+    markers. It makes no model call, is not ranked by AI (photos first, then A to Z) and says so on screen. A test
+    checks this.
 
 ### 2.2 Nationwide list expansion: stopped
 The 1,650-place nationwide Wikipedia-list candidate was not activated and is no longer pursued, as the Mumbai brief

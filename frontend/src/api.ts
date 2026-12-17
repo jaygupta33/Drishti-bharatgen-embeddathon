@@ -29,6 +29,7 @@ export const api = {
   coverage: () => req<Coverage>('/api/coverage'),
   audit: () => req<{ model: string; summary: { purpose: string; status: string; calls: number; texts: number; tokens: number; avg_latency_ms: number }[]; note: string }>('/api/audit/model-calls'),
   lookup: (q: string, richOnly = false) => req<{ results: Card[] }>(`/api/places?q=${encodeURIComponent(q)}&limit=8&rich_only=${richOnly}`),
+  browse: (scope: string, category = '') => req<{ total: number; order: string; results: Card[] }>(`/api/browse?scope=${scope}&category=${encodeURIComponent(category)}&limit=120`),
   place: (id: string) => req<Detail>(`/api/places/${encodeURIComponent(id)}`),
   discover: (query: string, filters: Filters, lang: string) => req<SearchResponse>('/api/search/discover', { query, filters, lang, top_k: 12 }),
   recall: (query: string, filters: Filters, region: string | null, region_certainty: string, lang: string) =>

@@ -1,6 +1,7 @@
 import { useContext, useState } from 'react'
 import { api, ApiError } from '../api'
 import FilterBar, { emptyFilters, originOf, toApiFilters, type FilterState } from '../components/FilterBar'
+import Explore from '../components/Explore'
 import Results, { DetectedChips, StateBanner } from '../components/Results'
 import { EXAMPLES, EXAMPLES_MUMBAI, t, type Lang } from '../i18n'
 import { ScopeContext } from '../scope'
@@ -43,6 +44,7 @@ export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { 
       </form>
       <FilterBar lang={lang} f={f} set={setF} coverage={coverage} />
       {err && <p className="error" role="alert">{err}</p>}
+      {!res && <Explore lang={lang} coverage={coverage} onOpen={onOpen} />}
       {res && <Results lang={lang} cards={res.results} origin={originOf(f)} onOpen={onOpen} onSimilar={onSimilar} onSearchArea={searchArea}
         header={<>
           {!hideDetected && <DetectedChips lang={lang} found={res.detected_locations} onApply={applyDetected} onDismiss={() => setHideDetected(true)} />}
