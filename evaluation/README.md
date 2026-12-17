@@ -122,8 +122,9 @@ Ten Mumbai queries, each written in English and in all 22 scheduled languages of
 | Santali (Ol Chiki) | 0.2 | 0.4 | 0.37 | 0.1 | 0.13 |
 
 **Average over the 22 languages:** Drishti Hit@1 0.51, Hit@3 0.78, MRR 0.66; keyword Hit@1 0.09, MRR 0.14.
-Most missed: Powai Lake (loses to Tulsi and Vihar lakes, which also have hills and crocodiles) and Gateway of India (loses
-to the Ferry Wharf next to it, where the island boats actually leave). Raw results: [`languages22/eval_results.json`](languages22/eval_results.json).
+Hardest targets: Powai Lake (in the top 3 in only 2 of 22 languages; Tulsi and Vihar lakes also have hills and crocodiles)
+and Gateway of India (6 of 22; the Ferry Wharf next to it, where the island boats leave, often wins). Siddhivinayak and
+Marine Drive are usually 2nd or 3rd rather than first. Raw results: [`languages22/eval_results.json`](languages22/eval_results.json).
 
 ## 4. Comparison with keyword search
 

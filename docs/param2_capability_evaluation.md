@@ -24,7 +24,7 @@ model.
 Probe: `scripts/experiments/probe_instruction.py` → `docs/evidence/param2/endpoint_probe.json`. The adapter only accepts
 the documented request fields (`instruction`, `dimensions`); anything else raises, and a test covers this.
 
-Measured characters per token (API counts, one request per script): English 3.36, Hindi 3.43, Marathi 3.53,
+Measured characters per token (API counts, one request per script): English 3.37, Hindi 3.43, Marathi 3.53,
 Tamil 3.54, romanised Hinglish 2.52 (synthetic sample).
 
 ## 2. Query instruction (Priority 1): ADOPTED in production

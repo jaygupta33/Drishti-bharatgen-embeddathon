@@ -14,6 +14,7 @@ what Drishti returned, scores, keyword comparison) are in [`evaluation/`](../../
 | `index_decision_*.json` | Why each index version was activated (they name reports kept in git history) |
 | `mumbai_audit_live.json` | Audit of the Mumbai pilot data |
 | `source_manifest.csv`, `web_sourced/` | Sources, build script, leakage check, splits and failure analysis of the web-sourced queries |
+| `reports/web_sourced_set.json`, `reports/seed_set.json` | Web-sourced and seed set results on the live index (aggregate only) |
 | `languages22/` | Name lookup, probe and example-query results in all languages |
 
 Full report: [`docs/param2_capability_evaluation.md`](../param2_capability_evaluation.md).

@@ -126,7 +126,7 @@ Your filters (region, distance, type) → eligible places
 | 4–6 | Evaluation and capability experiments only | Test queries and place texts | Metrics in `evaluation/` |
 
 **No model call** for Place Twin, refining with questions, filters, maps, distances, photos, name lookup or the start
-screen. **GPS never reaches the model.** Search text is never logged. About 1,650 calls and 2.3M tokens in total (local
+screen. **GPS never reaches the model.** Search text is never logged. About 2,030 calls and 2.3M tokens in total (local
 log, 17 Dec), almost all for building the index and for experiments.
 
 ## 8. Places data and sources
@@ -246,7 +246,7 @@ uv venv .venv && uv pip install --python .venv/bin/python -r deploy/requirements
 scripts/run_pipeline.sh                      # fetch → normalise → merge → enrich → audit (resumable)
 .venv/bin/python scripts/build_index.py      # Param 2 document embeddings → data/index/
 bash scripts/serve.sh                        # API + website at http://localhost:8765
-.venv/bin/python -m pytest -q backend/tests  # 31 tests
+.venv/bin/python -m pytest -q backend/tests  # 34 tests
 bash evaluation/run_evals.sh                 # evaluation (see evaluation/README.md)
 ```
 
@@ -261,9 +261,19 @@ from OpenStreetMap and Wikimedia. Feedback is anonymous and never changes the in
 
 ## 12. Limitations
 
-Coverage is partial (section 4), and small local places with no open source are missing. Hinglish is barely measured.
-Very long memories dilute the details that matter. Distances are straight-line. The test queries are not independent.
-See [`docs/limitations.md`](docs/limitations.md).
+- **Coverage is partial** (section 4): most small local places have no open description yet, and open sources describe
+  local places in less detail than famous ones.
+- **Similar places can outrank the target**, e.g. Gateway of India vs the Ferry Wharf next to it.
+- **Very short queries tie**; the site suggests adding details.
+- **Hinglish and romanised text** are barely measured.
+- **Gibberish detection is approximate**, and there is no calibrated "no match" signal; results are shown as possible
+  candidates.
+- **Distances are straight-line**.
+- **The test queries are not independent**: written by the team with AI help, no user study yet.
+- **Many places have no photo**.
+- **Query text is sent to the Param 2 API** (never logged or stored by Drishti).
+
+Details: [`docs/limitations.md`](docs/limitations.md).
 
 ## Credits
 

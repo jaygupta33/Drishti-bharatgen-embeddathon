@@ -3,7 +3,7 @@
 ## 1. Search evaluation (10 Mumbai queries per language)
 
 Eight queries adapted from the Mumbai benchmark plus the two probe queries, each written in English and all 22 Eighth Schedule
-languages (230 queries). Production ranking: Mumbai scope, "Everything" kinds (Marine Drive is filed as an activity),
+languages (230 queries). Production ranking: Mumbai scope, "Everything" kinds,
 direct Param 2 cosine over 185 searchable places. Keyword = the evaluation-only token-overlap baseline from `scripts/evaluate.py` on the
 same places. **Caveats:** queries were written by the team with AI help and not checked by speakers (confidence column);
 10 queries per language is small; the same 10 meanings are reused across languages. Script:
@@ -40,8 +40,9 @@ same places. **Caveats:** queries were written by the team with AI help and not 
 - Keyword search only works when the query shares words with the English source text, so it fails in almost every Indian
   language; Param 2 carries the meaning across scripts.
 - Weakest: Santali, Bodo, Kashmiri (all low-confidence translations, so partly translation error) and Sanskrit/Kannada on Hit@3.
-- Most-missed targets: Powai Lake (loses to Tulsi Lake, Vihar Lake and Coastal Road Promenade; the other two lakes also have
-  hills and crocodiles) and Gateway of India (loses to Ferry Wharf, where island boats actually leave).
+- Hardest targets: Powai Lake (top 3 in only 2 of 22 languages; loses to Tulsi Lake, Vihar Lake and Coastal Road
+  Promenade, and the other two lakes also have hills and crocodiles) and Gateway of India (top 3 in 6 of 22; loses to
+  the Ferry Wharf, where island boats actually leave). Siddhivinayak and Marine Drive are usually 2nd or 3rd rather than first.
 
 ## 2. Place names in each language (name lookup)
 

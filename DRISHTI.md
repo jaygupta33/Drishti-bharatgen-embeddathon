@@ -89,11 +89,11 @@ Before any search, Discover shows the places in the current scope.
 - **A map** with every place as a marker. Clicking a card or marker opens the place details. Hovering a card
   highlights its marker.
 - **Category chips** with counts: Everything, attraction, temple, church, park or garden, fort, museum, beach,
-  monument, hill or peak, market. These are the top 10 categories in the scope; "destination" and "activity" are left
+  monument, island, market. These are the top 10 categories in the scope; "destination" and "activity" are left
   out.
 - **Order:** places with a photo first, then A to Z. **This is not an AI ranking**, and the screen says so.
   - It makes no model call (`GET /api/browse`), and a test checks that.
-- With **All covered regions** selected, the same screen shows 2,126 places across India.
+- With **All covered regions** selected, the same screen shows 2,139 places across India.
 - Typing a description and searching replaces this view with ranked results.
 
 ### 3.2 Discover: find places to experience
@@ -246,7 +246,7 @@ Each feature can be turned off without code changes: `PATA_FEATURE_TWIN`, `PATA_
 - **Batching:** 16 texts per request (`PARAM2_BATCH_SIZE`). The timeout is 60 s.
 - **Retries:** HTTP 429 or 5xx are retried a bounded number of times, honouring `Retry-After`, then reported as
   unavailable. 401/403 → "key rejected (expired or invalid)".
-- **Characters per token** (measured): English 3.36, Hindi 3.43, Marathi 3.53, Tamil 3.54, Hinglish 2.52.
+- **Characters per token** (measured): English 3.37, Hindi 3.43, Marathi 3.53, Tamil 3.54, Hinglish 2.52.
 
 ### 4.3 Documents versus queries
 | | Documents (places) | Queries (what users type) |
@@ -262,7 +262,7 @@ Each feature can be turned off without code changes: `PATA_FEATURE_TWIN`, `PATA_
 | 1 | `index_documents` | `scripts/build_index.py` → `embed_documents` | Offline, only for places whose description text changed (content-hash cache) | Place description, ~1,024 tokens max | The semantic index (one 2,048-d vector per place) |
 | 2 | `query_discover` | `backend/app/main.py` → `discover()` → `embed_query` | Each Discover search | The user's text plus the instruction | Cosine against eligible places |
 | 3 | `query_recall` | `backend/app/main.py` → `recall()` → `embed_query_checked` | Each **new** Recall search (follow-up answers reuse the vector) | The memory (≤ 5,000 chars) plus the instruction; refused at 2,048 tokens | Cosine; the candidate pool |
-| 4 | `evaluation_query`, `evaluation_query_mumbai` | `scripts/evaluate.py`, `scripts/experiments/mumbai_eval.py` | Evaluation runs only (vectors cached) | Labelled test queries | Accuracy metrics |
+| 4 | `evaluation_query`, `evaluation_query_mumbai` | `scripts/evaluate.py`, `evaluation/run_test_queries.py`, `scripts/experiments/mumbai_eval.py` | Evaluation runs only (vectors cached) | Labelled test queries | Accuracy metrics |
 | 5 | `evaluation_ablation_documents` | `scripts/evaluate.py --ablation`, `scripts/text_experiments.py` | Experiments only | Alternative description variants | Choosing description format |
 | 6 | `experiment_*` | `scripts/experiments/*.py` | Capability experiments only | Test queries, real place texts, labelled synthetic sentences | `docs/param2_capability_evaluation.md` |
 
@@ -308,10 +308,10 @@ source) are **browse-only**: visible, but not in the semantic index.
 | Other-language Wikipedia intros | Adding Hindi, Marathi and Tamil intros to place text gave no gain | Not used for search (kept as aliases and evidence) |
 
 ### 4.8 Model usage and cost
-From the `model_calls` table: about **1,650 calls and 2.3 million tokens** in total.
+From the `model_calls` table: about **2,030 calls and 2.3 million tokens** in total (local log, 17 Dec).
 - **Index building: 1.95M tokens** across all builds. The latest Mumbai build was 370,192 tokens (521 texts).
-- **Experiments and evaluation:** about 0.34M.
-- **Live user searches:** about 3,400 tokens (0.15%). A typical query is 20–150 tokens.
+- **Experiments and evaluation:** about 0.38M.
+- **Searches typed into the local site:** about 5,300 tokens (0.2%). A typical query is 20–150 tokens.
 - The live total is at `GET /api/audit/model-calls`. **Raw text is never logged.**
 
 ---
@@ -355,7 +355,7 @@ From the `model_calls` table: about **1,650 calls and 2.3 million tokens** in to
 
 ### 6.2 What is in the database (`data/pata.sqlite`)
 - **Places:** 3,076 in total.
-  - By kind: places 2,614, activities 180, destinations/towns 282.
+  - By kind: places 2,631, towns and destinations 282, activities 150, neighbourhoods 13.
   - **2,179 are searchable** and 897 browse-only.
 - **By state (total / searchable):**
   - Maharashtra 567 / 449; Kerala 535 / 351; Karnataka 481 / 348; Tamil Nadu 441 / 306.
@@ -363,7 +363,7 @@ From the `model_calls` table: about **1,650 calls and 2.3 million tokens** in to
 - **Coordinates:**
   - 1,478 from Wikivoyage listings and 1,283 from Wikidata (exact).
   - 315 approximate (town centre). These are shown with a dashed circle and get no directions link.
-- **Names:** 15,751 aliases in many languages, for example English 4,783, Tamil 1,526, Hindi 1,384, Malayalam 1,372,
+- **Names:** 16,372 aliases in many languages, for example English 4,783, Tamil 1,526, Hindi 1,384, Malayalam 1,372,
   Kannada 936, Telugu 860, Marathi 847, Bengali 719, Urdu 547.
 - **Facts** (for Recall questions): yes/no attributes from two kinds of rule.
   - Name keywords: for example "Fort" in the name → fort.
@@ -445,17 +445,18 @@ Metrics, in plain words:
 - The new data adds coverage: two more targets are findable.
 - Reclassifying promenades, theatres and racecourses from "activity" to "place" (17 Dec) made Marine Drive findable
   under the default filter: its query went from hidden to rank 1; two queries slipped (3 → 4 and 7 → 10).
-- The top-200 Recall pool contains the target in 94% of queries.
+- The top-200 Recall pool contains the target in 31 of 32 queries (the other, Banganga Tank, is not searchable).
 - Ranking takes about 1 ms; a Param 2 query took a median of 70 ms in the evaluation run. Through the full web API the
   median was about 550 ms and p95 about 1.7 s, measured on 16 Dec.
 
 ### 8.3 Nationwide sets
 - **Web-sourced set:** paraphrased public travelogues and advice threads in Hindi, Marathi, English and Tamil, with
   names masked; 68 answerable queries.
-  - Coverage 0.559 (the target is searchable). End-to-end Hit@5 0.162, MRR 0.108.
+  - Coverage 0.559 (the target is searchable). End-to-end Hit@5 0.162, MRR 0.105
+    ([report](docs/evidence/reports/web_sourced_set.json)).
   - **About half of the remembered places are not in the dataset at all.**
 - **Seed set:** team-written before the data was fetched; 30 in the dataset.
-  - Hit@1 0.433, Hit@5 0.733, MRR 0.561.
+  - Hit@1 0.433, Hit@5 0.733, MRR 0.561 ([report](docs/evidence/reports/seed_set.json)).
 
 ### 8.3a All 22 scheduled languages (17 Dec)
 Ten Mumbai queries in English and every Eighth Schedule language (230 queries; written by the team with AI help, not
@@ -464,8 +465,9 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
   queries: Hit@1 0.09, MRR 0.14. English: Param 2 MRR 0.88, keyword 0.93.
 - Best: Hindi (MRR 0.80), Sanskrit 0.77, Gujarati 0.76, Urdu 0.74. Weakest: Santali 0.37, Bodo 0.50, Kashmiri 0.50,
   all three in translations we are least sure of.
-- Most-missed: Powai Lake (other Mumbai lakes also have hills and crocodiles) and Gateway of India (Ferry Wharf, where
-  island boats leave, often wins).
+- Hardest targets: Powai Lake (in the top 3 in only 2 of 22 languages; other Mumbai lakes also have hills and crocodiles)
+  and Gateway of India (6 of 22; the Ferry Wharf, where island boats leave, often wins). Siddhivinayak and Marine Drive
+  are usually 2nd or 3rd rather than first.
 - **Names:** Wikidata names now exist for 20 of the 22 languages (Bodo and Dogri have none). Typing an exact name
   finds the right place first in 30/30 sampled names per language (Santali 29/30, Manipuri 14/14).
 - Full tables: `evaluation/languages22/README.md`.
@@ -479,7 +481,8 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
 - **No independent volunteer evaluation was done.** The web queries are paraphrases written with AI help, and the
   Mumbai set was written by the team.
 - Hinglish is barely measured.
-- The no-match threshold could not be calibrated, so results are always "possible candidates".
+- The no-match threshold could not be calibrated, so results are always "possible candidates". (A separate 0.52
+  floor only catches gibberish and off-topic text.)
 - Every index activation decision is recorded in `docs/evidence/index_decision_*.json`.
 
 ---
@@ -509,7 +512,7 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
    bundled so there are no Google requests.
 9. **Resilient:** without the API, browsing, details, Twin and the start screen keep working, and there is no hidden
    fallback model.
-10. **Reproducible:** a cached, resumable pipeline; versioned indexes with atomic switching and rollback; 30 automated
+10. **Reproducible:** a cached, resumable pipeline; versioned indexes with atomic switching and rollback; 34 automated
     tests.
 
 ---
@@ -582,7 +585,7 @@ Index files (data/index/<version>/): vectors.npy, ids.json, manifest.json; CURRE
 - **Embedding cache:** content-addressed, keyed by text hash (`data/cache/embeddings.sqlite`). It is for documents
   only; queries are never written to it.
 - **Rollback kept:** previous index versions and database backups in `data/baseline/`.
-- **Tests:** 30 automated backend tests (`pytest backend/tests`). They cover:
+- **Tests:** 34 automated backend tests (`pytest backend/tests`). They cover:
   - The adapter refusing undocumented fields; truncation refusal; Recall length limits.
   - Stale-vector dropping; the Mumbai boundary in/out cases; Recall keeping its scope.
   - The browse endpoint making no model call; API behaviour without a key; and more.
@@ -704,7 +707,7 @@ uv venv .venv && uv pip install --python .venv/bin/python -r deploy/requirements
 scripts/run_pipeline.sh                      # fetch → normalise → merge → enrich → audit (resumable)
 .venv/bin/python scripts/build_index.py      # Param 2 document embeddings → data/index/
 bash scripts/serve.sh                        # API + website at http://localhost:8765
-.venv/bin/python -m pytest -q backend/tests  # 31 tests
+.venv/bin/python -m pytest -q backend/tests  # 34 tests
 bash evaluation/run_evals.sh                 # evaluation (see evaluation/README.md)
 ```
 
@@ -741,7 +744,7 @@ model.
 Probe: `scripts/experiments/probe_instruction.py` → `docs/evidence/param2/endpoint_probe.json`. The adapter only accepts
 the documented request fields (`instruction`, `dimensions`); anything else raises, and a test covers this.
 
-Measured characters per token (API counts, one request per script): English 3.36, Hindi 3.43, Marathi 3.53,
+Measured characters per token (API counts, one request per script): English 3.37, Hindi 3.43, Marathi 3.53,
 Tamil 3.54, romanised Hinglish 2.52 (synthetic sample).
 
 ### 2. Query instruction (Priority 1): ADOPTED in production
@@ -1193,8 +1196,9 @@ Ten Mumbai queries, each written in English and in all 22 scheduled languages of
 | Santali (Ol Chiki) | 0.2 | 0.4 | 0.37 | 0.1 | 0.13 |
 
 **Average over the 22 languages:** Drishti Hit@1 0.51, Hit@3 0.78, MRR 0.66; keyword Hit@1 0.09, MRR 0.14.
-Most missed: Powai Lake (loses to Tulsi and Vihar lakes, which also have hills and crocodiles) and Gateway of India (loses
-to the Ferry Wharf next to it, where the island boats actually leave). Raw results: [`languages22/eval_results.json`](evaluation/languages22/eval_results.json).
+Hardest targets: Powai Lake (in the top 3 in only 2 of 22 languages; Tulsi and Vihar lakes also have hills and crocodiles)
+and Gateway of India (6 of 22; the Ferry Wharf next to it, where the island boats leave, often wins). Siddhivinayak and
+Marine Drive are usually 2nd or 3rd rather than first. Raw results: [`languages22/eval_results.json`](evaluation/languages22/eval_results.json).
 
 ### 4. Comparison with keyword search
 
@@ -1344,7 +1348,7 @@ in [`docs/param2_capability_evaluation.md`](docs/param2_capability_evaluation.md
 | 1 | `index_documents` | `scripts/build_index.py` → `main()` → `Param2Client.embed_documents` | offline, only for records whose embedded text changed (content-hash cache) | source-ordered whole-place description, ≤ ~1,024 tokens (≈3.4k chars), no prices/hours/phones/URLs | 2048-d vector per place, stored in `data/index/v*/vectors.npy` | the semantic index |
 | 2 | `query_discover` | `backend/app/main.py` → `discover()` → `embed_query` | each Discover search | the user's query text, unchanged, + documented query instruction | 1 vector, in memory only | cosine against eligible places |
 | 3 | `query_recall` | `backend/app/main.py` → `recall()` → `embed_query_checked` | each **new** Recall search (refinement reuses the in-memory vector, so no call) | the user's memory text (≤ 5,000 chars), unchanged, + documented query instruction; refused if the API reports the 2048-token cap | 1 vector, kept in RAM for 30 min with the session | cosine; refinement only filters |
-| 4 | `evaluation_query` | `scripts/evaluate.py` → `main()` → `embed_query` | evaluation runs only | labelled evaluation query (seed set or web-sourced paraphrase) | 1 vector, cached in `evaluation/private/query_vectors.sqlite` (git-ignored) | metrics |
+| 4 | `evaluation_query`, `evaluation_query_mumbai` | `scripts/evaluate.py` → `main()`, `evaluation/run_test_queries.py`, `scripts/experiments/mumbai_eval.py` → `embed_query` | evaluation runs only | labelled evaluation query (seed set or web-sourced paraphrase) | 1 vector, cached in `evaluation/private/query_vectors.sqlite` (git-ignored) | metrics |
 | 5 | `evaluation_ablation_documents` | `scripts/evaluate.py --ablation`, `scripts/experiments.py`, `scripts/text_experiments.py` → `embed_documents` | evaluation only | ablation variants of place texts | vectors in the document cache | text ablations |
 | 6 | `experiment_*` | `scripts/experiments/*.py` (probe, instruction, context length, needle, description pilot, long memory, tokenizer ratio) | capability experiments only | labelled evaluation queries, real place texts, and clearly synthetic test sentences | vectors in caches / result JSON | `docs/param2_capability_evaluation.md` |
 
@@ -1362,17 +1366,18 @@ GPS coordinates never reach the model.
 | evaluation_ablation_documents | 8 | 102 | 31,342 |
 | experiment_languages22 | 575 | 575 | 21,604 |
 | experiment_context_length | 14 | 14 | 16,140 |
+| experiment_nonsense_floor | 347 | 347 | 11,404 |
 | experiment_query_instruction | 121 | 121 | 4,910 |
 | evaluation_query | 107 | 107 | 3,422 |
 | query_discover | 125 (5 not ok) | 125 | 2,978 |
 | experiment_tokenizer_ratio | 4 | 4 | 2,828 |
 | query_recall | 67 (1 not ok) | 67 | 2,346 |
-| evaluation_query_mumbai | 32 | 32 | 1,079 |
+| evaluation_query_mumbai | 64 | 64 | 2,158 |
 | experiment_needle_query | 20 | 20 | 544 |
 | experiment_instruction_latency | 20 | 20 | 544 |
 | experiment_param2_probe | 3 | 6 | 92 |
 | query_discover_diagnosis | 1 | 1 | 20 |
-| **total** | **1,652** | | **2,325,131** |
+| **total** | **2,031** | | **2,337,614** |
 
 Live summary: `GET /api/audit/model-calls`.
 

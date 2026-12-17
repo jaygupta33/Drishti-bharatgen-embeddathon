@@ -21,7 +21,7 @@
 | 1 | `index_documents` | `scripts/build_index.py` → `main()` → `Param2Client.embed_documents` | offline, only for records whose embedded text changed (content-hash cache) | source-ordered whole-place description, ≤ ~1,024 tokens (≈3.4k chars), no prices/hours/phones/URLs | 2048-d vector per place, stored in `data/index/v*/vectors.npy` | the semantic index |
 | 2 | `query_discover` | `backend/app/main.py` → `discover()` → `embed_query` | each Discover search | the user's query text, unchanged, + documented query instruction | 1 vector, in memory only | cosine against eligible places |
 | 3 | `query_recall` | `backend/app/main.py` → `recall()` → `embed_query_checked` | each **new** Recall search (refinement reuses the in-memory vector, so no call) | the user's memory text (≤ 5,000 chars), unchanged, + documented query instruction; refused if the API reports the 2048-token cap | 1 vector, kept in RAM for 30 min with the session | cosine; refinement only filters |
-| 4 | `evaluation_query` | `scripts/evaluate.py` → `main()` → `embed_query` | evaluation runs only | labelled evaluation query (seed set or web-sourced paraphrase) | 1 vector, cached in `evaluation/private/query_vectors.sqlite` (git-ignored) | metrics |
+| 4 | `evaluation_query`, `evaluation_query_mumbai` | `scripts/evaluate.py` → `main()`, `evaluation/run_test_queries.py`, `scripts/experiments/mumbai_eval.py` → `embed_query` | evaluation runs only | labelled evaluation query (seed set or web-sourced paraphrase) | 1 vector, cached in `evaluation/private/query_vectors.sqlite` (git-ignored) | metrics |
 | 5 | `evaluation_ablation_documents` | `scripts/evaluate.py --ablation`, `scripts/experiments.py`, `scripts/text_experiments.py` → `embed_documents` | evaluation only | ablation variants of place texts | vectors in the document cache | text ablations |
 | 6 | `experiment_*` | `scripts/experiments/*.py` (probe, instruction, context length, needle, description pilot, long memory, tokenizer ratio) | capability experiments only | labelled evaluation queries, real place texts, and clearly synthetic test sentences | vectors in caches / result JSON | `docs/param2_capability_evaluation.md` |
 
@@ -39,17 +39,18 @@ GPS coordinates never reach the model.
 | evaluation_ablation_documents | 8 | 102 | 31,342 |
 | experiment_languages22 | 575 | 575 | 21,604 |
 | experiment_context_length | 14 | 14 | 16,140 |
+| experiment_nonsense_floor | 347 | 347 | 11,404 |
 | experiment_query_instruction | 121 | 121 | 4,910 |
 | evaluation_query | 107 | 107 | 3,422 |
 | query_discover | 125 (5 not ok) | 125 | 2,978 |
 | experiment_tokenizer_ratio | 4 | 4 | 2,828 |
 | query_recall | 67 (1 not ok) | 67 | 2,346 |
-| evaluation_query_mumbai | 32 | 32 | 1,079 |
+| evaluation_query_mumbai | 64 | 64 | 2,158 |
 | experiment_needle_query | 20 | 20 | 544 |
 | experiment_instruction_latency | 20 | 20 | 544 |
 | experiment_param2_probe | 3 | 6 | 92 |
 | query_discover_diagnosis | 1 | 1 | 20 |
-| **total** | **1,652** | | **2,325,131** |
+| **total** | **2,031** | | **2,337,614** |
 
 Live summary: `GET /api/audit/model-calls`.
 
