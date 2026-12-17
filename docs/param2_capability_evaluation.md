@@ -285,3 +285,64 @@ All Pata calls to date total 982k tokens (index builds: 638k).
   which is why a full rebuild is evaluated before any activation.
 - **Synthetic diagnostics:** the needle and long-memory tests use constructed sentences. They show mechanisms, not
   user-level accuracy.
+
+## 10. Param 2 vs keyword, fuzzy and regex search (same data, same filters)
+
+Script: `scripts/experiments/baselines_compare.py` → `evaluation/baseline_comparison.json`. It makes no model calls.
+
+Only the scoring method changes. Everything else is identical:
+- The live index's 2,129 places.
+- The same 62 Discover and Recall queries with a searchable target (seed and web-sourced, all splits).
+- The same user-confirmed filters and default place kinds.
+- The same stable tie-break and the same metrics.
+
+The keyword methods index every name and alias in every language, which is more text than Param 2 sees, to give them
+their best chance. A place with no keyword overlap counts as not retrieved. No other embedding model is compared,
+because Pata may use only Param 2.
+
+All queries (n=62):
+
+| Method (no other AI model) | Hit@1 | Hit@5 | Hit@10 | Hit@20 | MRR |
+|---|---|---|---|---|---|
+| **Param 2 Embedding (Pata)** | **0.274** | **0.484** | **0.516** | **0.581** | **0.366** |
+| BM25 (standard search-engine ranking) | 0.129 | 0.210 | 0.258 | 0.290 | 0.167 |
+| TF-IDF keyword matching | 0.113 | 0.210 | 0.242 | 0.274 | 0.160 |
+| Fuzzy character-trigram matching | 0.048 | 0.177 | 0.226 | 0.323 | 0.103 |
+| Regex name/alias matching | 0.000 | 0.000 | 0.016 | 0.032 | 0.003 |
+| Random order (exact expectation) | 0.002 | 0.007 | 0.015 | 0.028 | 0.006 |
+
+**Dev vs held-out MRR:**
+
+| Method | Dev (n=22) | Held-out (n=40) |
+|---|---|---|
+| Param 2 | 0.537 | 0.273 |
+| BM25 | 0.196 | 0.150 |
+| Regex name matching | 0.005 | 0.001 |
+
+**Per query:**
+- Param 2 vs BM25: Param 2 ranks the right place higher in 36 queries, BM25 in 7, and 19 tie (two-sided sign test
+  p = 9×10⁻⁶).
+- Held-out only: 20 vs 6 (p = 0.009).
+
+**By query language (MRR):**
+
+| Language | n | Param 2 | BM25 | Regex |
+|---|---|---|---|---|
+| English | 11 | 0.607 | **0.682** | 0.000 |
+| Hindi | 23 | **0.344** | 0.010 | 0.000 |
+| Marathi | 16 | **0.271** | 0.065 | 0.000 |
+| Tamil | 8 | **0.315** | 0.017 | 0.000 |
+| Hinglish | 4 | 0.318 | 0.351 | 0.040 |
+
+By mode (MRR): Recall 0.387 vs BM25 0.190. Discover 0.225 vs 0.006 (n=8).
+
+By query set (Hit@5): seed 0.786 vs BM25 0.464. Web-sourced 0.235 vs BM25 0.000.
+
+**Readings:**
+- **Keyword and regex search almost never work for Pata's real use.** People describing a place in Hindi, Marathi or
+  Tamil share no words with English place descriptions, so BM25 nearly never finds the right place. Regex name matching
+  fails by design: in Recall the user doesn't know the name.
+- Param 2's multilingual embeddings carry the meaning across scripts.
+- **Honest exception:** for English queries, and the 4 romanised Hinglish ones, BM25 is as good or slightly better
+  (n=11 and 4), because those queries share words with the English place text.
+- These numbers are conditional on the target being in the index. Coverage limits all methods equally.

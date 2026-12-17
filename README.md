@@ -96,6 +96,24 @@ median 552 ms, p95 1.7 s. See [`docs/model_calls.md`](docs/model_calls.md).
 
   The table below is the earlier baseline.
 
+**Param 2 vs keyword, fuzzy and regex search.** This is the same index, queries and filters with only the scoring
+changed; see [`docs/param2_capability_evaluation.md`](docs/param2_capability_evaluation.md) §10.
+
+| Method (no other AI model) | Hit@1 | Hit@5 | Hit@10 | Hit@20 | MRR |
+|---|---|---|---|---|---|
+| **Param 2 Embedding (Pata)** | **0.274** | **0.484** | **0.516** | **0.581** | **0.366** |
+| BM25 (standard search-engine ranking) | 0.129 | 0.210 | 0.258 | 0.290 | 0.167 |
+| TF-IDF keyword matching | 0.113 | 0.210 | 0.242 | 0.274 | 0.160 |
+| Fuzzy character-trigram matching | 0.048 | 0.177 | 0.226 | 0.323 | 0.103 |
+| Regex name/alias matching | 0.000 | 0.000 | 0.016 | 0.032 | 0.003 |
+| Random order (exact expectation) | 0.002 | 0.007 | 0.015 | 0.028 | 0.006 |
+
+- Param 2 ranks the right place higher than BM25 in 36 of 62 queries; BM25 is higher in 7 (p = 9×10⁻⁶; held-out alone
+  20 vs 6, p = 0.009).
+- The gap comes from Hindi, Marathi and Tamil descriptions, where keyword search finds almost nothing (BM25 MRR
+  0.01–0.07 vs Param 2 0.27–0.34).
+- For English queries BM25 is slightly better (MRR 0.68 vs 0.61, n=11).
+
 **Retrieval quality.** These are headline numbers on **held-out test splits**; dev numbers were used for decisions. Details
 are in [`evaluation/README.md`](evaluation/README.md).
 

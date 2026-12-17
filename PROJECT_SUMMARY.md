@@ -101,6 +101,21 @@ Detailed documents:
   - Regressions: web test-split MRR 0.132 → 0.119; two Marathi Discover queries now lose to generic town records.
   - Record: `evaluation/index_decision_v20261217T063519Z.json`.
 
+- **Param 2 vs non-model search** (same places, queries and filters; `evaluation/baseline_comparison.json`):
+
+  | Method | Hit@5 | MRR |
+  |---|---|---|
+  | Param 2 | 0.484 | 0.366 |
+  | BM25 | 0.210 | 0.167 |
+  | TF-IDF | 0.210 | 0.160 |
+  | Fuzzy trigram | 0.177 | 0.103 |
+  | Regex name matching | 0.000 | 0.003 |
+  | Random | 0.007 | 0.006 |
+
+  - Param 2 beats BM25 in 36 queries vs 7 (p = 9×10⁻⁶).
+  - It dominates in Hindi, Marathi and Tamil.
+  - BM25 is slightly better on English queries (n=11).
+
 ### 1.5 Compliance and security
 - One model adapter: `backend/app/services/param2.py`. It sends only the documented request fields, and every call is
   logged with its purpose and token count; raw queries are never logged.
