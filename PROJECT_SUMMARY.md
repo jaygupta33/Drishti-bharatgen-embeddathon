@@ -1,10 +1,11 @@
 # Pata: project summary (done and to do)
 
-*Updated 17 Dec 2026, ~13:05 IST. Deadline: 17 Dec 2026, **18:00 IST**, when API access also ends. Feature freeze is
-planned for about **15:00 IST**.*
+*Updated 17 Dec 2026, ~13:45 IST. Deadline: 17 Dec 2026, **18:00 IST**, when API access also ends. Feature freeze is
+planned for **15:00 IST**.*
 
-Pata is a BharatGen Embeddathon 2026 entry. It helps people find public places in India by **describing** them, in
-English, Hindi, Marathi, Tamil or Hinglish. **BharatGen Param 2 Embedding is the only AI model.** Everything else is
+**Pata is a multilingual geographical discovery platform with a focused Mumbai pilot and existing coverage across eight
+Indian states.** It is a BharatGen Embeddathon 2026 entry. It helps people find public places by **describing** them,
+in English, Hindi, Marathi, Tamil or Hinglish. **BharatGen Param 2 Embedding is the only AI model.** Everything else is
 ordinary code (filters, geometry, cosine similarity, deterministic rules) and openly licensed data.
 
 Detailed documents:
@@ -22,6 +23,7 @@ Detailed documents:
 ### 1.1 Product (working, served locally at http://127.0.0.1:8765)
 | Feature | What it does | State |
 |---|---|---|
+| **Mumbai pilot scope** (new) | Default scope. A visible switch selects **Mumbai pilot** or **All covered regions**. The Greater Mumbai municipal boundary (OSM, with a 1.25 km shore tolerance that never reaches Thane, Navi Mumbai or Mira-Bhayandar) is an eligibility filter applied before cosine; the query text is never changed. Neighbourhood filter by Wikivoyage district; map centred on Mumbai; real Mumbai coverage counts. Elephanta, Lonavala, Pune and Alibaug are outside the scope | Live, tested |
 | **Discover** | Finds places to visit from a description, plus confirmed filters: origin (GPS or a known place), straight-line radius, type, state, place kind, map area | Live, tested |
 | **Recall** | Finds a place you remember but can't name. Searches all regions by default; the remembered region is a switchable view. Yes / No / Don't-remember questions use only verified facts, and unknowns are never removed. Undo and reset | Live, tested |
 | **Long Memory Search** (new) | Recall accepts multi-paragraph memories up to 5,000 characters. Shows a live character and token meter and the exact token count after each search. Inputs that reach Param 2's 2,048-token limit are **refused with a request to shorten, never silently truncated**. Long memories get a tip to put distinctive place details first | Live, tested |
@@ -37,10 +39,18 @@ Detailed documents:
 - **Sources:** Wikivoyage, Wikipedia, Wikidata, OpenStreetMap and Wikimedia Commons, all openly licensed, with licence
   and revision stored per source.
 - **States:** Maharashtra, Kerala, Tamil Nadu, Rajasthan, Karnataka, Uttarakhand, Himachal Pradesh, Goa.
-- **Live index** (`v20261217T063519Z`, activated 12:10 IST): **2,129 searchable places** (previously 1,246).
-- **Database:** 3,010 places, of which 2,129 are searchable and 881 are browse-only.
-- **Searchable by state:** Maharashtra 399, Kerala 351, Karnataka 348, Tamil Nadu 306, Rajasthan 259, Uttarakhand 226,
+- **Live index:** `v20261217T080943Z`, activated 13:42 IST. It has **2,179 searchable places**.
+  - Previous indexes: 2,129 places at 12:10 IST, and 1,246 before that.
+- **Database:** 3,076 places, of which 2,179 are searchable and 897 are browse-only.
+- **Searchable by state:** Maharashtra 449, Kerala 351, Karnataka 348, Tamil Nadu 306, Rajasthan 259, Uttarakhand 226,
   Himachal Pradesh 159, Goa 81.
+- **Mumbai pilot data:** 220 places inside Greater Mumbai, 185 of them searchable. Sources added:
+  - The Wikivoyage districts South Central and North Central.
+  - 22 places from Wikipedia's "List of tourist attractions in Mumbai" and "Heritage structures in Mumbai", kept by a
+    Wikidata type filter (for example Banganga Tank, Crawford Market, Chor Bazaar, the Victorian Gothic and Art Deco
+    Ensembles, J. N. Petit Library).
+  - Full-article descriptions for 461 places nationwide whose articles had been missing at the previous build.
+  - Audit: `evaluation/mumbai/audit_live.json`.
 - **Coverage expansion:**
   - The systematic Wikidata search (state × category) now saves results as they arrive and falls back to one query per
     district when a query times out.
@@ -137,36 +147,39 @@ Detailed documents:
 
 ## 2. Current status and what is still to do
 
-### 2.1 Live right now (13:05 IST)
-- **Demo:** http://127.0.0.1:8765, healthy.
-- **Live index:** `v20261217T063519Z`, 2,129 searchable places with ~1,024-token descriptions, activated 12:10 IST.
-- **Rollback:** the previous index `v20261216T164408Z` and a database copy from before the switch are kept.
-- **Tests:** all 27 pass.
+### 2.1 Live right now (13:45 IST)
+- **Demo:** http://127.0.0.1:8765, healthy. It opens on Mumbai pilot scope.
+- **Live index:** `v20261217T080943Z`, 2,179 searchable places, activated 13:42 IST. Decision record:
+  `evaluation/index_decision_v20261217T080943Z.json`.
+- **Mumbai evaluation** (32 constructed diagnostic queries, not independent; Mumbai scope, end-to-end):
+  - Hit@1 0.625, Hit@5 0.875, Hit@10 0.938, MRR 0.748.
+  - With the previous index: MRR 0.701.
+  - With the previous index and all regions: MRR 0.354, so the geo filter is the main effect.
+- **Nationwide:**
+  - Web set unchanged.
+  - Seed set Hit@5 unchanged; Hit@1 0.500 → 0.433 (two queries now rank 2; disclosed).
+- **Rollback:** write `v20261217T063519Z` to `data/index/CURRENT` and restore
+  `data/baseline/pata_before_mumbai_20261217.sqlite`. Older indexes are kept.
+- **Tests:** all 29 pass. New tests cover the boundary and Recall keeping its scope.
+- **Fixed today:** Recall refinement sessions had been dropping the geographical scope and so searched all regions. The
+  showcase examples caught this.
+- **Operational incident (resolved):**
+  - Copying the candidate DB file over the live file while the server ran in SQLite WAL mode corrupted the live copy
+    briefly (about 1 minute at 13:41).
+  - The candidate and the backup both passed `integrity_check`. The live DB was reinstalled with the SQLite backup API
+    and the server restarted.
+  - The corrupt copy is quarantined in `data/baseline/corrupt_1341/`.
 
-### 2.2 In progress (background jobs; the live demo is not touched)
-| Job | State | Purpose |
-|---|---|---|
-| Download the **464 missing Wikipedia articles** | ~375 / 464 done | Give those places the longer descriptions (they still use short text) |
-| **Wikipedia "List of ..." coverage** | Lists collected; fetching Wikidata details and intros | **1,650 new places** from 40 state-specific Wikipedia lists (temples, forts, monuments, caves, lakes, dams, peaks, beaches, museums, palaces) |
+### 2.2 Nationwide list expansion: stopped
+The 1,650-place nationwide Wikipedia-list candidate was not activated and is no longer pursued, as the Mumbai brief
+asked. Only Greater Mumbai places from the lists were kept.
 
-By state: Maharashtra 416, Kerala 484, Tamil Nadu 257, Karnataka 221, Uttarakhand 99, Rajasthan 77, Goa 57,
-Himachal Pradesh 39.
-
-**Plan:**
-1. Rebuild the place records on a **copy** of the database.
-2. Write the longer descriptions where articles exist.
-3. Build a candidate index (dry-run cost first; estimate about 200–400k tokens).
-4. Evaluate it against the live index.
-5. **Activate only if end-to-end results improve, and only if this finishes by 14:30 IST.** Otherwise the current live
-   index stays for submission.
-
-### 2.3 Before submission (by ~15:00 IST freeze)
-- Final test run and a manual browser walkthrough of Discover, Recall (short and long memory) and Twin.
-- Submission package: README, docs, evaluation files and a demo walkthrough (optionally a GIF).
+### 2.3 Before submission (by the 15:00 IST freeze)
+- A browser walkthrough of the Mumbai scope switch, the neighbourhood filter, Discover, Recall (short and long) and Twin.
 - **Team actions:**
   - Send `docs/organizer_questions.md` to the organizers.
   - Put the final competition key in `.env` if a new one is issued.
-- Optional: a real-phone check (touch, pinch zoom).
+- No new features after 15:00. No index activation after 14:30.
 
 ### 2.4 Issues we are facing now
 | Issue | Impact | What we are doing |
@@ -178,9 +191,11 @@ Himachal Pradesh 39.
 | **New places with short or thin text** (dams, minor peaks) can crowd out better matches | Earlier, adding short-text places raised coverage but lowered accuracy among found places | Every new index is evaluated against the live one before activation |
 | **Two regressions in the live index**: two Marathi Discover queries now lose to generic town pages; web test-split MRR 0.132 → 0.119 | Discover is slightly worse for some generic "near a town" queries | Documented; not fixable without re-ranking, which the rules forbid |
 | **Long, rambling memories** dilute the embedding (MRR 0.36 → 0.04–0.12 in a synthetic test) | Recall works best with short, distinctive details | UI tip; LLM clue extraction and fusion are not allowed |
-| **API key usage limits** | About 1.93M tokens used so far; running out would stop live searches | Each build re-embeds only changed text; dry-run cost check before every build |
+| **API key usage limits** | About 2.30M tokens used so far (370k for the Mumbai build); running out would stop live searches | Each build re-embeds only changed text; dry-run cost check before every build |
 | **Organizer answers not received** (pre-start work, Twin's stored vectors, keeping vectors after the API window) | Compliance is disclosed but not confirmed | `docs/organizer_questions.md` must be sent by the team |
-| **Time:** freeze at 15:00 IST, deadline at 18:00 IST | Little room for new work | No new features; only the list coverage candidate, with a 14:30 go/no-go |
+| **Time:** freeze at 15:00 IST, deadline at 18:00 IST | Little room for new work | Mumbai candidate activated at 13:42; no further index changes |
+| **Mumbai coverage is partial** | 185 searchable places; many local temples, markets and neighbourhood spots have no open, licensed source | Disclosed in the UI ("Not every place in Mumbai is covered") and docs |
+| **Seed regression from the Mumbai index** | Two queries dropped from rank 1 to 2 because of new Mumbai near-duplicates (Ferry Wharf next to the Gateway of India; Raudat Tahera vs Bibi ka Maqbara) | Accepted and disclosed; no re-ranking allowed |
 
 ### 2.5 Known open limitations (documented, not fixable before the deadline)
 - **No independent user evaluation.** All web queries are paraphrases written with model help.
