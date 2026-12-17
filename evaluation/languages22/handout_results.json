@@ -1,0 +1,899 @@
+[
+ {
+  "lang": "en",
+  "name": "English",
+  "conf": "high",
+  "q": "med",
+  "text": "A quiet place where we can meditate.",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "en",
+  "name": "English",
+  "conf": "high",
+  "q": "q1",
+  "text": "A popular beach with many food stalls.",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Girgaon Chowpatty"
+  ]
+ },
+ {
+  "lang": "en",
+  "name": "English",
+  "conf": "high",
+  "q": "q2",
+  "text": "A white dargah in the sea, reached by a narrow walkway that goes under water at high tide.",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Gorai Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "hi",
+  "name": "Hindi",
+  "conf": "high",
+  "q": "med",
+  "text": "एक शांत जगह जहाँ हम ध्यान कर सकें।",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Kanheri Caves",
+   "Chaitya Bhoomi"
+  ]
+ },
+ {
+  "lang": "hi",
+  "name": "Hindi",
+  "conf": "high",
+  "q": "q1",
+  "text": "एक मशहूर समुद्र तट जहाँ खाने के बहुत सारे स्टॉल हैं।",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "hi",
+  "name": "Hindi",
+  "conf": "high",
+  "q": "q2",
+  "text": "समुद्र में एक सफ़ेद दरगाह, जहाँ एक सँकरे रास्ते से जाते हैं, जो ज्वार के समय पानी में डूब जाता है।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Ferry Wharf",
+   "Gorai Beach"
+  ]
+ },
+ {
+  "lang": "mr",
+  "name": "Marathi",
+  "conf": "high",
+  "q": "med",
+  "text": "एक शांत जागा जिथे आपण ध्यान करू शकतो.",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "mr",
+  "name": "Marathi",
+  "conf": "high",
+  "q": "q1",
+  "text": "खाण्याचे अनेक स्टॉल असलेला एक लोकप्रिय समुद्रकिनारा.",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "mr",
+  "name": "Marathi",
+  "conf": "high",
+  "q": "q2",
+  "text": "समुद्रात एक पांढरा दर्गा, तिथे एका अरुंद वाटेने जातात, जी भरतीच्या वेळी पाण्याखाली जाते.",
+  "rank": 2,
+  "top3": [
+   "Ferry Wharf",
+   "Haji Ali Dargah",
+   "Marvé Beach"
+  ]
+ },
+ {
+  "lang": "ta",
+  "name": "Tamil",
+  "conf": "high",
+  "q": "med",
+  "text": "நாம் அமைதியாக தியானம் செய்யக்கூடிய ஒரு இடம்.",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "ta",
+  "name": "Tamil",
+  "conf": "high",
+  "q": "q1",
+  "text": "பல உணவுக் கடைகள் உள்ள ஒரு பிரபலமான கடற்கரை.",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "ta",
+  "name": "Tamil",
+  "conf": "high",
+  "q": "q2",
+  "text": "கடலில் ஒரு வெள்ளை தர்கா, அங்கு ஒரு குறுகிய பாதை வழியாக செல்ல வேண்டும், அது அலை ஏற்றத்தின் போது நீரில் மூழ்கிவிடும்.",
+  "rank": 2,
+  "top3": [
+   "Marvé Beach",
+   "Haji Ali Dargah",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "te",
+  "name": "Telugu",
+  "conf": "high",
+  "q": "med",
+  "text": "మనం ప్రశాంతంగా ధ్యానం చేసుకోగల ఒక స్థలం.",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "te",
+  "name": "Telugu",
+  "conf": "high",
+  "q": "q1",
+  "text": "చాలా ఆహార దుకాణాలు ఉన్న ఒక ప్రసిద్ధ సముద్ర తీరం.",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Sassoon Docks"
+  ]
+ },
+ {
+  "lang": "te",
+  "name": "Telugu",
+  "conf": "high",
+  "q": "q2",
+  "text": "సముద్రంలో ఒక తెల్లని దర్గా, అక్కడికి ఒక ఇరుకైన దారి గుండా వెళ్ళాలి, అది ఆటుపోట్ల సమయంలో నీటిలో మునిగిపోతుంది.",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "kn",
+  "name": "Kannada",
+  "conf": "high",
+  "q": "med",
+  "text": "ನಾವು ಶಾಂತವಾಗಿ ಧ್ಯಾನ ಮಾಡಬಹುದಾದ ಒಂದು ಸ್ಥಳ.",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "kn",
+  "name": "Kannada",
+  "conf": "high",
+  "q": "q1",
+  "text": "ಅನೇಕ ಆಹಾರ ಮಳಿಗೆಗಳಿರುವ ಜನಪ್ರಿಯ ಸಮುದ್ರ ತೀರ.",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "kn",
+  "name": "Kannada",
+  "conf": "high",
+  "q": "q2",
+  "text": "ಸಮುದ್ರದಲ್ಲಿರುವ ಬಿಳಿಯ ದರ್ಗಾ, ಅಲ್ಲಿಗೆ ಕಿರಿದಾದ ದಾರಿಯಲ್ಲಿ ಹೋಗಬೇಕು, ಅದು ಉಬ್ಬರದ ಸಮಯದಲ್ಲಿ ನೀರಿನಲ್ಲಿ ಮುಳುಗುತ್ತದೆ.",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "ml",
+  "name": "Malayalam",
+  "conf": "high",
+  "q": "med",
+  "text": "നമുക്ക് ശാന്തമായി ധ്യാനിക്കാൻ കഴിയുന്ന ഒരു സ്ഥലം.",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "ml",
+  "name": "Malayalam",
+  "conf": "high",
+  "q": "q1",
+  "text": "ധാരാളം ഭക്ഷണശാലകളുള്ള ഒരു പ്രശസ്തമായ കടൽത്തീരം.",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "ml",
+  "name": "Malayalam",
+  "conf": "high",
+  "q": "q2",
+  "text": "കടലിലുള്ള ഒരു വെളുത്ത ദർഗ, ഇടുങ്ങിയ ഒരു വഴിയിലൂടെ അവിടെ എത്താം, അത് വേലിയേറ്റ സമയത്ത് വെള്ളത്തിനടിയിലാകും.",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "bn",
+  "name": "Bengali",
+  "conf": "high",
+  "q": "med",
+  "text": "একটি শান্ত জায়গা যেখানে আমরা ধ্যান করতে পারি।",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "bn",
+  "name": "Bengali",
+  "conf": "high",
+  "q": "q1",
+  "text": "অনেক খাবারের দোকানসহ একটি জনপ্রিয় সমুদ্রসৈকত।",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Sassoon Docks"
+  ]
+ },
+ {
+  "lang": "bn",
+  "name": "Bengali",
+  "conf": "high",
+  "q": "q2",
+  "text": "সমুদ্রের মধ্যে একটি সাদা দরগাহ, যেখানে একটি সরু পথ দিয়ে যেতে হয়, যা জোয়ারের সময় পানির নিচে ডুবে যায়।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Sassoon Docks",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "gu",
+  "name": "Gujarati",
+  "conf": "high",
+  "q": "med",
+  "text": "એક શાંત જગ્યા જ્યાં આપણે ધ્યાન કરી શકીએ.",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "gu",
+  "name": "Gujarati",
+  "conf": "high",
+  "q": "q1",
+  "text": "ઘણા ખાણીપીણીના સ્ટોલ ધરાવતો એક લોકપ્રિય દરિયાકિનારો.",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Ferry Wharf",
+   "Marvé Beach"
+  ]
+ },
+ {
+  "lang": "gu",
+  "name": "Gujarati",
+  "conf": "high",
+  "q": "q2",
+  "text": "દરિયામાં એક સફેદ દરગાહ, જ્યાં સાંકડા રસ્તેથી જવાય છે, જે ભરતી વખતે પાણીમાં ડૂબી જાય છે.",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Ferry Wharf",
+   "Gorai Beach"
+  ]
+ },
+ {
+  "lang": "pa",
+  "name": "Punjabi",
+  "conf": "high",
+  "q": "med",
+  "text": "ਇੱਕ ਸ਼ਾਂਤ ਥਾਂ ਜਿੱਥੇ ਅਸੀਂ ਧਿਆਨ ਲਗਾ ਸਕੀਏ।",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Kanheri Caves",
+   "Chaitya Bhoomi"
+  ]
+ },
+ {
+  "lang": "pa",
+  "name": "Punjabi",
+  "conf": "high",
+  "q": "q1",
+  "text": "ਬਹੁਤ ਸਾਰੇ ਖਾਣੇ ਦੇ ਸਟਾਲਾਂ ਵਾਲਾ ਇੱਕ ਮਸ਼ਹੂਰ ਸਮੁੰਦਰੀ ਕੰਢਾ।",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "pa",
+  "name": "Punjabi",
+  "conf": "high",
+  "q": "q2",
+  "text": "ਸਮੁੰਦਰ ਵਿੱਚ ਇੱਕ ਚਿੱਟੀ ਦਰਗਾਹ, ਜਿੱਥੇ ਇੱਕ ਤੰਗ ਰਸਤੇ ਰਾਹੀਂ ਜਾਂਦੇ ਹਨ, ਜੋ ਜਵਾਰ ਵੇਲੇ ਪਾਣੀ ਹੇਠ ਡੁੱਬ ਜਾਂਦਾ ਹੈ।",
+  "rank": 3,
+  "top3": [
+   "Ferry Wharf",
+   "Marvé Beach",
+   "Haji Ali Dargah"
+  ]
+ },
+ {
+  "lang": "or",
+  "name": "Odia",
+  "conf": "medium",
+  "q": "med",
+  "text": "ଏକ ଶାନ୍ତ ସ୍ଥାନ ଯେଉଁଠି ଆମେ ଧ୍ୟାନ କରିପାରିବା।",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Kanheri Caves",
+   "Chaitya Bhoomi"
+  ]
+ },
+ {
+  "lang": "or",
+  "name": "Odia",
+  "conf": "medium",
+  "q": "q1",
+  "text": "ଅନେକ ଖାଦ୍ୟ ଷ୍ଟଲ ଥିବା ଏକ ଲୋକପ୍ରିୟ ସମୁଦ୍ର କୂଳ।",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "or",
+  "name": "Odia",
+  "conf": "medium",
+  "q": "q2",
+  "text": "ସମୁଦ୍ର ମଧ୍ୟରେ ଏକ ଧଳା ଦରଗାହ, ଯେଉଁଠିକୁ ଏକ ସରୁ ରାସ୍ତାରେ ଯିବାକୁ ପଡ଼େ, ଯାହା ଜୁଆର ସମୟରେ ପାଣି ତଳେ ବୁଡ଼ିଯାଏ।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Ferry Wharf",
+   "Sassoon Docks"
+  ]
+ },
+ {
+  "lang": "as",
+  "name": "Assamese",
+  "conf": "medium",
+  "q": "med",
+  "text": "এখন শান্ত ঠাই য'ত আমি ধ্যান কৰিব পাৰোঁ।",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Kanheri Caves",
+   "Chaitya Bhoomi"
+  ]
+ },
+ {
+  "lang": "as",
+  "name": "Assamese",
+  "conf": "medium",
+  "q": "q1",
+  "text": "বহুতো খাদ্যৰ দোকান থকা এখন জনপ্ৰিয় সাগৰৰ পাৰ।",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "as",
+  "name": "Assamese",
+  "conf": "medium",
+  "q": "q2",
+  "text": "সাগৰৰ মাজত এটা বগা দৰগাহ, য'লৈ এটা ঠেক বাটেৰে যাব লাগে, যিটো জোৱাৰৰ সময়ত পানীৰ তলত ডুব যায়।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Marvé Beach",
+   "Gorai Beach"
+  ]
+ },
+ {
+  "lang": "ne",
+  "name": "Nepali",
+  "conf": "high",
+  "q": "med",
+  "text": "एउटा शान्त ठाउँ जहाँ हामी ध्यान गर्न सक्छौँ।",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Kanheri Caves",
+   "Chaitya Bhoomi"
+  ]
+ },
+ {
+  "lang": "ne",
+  "name": "Nepali",
+  "conf": "high",
+  "q": "q1",
+  "text": "धेरै खानेकुराका पसलहरू भएको एउटा लोकप्रिय समुद्री किनार।",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Ferry Wharf",
+   "Marvé Beach"
+  ]
+ },
+ {
+  "lang": "ne",
+  "name": "Nepali",
+  "conf": "high",
+  "q": "q2",
+  "text": "समुद्रमा एउटा सेतो दरगाह, जहाँ साँघुरो बाटोबाट जानुपर्छ, जुन ज्वारभाटाको बेला पानीमुनि डुब्छ।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Ferry Wharf",
+   "Gorai Beach"
+  ]
+ },
+ {
+  "lang": "ur",
+  "name": "Urdu",
+  "conf": "high",
+  "q": "med",
+  "text": "ایک پُرسکون جگہ جہاں ہم مراقبہ کر سکیں۔",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "ur",
+  "name": "Urdu",
+  "conf": "high",
+  "q": "q1",
+  "text": "ایک مشہور ساحل سمندر جہاں کھانے کے بہت سے اسٹال ہیں۔",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Girgaon Chowpatty"
+  ]
+ },
+ {
+  "lang": "ur",
+  "name": "Urdu",
+  "conf": "high",
+  "q": "q2",
+  "text": "سمندر میں ایک سفید درگاہ، جہاں ایک تنگ راستے سے جاتے ہیں، جو جوار کے وقت پانی میں ڈوب جاتا ہے۔",
+  "rank": 2,
+  "top3": [
+   "Ferry Wharf",
+   "Haji Ali Dargah",
+   "Marvé Beach"
+  ]
+ },
+ {
+  "lang": "sa",
+  "name": "Sanskrit",
+  "conf": "medium",
+  "q": "med",
+  "text": "शान्तं स्थानं यत्र वयं ध्यानं कर्तुं शक्नुमः।",
+  "rank": 2,
+  "top3": [
+   "Chaitya Bhoomi",
+   "Global Vipassana Pagoda",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "sa",
+  "name": "Sanskrit",
+  "conf": "medium",
+  "q": "q1",
+  "text": "बहुभिः भोजनापणैः युक्तं प्रसिद्धं समुद्रतटम्।",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Girgaon Chowpatty"
+  ]
+ },
+ {
+  "lang": "sa",
+  "name": "Sanskrit",
+  "conf": "medium",
+  "q": "q2",
+  "text": "समुद्रे एकं श्वेतं दरगाहस्थानम्, यत्र सङ्कीर्णेन मार्गेण गम्यते, यः ज्वारकाले जले निमज्जति।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Ferry Wharf",
+   "Marvé Beach"
+  ]
+ },
+ {
+  "lang": "gom",
+  "name": "Konkani",
+  "conf": "medium",
+  "q": "med",
+  "text": "एक शांत सुवात थंय आमी ध्यान करूं येता.",
+  "rank": 2,
+  "top3": [
+   "Chaitya Bhoomi",
+   "Global Vipassana Pagoda",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "gom",
+  "name": "Konkani",
+  "conf": "medium",
+  "q": "q1",
+  "text": "खूब खाणाचे स्टॉल आशिल्लें एक प्रसिद्ध दर्यादेगें.",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Ferry Wharf",
+   "Chor Bazaar, Mumbai"
+  ]
+ },
+ {
+  "lang": "gom",
+  "name": "Konkani",
+  "conf": "medium",
+  "q": "q2",
+  "text": "दर्यांत एक धवो दर्गा, थंय एका अरूंद वाटेन वतात, जी भरतीच्या वेळार उदकाखाला बुडटा.",
+  "rank": 2,
+  "top3": [
+   "Ferry Wharf",
+   "Haji Ali Dargah",
+   "Sassoon Docks"
+  ]
+ },
+ {
+  "lang": "mai",
+  "name": "Maithili",
+  "conf": "medium",
+  "q": "med",
+  "text": "एकटा शांत स्थान जतय हम सभ ध्यान क' सकी।",
+  "rank": 2,
+  "top3": [
+   "Kanheri Caves",
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi"
+  ]
+ },
+ {
+  "lang": "mai",
+  "name": "Maithili",
+  "conf": "medium",
+  "q": "q1",
+  "text": "एकटा प्रसिद्ध समुद्र तट जतय खाना-पीनाक बहुत रास दोकान अछि।",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Marvé Beach",
+   "Manori Beach"
+  ]
+ },
+ {
+  "lang": "mai",
+  "name": "Maithili",
+  "conf": "medium",
+  "q": "q2",
+  "text": "समुद्र मे एकटा उज्जर दरगाह, जतय एकटा पातर बाट सँ जाइत छी, जे ज्वारक समय पानि मे डूबि जाइत अछि।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Ferry Wharf",
+   "Gorai Beach"
+  ]
+ },
+ {
+  "lang": "doi",
+  "name": "Dogri",
+  "conf": "medium",
+  "q": "med",
+  "text": "इक शांत थाह्‌र जित्थै अस ध्यान करी सकचै।",
+  "rank": 2,
+  "top3": [
+   "Kanheri Caves",
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi"
+  ]
+ },
+ {
+  "lang": "doi",
+  "name": "Dogri",
+  "conf": "medium",
+  "q": "q1",
+  "text": "इक मशहूर समुंदरी कंढा जित्थै खाने दे मते स्टॉल न।",
+  "rank": 2,
+  "top3": [
+   "Ferry Wharf",
+   "Juhu Beach",
+   "Marvé Beach"
+  ]
+ },
+ {
+  "lang": "doi",
+  "name": "Dogri",
+  "conf": "medium",
+  "q": "q2",
+  "text": "समुंदर च इक चिट्टी दरगाह, जित्थै इक भीड़ी पगडंडी कन्नै जंदे न, जेह्ड़ी ज्वार बेल्लै पानी च डुब्बी जंदी ऐ।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Gorai Beach",
+   "Ferry Wharf"
+  ]
+ },
+ {
+  "lang": "sd",
+  "name": "Sindhi",
+  "conf": "medium",
+  "q": "med",
+  "text": "هڪ پُرسڪون جاءِ جتي اسين ڌيان ڪري سگهون.",
+  "rank": 22,
+  "top3": [
+   "EsselWorld",
+   "Tower of Silence",
+   "Parsee Gymkhana"
+  ]
+ },
+ {
+  "lang": "sd",
+  "name": "Sindhi",
+  "conf": "medium",
+  "q": "q1",
+  "text": "گهڻن کاڌي جي اسٽالن وارو هڪ مشهور سمنڊ جو ڪنارو.",
+  "rank": 3,
+  "top3": [
+   "Sassoon Docks",
+   "Khar Danda",
+   "Juhu Beach"
+  ]
+ },
+ {
+  "lang": "sd",
+  "name": "Sindhi",
+  "conf": "medium",
+  "q": "q2",
+  "text": "سمنڊ ۾ هڪ اڇي درگاهه، جتي هڪ سوڙهي رستي سان وڃبو آهي، جيڪو ڀرتيءَ وقت پاڻيءَ هيٺ ٻڏي ويندو آهي.",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Gorai Beach",
+   "Sassoon Docks"
+  ]
+ },
+ {
+  "lang": "ks",
+  "name": "Kashmiri",
+  "conf": "low",
+  "q": "med",
+  "text": "اکھ پُرسکون جاے یتھ منٛز أسۍ دیان کٔرِتھ ہیکو۔",
+  "rank": 21,
+  "top3": [
+   "Hakone Games Park",
+   "Joseph Baptista Gardens",
+   "Veermata Jijabai Bhosale Udyan"
+  ]
+ },
+ {
+  "lang": "ks",
+  "name": "Kashmiri",
+  "conf": "low",
+  "q": "q1",
+  "text": "اکھ مشہور سمندری بٹھ یتھ پیٹھ کھیٚنہٕ چیٖزن ہٕنزٕ واریاہ دُکانہٕ چھےٚ۔",
+  "rank": 2,
+  "top3": [
+   "Ferry Wharf",
+   "Juhu Beach",
+   "Sassoon Docks"
+  ]
+ },
+ {
+  "lang": "ks",
+  "name": "Kashmiri",
+  "conf": "low",
+  "q": "q2",
+  "text": "سمندرس منٛز اکھ سفید درگاہ، یتھ تام اکھ تنگ وَتھ چھےٚ گژھان، یۄس جوارس وِزِ آبس منٛز ڈوبان چھےٚ۔",
+  "rank": 3,
+  "top3": [
+   "Sassoon Docks",
+   "Ferry Wharf",
+   "Haji Ali Dargah"
+  ]
+ },
+ {
+  "lang": "brx",
+  "name": "Bodo",
+  "conf": "low",
+  "q": "med",
+  "text": "मोनसे गोजोन जायगा जेराव जोंनो ध्यान खालामनो हायो।",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Chaitya Bhoomi",
+   "Kanheri Caves"
+  ]
+ },
+ {
+  "lang": "brx",
+  "name": "Bodo",
+  "conf": "low",
+  "q": "q1",
+  "text": "गोबां जाहोनाय दोकान थानाय मोनसे मुंदांखा सागोर बिथा।",
+  "rank": 11,
+  "top3": [
+   "Chor Bazaar, Mumbai",
+   "Mazagaon Court",
+   "Crawford Market"
+  ]
+ },
+ {
+  "lang": "brx",
+  "name": "Bodo",
+  "conf": "low",
+  "q": "q2",
+  "text": "सागोरनि गेजेराव मोनसे गुफुर दरगाह, जेरावनि गोसोम लामाजों थांनो जायो, जायखौ जोआर समाव दैनि सिंआव गोग्लैयो।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Jama Masjid",
+   "Shaare Rason Synagogue"
+  ]
+ },
+ {
+  "lang": "mni",
+  "name": "Manipuri (Bengali script)",
+  "conf": "low",
+  "q": "med",
+  "text": "ঐখোয়না ধ্যান তৌবা ঙম্বা শান্ত ওইবা মফম অমা।",
+  "rank": 1,
+  "top3": [
+   "Global Vipassana Pagoda",
+   "Kanheri Caves",
+   "Chaitya Bhoomi"
+  ]
+ },
+ {
+  "lang": "mni",
+  "name": "Manipuri (Bengali script)",
+  "conf": "low",
+  "q": "q1",
+  "text": "চিনজাক ফাওবা দুকান য়াম্না লৈবা, মীয়াম্না পাম্বা সমুদ্রগী মপান অমা।",
+  "rank": 1,
+  "top3": [
+   "Juhu Beach",
+   "Sassoon Docks",
+   "Chor Bazaar, Mumbai"
+  ]
+ },
+ {
+  "lang": "mni",
+  "name": "Manipuri (Bengali script)",
+  "conf": "low",
+  "q": "q2",
+  "text": "সমুদ্রগী মনুংদা লৈবা অঙৌবা দরগাহ অমা, লম্বী অপিকপা অমনা চৎলি, মসি জোয়ারগী মতমদা ঈশিংগী মখাদা ডুবি।",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Sassoon Docks",
+   "Marvé Beach"
+  ]
+ },
+ {
+  "lang": "sat",
+  "name": "Santali (Ol Chiki)",
+  "conf": "low",
+  "q": "med",
+  "text": "ᱢᱤᱫᱴᱟᱹᱝ ᱥᱟᱹᱱᱛᱤ ᱡᱟᱭᱜᱟ ᱚᱠᱟᱨᱮ ᱟᱵᱚ ᱫᱷᱭᱟᱱ ᱫᱟᱲᱮᱭᱟᱜ-ᱟ",
+  "rank": 19,
+  "top3": [
+   "Dharavi",
+   "Kanheri Caves",
+   "Antilia"
+  ]
+ },
+ {
+  "lang": "sat",
+  "name": "Santali (Ol Chiki)",
+  "conf": "low",
+  "q": "q1",
+  "text": "ᱟᱹᱰᱤ ᱡᱚᱢ ᱫᱚᱠᱟᱱ ᱢᱮᱱᱟᱜ-ᱟ ᱢᱤᱫᱴᱟᱹᱝ ᱧᱩᱛᱩᱢᱟᱱ ᱥᱟᱢᱩᱫᱽᱨᱚ ᱫᱷᱟᱨᱮ",
+  "rank": 7,
+  "top3": [
+   "Marvé Beach",
+   "Sassoon Docks",
+   "Khar Danda"
+  ]
+ },
+ {
+  "lang": "sat",
+  "name": "Santali (Ol Chiki)",
+  "conf": "low",
+  "q": "q2",
+  "text": "ᱥᱟᱢᱩᱫᱽᱨᱚ ᱛᱟᱞᱟ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱯᱩᱸᱰ ᱫᱚᱨᱜᱟᱦ, ᱚᱱᱰᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱦᱤᱨᱤᱧ ᱦᱚᱨ ᱛᱮ ᱥᱮᱱᱚᱜ ᱠᱟᱱᱟ, ᱡᱟᱦᱟᱸ ᱫᱚ ᱡᱩᱣᱟᱨ ᱚᱠᱛᱚ ᱨᱮ ᱫᱟᱜ ᱞᱟᱛᱟᱨ ᱨᱮ ᱰᱩᱵᱟᱹᱜ ᱠᱟᱱᱟ",
+  "rank": 1,
+  "top3": [
+   "Haji Ali Dargah",
+   "Cross Island",
+   "Ferry Wharf"
+  ]
+ }
+]
