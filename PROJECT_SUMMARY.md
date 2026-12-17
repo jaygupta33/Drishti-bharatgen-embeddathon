@@ -191,7 +191,22 @@ Detailed documents:
     markers. It makes no model call, is not ranked by AI (photos first, then A to Z) and says so on screen. A test
     checks this.
 
-### 2.2 Nationwide list expansion: stopped
+#### 2.1b Area kind and short-query hint (17 Dec, ~15:20 IST, user-approved after the freeze)
+- **Problem reported:** "koi dhyan karne ki jagha" (Mumbai scope) ranked Dharavi and Mazagaon Court first. The top 8 scores
+  were within 0.018; Global Vipassana Pagoda was 6th. Rewording ("dhyan karne ki shaant jagah", Devanagari, or English)
+  puts the pagoda or Chaitya Bhoomi first.
+- **Hub check (462 cached query vectors, Mumbai scope):** Juhu, Breach Candy, Gorai Beach, Khar Danda appear in about half
+  of all top-10 lists (uniform expectation 27).
+- **Change 1, "area" kind:** the 13 records whose Wikidata P31 is "neighborhood" or "suburb" (Juhu, Bandra, Colaba, Worli,
+  Breach Candy, Matunga, Pali Hill, Versova, Malabar Hill, Mazagaon, Altamount Road, East Fort, Kala Ghoda Statue) are kind
+  `area`: still searchable, outside the default kinds. No vectors changed, no ranking change. Measured on a copy first:
+  Mumbai benchmark, seed and web-sourced sets **exactly unchanged**. Rule in `scripts/build_places.py` (`AREA_CLASSES`);
+  DB backup `data/baseline/pata_before_area_kind_20261217.sqlite`.
+- **Change 2, hint:** fewer than 5 words, or top-5 scores within 0.02 → "add a detail or two" note. Display only.
+- **Does not fix that exact query** (Dharavi and Mazagaon Court have no Wikidata ID); spelling correction or query
+  rewriting would need another model, which the rules forbid.
+
+## 2.2 Nationwide list expansion: stopped
 The 1,650-place nationwide Wikipedia-list candidate was not activated and is no longer pursued, as the Mumbai brief
 asked. Only Greater Mumbai places from the lists were kept.
 

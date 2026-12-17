@@ -303,3 +303,8 @@ footer { border-top-color: var(--line); }
 .tile-meta .chip { font-size: .72rem; margin: 0 .2rem 0 0; }
 .credit { font-size: .66rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 860px) { .tiles { max-height: none; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); } }
+
+/* guidance for short or near-tied queries (never changes results) */
+.hint { background: var(--warn-bg); border: 1px solid var(--warn-line); border-left: 4px solid var(--primary); border-radius: var(--radius);
+  padding: .55rem .8rem; margin: .4rem 0; font-size: .9rem; animation: rise .25s ease both; }
+.hint b { font-weight: 800; }

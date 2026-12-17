@@ -60,7 +60,7 @@ the query.
 | Someone with a childhood memory | "A Buddhist cave on a hill in a forest, with monks' rooms, reached by a local train" | Finds a place from fragments; follow-up yes/no questions narrow it down | Recall |
 | A traveller who loved one place | "Places like Juhu Beach, but in Mumbai" | Finds places whose descriptions are close to a known place | Place Twin |
 | A non-English speaker | Types in Hindi, Marathi or Tamil | Searches English-language sources directly; Param 2 is multilingual | All |
-| A Mumbai visitor without a plan | Opens the site | Browses 170 Mumbai places on a map with photos, by category | Start screen |
+| A Mumbai visitor without a plan | Opens the site | Browses Mumbai places on a map with photos, by category | Start screen |
 | A heritage or culture student | "Gothic stone buildings with a clock tower" | Finds the Victorian Gothic ensemble and Rajabai Clock Tower | Discover |
 | A teacher planning a school trip | "A museum with ancient sculptures in a garden" | Ranked candidates with source text, photos and licences | Discover |
 | Someone checking a forwarded photo or story | "A mosque on an island reached at low tide" | Candidate names with evidence to verify | Recall |
@@ -101,6 +101,8 @@ Before any search, Discover shows the places in the current scope.
     - Towns and destinations only.
     - Specific places only.
     - Activities only.
+    - Neighbourhoods and areas (Wikidata "neighborhood"/"suburb" records such as Juhu, Bandra, Colaba; 13 records,
+      outside the default since 17 Dec because they crowded many unrelated result lists).
   - **Area of Mumbai** (Mumbai scope) or **State** (all regions).
   - **Search this map area:** restricts the search to the visible map rectangle.
 - **Detected place names.** If you write "near Lonavala" or "राजस्थान में", Drishti suggests "Search near X?". It
@@ -114,6 +116,10 @@ Before any search, Discover shows the places in the current scope.
     **Ranking details** (the cosine score).
 - **Result banner:** always "Possible candidates. We cannot reliably identify the exact place from the available
   evidence." We could not calibrate a reliable "no match" threshold, so we never claim certainty.
+- **Short-query hint:** when the description has fewer than 5 words, or the top 5 scores are within 0.02 of each other,
+  a note asks for one or two more details (what it looked like, what you did, what was nearby). It never changes the
+  results. Example: "koi dhyan karne ki jagha" gave near-tied scores with Dharavi first; "dhyan karne ki shaant jagah"
+  puts Global Vipassana Pagoda first.
 - **Ranking note** under the results: "Ranked by direct cosine similarity among N of 2,179 indexed places that pass
   your confirmed filters."
 
@@ -484,7 +490,7 @@ Metrics, in plain words:
 | **Mumbai coverage** | 185 searchable places, not the whole city | Same | Same, plus municipal heritage lists |
 | **Long memories** | Rambling text dilutes the embedding (MRR 0.36 → 0.04–0.12) | One vector for the whole text; no LLM clue extraction allowed | Per-sentence embeddings with approval; UI guidance today |
 | **Near-duplicates** | Adjacent records compete (Ferry Wharf vs Gateway of India) | Wikivoyage lists sub-spots separately | Merge rules for adjacent listings |
-| **Generic records** | Town pages sometimes beat specific places | Broad text matches many queries | Hubness correction needs organizer approval |
+| **Generic records** | Town pages and short vague listings sometimes beat specific places (e.g. "koi dhyan karne ki jagha" → Dharavi first) | Broad or thin text sits near vague queries; Hinglish is Param 2's weakest language | Neighbourhoods moved to an "area" kind outside the default (17 Dec, metrics unchanged); short-query hint; hubness correction needs organizer approval |
 | **Confidence** | No reliable "no match" threshold | Too little development data | More labelled queries |
 | **Distances** | Straight-line, not road distance or time | No routing service | Self-hosted OSRM (§14) |
 | **Facts for questions** | Rule-based (name keywords, OSM proximity); can be wrong or missing | No model allowed to read text for facts | Curated facts; Wikidata properties |

@@ -5,12 +5,13 @@ import type { BBox, Card, Coverage, Filters } from '../types'
 
 // Kind filter (user-visible, always shown). Default = places + towns: on both DEV splits it removed generic
 // activity listings from the top results without losing any target (evaluation/results/experiments_dev_*).
-export const KIND_OPTIONS: { value: string; kinds: string[] | null; label: 'kindDefault' | 'kindAll' | 'kindDest' | 'kindPlace' | 'kindActivity' }[] = [
+export const KIND_OPTIONS: { value: string; kinds: string[] | null; label: 'kindDefault' | 'kindAll' | 'kindDest' | 'kindPlace' | 'kindActivity' | 'kindArea' }[] = [
   { value: 'places_towns', kinds: ['place', 'destination'], label: 'kindDefault' },
   { value: 'all', kinds: null, label: 'kindAll' },
   { value: 'destination', kinds: ['destination'], label: 'kindDest' },
   { value: 'place', kinds: ['place'], label: 'kindPlace' },
   { value: 'activity', kinds: ['activity'], label: 'kindActivity' },
+  { value: 'area', kinds: ['area'], label: 'kindArea' },
 ]
 export type FilterState = { originMode: 'none' | 'gps' | 'place'; gps: { lat: number; lon: number } | null; originPlace: Card | null; radius: string; category: string; state: string; kind: string; bbox: BBox | null; neighbourhood?: string }
 export const emptyFilters: FilterState = { originMode: 'none', gps: null, originPlace: null, radius: '', category: '', state: '', kind: 'places_towns', bbox: null }

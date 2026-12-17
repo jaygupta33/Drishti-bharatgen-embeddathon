@@ -81,7 +81,7 @@ class FilterIn(BaseModel):
     radius_km: float | None = Field(default=None, gt=0, le=3000)
     categories: list[str] | None = Field(default=None, max_length=30)
     states: list[str] | None = Field(default=None, max_length=40)
-    kinds: list[Literal["destination", "place", "activity"]] | None = Field(default=None, max_length=3)
+    kinds: list[Literal["destination", "place", "activity", "area"]] | None = Field(default=None, max_length=4)
     bbox: BBox | None = None
     scope: Literal["mumbai", "all"] = "all"  # Mumbai pilot = verified Greater Mumbai boundary (an eligibility filter)
     neighbourhoods: list[str] | None = Field(default=None, max_length=20)

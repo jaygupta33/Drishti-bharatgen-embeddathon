@@ -2,6 +2,7 @@ import { useContext, useState } from 'react'
 import { api, ApiError } from '../api'
 import FilterBar, { emptyFilters, originOf, toApiFilters, type FilterState } from '../components/FilterBar'
 import Explore from '../components/Explore'
+import QueryHint from '../components/QueryHint'
 import Results, { DetectedChips, StateBanner } from '../components/Results'
 import { EXAMPLES, EXAMPLES_MUMBAI, t, type Lang } from '../i18n'
 import { ScopeContext } from '../scope'
@@ -11,6 +12,7 @@ export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { 
   const scope = useContext(ScopeContext)
   const [q, setQ] = useState('')
   const [f, setF] = useState<FilterState>(emptyFilters)
+  const [searched, setSearched] = useState('')
   const [res, setRes] = useState<SearchResponse | null>(null)
   const [busy, setBusy] = useState(false)
   const [err, setErr] = useState<string | null>(null)
@@ -18,7 +20,7 @@ export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { 
   const run = async (text = q, filters = f) => {
     if (!gate() || text.trim().length < 2) return
     setBusy(true); setErr(null)
-    try { setRes(await api.discover(text, toApiFilters(filters), lang)) } catch (e) { setErr((e as ApiError).message); setRes(null) } finally { setBusy(false) }
+    try { setRes(await api.discover(text, toApiFilters(filters), lang)); setSearched(text) } catch (e) { setErr((e as ApiError).message); setRes(null) } finally { setBusy(false) }
   }
   const setAndRun = (nf: FilterState) => { setF(nf); setHideDetected(true); run(q, nf) }
   const applyDetected = async (d: DetectedLocation) => {
@@ -49,6 +51,7 @@ export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { 
         header={<>
           {!hideDetected && <DetectedChips lang={lang} found={res.detected_locations} onApply={applyDetected} onDismiss={() => setHideDetected(true)} />}
           <StateBanner s={res} />
+          <QueryHint lang={lang} query={searched} cards={res.results} />
           <p className="muted small">Ranked by direct cosine similarity among {res.eligible_count} of {res.indexed_count} indexed places that pass your confirmed filters. {res.distance_note ?? ''}</p>
         </>} />}
     </section>

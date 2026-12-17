@@ -323,3 +323,15 @@ def test_browse_makes_no_model_call_and_is_not_ranked():
     assert "embed" not in src and "get_client" not in src
     assert "has_img" in src and 'r["name"].lower()' in src
     assert "in_mumbai" in src
+
+
+def test_area_kind_is_outside_default_kinds_but_allowed():
+    """Neighbourhood/suburb records are kind "area": accepted by the API, excluded by the product default kinds."""
+    from backend.app.main import FilterIn
+    from scripts.evaluate import PRODUCT_DEFAULT_KINDS
+    assert "area" not in PRODUCT_DEFAULT_KINDS
+    assert FilterIn(kinds=["area"]).kinds == ["area"]
+    import inspect
+    from scripts import build_places
+    assert build_places.AREA_CLASSES == {"neighborhood", "suburb"}
+    assert 'rkind = "area"' in inspect.getsource(build_places.main)

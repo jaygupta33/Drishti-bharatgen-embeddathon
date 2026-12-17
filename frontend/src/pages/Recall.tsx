@@ -1,6 +1,7 @@
 import { useContext, useMemo, useState } from 'react'
 import { api, ApiError } from '../api'
 import FilterBar, { emptyFilters, toApiFilters, type FilterState } from '../components/FilterBar'
+import QueryHint from '../components/QueryHint'
 import Results, { DetectedChips, StateBanner } from '../components/Results'
 import { EXAMPLES, EXAMPLES_MUMBAI, t, type Lang } from '../i18n'
 import { ScopeContext } from '../scope'
@@ -22,6 +23,7 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
   const [f, setF] = useState<FilterState>(emptyFilters)
   const [region, setRegion] = useState('')
   const [certainty, setCertainty] = useState<'sure' | 'unsure'>('unsure')
+  const [searched, setSearched] = useState('')
   const [res, setRes] = useState<RecallResponse | null>(null)
   const [answers, setAnswers] = useState<Answer[]>([])
   const [strict, setStrict] = useState(false)
@@ -35,7 +37,7 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
   const run = async (text = q, filters = f, reg = region, cert = certainty) => {
     if (!gate() || text.trim().length < 2) return
     setBusy(true); setErr(null); setAnswers([]); setNote(null)
-    try { setRes(await api.recall(text, toApiFilters({ ...filters, state: '' }), reg || null, cert, lang)) }
+    try { setRes(await api.recall(text, toApiFilters({ ...filters, state: '' }), reg || null, cert, lang)); setSearched(text) }
     catch (e) { setErr((e as ApiError).message); setRes(null) } finally { setBusy(false) }
   }
   const applyDetected = async (d: DetectedLocation) => {
@@ -103,6 +105,7 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
         header={<>
           {!hideDetected && !region && <DetectedChips lang={lang} found={res.detected_locations} onApply={applyDetected} onDismiss={() => setHideDetected(true)} />}
           <StateBanner s={res} />
+          <QueryHint lang={lang} query={searched} cards={res.results} />
           <div className="refine">
             <p className="counts"><b>{res.remaining}</b> {t('candidates', lang)} in the top-{res.pool_size} pool
               {res.removed_by_strict_clues > 0 && <> · {res.removed_by_strict_clues} hidden by your certain answers</>} · {res.eligible_count} of {res.indexed_count} indexed places searched</p>
