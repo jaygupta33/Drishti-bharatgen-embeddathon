@@ -1,0 +1,925 @@
+{
+ "stats": {
+  "List of tourist attractions in Mumbai": {
+   "links_with_coords": 179,
+   "inside_greater_mumbai": 148,
+   "new": 75
+  },
+  "Heritage structures in Mumbai": {
+   "links_with_coords": 12,
+   "inside_greater_mumbai": 8,
+   "new": 2
+  },
+  "List of Monuments of National Importance in Maharashtra": {
+   "new_inside_greater_mumbai": 0
+  },
+  "List of State Protected Monuments in Maharashtra": {
+   "new_inside_greater_mumbai": 0
+  },
+  "List of caves in Maharashtra": {
+   "new_inside_greater_mumbai": 0
+  },
+  "List of dams and reservoirs in Maharashtra": {
+   "new_inside_greater_mumbai": 1
+  },
+  "List of forts in Maharashtra": {
+   "new_inside_greater_mumbai": 0
+  },
+  "List of mountain peaks of Maharashtra": {
+   "new_inside_greater_mumbai": 2
+  }
+ },
+ "candidates": [
+  {
+   "qid": "Q6373912",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Malabar Hill",
+   "wd_types": [
+    "neighborhood"
+   ]
+  },
+  {
+   "qid": "Q257622",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Bandra",
+   "wd_types": [
+    "suburb"
+   ]
+  },
+  {
+   "qid": "Q5226775",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Matunga",
+   "wd_types": [
+    "neighborhood"
+   ]
+  },
+  {
+   "qid": "Q674362",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Juhu",
+   "wd_types": [
+    "suburb"
+   ]
+  },
+  {
+   "qid": "Q1934607",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Worli",
+   "wd_types": [
+    "neighborhood"
+   ]
+  },
+  {
+   "qid": "Q3632559",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Colaba",
+   "wd_types": [
+    "neighborhood"
+   ]
+  },
+  {
+   "qid": "Q5950532",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Hutatma Chowk",
+   "wd_types": [
+    "square"
+   ]
+  },
+  {
+   "qid": "Q5382857",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Vihar Lake",
+   "wd_types": [
+    "reservoir"
+   ]
+  },
+  {
+   "qid": "Q5589979",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Gowalia Tank",
+   "wd_types": [
+    "square"
+   ]
+  },
+  {
+   "qid": "Q5182895",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Crawford Market",
+   "wd_types": [
+    "market",
+    "commercial area",
+    "market hall"
+   ]
+  },
+  {
+   "qid": "Q4855094",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Banganga Tank",
+   "wd_types": [
+    "temple tank"
+   ]
+  },
+  {
+   "qid": "Q4854612",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Versova, Mumbai",
+   "wd_types": [
+    "neighborhood"
+   ]
+  },
+  {
+   "qid": "Q4959100",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Breach Candy",
+   "wd_types": [
+    "neighborhood"
+   ]
+  },
+  {
+   "qid": "Q4736136",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Altamount Road",
+   "wd_types": [
+    "neighborhood"
+   ]
+  },
+  {
+   "qid": "Q5228119",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Dava Bazaar",
+   "wd_types": [
+    "area"
+   ]
+  },
+  {
+   "qid": "Q8067231",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Zaveri Bazaar",
+   "wd_types": [
+    "bazaar"
+   ]
+  },
+  {
+   "qid": "Q4596883",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Chor Bazaar, Mumbai",
+   "wd_types": [
+    "flea market"
+   ]
+  },
+  {
+   "qid": "Q15217115",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Experimental Theatre (NCPA)",
+   "wd_types": [
+    "theatre building"
+   ]
+  },
+  {
+   "qid": "Q16942531",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Victorian Gothic and Art Deco Ensembles of Mumbai",
+   "wd_types": [
+    "urban landscape"
+   ]
+  },
+  {
+   "qid": "Q24906686",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Wagheshwari Temple",
+   "wd_types": [
+    "Hindu temple"
+   ]
+  },
+  {
+   "qid": "Q1650914",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "EsselWorld",
+   "wd_types": [
+    "amusement park"
+   ]
+  },
+  {
+   "qid": "Q97185135",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "Heritage structures in Mumbai",
+   "label": "J. N. Petit Library",
+   "wd_types": [
+    "library"
+   ]
+  }
+ ],
+ "dropped_by_type": [
+  {
+   "qid": "Q1661242",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "IIT Bombay",
+   "wd_types": [
+    "university of technology",
+    "Institute of National Importance"
+   ]
+  },
+  {
+   "qid": "Q6148070",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Jamnalal Bajaj Institute of Management Studies",
+   "wd_types": [
+    "business school"
+   ]
+  },
+  {
+   "qid": "Q638398",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Bombay Stock Exchange",
+   "wd_types": [
+    "stock exchange",
+    "futures exchange"
+   ]
+  },
+  {
+   "qid": "Q406402",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "University of Mumbai",
+   "wd_types": [
+    "state public university"
+   ]
+  },
+  {
+   "qid": "Q7918222",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Veermata Jijabai Technological Institute",
+   "wd_types": [
+    "engineering school"
+   ]
+  },
+  {
+   "qid": "Q5207921",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Dadar",
+   "wd_types": [
+    "human settlement"
+   ]
+  },
+  {
+   "qid": "Q3539796",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Mumbai Central railway station",
+   "wd_types": [
+    "railway station",
+    "station located on surface"
+   ]
+  },
+  {
+   "qid": "Q3345408",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Central Railway zone",
+   "wd_types": [
+    "Indian Railways zone"
+   ]
+  },
+  {
+   "qid": "Q142617",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Tata Institute of Fundamental Research",
+   "wd_types": [
+    "research institute",
+    "deemed university"
+   ]
+  },
+  {
+   "qid": "Q6148063",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Jamnabai Narsee School",
+   "wd_types": [
+    "private school"
+   ]
+  },
+  {
+   "qid": "Q7592174",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "St. Xavier's College, Mumbai",
+   "wd_types": [
+    "college"
+   ]
+  },
+  {
+   "qid": "Q19104",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Taj Mahal Palace Hotel",
+   "wd_types": [
+    "hotel"
+   ]
+  },
+  {
+   "qid": "Q5436756",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Fashion Street",
+   "wd_types": [
+    "street"
+   ]
+  },
+  {
+   "qid": "Q854682",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Bhabha Atomic Research Centre",
+   "wd_types": [
+    "research center",
+    "government agency"
+   ]
+  },
+  {
+   "qid": "Q497661",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Bombay Talkies",
+   "wd_types": [
+    "film production company"
+   ]
+  },
+  {
+   "qid": "Q7527516",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Sir J. J. School of Art",
+   "wd_types": [
+    "art academy"
+   ]
+  },
+  {
+   "qid": "Q5052294",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Cathedral and John Connon School",
+   "wd_types": [
+    "school"
+   ]
+  },
+  {
+   "qid": "Q6973662",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Indian Institute of Management Mumbai",
+   "wd_types": [
+    "business school",
+    "higher education institution",
+    "Institute of National Importance"
+   ]
+  },
+  {
+   "qid": "Q17054920",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Hill Road, Mumbai",
+   "wd_types": [
+    "road"
+   ]
+  },
+  {
+   "qid": "Q6481987",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Lamington Road",
+   "wd_types": [
+    "thoroughfare"
+   ]
+  },
+  {
+   "qid": "Q7387731",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "S. P. Jain Institute of Management and Research",
+   "wd_types": [
+    "educational institution"
+   ]
+  },
+  {
+   "qid": "Q5885487",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Holy Family High School (Mumbai)",
+   "wd_types": [
+    "secondary school"
+   ]
+  },
+  {
+   "qid": "Q15243746",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Mahim Causeway",
+   "wd_types": [
+    "street"
+   ]
+  },
+  {
+   "qid": "Q7380212",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "D. G. Ruparel College of Arts, Science and Commerce",
+   "wd_types": [
+    "school"
+   ]
+  },
+  {
+   "qid": "Q3631441",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Bombay Scottish School, Mahim",
+   "wd_types": [
+    "day school"
+   ]
+  },
+  {
+   "qid": "Q5028412",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Campion School, Mumbai",
+   "wd_types": [
+    "private school"
+   ]
+  },
+  {
+   "qid": "Q5269619",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Dhirubhai Ambani International School",
+   "wd_types": [
+    "school"
+   ]
+  },
+  {
+   "qid": "Q2991167",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Gopalrao Deshmukh Marg",
+   "wd_types": [
+    "road"
+   ]
+  },
+  {
+   "qid": "Q5141858",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Colaba Causeway",
+   "wd_types": [
+    "thoroughfare"
+   ]
+  },
+  {
+   "qid": "Q2151120",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Tata Institute of Social Sciences",
+   "wd_types": [
+    "university"
+   ]
+  },
+  {
+   "qid": "Q5933418",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Hughes Road",
+   "wd_types": [
+    "street"
+   ]
+  },
+  {
+   "qid": "Q3530568",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Mumbai Monorail",
+   "wd_types": [
+    "monorail"
+   ]
+  },
+  {
+   "qid": "Q1414782",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Filmistan",
+   "wd_types": [
+    "film production company"
+   ]
+  },
+  {
+   "qid": "Q85812552",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Utpal Shanghvi Global School",
+   "wd_types": [
+    "school"
+   ]
+  },
+  {
+   "qid": "Q7293174",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Ranjit Studios",
+   "wd_types": [
+    "film studio"
+   ]
+  },
+  {
+   "qid": "Q76421",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "2008 Mumbai attacks",
+   "wd_types": [
+    "coordinated terrorist attack"
+   ]
+  },
+  {
+   "qid": "Q153072",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Leopold Cafe",
+   "wd_types": [
+    "restaurant",
+    "pub"
+   ]
+  },
+  {
+   "qid": "Q5043666",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Carmichael Road",
+   "wd_types": [
+    "human settlement"
+   ]
+  },
+  {
+   "qid": "Q4770978",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Antarang Museum",
+   "wd_types": [
+    "erotic museum",
+    "defunct organization"
+   ]
+  },
+  {
+   "qid": "Q5330149",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Eastern Freeway (Mumbai)",
+   "wd_types": [
+    "road"
+   ]
+  },
+  {
+   "qid": "Q7283003",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Raghuleela Mall, Kandivali",
+   "wd_types": [
+    "shopping center"
+   ]
+  },
+  {
+   "qid": "Q7929035",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Vihar Dam",
+   "wd_types": [
+    "dam"
+   ]
+  },
+  {
+   "qid": "Q7852384",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Tulshi Dam",
+   "wd_types": [
+    "dam"
+   ]
+  },
+  {
+   "qid": "Q111950290",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Alkesh Dinesh Mody Institute",
+   "wd_types": [
+    "business school"
+   ]
+  },
+  {
+   "qid": "Q6040089",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Institute of Chemical Technology",
+   "wd_types": [
+    "engineering school"
+   ]
+  },
+  {
+   "qid": "Q6734042",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Mahindra Hockey Stadium",
+   "wd_types": [
+    "stadium"
+   ]
+  },
+  {
+   "qid": "Q5627344",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "High Street Phoenix",
+   "wd_types": [
+    "shopping center"
+   ]
+  },
+  {
+   "qid": "Q5576638",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Godiji",
+   "wd_types": []
+  },
+  {
+   "qid": "Q7906039",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "V. G. Vaze College of Arts, Science and Commerce",
+   "wd_types": [
+    "college"
+   ]
+  },
+  {
+   "qid": "Q7278189",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "R City Mall",
+   "wd_types": [
+    "shopping center"
+   ]
+  },
+  {
+   "qid": "Q15214986",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Dr. Antonio Da Silva High School and Junior College of Commerce",
+   "wd_types": [
+    "high school"
+   ]
+  },
+  {
+   "qid": "Q17073340",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Middle Income Group Club Ground",
+   "wd_types": [
+    "cricket field"
+   ]
+  },
+  {
+   "qid": "Q23013676",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "J.B. Petit High School for Girls",
+   "wd_types": [
+    "high school"
+   ]
+  },
+  {
+   "qid": "Q133800029",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of tourist attractions in Mumbai",
+   "label": "Mumbai Central ST Bus Stand",
+   "wd_types": [
+    "bus station"
+   ]
+  },
+  {
+   "qid": "Q7373829",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "Heritage structures in Mumbai",
+   "label": "Royal Bombay Yacht Club",
+   "wd_types": [
+    "yacht club"
+   ]
+  },
+  {
+   "qid": "Q2085374",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of dams and reservoirs in Maharashtra",
+   "label": "Mumbai Suburban district",
+   "wd_types": [
+    "district of India"
+   ]
+  },
+  {
+   "qid": "Q7106633",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of mountain peaks of Maharashtra",
+   "label": "Oshiwara River",
+   "wd_types": [
+    "river"
+   ]
+  },
+  {
+   "qid": "Q7208430",
+   "state": "Maharashtra",
+   "group": "mumbai_pilot",
+   "sitelinks": 0,
+   "list_page": "List of mountain peaks of Maharashtra",
+   "label": "Poisar River",
+   "wd_types": [
+    "river"
+   ]
+  }
+ ]
+}

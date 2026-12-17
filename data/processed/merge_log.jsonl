@@ -20,3 +20,41 @@
 {"action": "merge", "into": "Ghangaria", "into_page": "Ghangaria", "from": "Valley of Flowers", "from_page": "Ghangaria", "reason": "same Wikidata QID"}
 {"action": "merge", "into": "Munsyari", "into_page": "Munsyari", "from": "Munsyari", "from_page": "Pithoragarh", "reason": "same normalized name within 300 m"}
 {"action": "merge", "into": "Tarkeshwar Mahadev Temple", "into_page": "Lansdowne (India)", "from": "Tarkeshwar Mahadev temple", "from_page": "Lansdowne (India)", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Atal Setu", "into_page": "Navi Mumbai", "from": "Atal Setu", "from_page": "Mumbai/North Central", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Jawaharlal Nehru Planetarium", "into_page": "Bengaluru/West Central", "from": "Nehru Planetarium", "from_page": "Mumbai/South Central", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Shore Temple", "into_page": "Mamallapuram", "from": "Shore Temple", "from_page": "Mamallapuram", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Shakthan Thampuran Palace", "into_page": "Thrissur", "from": "Shakthan Thampuran Palace", "from_page": "Guruvayoor", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Tapkeshwar Temple", "into_page": "Dehradun", "from": "Tapkeshwar Temple", "from_page": "Dehradun", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Sukh Mahal", "into_page": "Bundi", "from": "Sukh Mahal", "from_page": "Bundi", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Shri Siddhivinayak Temple", "into_page": "Mumbai/North Central", "from": "Siddhivinayak Temple, Mumbai", "from_page": "Mumbai/South", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Visapur Fort", "into_page": "Lohgad", "from": "Visapur Fort", "from_page": "Lohgad", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Athar Jamad Masjid", "into_page": "Coimbatore", "from": "Athar Jamad Masjid", "from_page": "Coimbatore", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Kalika Mata Temple", "into_page": "Chittorgarh", "from": "Kalika Mata Temple", "from_page": "Hill Forts of Rajasthan", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Karni Mata Temple", "into_page": "Bikaner", "from": "Karni Mata Temple", "from_page": "Bikaner", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Ganesha Ratha", "into_page": "Mamallapuram", "from": "Ganesha Ratha", "from_page": "Mamallapuram", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Krishna's Butterball", "into_page": "Mamallapuram", "from": "Krishna's Butterball", "from_page": "Mamallapuram", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Virupaksha Temple", "into_page": "Hampi", "from": "Virupaksha Temple", "from_page": "Hampi", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Ponmudi", "into_page": "Thiruvananthapuram", "from": "Ponmudi", "from_page": "Thiruvananthapuram", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Taragarh Fort", "into_page": "Bundi", "from": "Taragarh Fort", "from_page": "Bundi", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Amruteshwar temple", "into_page": "Bhandardara", "from": "Amruteshwar Temple", "from_page": "Bhandardara", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Mumba Devi Temple", "into_page": "Mumbai/South Central", "from": "Mumba Devi Temple", "from_page": "Mumbai/South", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Mahim Fort", "into_page": "Mumbai/North Central", "from": "Mahim Fort", "from_page": "Mumbai", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Mani Bhavan Gandhi Sangrahalaya", "into_page": "Mumbai/South Central", "from": "Mani Bhavan", "from_page": "Mumbai/South", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Unchalli Falls", "into_page": "Sirsi", "from": "Unchalli Falls", "from_page": "Sirsi", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Jama Masjid", "into_page": "Mumbai/South Central", "from": "Jama Masjid, Mumbai", "from_page": "Mumbai/Fort", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Arjuna Ratha", "into_page": "Mamallapuram", "from": "Arjuna Ratha", "from_page": "Mamallapuram", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Berijam Lake", "into_page": "Kodaikanal", "from": "Berijam Lake", "from_page": "Kodaikanal", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Bhima Ratha", "into_page": "Mamallapuram", "from": "Bhima Ratha", "from_page": "Mamallapuram", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Brahma Temple", "into_page": "Pushkar", "from": "Brahma Temple", "from_page": "Pushkar", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Tiger Cave", "into_page": "Mamallapuram", "from": "Tiger Cave", "from_page": "Mamallapuram", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Worli Fort", "into_page": "Mumbai/North Central", "from": "Worli Fort", "from_page": "Mumbai/South", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Rajgruha", "into_page": "Mumbai/North Central", "from": "Rajgruha", "from_page": "Mumbai", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Dharmaraja Ratha", "into_page": "Mamallapuram", "from": "Dharmaraja Ratha", "from_page": "Mamallapuram", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Dr. Bhau Daji Lad Mumbai City Museum", "into_page": "Mumbai/South Central", "from": "Dr. Bhau Daji Lad Museum", "from_page": "Mumbai/South", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Haji Ali Dargah", "into_page": "Mumbai/South Central", "from": "Haji Ali Dargah", "from_page": "Mumbai/South", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Prabhadevi Temple", "into_page": "Mumbai/North Central", "from": "Prabhadevi Temple", "from_page": "Mumbai/South", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Masunda Lake", "into_page": "Thane", "from": "Masunda Lake", "from_page": "Thane", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Peechi Dam", "into_page": "Thrissur", "from": "Peechi Dam", "from_page": "Thrissur", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Panhala Fort", "into_page": "Kolhapur", "from": "Panhala Fort", "from_page": "Kolhapur", "reason": "same normalized name within 300 m"}
+{"action": "merge", "into": "Sion Hillock Fort", "into_page": "Mumbai/North Central", "from": "Sion Hillock Fort", "from_page": "Mumbai", "reason": "same Wikidata QID"}
+{"action": "merge", "into": "Thazhathangady Juma Masjid", "into_page": "Kottayam", "from": "Thazhathangady Juma Masjid", "from_page": "Kottayam", "reason": "same normalized name within 300 m"}
