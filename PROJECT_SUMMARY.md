@@ -191,3 +191,56 @@ Himachal Pradesh 39.
 - **Partial OSM data:** 325 of 461 map cells, because the public servers were overloaded.
 - **Local demo only.** No deployment, and sessions are held in memory.
 - **History not rewritten:** the endpoint hostname (not a credential) remains in two early commits.
+
+---
+
+## 3. Ambition: what Pata becomes with complete data
+
+**Today's limit is data, not the model.** What we measured:
+- Of the remembered places Pata fails to find, most fail because the place is **not in the dataset**: 27 of 38 failed
+  web Recall queries were missing or browse-only (§1.4).
+- When the place *is* there, Param 2 finds it across languages and scripts. Hindi, Marathi and Tamil descriptions
+  retrieve English place texts with MRR 0.27–0.34, where keyword search scores 0.01–0.07 (§1.4).
+- Coverage of answerable web targets is 0.559. End-to-end Hit@5 is 0.162, against 0.289 for targets that are in the
+  index.
+
+**Languages measured so far:** queries in English, Hindi, Marathi, Tamil and Hinglish (romanised Hindi), in three
+scripts. The interface is in English, Hindi and Marathi. Other Indian languages have not been measured by us. The Param 2
+model card reports Indic benchmark results (MTEB Indic 79.97 at 2048 dims), but we have not verified per-language
+behaviour beyond these five.
+
+**Data that exists but that we could not use** (paid, proprietary or not openly licensed):
+- Google Maps and TripAdvisor place pages and reviews: user descriptions in many Indian languages, ideal for Pata, but
+  their terms forbid reuse.
+- State tourism department and Incredible India content; travel blogs and travelogues; regional newspapers and
+  magazines. All copyrighted without open licences.
+- Temple trusts, local guides and community knowledge, which are rarely digitised.
+
+Usable later with more time: Government Open Data (data.gov.in, GODL-India licence) such as village directories and
+monument lists; full OpenStreetMap for all of India; and Wikipedia in every Indian language, not just
+English-first selection.
+
+**Pata with complete, licensed data, using the same single embedding model:**
+
+| Today | With complete data |
+|---|---|
+| 8 states, 2,129 searchable places | All 36 states and union territories, down to village-level shrines, waterfalls, ghats, tanks, step-wells and viewpoints |
+| Place text mostly English | Each place described by many people in many languages. Param 2 puts them all in **one shared space**, so a Tamil memory can match a place described only in Kannada or English, as our cross-script results already show for Hindi, Marathi and Tamil |
+| Recall fails mostly because the place is missing | Recall becomes limited by memory quality, not coverage. If coverage were complete and accuracy on found places stayed at today's level, end-to-end Hit@5 would rise from 0.162 towards ~0.29. *This is an inference from current measurements, not a measured result*; richer descriptions (the long-description gain) would likely push it further |
+| One description per place | Several descriptions per place (history, appearance, access, festivals) from different sources. Embedding them separately is a question for the organizers (organizer question Q5) |
+| Short user memories work best | People can paste a long family story; distinctive details match richer place texts |
+
+**Who it helps:**
+- People trying to find a childhood or family place they can't name, including elderly people and the diaspora.
+- Travellers searching in their own language rather than English.
+- Small, little-known local places, which become discoverable, helping local tourism.
+- A multilingual record of heritage and memory.
+
+**Scale is practical with one embedding model:**
+- A 2048-d float32 vector is 8 KB, so **1 million places take about 8.2 GB**, or about 4.1 GB at 1024 dims. In our
+  dimension test, 1024 dims cost little accuracy (dev MRR 0.489 → 0.478).
+- Exact cosine search over 1M vectors is fine on one server. Approximate nearest-neighbour search would be faster, but
+  it changes the ranking, so it would need organizer approval under the current rules.
+
+**What would still be out of scope under the hackathon rules:** voice input (needs a speech model), photo search (needs
+a vision model), and summarising memories with an LLM. Pata deliberately uses only Param 2 Embedding.
