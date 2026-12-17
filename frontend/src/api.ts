@@ -13,7 +13,7 @@ async function req<T>(path: string, body?: unknown): Promise<T> {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
     })
   } catch {
-    throw new ApiError(0, 'network', 'Cannot reach the Pata server.')
+    throw new ApiError(0, 'network', 'Cannot reach the Drishti server.')
   }
   const data = await r.json().catch(() => ({}))
   if (!r.ok) {

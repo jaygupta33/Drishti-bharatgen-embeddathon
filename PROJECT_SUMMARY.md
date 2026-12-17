@@ -1,9 +1,9 @@
-# Pata: project summary (done and to do)
+# Drishti (formerly Pata): project summary (done and to do)
 
 *Updated 17 Dec 2026, ~13:45 IST. Deadline: 17 Dec 2026, **18:00 IST**, when API access also ends. Feature freeze is
 planned for **15:00 IST**.*
 
-**Pata is a multilingual geographical discovery platform with a focused Mumbai pilot and existing coverage across eight
+**Drishti (renamed from Pata on 17 Dec) is a multilingual geographical discovery platform with a focused Mumbai pilot and existing coverage across eight
 Indian states.** It is a BharatGen Embeddathon 2026 entry. It helps people find public places by **describing** them,
 in English, Hindi, Marathi, Tamil or Hinglish. **BharatGen Param 2 Embedding is the only AI model.** Everything else is
 ordinary code (filters, geometry, cosine similarity, deterministic rules) and openly licensed data.
@@ -169,6 +169,17 @@ Detailed documents:
   - The candidate and the backup both passed `integrity_check`. The live DB was reinstalled with the SQLite backup API
     and the server restarted.
   - The corrupt copy is quarantined in `data/baseline/corrupt_1341/`.
+
+### 2.1a Rename and interface refresh (14:20–14:45 IST, before the freeze)
+- The product is now **Drishti** (दृष्टि, "vision") in the UI, page title, About page, API title and docs. Git history,
+  the folder and internal `PATA_*` names are unchanged.
+- **Light/dark theme toggle.** It follows the system preference until the user chooses, is applied before first paint
+  (no flash) and darkens only the map tiles.
+- **Visual refresh.** Glass header, gradient brand and new logo (a map pin with an eye), hero search panel with a gradient
+  border, pill navigation, animated cards with hover lift, and a slide-in details drawer. Motion is reduced when the
+  system asks for it.
+- **No change** to search, filters, ranking or data. Checked in the browser in both themes (Discover and Recall); all
+  29 tests pass.
 
 ### 2.2 Nationwide list expansion: stopped
 The 1,650-place nationwide Wikipedia-list candidate was not activated and is no longer pursued, as the Mumbai brief

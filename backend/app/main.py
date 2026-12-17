@@ -19,7 +19,7 @@ from .services.param2 import InputTooLong, Param2Unavailable, get_client
 from .services.retrieval import INDEX, Filters, IndexUnavailable, calibration, result_state
 from .services.taxonomy import CATEGORY_LABELS, QUESTIONS
 
-app = FastAPI(title="Pata API", version="0.4.0")
+app = FastAPI(title="Drishti API", version="0.4.0")
 app.add_middleware(CORSMiddleware, allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
                    allow_methods=["GET", "POST"], allow_headers=["Content-Type"])
 
@@ -392,7 +392,7 @@ def audit():
         "SELECT purpose, status, count(*) AS calls, sum(text_count) AS texts, sum(prompt_tokens) AS tokens, "
         "round(avg(latency_ms)) AS avg_latency_ms FROM model_calls GROUP BY purpose, status ORDER BY purpose")]
     return {"model": config.PARAM2_MODEL_ID, "endpoint": "/embeddings", "summary": rows,
-            "note": "Logged without raw text. Param 2 Embedding is the only model Pata calls."}
+            "note": "Logged without raw text. Param 2 Embedding is the only model Drishti calls."}
 
 
 @app.post("/api/admin/reload")

@@ -1,12 +1,19 @@
-# Pata — Describe the place. Discover where it is.
+# Drishti (दृष्टि) — Describe the place. Discover where it is.
+
+*Renamed from **Pata** on 17 Dec 2026. Git history, the repository folder and internal names (`PATA_*` environment
+variables, `scripts/`, the data-fetch User-Agent) keep the old name.*
 
 **BharatGen Embeddathon 2026 (Techfest 2026–27, IIT Bombay).** Pata is a multilingual geographical discovery platform with a
-focused Mumbai pilot and existing coverage across eight Indian states. People find public places by describing what they
+focused Mumbai pilot and existing coverage across eight Indian states. "Drishti" means *vision* or *sight*. People find public places by describing what they
 remember or want to experience, in English, Hindi, Marathi, Tamil or Hinglish.
 
-> **The only AI model in Pata is BharatGen Param 2 Embedding.** Everything else is ordinary code (filters, geometry,
+> **The only AI model in Drishti is BharatGen Param 2 Embedding.** Everything else is ordinary code (filters, geometry,
 > cosine similarity, rules) and openly licensed data. No LLMs, translation, vision, speech or re-ranking models.
 > See [`docs/model_calls.md`](docs/model_calls.md) for every call.
+
+**Interface:** a light/dark theme toggle (it follows the system setting until you choose; the map tiles are darkened in
+dark mode while markers keep their colours), a glass header, a hero search panel and animated result cards. Animations
+are turned off when the system asks for reduced motion.
 
 **Ranking pipeline (unchanged):** user-confirmed eligibility filters → Param 2 embeddings → direct cosine similarity →
 stable ID tie-break. Results are always shown as *possible candidates*.

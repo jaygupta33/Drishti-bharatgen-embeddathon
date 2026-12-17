@@ -7,6 +7,7 @@ import Discover from './pages/Discover'
 import Recall from './pages/Recall'
 import Twin from './pages/Twin'
 import type { Card, Coverage } from './types'
+import { apply as applyTheme, choose as chooseTheme, current as currentTheme, followSystem, type Theme } from './theme'
 import { ScopeContext, getScope, setScopeGlobal, type Scope } from './scope'
 
 type Tab = 'discover' | 'recall' | 'twin' | 'about'
@@ -16,6 +17,9 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(() => (localStorage.getItem('pata.lang') as Lang) || 'en')
   const [coverage, setCoverage] = useState<Coverage | null>(null)
   const [scope, setScope] = useState<Scope>(getScope())
+  const [theme, setTheme] = useState<Theme>(currentTheme())
+  useEffect(() => { applyTheme(theme); return followSystem(setTheme) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const toggleTheme = () => { const n: Theme = theme === 'dark' ? 'light' : 'dark'; chooseTheme(n); setTheme(n) }
   const changeScope = (s: Scope) => { setScopeGlobal(s); setScope(s) }
   const [health, setHealth] = useState<Awaited<ReturnType<typeof api.health>> | null>(null)
   const [detail, setDetail] = useState<string | null>(null)
@@ -44,14 +48,24 @@ export default function App() {
     <div className="app">
       <header>
         <div className="brand">
-          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2c-5.5 0-10 4.3-10 9.7C6 19 16 30 16 30s10-11 10-18.3C26 6.3 21.5 2 16 2z" fill="#2f5d46" /><circle cx="16" cy="12" r="4" fill="#f4efe6" /></svg>
-          <div><h1>Pata</h1><p>{t('tagline', lang)}</p></div>
+          <svg className="logo" viewBox="0 0 40 40" aria-hidden="true">
+            <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1f6f5c" /><stop offset=".55" stopColor="#2c8a6f" /><stop offset="1" stopColor="#d9692b" /></linearGradient></defs>
+            <path d="M20 2C11.7 2 5 8.5 5 16.6 5 27.5 20 38 20 38s15-10.5 15-21.4C35 8.5 28.3 2 20 2z" fill="url(#dg)" />
+            <path d="M9.5 16.5C12 12.2 15.8 10 20 10s8 2.2 10.5 6.5C28 20.8 24.2 23 20 23s-8-2.2-10.5-6.5z" fill="#fff" opacity=".95" />
+            <circle cx="20" cy="16.5" r="4.2" fill="#154d40" /><circle cx="21.4" cy="15.2" r="1.3" fill="#fff" />
+          </svg>
+          <div><h1>Drishti<span className="dev" lang="hi">दृष्टि</span></h1><p>{t('tagline', lang)}</p></div>
         </div>
         <nav aria-label="Main">
           {(['discover', 'recall', 'twin', 'about'] as Tab[]).filter(k => k !== 'twin' || twinOn).map(k => (
             <button key={k} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}>{t(k, lang)}</button>
           ))}
         </nav>
+        <button className="theme-toggle" onClick={toggleTheme} aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'} title={theme === 'dark' ? 'Light mode' : 'Dark mode'}>
+          {theme === 'dark'
+            ? <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
+            : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" /></svg>}
+        </button>
         <div className="lang" role="group" aria-label="Interface language">
           {(['en', 'hi', 'mr'] as Lang[]).map(l => <button key={l} className={lang === l ? 'on' : ''} onClick={() => setLang(l)}>{l === 'en' ? 'EN' : l === 'hi' ? 'हिं' : 'मरा'}</button>)}
         </div>
@@ -60,7 +74,7 @@ export default function App() {
       {health && (!health.index.loaded || !health.param2.configured) && (
         <div className="state no_reliable_match" role="alert">
           {!health.index.loaded && <>Semantic index not available: {health.index.error}. </>}
-          {!health.param2.configured && <>Param 2 API is not configured, so new semantic searches cannot run. Pata has no fallback model.</>}
+          {!health.param2.configured && <>Param 2 API is not configured, so new semantic searches cannot run. Drishti has no fallback model.</>}
         </div>
       )}
       {(!ack || needAck) && (
@@ -93,7 +107,7 @@ export default function App() {
       </main>
       </ScopeContext.Provider>
       {detail && <PlaceDetail id={detail} lang={lang} onClose={() => setDetail(null)} onSimilar={twinOn ? openSimilar : undefined} />}
-      <footer>Pata · BharatGen Embeddathon 2026 prototype · Data: Wikivoyage, Wikipedia (CC BY-SA), Wikidata (CC0), © OpenStreetMap contributors (ODbL), Wikimedia Commons · Distances are straight-line.</footer>
+      <footer>Drishti · BharatGen Embeddathon 2026 prototype · Data: Wikivoyage, Wikipedia (CC BY-SA), Wikidata (CC0), © OpenStreetMap contributors (ODbL), Wikimedia Commons · Distances are straight-line.</footer>
     </div>
   )
 }
