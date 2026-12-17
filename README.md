@@ -154,6 +154,19 @@ These counts come from [`evaluation/index_integrity_results.json`](evaluation/in
 
 Full details, every test query and how to re-run everything: **[`evaluation/README.md`](evaluation/README.md)**.
 
+**How to read the scores.** For each test query we know which place is the right answer, and we look at where it appears
+in Drishti's results:
+
+| Score | Meaning | Example: 0.8 means… |
+|---|---|---|
+| **Hit@1** | The right place is the **first** result | the right place came first for 8 out of 10 queries |
+| **Hit@3** | The right place is in the **top 3** | it was in the top 3 for 8 out of 10 queries |
+| **Hit@5** | The right place is in the **top 5** | it was in the top 5 for 8 out of 10 queries |
+| **Hit@10** | The right place is in the **top 10** | it was in the top 10 for 8 out of 10 queries |
+| **MRR** (mean reciprocal rank) | 1 if the right place is 1st, ½ if 2nd, ⅓ if 3rd, and so on, averaged over all queries | the right place is usually first or second |
+
+All scores run from 0 (never found) to 1 (always found). Higher is better.
+
 **a) The data is indexed accurately** ([`evaluation/index_integrity.py`](evaluation/index_integrity.py), no model calls):
 
 | Check | Result |
@@ -166,8 +179,8 @@ Full details, every test query and how to re-run everything: **[`evaluation/READ
 | Typing a place's name in an Indian language finds that place first | 30 / 30 in every language with names (Santali 29 / 30, Manipuri 14 / 14) ✅ |
 
 **b) Search finds the right place** (Mumbai pilot, 32 queries in English, Hindi, Marathi and Hinglish):
-Hit@1 **0.625**, Hit@5 **0.875**, Hit@10 **0.938**, MRR **0.748**. (Hit@5 = the right place is in the top 5; MRR = 1 /
-rank of the right place, averaged.)
+Hit@1 **0.625**, Hit@5 **0.875**, Hit@10 **0.938**, MRR **0.748**: the right place came first for 20 of 32 queries and
+was in the top 10 for 30 of 32.
 
 **c) All 22 languages** (10 Mumbai queries per language, 230 queries):
 
