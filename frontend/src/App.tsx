@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { api } from './api'
 import PlaceDetail from './components/PlaceDetail'
 import { t, type Lang } from './i18n'
-import About from './pages/About'
 import Discover from './pages/Discover'
 import Recall from './pages/Recall'
 import Twin from './pages/Twin'
@@ -10,7 +9,7 @@ import type { Card, Coverage } from './types'
 import { apply as applyTheme, choose as chooseTheme, current as currentTheme, followSystem, type Theme } from './theme'
 import { ScopeContext, getScope, setScopeGlobal, type Scope } from './scope'
 
-type Tab = 'discover' | 'recall' | 'twin' | 'about'
+type Tab = 'discover' | 'recall' | 'twin'
 
 export default function App() {
   const [tab, setTab] = useState<Tab>('discover')
@@ -57,7 +56,7 @@ export default function App() {
           <div><h1>Drishti<span className="dev" lang="hi">दृष्टि</span></h1><p>{t('tagline', lang)}</p></div>
         </div>
         <nav aria-label="Main">
-          {(['discover', 'recall', 'twin', 'about'] as Tab[]).filter(k => k !== 'twin' || twinOn).map(k => (
+          {(['discover', 'recall', 'twin'] as Tab[]).filter(k => k !== 'twin' || twinOn).map(k => (
             <button key={k} className={tab === k ? 'on' : ''} aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}>{t(k, lang)}</button>
           ))}
         </nav>
@@ -83,7 +82,7 @@ export default function App() {
           <button onClick={() => { setAck(true); setNeedAck(false); sessionStorage.setItem('pata.ack', '1') }}>{t('understood', lang)}</button>
         </div>
       )}
-      {tab !== 'about' && (
+      {(
         <div className="scope-row" role="radiogroup" aria-label={t('scopeLabel', lang)}>
           <span className="small muted">{t('scopeLabel', lang)}:</span>
           <div className="seg">
@@ -92,10 +91,10 @@ export default function App() {
           </div>
         </div>
       )}
-      {coverage && tab !== 'about' && (
+      {coverage && (
         <p className="coverage-line">{scope === 'mumbai' && coverage.mumbai
           ? t('mumbaiLine', lang).replace('{n}', String(coverage.mumbai.searchable))
-          : t('coverageLine', lang).replace('{n}', String(coverage.indexed_vectors)).replace('{states}', coverage.states.filter(s => s.rich > 0).map(s => s.state).join(', '))} <button className="linkish" onClick={() => setTab('about')}>{t('howItWorks', lang)}</button></p>
+          : t('coverageLine', lang).replace('{n}', String(coverage.indexed_vectors)).replace('{states}', coverage.states.filter(s => s.rich > 0).map(s => s.state).join(', '))}</p>
       )}
 
       <ScopeContext.Provider value={scope}>
@@ -103,7 +102,6 @@ export default function App() {
         <div hidden={tab !== 'discover'}><Discover lang={lang} coverage={coverage} onOpen={setDetail} onSimilar={twinOn ? openSimilar : undefined} gate={gate} /></div>
         <div hidden={tab !== 'recall'}><Recall lang={lang} coverage={coverage} onOpen={setDetail} gate={gate} /></div>
         <div hidden={tab !== 'twin' || !twinOn}><Twin lang={lang} coverage={coverage} onOpen={setDetail} initial={twinRef} /></div>
-        {tab === 'about' && <About coverage={coverage} />}
       </main>
       </ScopeContext.Provider>
       {detail && <PlaceDetail id={detail} lang={lang} onClose={() => setDetail(null)} onSimilar={twinOn ? openSimilar : undefined} />}
