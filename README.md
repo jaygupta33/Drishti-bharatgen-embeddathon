@@ -34,6 +34,12 @@ Chowpatty. The same sentence found Juhu Beach first in Hindi, Marathi, Tamil and
 
 ## 2. What it does
 
+![Drishti: a vague memory, described in your own language, matched by Param 2 Embedding to the place](docs/images/drishti_how_it_works.jpg)
+
+*Illustration: describe a half-remembered place in your own language (here Hindi: "an old place by the river with stone
+steps and temples") and Drishti finds it. The matching is done on text descriptions of places; Drishti does not
+analyse photos.*
+
 Drishti turns every place's description, and your words, into Param 2 embeddings, then ranks places by how close their
 meaning is (cosine similarity), after the filters you choose (region, distance, type). Three ways to search:
 **Discover** (describe what you want: "a quiet waterfall with trekking near Mumbai"), **Recall** (describe a place you
