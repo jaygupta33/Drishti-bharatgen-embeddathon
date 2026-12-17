@@ -1,0 +1,2009 @@
+{
+ "eligible": 185,
+ "filter": "Mumbai scope, all kinds",
+ "summary": {
+  "en": {
+   "name": "English",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.8,
+    "hit@3": 1.0,
+    "hit@10": 1.0,
+    "mrr": 0.883
+   },
+   "keyword": {
+    "hit@1": 0.9,
+    "hit@3": 1.0,
+    "hit@10": 1.0,
+    "mrr": 0.933
+   }
+  },
+  "hi": {
+   "name": "Hindi",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.7,
+    "hit@3": 0.9,
+    "hit@10": 1.0,
+    "mrr": 0.8
+   },
+   "keyword": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@10": 0.2,
+    "mrr": 0.052
+   }
+  },
+  "mr": {
+   "name": "Marathi",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.4,
+    "hit@3": 0.9,
+    "hit@10": 1.0,
+    "mrr": 0.667
+   },
+   "keyword": {
+    "hit@1": 0.0,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.061
+   }
+  },
+  "ta": {
+   "name": "Tamil",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.5,
+    "hit@3": 0.8,
+    "hit@10": 0.9,
+    "mrr": 0.683
+   },
+   "keyword": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@10": 0.2,
+    "mrr": 0.05
+   }
+  },
+  "te": {
+   "name": "Telugu",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.6,
+    "hit@3": 0.8,
+    "hit@10": 0.9,
+    "mrr": 0.701
+   },
+   "keyword": {
+    "hit@1": 0.1,
+    "hit@3": 0.2,
+    "hit@10": 0.2,
+    "mrr": 0.167
+   }
+  },
+  "kn": {
+   "name": "Kannada",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.5,
+    "hit@3": 0.7,
+    "hit@10": 1.0,
+    "mrr": 0.642
+   },
+   "keyword": {
+    "hit@1": 0.0,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.061
+   }
+  },
+  "ml": {
+   "name": "Malayalam",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.5,
+    "hit@3": 0.8,
+    "hit@10": 0.9,
+    "mrr": 0.658
+   },
+   "keyword": {
+    "hit@1": 0.1,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.127
+   }
+  },
+  "bn": {
+   "name": "Bengali",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.5,
+    "hit@3": 0.8,
+    "hit@10": 1.0,
+    "mrr": 0.664
+   },
+   "keyword": {
+    "hit@1": 0.2,
+    "hit@3": 0.2,
+    "hit@10": 0.2,
+    "mrr": 0.218
+   }
+  },
+  "gu": {
+   "name": "Gujarati",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.6,
+    "hit@3": 0.9,
+    "hit@10": 1.0,
+    "mrr": 0.761
+   },
+   "keyword": {
+    "hit@1": 0.1,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.129
+   }
+  },
+  "pa": {
+   "name": "Punjabi",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.6,
+    "hit@3": 0.9,
+    "hit@10": 0.9,
+    "mrr": 0.725
+   },
+   "keyword": {
+    "hit@1": 0.1,
+    "hit@3": 0.2,
+    "hit@10": 0.2,
+    "mrr": 0.168
+   }
+  },
+  "or": {
+   "name": "Odia",
+   "confidence": "medium",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.5,
+    "hit@3": 0.8,
+    "hit@10": 1.0,
+    "mrr": 0.643
+   },
+   "keyword": {
+    "hit@1": 0.2,
+    "hit@3": 0.2,
+    "hit@10": 0.2,
+    "mrr": 0.218
+   }
+  },
+  "as": {
+   "name": "Assamese",
+   "confidence": "medium",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.4,
+    "hit@3": 0.8,
+    "hit@10": 1.0,
+    "mrr": 0.598
+   },
+   "keyword": {
+    "hit@1": 0.1,
+    "hit@3": 0.2,
+    "hit@10": 0.2,
+    "mrr": 0.168
+   }
+  },
+  "ne": {
+   "name": "Nepali",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.6,
+    "hit@3": 0.8,
+    "hit@10": 0.9,
+    "mrr": 0.69
+   },
+   "keyword": {
+    "hit@1": 0.0,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.08
+   }
+  },
+  "ur": {
+   "name": "Urdu",
+   "confidence": "high",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.6,
+    "hit@3": 0.9,
+    "hit@10": 0.9,
+    "mrr": 0.742
+   },
+   "keyword": {
+    "hit@1": 0.1,
+    "hit@3": 0.3,
+    "hit@10": 0.3,
+    "mrr": 0.215
+   }
+  },
+  "sa": {
+   "name": "Sanskrit",
+   "confidence": "medium",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.7,
+    "hit@3": 0.7,
+    "hit@10": 1.0,
+    "mrr": 0.77
+   },
+   "keyword": {
+    "hit@1": 0.1,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.142
+   }
+  },
+  "gom": {
+   "name": "Konkani",
+   "confidence": "medium",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.4,
+    "hit@3": 0.8,
+    "hit@10": 0.9,
+    "mrr": 0.616
+   },
+   "keyword": {
+    "hit@1": 0.0,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.079
+   }
+  },
+  "mai": {
+   "name": "Maithili",
+   "confidence": "medium",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.6,
+    "hit@3": 0.8,
+    "hit@10": 1.0,
+    "mrr": 0.723
+   },
+   "keyword": {
+    "hit@1": 0.0,
+    "hit@3": 0.0,
+    "hit@10": 0.2,
+    "mrr": 0.048
+   }
+  },
+  "doi": {
+   "name": "Dogri",
+   "confidence": "medium",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.5,
+    "hit@3": 0.9,
+    "hit@10": 1.0,
+    "mrr": 0.681
+   },
+   "keyword": {
+    "hit@1": 0.0,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.079
+   }
+  },
+  "sd": {
+   "name": "Sindhi",
+   "confidence": "medium",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.5,
+    "hit@3": 0.8,
+    "hit@10": 0.9,
+    "mrr": 0.654
+   },
+   "keyword": {
+    "hit@1": 0.3,
+    "hit@3": 0.3,
+    "hit@10": 0.3,
+    "mrr": 0.316
+   }
+  },
+  "ks": {
+   "name": "Kashmiri",
+   "confidence": "low",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.3,
+    "hit@3": 0.7,
+    "hit@10": 0.7,
+    "mrr": 0.503
+   },
+   "keyword": {
+    "hit@1": 0.3,
+    "hit@3": 0.3,
+    "hit@10": 0.3,
+    "mrr": 0.316
+   }
+  },
+  "brx": {
+   "name": "Bodo",
+   "confidence": "low",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.4,
+    "hit@3": 0.5,
+    "hit@10": 0.6,
+    "mrr": 0.504
+   },
+   "keyword": {
+    "hit@1": 0.0,
+    "hit@3": 0.2,
+    "hit@10": 0.2,
+    "mrr": 0.1
+   }
+  },
+  "mni": {
+   "name": "Manipuri (Bengali script)",
+   "confidence": "low",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.6,
+    "hit@3": 0.8,
+    "hit@10": 0.8,
+    "mrr": 0.71
+   },
+   "keyword": {
+    "hit@1": 0.1,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.129
+   }
+  },
+  "sat": {
+   "name": "Santali (Ol Chiki)",
+   "confidence": "low",
+   "n": 10,
+   "param2": {
+    "hit@1": 0.2,
+    "hit@3": 0.4,
+    "hit@10": 0.8,
+    "mrr": 0.366
+   },
+   "keyword": {
+    "hit@1": 0.1,
+    "hit@3": 0.1,
+    "hit@10": 0.2,
+    "mrr": 0.129
+   }
+  }
+ },
+ "rows": [
+  {
+   "lang": "en",
+   "q": "A",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "en",
+   "q": "B",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Gateway of India"
+  },
+  {
+   "lang": "en",
+   "q": "C",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Marine Drive"
+  },
+  {
+   "lang": "en",
+   "q": "D",
+   "param2": 2,
+   "keyword": 1,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "en",
+   "q": "E",
+   "param2": 3,
+   "keyword": 1,
+   "top1": "Tulsi Lake"
+  },
+  {
+   "lang": "en",
+   "q": "F",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "en",
+   "q": "G",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "en",
+   "q": "H",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "en",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 3,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "en",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "hi",
+   "q": "A",
+   "param2": 1,
+   "keyword": 13,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "hi",
+   "q": "B",
+   "param2": 1,
+   "keyword": 142,
+   "top1": "Gateway of India"
+  },
+  {
+   "lang": "hi",
+   "q": "C",
+   "param2": 3,
+   "keyword": 150,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "hi",
+   "q": "D",
+   "param2": 2,
+   "keyword": 10,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "hi",
+   "q": "E",
+   "param2": 6,
+   "keyword": 45,
+   "top1": "Tulsi Lake"
+  },
+  {
+   "lang": "hi",
+   "q": "F",
+   "param2": 1,
+   "keyword": 4,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "hi",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "hi",
+   "q": "H",
+   "param2": 1,
+   "keyword": 49,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "hi",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "hi",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "mr",
+   "q": "A",
+   "param2": 1,
+   "keyword": 13,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "mr",
+   "q": "B",
+   "param2": 6,
+   "keyword": 142,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "mr",
+   "q": "C",
+   "param2": 2,
+   "keyword": 150,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "mr",
+   "q": "D",
+   "param2": 2,
+   "keyword": 10,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "mr",
+   "q": "E",
+   "param2": 2,
+   "keyword": 42,
+   "top1": "Tulsi Lake"
+  },
+  {
+   "lang": "mr",
+   "q": "F",
+   "param2": 2,
+   "keyword": 3,
+   "top1": "Victorian Gothic and Art Deco Ensembles of Mumbai"
+  },
+  {
+   "lang": "mr",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "mr",
+   "q": "H",
+   "param2": 1,
+   "keyword": 49,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "mr",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "mr",
+   "q": "P2",
+   "param2": 2,
+   "keyword": 89,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "ta",
+   "q": "A",
+   "param2": 1,
+   "keyword": 18,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "ta",
+   "q": "B",
+   "param2": 12,
+   "keyword": 142,
+   "top1": "Marvé Beach"
+  },
+  {
+   "lang": "ta",
+   "q": "C",
+   "param2": 2,
+   "keyword": 150,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "ta",
+   "q": "D",
+   "param2": 1,
+   "keyword": 4,
+   "top1": "Shri Siddhivinayak Temple"
+  },
+  {
+   "lang": "ta",
+   "q": "E",
+   "param2": 4,
+   "keyword": 49,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "ta",
+   "q": "F",
+   "param2": 2,
+   "keyword": 10,
+   "top1": "Victorian Gothic and Art Deco Ensembles of Mumbai"
+  },
+  {
+   "lang": "ta",
+   "q": "G",
+   "param2": 1,
+   "keyword": 58,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "ta",
+   "q": "H",
+   "param2": 1,
+   "keyword": 50,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "ta",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 98,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "ta",
+   "q": "P2",
+   "param2": 2,
+   "keyword": 89,
+   "top1": "Marvé Beach"
+  },
+  {
+   "lang": "te",
+   "q": "A",
+   "param2": 1,
+   "keyword": 14,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "te",
+   "q": "B",
+   "param2": 10,
+   "keyword": 142,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "te",
+   "q": "C",
+   "param2": 2,
+   "keyword": 150,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "te",
+   "q": "D",
+   "param2": 3,
+   "keyword": 1,
+   "top1": "Walkeshwar Temple"
+  },
+  {
+   "lang": "te",
+   "q": "E",
+   "param2": 13,
+   "keyword": 41,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "te",
+   "q": "F",
+   "param2": 1,
+   "keyword": 2,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "te",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "te",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "te",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "te",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "kn",
+   "q": "A",
+   "param2": 1,
+   "keyword": 13,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "kn",
+   "q": "B",
+   "param2": 9,
+   "keyword": 142,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "kn",
+   "q": "C",
+   "param2": 2,
+   "keyword": 150,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "kn",
+   "q": "D",
+   "param2": 6,
+   "keyword": 10,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "kn",
+   "q": "E",
+   "param2": 7,
+   "keyword": 42,
+   "top1": "Tulsi Lake"
+  },
+  {
+   "lang": "kn",
+   "q": "F",
+   "param2": 2,
+   "keyword": 3,
+   "top1": "Victorian Gothic and Art Deco Ensembles of Mumbai"
+  },
+  {
+   "lang": "kn",
+   "q": "G",
+   "param2": 1,
+   "keyword": 55,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "kn",
+   "q": "H",
+   "param2": 1,
+   "keyword": 48,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "kn",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "kn",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "ml",
+   "q": "A",
+   "param2": 1,
+   "keyword": 14,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "ml",
+   "q": "B",
+   "param2": 21,
+   "keyword": 142,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "ml",
+   "q": "C",
+   "param2": 2,
+   "keyword": 150,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "ml",
+   "q": "D",
+   "param2": 3,
+   "keyword": 10,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "ml",
+   "q": "E",
+   "param2": 5,
+   "keyword": 42,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "ml",
+   "q": "F",
+   "param2": 2,
+   "keyword": 1,
+   "top1": "Victorian Gothic and Art Deco Ensembles of Mumbai"
+  },
+  {
+   "lang": "ml",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "ml",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "ml",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "ml",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "bn",
+   "q": "A",
+   "param2": 2,
+   "keyword": 12,
+   "top1": "Chaitya Bhoomi"
+  },
+  {
+   "lang": "bn",
+   "q": "B",
+   "param2": 6,
+   "keyword": 142,
+   "top1": "Cross Island"
+  },
+  {
+   "lang": "bn",
+   "q": "C",
+   "param2": 3,
+   "keyword": 150,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "bn",
+   "q": "D",
+   "param2": 2,
+   "keyword": 1,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "bn",
+   "q": "E",
+   "param2": 7,
+   "keyword": 42,
+   "top1": "Vihar Lake"
+  },
+  {
+   "lang": "bn",
+   "q": "F",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "bn",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "bn",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "bn",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "bn",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "gu",
+   "q": "A",
+   "param2": 1,
+   "keyword": 12,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "gu",
+   "q": "B",
+   "param2": 1,
+   "keyword": 142,
+   "top1": "Gateway of India"
+  },
+  {
+   "lang": "gu",
+   "q": "C",
+   "param2": 2,
+   "keyword": 150,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "gu",
+   "q": "D",
+   "param2": 2,
+   "keyword": 9,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "gu",
+   "q": "E",
+   "param2": 9,
+   "keyword": 42,
+   "top1": "Tulsi Lake"
+  },
+  {
+   "lang": "gu",
+   "q": "F",
+   "param2": 2,
+   "keyword": 1,
+   "top1": "Victorian Gothic and Art Deco Ensembles of Mumbai"
+  },
+  {
+   "lang": "gu",
+   "q": "G",
+   "param2": 1,
+   "keyword": 55,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "gu",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "gu",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "gu",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 90,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "pa",
+   "q": "A",
+   "param2": 1,
+   "keyword": 13,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "pa",
+   "q": "B",
+   "param2": 1,
+   "keyword": 142,
+   "top1": "Gateway of India"
+  },
+  {
+   "lang": "pa",
+   "q": "C",
+   "param2": 3,
+   "keyword": 150,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "pa",
+   "q": "D",
+   "param2": 2,
+   "keyword": 1,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "pa",
+   "q": "E",
+   "param2": 12,
+   "keyword": 41,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "pa",
+   "q": "F",
+   "param2": 1,
+   "keyword": 2,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "pa",
+   "q": "G",
+   "param2": 1,
+   "keyword": 55,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "pa",
+   "q": "H",
+   "param2": 1,
+   "keyword": 48,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "pa",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "pa",
+   "q": "P2",
+   "param2": 3,
+   "keyword": 89,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "or",
+   "q": "A",
+   "param2": 2,
+   "keyword": 12,
+   "top1": "Chaitya Bhoomi"
+  },
+  {
+   "lang": "or",
+   "q": "B",
+   "param2": 6,
+   "keyword": 142,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "or",
+   "q": "C",
+   "param2": 3,
+   "keyword": 150,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "or",
+   "q": "D",
+   "param2": 3,
+   "keyword": 1,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "or",
+   "q": "E",
+   "param2": 10,
+   "keyword": 41,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "or",
+   "q": "F",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "or",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "or",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "or",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "or",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "as",
+   "q": "A",
+   "param2": 3,
+   "keyword": 13,
+   "top1": "Chaitya Bhoomi"
+  },
+  {
+   "lang": "as",
+   "q": "B",
+   "param2": 6,
+   "keyword": 142,
+   "top1": "Gorai Beach"
+  },
+  {
+   "lang": "as",
+   "q": "C",
+   "param2": 3,
+   "keyword": 150,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "as",
+   "q": "D",
+   "param2": 2,
+   "keyword": 1,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "as",
+   "q": "E",
+   "param2": 7,
+   "keyword": 42,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "as",
+   "q": "F",
+   "param2": 2,
+   "keyword": 2,
+   "top1": "Victorian Gothic and Art Deco Ensembles of Mumbai"
+  },
+  {
+   "lang": "as",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "as",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "as",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "as",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "ne",
+   "q": "A",
+   "param2": 1,
+   "keyword": 13,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "ne",
+   "q": "B",
+   "param2": 7,
+   "keyword": 142,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "ne",
+   "q": "C",
+   "param2": 3,
+   "keyword": 150,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "ne",
+   "q": "D",
+   "param2": 3,
+   "keyword": 2,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "ne",
+   "q": "E",
+   "param2": 11,
+   "keyword": 47,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "ne",
+   "q": "F",
+   "param2": 1,
+   "keyword": 8,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "ne",
+   "q": "G",
+   "param2": 1,
+   "keyword": 55,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "ne",
+   "q": "H",
+   "param2": 1,
+   "keyword": 50,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "ne",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "ne",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "ur",
+   "q": "A",
+   "param2": 1,
+   "keyword": 15,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "ur",
+   "q": "B",
+   "param2": 1,
+   "keyword": 142,
+   "top1": "Gateway of India"
+  },
+  {
+   "lang": "ur",
+   "q": "C",
+   "param2": 3,
+   "keyword": 150,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "ur",
+   "q": "D",
+   "param2": 2,
+   "keyword": 1,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "ur",
+   "q": "E",
+   "param2": 11,
+   "keyword": 41,
+   "top1": "Vihar Lake"
+  },
+  {
+   "lang": "ur",
+   "q": "F",
+   "param2": 1,
+   "keyword": 2,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "ur",
+   "q": "G",
+   "param2": 1,
+   "keyword": 2,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "ur",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "ur",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "ur",
+   "q": "P2",
+   "param2": 2,
+   "keyword": 89,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "sa",
+   "q": "A",
+   "param2": 1,
+   "keyword": 13,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "sa",
+   "q": "B",
+   "param2": 5,
+   "keyword": 142,
+   "top1": "Gorai Beach"
+  },
+  {
+   "lang": "sa",
+   "q": "C",
+   "param2": 1,
+   "keyword": 150,
+   "top1": "Marine Drive"
+  },
+  {
+   "lang": "sa",
+   "q": "D",
+   "param2": 4,
+   "keyword": 1,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "sa",
+   "q": "E",
+   "param2": 4,
+   "keyword": 45,
+   "top1": "Tulsi Lake"
+  },
+  {
+   "lang": "sa",
+   "q": "F",
+   "param2": 1,
+   "keyword": 4,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "sa",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "sa",
+   "q": "H",
+   "param2": 1,
+   "keyword": 48,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "sa",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "sa",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "gom",
+   "q": "A",
+   "param2": 1,
+   "keyword": 13,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "gom",
+   "q": "B",
+   "param2": 13,
+   "keyword": 142,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "gom",
+   "q": "C",
+   "param2": 2,
+   "keyword": 150,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "gom",
+   "q": "D",
+   "param2": 4,
+   "keyword": 9,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "gom",
+   "q": "E",
+   "param2": 3,
+   "keyword": 43,
+   "top1": "Tulsi Lake"
+  },
+  {
+   "lang": "gom",
+   "q": "F",
+   "param2": 2,
+   "keyword": 2,
+   "top1": "Victorian Gothic and Art Deco Ensembles of Mumbai"
+  },
+  {
+   "lang": "gom",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "gom",
+   "q": "H",
+   "param2": 1,
+   "keyword": 48,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "gom",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "gom",
+   "q": "P2",
+   "param2": 2,
+   "keyword": 89,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "mai",
+   "q": "A",
+   "param2": 1,
+   "keyword": 14,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "mai",
+   "q": "B",
+   "param2": 4,
+   "keyword": 142,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "mai",
+   "q": "C",
+   "param2": 2,
+   "keyword": 150,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "mai",
+   "q": "D",
+   "param2": 3,
+   "keyword": 9,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "mai",
+   "q": "E",
+   "param2": 7,
+   "keyword": 44,
+   "top1": "Vihar Lake"
+  },
+  {
+   "lang": "mai",
+   "q": "F",
+   "param2": 1,
+   "keyword": 5,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "mai",
+   "q": "G",
+   "param2": 1,
+   "keyword": 55,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "mai",
+   "q": "H",
+   "param2": 1,
+   "keyword": 48,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "mai",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "mai",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "doi",
+   "q": "A",
+   "param2": 3,
+   "keyword": 13,
+   "top1": "Chaitya Bhoomi"
+  },
+  {
+   "lang": "doi",
+   "q": "B",
+   "param2": 1,
+   "keyword": 142,
+   "top1": "Gateway of India"
+  },
+  {
+   "lang": "doi",
+   "q": "C",
+   "param2": 3,
+   "keyword": 150,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "doi",
+   "q": "D",
+   "param2": 2,
+   "keyword": 9,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "doi",
+   "q": "E",
+   "param2": 7,
+   "keyword": 45,
+   "top1": "Tulsi Lake"
+  },
+  {
+   "lang": "doi",
+   "q": "F",
+   "param2": 1,
+   "keyword": 2,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "doi",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "doi",
+   "q": "H",
+   "param2": 1,
+   "keyword": 48,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "doi",
+   "q": "P1",
+   "param2": 2,
+   "keyword": 93,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "doi",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "sd",
+   "q": "A",
+   "param2": 1,
+   "keyword": 12,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "sd",
+   "q": "B",
+   "param2": 1,
+   "keyword": 142,
+   "top1": "Gateway of India"
+  },
+  {
+   "lang": "sd",
+   "q": "C",
+   "param2": 2,
+   "keyword": 150,
+   "top1": "Carter Road Promenade"
+  },
+  {
+   "lang": "sd",
+   "q": "D",
+   "param2": 5,
+   "keyword": 1,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "sd",
+   "q": "E",
+   "param2": 140,
+   "keyword": 41,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "sd",
+   "q": "F",
+   "param2": 2,
+   "keyword": 1,
+   "top1": "Victorian Gothic and Art Deco Ensembles of Mumbai"
+  },
+  {
+   "lang": "sd",
+   "q": "G",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "sd",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "sd",
+   "q": "P1",
+   "param2": 3,
+   "keyword": 93,
+   "top1": "Sassoon Docks"
+  },
+  {
+   "lang": "sd",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "ks",
+   "q": "A",
+   "param2": 2,
+   "keyword": 12,
+   "top1": "Chaitya Bhoomi"
+  },
+  {
+   "lang": "ks",
+   "q": "B",
+   "param2": 14,
+   "keyword": 142,
+   "top1": "Marvé Beach"
+  },
+  {
+   "lang": "ks",
+   "q": "C",
+   "param2": 11,
+   "keyword": 150,
+   "top1": "Marvé Beach"
+  },
+  {
+   "lang": "ks",
+   "q": "D",
+   "param2": 2,
+   "keyword": 1,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "ks",
+   "q": "E",
+   "param2": 34,
+   "keyword": 41,
+   "top1": "Pali Hill"
+  },
+  {
+   "lang": "ks",
+   "q": "F",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "ks",
+   "q": "G",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "ks",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "ks",
+   "q": "P1",
+   "param2": 2,
+   "keyword": 93,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "ks",
+   "q": "P2",
+   "param2": 3,
+   "keyword": 89,
+   "top1": "Sassoon Docks"
+  },
+  {
+   "lang": "brx",
+   "q": "A",
+   "param2": 1,
+   "keyword": 14,
+   "top1": "Kanheri Caves"
+  },
+  {
+   "lang": "brx",
+   "q": "B",
+   "param2": 11,
+   "keyword": 142,
+   "top1": "Ferry Wharf"
+  },
+  {
+   "lang": "brx",
+   "q": "C",
+   "param2": 4,
+   "keyword": 150,
+   "top1": "Bandstand Promenade"
+  },
+  {
+   "lang": "brx",
+   "q": "D",
+   "param2": 2,
+   "keyword": 2,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "brx",
+   "q": "E",
+   "param2": 44,
+   "keyword": 42,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "brx",
+   "q": "F",
+   "param2": 11,
+   "keyword": 3,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "brx",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "brx",
+   "q": "H",
+   "param2": 1,
+   "keyword": 48,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "brx",
+   "q": "P1",
+   "param2": 12,
+   "keyword": 93,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "brx",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "mni",
+   "q": "A",
+   "param2": 2,
+   "keyword": 12,
+   "top1": "Chaitya Bhoomi"
+  },
+  {
+   "lang": "mni",
+   "q": "B",
+   "param2": 14,
+   "keyword": 142,
+   "top1": "Gorai Beach"
+  },
+  {
+   "lang": "mni",
+   "q": "C",
+   "param2": 1,
+   "keyword": 150,
+   "top1": "Marine Drive"
+  },
+  {
+   "lang": "mni",
+   "q": "D",
+   "param2": 2,
+   "keyword": 9,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "mni",
+   "q": "E",
+   "param2": 40,
+   "keyword": 41,
+   "top1": "Coastal Road Promenade"
+  },
+  {
+   "lang": "mni",
+   "q": "F",
+   "param2": 1,
+   "keyword": 1,
+   "top1": "Chhatrapati Shivaji Maharaj Vastu Sangrahalaya"
+  },
+  {
+   "lang": "mni",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "mni",
+   "q": "H",
+   "param2": 1,
+   "keyword": 47,
+   "top1": "Mani Bhavan Gandhi Sangrahalaya"
+  },
+  {
+   "lang": "mni",
+   "q": "P1",
+   "param2": 1,
+   "keyword": 93,
+   "top1": "Juhu Beach"
+  },
+  {
+   "lang": "mni",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  },
+  {
+   "lang": "sat",
+   "q": "A",
+   "param2": 2,
+   "keyword": 12,
+   "top1": "Chaitya Bhoomi"
+  },
+  {
+   "lang": "sat",
+   "q": "B",
+   "param2": 27,
+   "keyword": 142,
+   "top1": "Cross Island"
+  },
+  {
+   "lang": "sat",
+   "q": "C",
+   "param2": 6,
+   "keyword": 150,
+   "top1": "Marvé Beach"
+  },
+  {
+   "lang": "sat",
+   "q": "D",
+   "param2": 8,
+   "keyword": 9,
+   "top1": "Ghanteshwar Temple"
+  },
+  {
+   "lang": "sat",
+   "q": "E",
+   "param2": 43,
+   "keyword": 41,
+   "top1": "Pali Hill"
+  },
+  {
+   "lang": "sat",
+   "q": "F",
+   "param2": 5,
+   "keyword": 1,
+   "top1": "Jehangir Art Gallery"
+  },
+  {
+   "lang": "sat",
+   "q": "G",
+   "param2": 1,
+   "keyword": 54,
+   "top1": "Chor Bazaar, Mumbai"
+  },
+  {
+   "lang": "sat",
+   "q": "H",
+   "param2": 2,
+   "keyword": 47,
+   "top1": "Rajgruha"
+  },
+  {
+   "lang": "sat",
+   "q": "P1",
+   "param2": 9,
+   "keyword": 93,
+   "top1": "Marvé Beach"
+  },
+  {
+   "lang": "sat",
+   "q": "P2",
+   "param2": 1,
+   "keyword": 89,
+   "top1": "Haji Ali Dargah"
+  }
+ ]
+}

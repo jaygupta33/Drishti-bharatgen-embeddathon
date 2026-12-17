@@ -1,0 +1,102 @@
+{
+ "Assamese": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Bengali": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Gujarati": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Hindi": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Kannada": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Kashmiri": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Konkani": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Maithili": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Malayalam": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Manipuri": {
+  "sampled": 14,
+  "top1": 14,
+  "top3": 14
+ },
+ "Marathi": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Nepali": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Odia": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Punjabi": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Sanskrit": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Santali": {
+  "sampled": 30,
+  "top1": 29,
+  "top3": 30
+ },
+ "Sindhi": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Tamil": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Telugu": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ },
+ "Urdu": {
+  "sampled": 30,
+  "top1": 30,
+  "top3": 30
+ }
+}
