@@ -1,0 +1,561 @@
+{
+ "eligible": 158,
+ "targets": {
+  "q1": "Juhu Beach or Girgaon Chowpatty",
+  "q2": "Haji Ali Dargah"
+ },
+ "rows": [
+  {
+   "lang": "en",
+   "name": "English",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Girgaon Chowpatty"
+   ]
+  },
+  {
+   "lang": "en",
+   "name": "English",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Gorai Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "as",
+   "name": "Assamese",
+   "confidence": "medium",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "as",
+   "name": "Assamese",
+   "confidence": "medium",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Marvé Beach",
+    "Gorai Beach"
+   ]
+  },
+  {
+   "lang": "bn",
+   "name": "Bengali",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Sassoon Docks"
+   ]
+  },
+  {
+   "lang": "bn",
+   "name": "Bengali",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Sassoon Docks",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "brx",
+   "name": "Bodo",
+   "confidence": "low",
+   "query": "q1",
+   "rank": 11,
+   "top3": [
+    "Chor Bazaar, Mumbai",
+    "Mazagaon Court",
+    "Crawford Market"
+   ]
+  },
+  {
+   "lang": "brx",
+   "name": "Bodo",
+   "confidence": "low",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Jama Masjid",
+    "Shaare Rason Synagogue"
+   ]
+  },
+  {
+   "lang": "doi",
+   "name": "Dogri",
+   "confidence": "medium",
+   "query": "q1",
+   "rank": 2,
+   "top3": [
+    "Ferry Wharf",
+    "Juhu Beach",
+    "Marvé Beach"
+   ]
+  },
+  {
+   "lang": "doi",
+   "name": "Dogri",
+   "confidence": "medium",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Gorai Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "gu",
+   "name": "Gujarati",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Ferry Wharf",
+    "Marvé Beach"
+   ]
+  },
+  {
+   "lang": "gu",
+   "name": "Gujarati",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Ferry Wharf",
+    "Gorai Beach"
+   ]
+  },
+  {
+   "lang": "hi",
+   "name": "Hindi",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "hi",
+   "name": "Hindi",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Ferry Wharf",
+    "Gorai Beach"
+   ]
+  },
+  {
+   "lang": "kn",
+   "name": "Kannada",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "kn",
+   "name": "Kannada",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "ks",
+   "name": "Kashmiri",
+   "confidence": "low",
+   "query": "q1",
+   "rank": 2,
+   "top3": [
+    "Ferry Wharf",
+    "Juhu Beach",
+    "Sassoon Docks"
+   ]
+  },
+  {
+   "lang": "ks",
+   "name": "Kashmiri",
+   "confidence": "low",
+   "query": "q2",
+   "rank": 3,
+   "top3": [
+    "Sassoon Docks",
+    "Ferry Wharf",
+    "Haji Ali Dargah"
+   ]
+  },
+  {
+   "lang": "gom",
+   "name": "Konkani",
+   "confidence": "medium",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Ferry Wharf",
+    "Chor Bazaar, Mumbai"
+   ]
+  },
+  {
+   "lang": "gom",
+   "name": "Konkani",
+   "confidence": "medium",
+   "query": "q2",
+   "rank": 2,
+   "top3": [
+    "Ferry Wharf",
+    "Haji Ali Dargah",
+    "Sassoon Docks"
+   ]
+  },
+  {
+   "lang": "mai",
+   "name": "Maithili",
+   "confidence": "medium",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Manori Beach"
+   ]
+  },
+  {
+   "lang": "mai",
+   "name": "Maithili",
+   "confidence": "medium",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Ferry Wharf",
+    "Gorai Beach"
+   ]
+  },
+  {
+   "lang": "ml",
+   "name": "Malayalam",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "ml",
+   "name": "Malayalam",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "mni",
+   "name": "Manipuri (Bengali script)",
+   "confidence": "low",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Sassoon Docks",
+    "Chor Bazaar, Mumbai"
+   ]
+  },
+  {
+   "lang": "mni",
+   "name": "Manipuri (Bengali script)",
+   "confidence": "low",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Sassoon Docks",
+    "Marvé Beach"
+   ]
+  },
+  {
+   "lang": "mr",
+   "name": "Marathi",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "mr",
+   "name": "Marathi",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 2,
+   "top3": [
+    "Ferry Wharf",
+    "Haji Ali Dargah",
+    "Marvé Beach"
+   ]
+  },
+  {
+   "lang": "ne",
+   "name": "Nepali",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Ferry Wharf",
+    "Marvé Beach"
+   ]
+  },
+  {
+   "lang": "ne",
+   "name": "Nepali",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Ferry Wharf",
+    "Gorai Beach"
+   ]
+  },
+  {
+   "lang": "or",
+   "name": "Odia",
+   "confidence": "medium",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "or",
+   "name": "Odia",
+   "confidence": "medium",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Ferry Wharf",
+    "Sassoon Docks"
+   ]
+  },
+  {
+   "lang": "pa",
+   "name": "Punjabi",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "pa",
+   "name": "Punjabi",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 3,
+   "top3": [
+    "Ferry Wharf",
+    "Marvé Beach",
+    "Haji Ali Dargah"
+   ]
+  },
+  {
+   "lang": "sa",
+   "name": "Sanskrit",
+   "confidence": "medium",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Girgaon Chowpatty"
+   ]
+  },
+  {
+   "lang": "sa",
+   "name": "Sanskrit",
+   "confidence": "medium",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Ferry Wharf",
+    "Marvé Beach"
+   ]
+  },
+  {
+   "lang": "sat",
+   "name": "Santali (Ol Chiki)",
+   "confidence": "low",
+   "query": "q1",
+   "rank": 7,
+   "top3": [
+    "Marvé Beach",
+    "Sassoon Docks",
+    "Khar Danda"
+   ]
+  },
+  {
+   "lang": "sat",
+   "name": "Santali (Ol Chiki)",
+   "confidence": "low",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Cross Island",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "sd",
+   "name": "Sindhi",
+   "confidence": "medium",
+   "query": "q1",
+   "rank": 3,
+   "top3": [
+    "Sassoon Docks",
+    "Khar Danda",
+    "Juhu Beach"
+   ]
+  },
+  {
+   "lang": "sd",
+   "name": "Sindhi",
+   "confidence": "medium",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Gorai Beach",
+    "Sassoon Docks"
+   ]
+  },
+  {
+   "lang": "ta",
+   "name": "Tamil",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "ta",
+   "name": "Tamil",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 2,
+   "top3": [
+    "Marvé Beach",
+    "Haji Ali Dargah",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "te",
+   "name": "Telugu",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Sassoon Docks"
+   ]
+  },
+  {
+   "lang": "te",
+   "name": "Telugu",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 1,
+   "top3": [
+    "Haji Ali Dargah",
+    "Marvé Beach",
+    "Ferry Wharf"
+   ]
+  },
+  {
+   "lang": "ur",
+   "name": "Urdu",
+   "confidence": "high",
+   "query": "q1",
+   "rank": 1,
+   "top3": [
+    "Juhu Beach",
+    "Marvé Beach",
+    "Girgaon Chowpatty"
+   ]
+  },
+  {
+   "lang": "ur",
+   "name": "Urdu",
+   "confidence": "high",
+   "query": "q2",
+   "rank": 2,
+   "top3": [
+    "Ferry Wharf",
+    "Haji Ali Dargah",
+    "Marvé Beach"
+   ]
+  }
+ ]
+}

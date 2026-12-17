@@ -440,6 +440,12 @@ Metrics, in plain words:
 - **Seed set:** team-written before the data was fetched; 30 in the dataset.
   - Hit@1 0.433, Hit@5 0.733, MRR 0.561.
 
+### 8.3a 22-language probe (17 Dec)
+Two Mumbai queries (a popular beach with food stalls; the dargah in the sea) in all 22 Eighth Schedule languages:
+the right place was **1st in 33 of 44 queries and in the top 3 in 42**. The two misses (Bodo, Santali) are in translations
+not checked by a speaker. Only 2 queries per language, so this shows the model *can* work in every language, not how
+well. Details: `evaluation/languages22/README.md`.
+
 ### 8.4 Known regressions (disclosed)
 - **Mumbai index:**
   - Seed Hit@1 0.500 → 0.433. Marathi "Gateway of India" now loses to the adjacent Ferry Wharf by 0.0006, and "Bibi ka
@@ -501,7 +507,7 @@ Metrics, in plain words:
 | **Facts for questions** | Rule-based (name keywords, OSM proximity); can be wrong or missing | No model allowed to read text for facts | Curated facts; Wikidata properties |
 | **Photos** | 1,482 of 3,076 places have one | Only reusable licences are shown | More Commons matching |
 | **Transliterated text** | Hindi written in Tamil (or other non-native) script, e.g. "ஏக் ஈஸி ஜகா ஜஹான் பே ஹம் தியான் கர் சாகே", gives unrelated results | Param 2 reads Tamil script as Tamil; the words aren't Tamil. Transliteration models are not allowed | Write in Tamil, Hindi (Devanagari) or Hinglish (Latin letters) |
-| **Languages** | UI in 3 languages; Tamil, Kannada, Malayalam, Telugu, Bengali queries are untested or weak; Hinglish barely measured | Time and data | Native-speaker test sets |
+| **Languages** | UI in 3 languages (English, Hindi, Marathi). Queries benchmarked in 4 (English, Hindi, Marathi, Tamil) plus Hinglish; the other 18 of the 22 scheduled languages only probed with 2 queries each (33/44 first, 42/44 top 3) | Time and data | Native-speaker test sets |
 | **Evaluation** | No independent user study; paraphrased and team-written queries | Time | A volunteer study |
 | **OSM features** | 325 of 461 map cells fetched | Public Overpass servers overloaded | Refetch or a self-hosted extract |
 | **Deployment** | Local demo only; sessions in memory; single process | Hackathon scope | Cloud deployment with a session store |
