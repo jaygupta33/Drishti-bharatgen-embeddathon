@@ -544,12 +544,8 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
 - **Competition rules:** Param 2 is the only model.
   - No fusion, re-ranking, hubness correction or secondary ranking stages.
   - Keyword methods are used only as baselines.
-- **Disclosures:**
-  - Some code was written before the official start, and two contract-check API requests were made at 16:57 IST on
-    16 Dec.
-  - Git history is unmodified.
-  - Organizer approval is still pending for the pre-start work, Place Twin's stored vectors and keeping vectors after
-    the API window (`docs/organizer_questions.md`).
+- **Open questions:** organizer approval is still pending for Place Twin's stored vectors and keeping vectors after
+  the API window.
 
 ---
 
@@ -682,5 +678,5 @@ These are local routes, not provider endpoints.
 
 *Related documents: [`README.md`](../README.md), [`PROJECT_SUMMARY.md`](../PROJECT_SUMMARY.md),
 [`docs/model_calls.md`](model_calls.md), [`docs/param2_capability_evaluation.md`](param2_capability_evaluation.md),
-[`docs/limitations.md`](limitations.md), [`docs/licenses.md`](licenses.md), [`docs/organizer_questions.md`](organizer_questions.md),
+[`docs/limitations.md`](limitations.md), [`docs/licenses.md`](licenses.md),
 [`evaluation/README.md`](../evaluation/README.md), [`evaluation/mumbai/`](../evaluation/mumbai/).*

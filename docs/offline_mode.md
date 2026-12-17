@@ -1,7 +1,7 @@
 # Offline mode and API expiry
 
 Competition API access ends **17 Dec 2026, 18:00 IST**. What keeps working depends on organizer answers
-(`organizer_questions.md` Q2–Q4).
+(pending organizer answers).
 
 | Feature | Needs Param 2 at request time? | After expiry |
 |---|---|---|

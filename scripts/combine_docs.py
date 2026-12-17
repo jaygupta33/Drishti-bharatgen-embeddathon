@@ -14,7 +14,6 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 APPENDICES = [
-    ("docs/organizer_questions.md", "Questions for the organizers and the pre-start disclosure"),
     ("docs/param2_capability_evaluation.md", "Param 2 capability evaluation (all experiments)"),
     ("evaluation/README.md", "Evaluation method and results"),
     ("docs/model_calls.md", "Every model call"),

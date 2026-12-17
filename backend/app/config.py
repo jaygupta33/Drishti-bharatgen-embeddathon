@@ -32,7 +32,7 @@ PARAM2_TIMEOUT_S = float(os.getenv("PARAM2_TIMEOUT_S", "60"))
 CONTACT = os.getenv("PATA_CONTACT", "").strip()
 USER_AGENT = "PataHackathonBot/0.1 (BharatGen Embeddathon 2026 research prototype" + (f"; {CONTACT}" if CONTACT else "") + ")"
 
-# Feature switches (docs/organizer_questions.md): each can be turned off without code changes if the organizers
+# Feature switches (pending organizer answers): each can be turned off without code changes if the organizers
 # rule that a feature is not allowed. "0"/"false"/"off" disables.
 def _flag(name: str, default: bool = True) -> bool:
     return os.getenv(name, "1" if default else "0").strip().lower() not in ("0", "false", "off", "no")

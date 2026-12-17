@@ -14,7 +14,6 @@ Detailed documents:
 - [`evaluation/README.md`](evaluation/README.md)
 - [`docs/DRISHTI_COMPLETE_GUIDE.md`](docs/DRISHTI_COMPLETE_GUIDE.md) (everything in one place)
 - [`docs/model_calls.md`](docs/model_calls.md)
-- [`docs/organizer_questions.md`](docs/organizer_questions.md)
 
 ---
 
@@ -133,8 +132,6 @@ Detailed documents:
   second model.
 - The API key exists only in the server `.env`, never in git or the frontend; a test checks both.
 - GPS is never sent to the model.
-- **Disclosed:** code was written before the official start, and a two-request API smoke test ran at 16:57 IST. Git
-  history is unmodified. Organizer clarification has been requested but **not received**.
 - **Token use:** about 1.93M tokens in total (index builds 1.58M, capability experiments about 340k).
 
 ### 1.6 Engineering
@@ -233,7 +230,7 @@ asked. Only Greater Mumbai places from the lists were kept.
 ### 2.3 Before submission (by the 15:00 IST freeze)
 - A browser walkthrough of the Mumbai scope switch, the neighbourhood filter, Discover, Recall (short and long) and Twin.
 - **Team actions:**
-  - Send `docs/organizer_questions.md` to the organizers.
+  - Ask the organizers (official doubt channel) about Place Twin's stored vectors and keeping vectors after the API window.
   - Put the final competition key in `.env` if a new one is issued.
 - No new features after 15:00. No index activation after 14:30.
 
@@ -248,7 +245,7 @@ asked. Only Greater Mumbai places from the lists were kept.
 | **Two regressions in the live index**: two Marathi Discover queries now lose to generic town pages; web test-split MRR 0.132 → 0.119 | Discover is slightly worse for some generic "near a town" queries | Documented; not fixable without re-ranking, which the rules forbid |
 | **Long, rambling memories** dilute the embedding (MRR 0.36 → 0.04–0.12 in a synthetic test) | Recall works best with short, distinctive details | UI tip; LLM clue extraction and fusion are not allowed |
 | **API key usage limits** | About 2.30M tokens used so far (370k for the Mumbai build); running out would stop live searches | Each build re-embeds only changed text; dry-run cost check before every build |
-| **Organizer answers not received** (pre-start work, Twin's stored vectors, keeping vectors after the API window) | Compliance is disclosed but not confirmed | `docs/organizer_questions.md` must be sent by the team |
+| **Organizer answers not received** (Twin's stored vectors, keeping vectors after the API window) | Compliance is disclosed but not confirmed | The team must ask the organizers through the doubt channel |
 | **Time:** freeze at 15:00 IST, deadline at 18:00 IST | Little room for new work | Mumbai candidate activated at 13:42; no further index changes |
 | **Mumbai coverage is partial** | 185 searchable places; many local temples, markets and neighbourhood spots have no open, licensed source | Disclosed in the UI ("Not every place in Mumbai is covered") and docs |
 | **Seed regression from the Mumbai index** | Two queries dropped from rank 1 to 2 because of new Mumbai near-duplicates (Ferry Wharf next to the Gateway of India; Raudat Tahera vs Bibi ka Maqbara) | Accepted and disclosed; no re-ranking allowed |

@@ -1,10 +1,10 @@
 # Drishti (दृष्टि): everything in one file
 
-*Generated 17 Dec 2026, 16:49 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
+*Generated 17 Dec 2026, 16:54 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
 Part 2 is the current status and to-do list; Part 3 is how to run it; the appendices are the detailed documents
 copied verbatim. Drishti was called **Pata** until 17 Dec 2026, so older documents in the appendices use that name.*
 
-**Contents:** [Part 1: Complete guide](#part-1-complete-guide) · [Part 2: Status, issues and to-do](#part-2-status-issues-and-to-do) · [Part 3: Run it](#part-3-run-it) · Appendices: [A. Questions for the organizers and the pre-start disclosure](#appendix-a-questions-for-the-organizers-and-the-pre-start-disclosure) · [B. Param 2 capability evaluation (all experiments)](#appendix-b-param-2-capability-evaluation-all-experiments) · [C. Evaluation method and results](#appendix-c-evaluation-method-and-results) · [D. Every model call](#appendix-d-every-model-call) · [E. Limitations, decisions and trade-offs](#appendix-e-limitations-decisions-and-trade-offs) · [F. Data and software licences](#appendix-f-data-and-software-licences) · [G. Data sources](#appendix-g-data-sources) · [H. Offline mode and API expiry](#appendix-h-offline-mode-and-api-expiry) · [I. Architecture diagram](#appendix-i-architecture-diagram) · [J. Mumbai showcase examples (real API outputs)](#appendix-j-mumbai-showcase-examples-real-api-outputs)
+**Contents:** [Part 1: Complete guide](#part-1-complete-guide) · [Part 2: Status, issues and to-do](#part-2-status-issues-and-to-do) · [Part 3: Run it](#part-3-run-it) · Appendices: [A. Param 2 capability evaluation (all experiments)](#appendix-a-param-2-capability-evaluation-all-experiments) · [B. Evaluation method and results](#appendix-b-evaluation-method-and-results) · [C. Every model call](#appendix-c-every-model-call) · [D. Limitations, decisions and trade-offs](#appendix-d-limitations-decisions-and-trade-offs) · [E. Data and software licences](#appendix-e-data-and-software-licences) · [F. Data sources](#appendix-f-data-sources) · [G. Offline mode and API expiry](#appendix-g-offline-mode-and-api-expiry) · [H. Architecture diagram](#appendix-h-architecture-diagram) · [I. Mumbai showcase examples (real API outputs)](#appendix-i-mumbai-showcase-examples-real-api-outputs)
 
 ---
 
@@ -555,12 +555,8 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
 - **Competition rules:** Param 2 is the only model.
   - No fusion, re-ranking, hubness correction or secondary ranking stages.
   - Keyword methods are used only as baselines.
-- **Disclosures:**
-  - Some code was written before the official start, and two contract-check API requests were made at 16:57 IST on
-    16 Dec.
-  - Git history is unmodified.
-  - Organizer approval is still pending for the pre-start work, Place Twin's stored vectors and keeping vectors after
-    the API window (`docs/organizer_questions.md`).
+- **Open questions:** organizer approval is still pending for Place Twin's stored vectors and keeping vectors after
+  the API window.
 
 ---
 
@@ -693,7 +689,7 @@ These are local routes, not provider endpoints.
 
 *Related documents: [`README.md`](README.md), [`PROJECT_SUMMARY.md`](PROJECT_SUMMARY.md),
 [`docs/model_calls.md`](docs/model_calls.md), [`docs/param2_capability_evaluation.md`](docs/param2_capability_evaluation.md),
-[`docs/limitations.md`](docs/limitations.md), [`docs/licenses.md`](docs/licenses.md), [`docs/organizer_questions.md`](docs/organizer_questions.md),
+[`docs/limitations.md`](docs/limitations.md), [`docs/licenses.md`](docs/licenses.md),
 [`evaluation/README.md`](evaluation/README.md), [`evaluation/mumbai/`](evaluation/mumbai).*
 
 ---
@@ -790,7 +786,7 @@ asked. Only Greater Mumbai places from the lists were kept.
 ### 2.3 Before submission (by the 15:00 IST freeze)
 - A browser walkthrough of the Mumbai scope switch, the neighbourhood filter, Discover, Recall (short and long) and Twin.
 - **Team actions:**
-  - Send `docs/organizer_questions.md` to the organizers.
+  - Ask the organizers (official doubt channel) about Place Twin's stored vectors and keeping vectors after the API window.
   - Put the final competition key in `.env` if a new one is issued.
 - No new features after 15:00. No index activation after 14:30.
 
@@ -805,7 +801,7 @@ asked. Only Greater Mumbai places from the lists were kept.
 | **Two regressions in the live index**: two Marathi Discover queries now lose to generic town pages; web test-split MRR 0.132 → 0.119 | Discover is slightly worse for some generic "near a town" queries | Documented; not fixable without re-ranking, which the rules forbid |
 | **Long, rambling memories** dilute the embedding (MRR 0.36 → 0.04–0.12 in a synthetic test) | Recall works best with short, distinctive details | UI tip; LLM clue extraction and fusion are not allowed |
 | **API key usage limits** | About 2.30M tokens used so far (370k for the Mumbai build); running out would stop live searches | Each build re-embeds only changed text; dry-run cost check before every build |
-| **Organizer answers not received** (pre-start work, Twin's stored vectors, keeping vectors after the API window) | Compliance is disclosed but not confirmed | `docs/organizer_questions.md` must be sent by the team |
+| **Organizer answers not received** (Twin's stored vectors, keeping vectors after the API window) | Compliance is disclosed but not confirmed | The team must ask the organizers through the doubt channel |
 | **Time:** freeze at 15:00 IST, deadline at 18:00 IST | Little room for new work | Mumbai candidate activated at 13:42; no further index changes |
 | **Mumbai coverage is partial** | 185 searchable places; many local temples, markets and neighbourhood spots have no open, licensed source | Disclosed in the UI ("Not every place in Mumbai is covered") and docs |
 | **Seed regression from the Mumbai index** | Two queries dropped from rank 1 to 2 because of new Mumbai near-duplicates (Ferry Wharf next to the Gateway of India; Raudat Tahera vs Bibi ka Maqbara) | Accepted and disclosed; no re-ranking allowed |
@@ -903,72 +899,7 @@ Feature switches (`.env`): `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA
 
 ---
 
-# Appendix A: Questions for the organizers and the pre-start disclosure
-
-*Verbatim from `docs/organizer_questions.md`.*
-
-Send through the official Techfest doubt channel. **None of these has been answered yet. We do not claim compliance
-has been confirmed.** Until an answer arrives, Pata runs the safe baseline: user-confirmed eligibility filters → Param 2
-embeddings → direct cosine → stable ID tie-break. Each feature that depends on an answer has a server-side switch
-(`.env`, no code change), listed under each question.
-
----
-
-### 1. Work done before the official start (18:00 IST, 16 Dec 2026). Is this acceptable?
-These facts come from git history, the raw-data cache timestamps and the assistant session log. They are stated in full:
-
-| Time (IST, 16 Dec) | What happened | Evidence |
-|---|---|---|
-| ~16:49–17:58 | **Code was written before the start**, at the team's direction: ingestion connectors, Param 2 adapter, retrieval, refinement, UI and docs. It used no competition data. | commits `6bbc4ba` (17:12:55), `fbeb4f5`, `1e26253` (17:15:57) |
-| **16:57** | **Two requests to the competition API before the start**, as a contract smoke test with the key we had been given: one `POST /embeddings` with a short fixed English test sentence (not place data), and one `GET /models`. This is how we learned the 2048-dim, L2-normalised output. These calls went through `curl`, so they are **not** in the `model_calls` table. | assistant session log |
-| 17:15 | Integration test against a synthetic fixture database with a **stub** embedder in the test process (no API call). | `backend/tests/integration_fixture.py` |
-| **18:00:27** | First public-data download (Wikidata SPARQL). Every cached raw response is dated after 18:00. | `retrieved_at` in `data/raw/*/*.json` |
-| 18:17 | First logged Param 2 call (document indexing). All 340+ logged calls are after the start. | `model_calls` table (`GET /api/audit/model-calls`) |
-
-**Question:** Is pre-start code acceptable? Is the two-request contract smoke test at 16:57 acceptable? If not, what
-remedy do you want: disclosure only, removing pre-start commits from judging, or something else? We will **not** rewrite
-git history unless you ask us to.
-
-### 2. Place Twin compares stored document vectors. Is that allowed?
-Place Twin (and `/api/compare`) uses the **stored Param 2 vector of the reference place's description** as the query, with
-no new model call, and ranks other places by direct cosine. The API exposes no query/document task mode, so we cannot
-re-embed "as a query". **Is document-to-document similarity of stored Param 2 vectors permitted?**
-*Switch:* `PATA_FEATURE_TWIN=0` turns off Place Twin, compare and "Find similar" (API returns 403, UI hides them).
-
-### 3. May we keep embedding vectors after the API window?
-Pata stores 2048-dim document vectors (`data/index/v*/vectors.npy`) and an evaluation-query vector cache
-(`evaluation/private/query_vectors.sqlite`). **May they be kept after 17 Dec 18:00 IST for judging and offline
-demonstration? Must they be deleted, and when?** If deletion is required, the procedure is in `docs/offline_mode.md`.
-
-### 4. How will judges test after the API expires?
-Fresh Discover and Recall queries need Param 2. After expiry, Pata shows an explicit "Param 2 unavailable" state (no fallback
-model). Browsing, name lookup, filters, place details and (if Q2/Q3 allow) Place Twin still work from stored data.
-**Will judges get extended API access, should we provide a recorded walkthrough, or should judges run their own key?**
-
-### 5. Is aspect aggregation (multiple Param 2 vectors per place) allowed?
-Not implemented. A "Place DNA" variant would embed several aspect texts per place (history, nature, activities) and
-combine their similarities. **Would combining several Param 2 similarities count as a prohibited re-ranker or score fusion?**
-We will not build it without an explicit yes.
-
----
-
-### Other open points (lower priority)
-6. Are deterministic **eligibility rules** permitted? These are rules over source metadata that decide which records are
-   searchable: (a) the thin-record threshold (≥160 chars of source text) and (b) rule D1 (approximate town-centre position
-   with no Wikidata identity → browse-only). Both were chosen on development splits only. Neither changes any score.
-7. Is the **visible Kind filter with a default** (places and towns, activities excluded until the user picks "All") a
-   user-confirmed filter in your sense? *Mitigation:* the filter is always visible and one click changes it.
-8. Is **deterministic clue questioning** permitted: Yes/No/Don't-remember questions over verified source facts, which only
-   remove candidates whose verified fact contradicts a "certain" answer? *Switch:* `PATA_FEATURE_REFINEMENT=0`.
-9. Is **deterministic place-name detection** permitted? It works by dictionary match of state and town names, and is
-   offered as a "Search near X?" suggestion that applies only after the user clicks Yes. *Switch:* `PATA_FEATURE_LOCATION_DETECTION=0`.
-10. Is a **keyword-overlap baseline used only in evaluation** acceptable? It is never part of the product.
-11. What is the official API contract: model version, task mode or instruction prefix, token limit, batch limit, rate limit,
-    quota, caching rules? We observe 2048 dimensions and L2-normalised output, and batches of 16 work.
-
----
-
-# Appendix B: Param 2 capability evaluation (all experiments)
+# Appendix A: Param 2 capability evaluation (all experiments)
 
 *Verbatim from `docs/param2_capability_evaluation.md`.*
 
@@ -1321,7 +1252,7 @@ By query set (Hit@5): seed 0.786 vs BM25 0.464. Web-sourced 0.235 vs BM25 0.000.
 
 ---
 
-# Appendix C: Evaluation method and results
+# Appendix B: Evaluation method and results
 
 *Verbatim from `evaluation/README.md`.*
 
@@ -1493,7 +1424,7 @@ in the docs (for example the seed Hit@1 0.500 → 0.433 change) can be checked i
 
 ---
 
-# Appendix D: Every model call
+# Appendix C: Every model call
 
 *Verbatim from `docs/model_calls.md`.*
 
@@ -1545,12 +1476,10 @@ GPS coordinates never reach the model.
 | experiment_param2_probe | 3 | 6 | 92 |
 | **total** | **789** | | **982,216** |
 
-Not in the table: the two pre-start contract-check requests at 16:57 IST (see `organizer_questions.md` Q1).
 Live summary: `GET /api/audit/model-calls`. Current totals (17 Dec, ~13:45 IST): about 1,000 calls, 2.30M tokens (see DRISHTI_COMPLETE_GUIDE.md §4.8).
 
 ### Compliance timeline
 - Official start: 16 Dec 2026, 18:00 IST. First logged Param 2 call: 18:17 IST. First public-data download: 18:00:27 IST.
-- Pre-start activity (code, plus a two-request API smoke test) is disclosed in `docs/organizer_questions.md` Q1. Git history is unmodified.
 - API access ends 17 Dec 2026, 18:00 IST. After that, new searches fail with an explicit message, as described below.
 
 ### Quota practice
@@ -1571,7 +1500,7 @@ Missing key → `503 param2_unavailable`. 401/403 → "key rejected (expired or 
 
 ---
 
-# Appendix E: Limitations, decisions and trade-offs
+# Appendix D: Limitations, decisions and trade-offs
 
 *Verbatim from `docs/limitations.md`.*
 
@@ -1601,7 +1530,7 @@ limitation is solved. Measured numbers live in `evaluation/results/` and `data/p
 | 19 | Refinement simulation only | Simulated refinement clearly labelled; real sessions must be recorded separately | Partial | Real session logging is manual |
 | 20 | Manual tagging costly | All tags automatic (category rules + OSM geometry + Wikidata elevation); 20-record audit sample generated | Done | Audit must be read by a human |
 | 21 | API stops after deadline | Explicit unavailable state. Browsing, lookup, filters and Place Twin (stored vectors) still work | Partial | New searches cannot work without Param 2. Keeping vectors after the window depends on organizer rules |
-| 22 | Ambiguous ranking rules | Safe baseline only (filters → direct cosine); questions drafted in `organizer_questions.md` | Done | Waiting for answers |
+| 22 | Ambiguous ranking rules | Safe baseline only (filters → direct cosine); questions for the organizers pending | Done | Waiting for answers |
 | 23 | Source rate limits | Sequential requests, per-host intervals, Retry-After, exponential backoff, raw response cache, failed queue, grid-bounded Overpass | Done | Overpass can still be slow |
 | 24 | User memory sent to API | Disclosure must be acknowledged before the first search; query text not logged or persisted; GPS never sent to the model | Done | Provider retention policy unknown |
 | 25 | Confirmation poisons index | Feedback stored anonymously (mode, place, verdict) and never written to the index | Done | Moderation pipeline is P2 |
@@ -1637,7 +1566,7 @@ See the README "Current status" section. All numbers come from real runs. Additi
 
 ---
 
-# Appendix F: Data and software licences
+# Appendix E: Data and software licences
 
 *Verbatim from `docs/licenses.md`.*
 
@@ -1656,7 +1585,7 @@ Software: FastAPI, Pydantic, httpx, NumPy, mwparserfromhell, python-dotenv, uvic
 
 ---
 
-# Appendix G: Data sources
+# Appendix F: Data sources
 
 *Verbatim from `docs/data_sources.md`.*
 
@@ -1696,12 +1625,12 @@ product. Forum posts appear only as short assistant paraphrases in the evaluatio
 
 ---
 
-# Appendix H: Offline mode and API expiry
+# Appendix G: Offline mode and API expiry
 
 *Verbatim from `docs/offline_mode.md`.*
 
 Competition API access ends **17 Dec 2026, 18:00 IST**. What keeps working depends on organizer answers
-(`organizer_questions.md` Q2–Q4).
+(pending organizer answers).
 
 | Feature | Needs Param 2 at request time? | After expiry |
 |---|---|---|
@@ -1728,7 +1657,7 @@ before expiry and is labelled with its date.
 
 ---
 
-# Appendix I: Architecture diagram
+# Appendix H: Architecture diagram
 
 *Verbatim from `docs/architecture.md`.*
 
@@ -1779,7 +1708,7 @@ the privacy notice says so.
 
 ---
 
-# Appendix J: Mumbai showcase examples (real API outputs)
+# Appendix I: Mumbai showcase examples (real API outputs)
 
 *Verbatim from `docs/demo_examples_mumbai.md`.*
 

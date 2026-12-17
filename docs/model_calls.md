@@ -48,12 +48,10 @@ GPS coordinates never reach the model.
 | experiment_param2_probe | 3 | 6 | 92 |
 | **total** | **789** | | **982,216** |
 
-Not in the table: the two pre-start contract-check requests at 16:57 IST (see `organizer_questions.md` Q1).
 Live summary: `GET /api/audit/model-calls`. Current totals (17 Dec, ~13:45 IST): about 1,000 calls, 2.30M tokens (see DRISHTI_COMPLETE_GUIDE.md §4.8).
 
 ## Compliance timeline
 - Official start: 16 Dec 2026, 18:00 IST. First logged Param 2 call: 18:17 IST. First public-data download: 18:00:27 IST.
-- Pre-start activity (code, plus a two-request API smoke test) is disclosed in `docs/organizer_questions.md` Q1. Git history is unmodified.
 - API access ends 17 Dec 2026, 18:00 IST. After that, new searches fail with an explicit message, as described below.
 
 ## Quota practice

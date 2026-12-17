@@ -26,7 +26,7 @@ limitation is solved. Measured numbers live in `evaluation/results/` and `data/p
 | 19 | Refinement simulation only | Simulated refinement clearly labelled; real sessions must be recorded separately | Partial | Real session logging is manual |
 | 20 | Manual tagging costly | All tags automatic (category rules + OSM geometry + Wikidata elevation); 20-record audit sample generated | Done | Audit must be read by a human |
 | 21 | API stops after deadline | Explicit unavailable state. Browsing, lookup, filters and Place Twin (stored vectors) still work | Partial | New searches cannot work without Param 2. Keeping vectors after the window depends on organizer rules |
-| 22 | Ambiguous ranking rules | Safe baseline only (filters → direct cosine); questions drafted in `organizer_questions.md` | Done | Waiting for answers |
+| 22 | Ambiguous ranking rules | Safe baseline only (filters → direct cosine); questions for the organizers pending | Done | Waiting for answers |
 | 23 | Source rate limits | Sequential requests, per-host intervals, Retry-After, exponential backoff, raw response cache, failed queue, grid-bounded Overpass | Done | Overpass can still be slow |
 | 24 | User memory sent to API | Disclosure must be acknowledged before the first search; query text not logged or persisted; GPS never sent to the model | Done | Provider retention policy unknown |
 | 25 | Confirmation poisons index | Feedback stored anonymously (mode, place, verdict) and never written to the index | Done | Moderation pipeline is P2 |

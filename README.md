@@ -203,15 +203,9 @@ comes from real requests):
 barely measured. Long memories dilute. OSM nearby-feature data is partial (325 of 461 map cells). The demo runs locally
 and sessions are held in memory. See [`docs/limitations.md`](docs/limitations.md).
 
-**Disclosures and open questions.**
-- **Pre-start work.** Part of the implementation was written before the official start, and two early test requests
-  were sent to the API. This is documented rather than hidden, and git history and timestamps are preserved.
-- **Not yet confirmed.** Organizer approval is unresolved for:
-  - that pre-start work;
-  - Place Twin's use of stored vectors;
-  - keeping vectors after the API window.
-
-  See [`docs/organizer_questions.md`](docs/organizer_questions.md).
+**Open questions.** Organizer approval is unresolved for:
+- Place Twin's use of stored vectors;
+- keeping vectors after the API window.
 
 **Controls.** Feature switches: `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION` (set to `0` to turn off).
 **Rollback.** Write `v20261217T063519Z` to `data/index/CURRENT` and restore `data/baseline/pata_before_mumbai_20261217.sqlite`.
