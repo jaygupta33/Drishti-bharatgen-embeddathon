@@ -2,7 +2,7 @@
  "created_at": "2026-12-17T08:00:38+00:00",
  "label": "baseline_live_v20261217T063519Z",
  "index_version": "v20261217T063519Z",
- "data_dir": "/home/jaygupta/projects/pata/data",
+ "data_dir": "data",
  "query_instruction": "Retrieve text based on user query.",
  "benchmark": "evaluation/mumbai/benchmark_v1.jsonl (32 constructed diagnostic queries; not independent)",
  "n_queries": 32,

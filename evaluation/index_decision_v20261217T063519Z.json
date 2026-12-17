@@ -362,8 +362,8 @@
  "seed_note": "Two seed targets (Karni Mata Temple, Shore Temple) were merged into Wikidata records with new IDs (same name and coordinates); ranks remapped by name+coordinates. Uncorrected candidate numbers are in the raw report.",
  "regressions": "Web test split end-to-end MRR 0.132 -> 0.119; Discover end-to-end Hit@5 0.273 -> 0.182 (two Marathi queries now lose to generic town records); seed test Hit@20 0.882 -> 0.824",
  "reports": [
-  "/home/jaygupta/projects/pata/evaluation/results/report_20261217T063543Z_queries_web_v1_v20261216T164408Z.json",
-  "/home/jaygupta/projects/pata/evaluation/results/report_20261217T063544Z_queries_web_v1_v20261217T063519Z.json",
+  "evaluation/results/report_20261217T063543Z_queries_web_v1_v20261216T164408Z.json",
+  "evaluation/results/report_20261217T063544Z_queries_web_v1_v20261217T063519Z.json",
   "evaluation/results/ (seed reports with the same timestamps)"
  ],
  "indexing_tokens": 945914

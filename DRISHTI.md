@@ -1,6 +1,6 @@
 # Drishti (दृष्टि): everything in one file
 
-*Generated 17 Dec 2026, 16:24 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
+*Generated 17 Dec 2026, 16:49 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
 Part 2 is the current status and to-do list; Part 3 is how to run it; the appendices are the detailed documents
 copied verbatim. Drishti was called **Pata** until 17 Dec 2026, so older documents in the appendices use that name.*
 
@@ -1466,7 +1466,7 @@ The keyword baseline scores 0, because most queries are in Hindi or Marathi and 
 (Recall). Twin and Discover do better. Half of the remembered places are not in the dataset at all, so coverage, not
 ranking, is the main limit.
 
-#### Experiments (dev only; `results/experiments_dev_*.json`)
+#### Experiments (dev only; the raw `results/experiments_dev_*.json` files were removed on 17 Dec and remain in git history)
 | Variant | seed dev MRR | web dev MRR | Decision |
 |---|---|---|---|
 | A baseline text | 0.430 | 0.032 | — |
@@ -1486,6 +1486,10 @@ so refinement mostly shows evidence rather than eliminating candidates.
 Not calibrated: the dev splits have too few correct top-1 in-corpus queries (seed 3, web 0; at least 5 are needed). The UI
 therefore says **"Possible candidates. We cannot reliably identify the exact place from the available evidence."** It never
 claims a strong match. FAR/FRR are not reported because no threshold was frozen.
+
+**Older raw reports.** Reports from index versions before `v20261217T063519Z` (16 Dec runs, the first 17 Dec seed runs) and the
+dev-experiment JSONs were removed from the working tree on 17 Dec to keep the repository small. The numbers quoted from them
+in the docs (for example the seed Hit@1 0.500 → 0.433 change) can be checked in the git history before the cleanup commit.
 
 ---
 

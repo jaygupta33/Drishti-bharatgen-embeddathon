@@ -215,7 +215,7 @@ and sessions are held in memory. See [`docs/limitations.md`](docs/limitations.md
 
 **Controls.** Feature switches: `PATA_FEATURE_TWIN`, `PATA_FEATURE_REFINEMENT`, `PATA_FEATURE_LOCATION_DETECTION` (set to `0` to turn off).
 **Rollback.** Write `v20261217T063519Z` to `data/index/CURRENT` and restore `data/baseline/pata_before_mumbai_20261217.sqlite`.
-**More detail:** [`docs/PROJECT_STATUS.md`](docs/PROJECT_STATUS.md), [`docs/offline_mode.md`](docs/offline_mode.md),
+**More detail:** [`docs/offline_mode.md`](docs/offline_mode.md),
 [`docs/architecture.md`](docs/architecture.md).
 
 ## Credits
