@@ -392,7 +392,7 @@ From the `model_calls` table: about **1,650 calls and 2.3 million tokens** in to
 - **The filter is applied before ranking.** "Mumbai" is never added to the query text.
 - **Coverage:** 220 places, 185 searchable, 35 browse-only, 3 with approximate coordinates.
   - Districts: South, Fort, South Central, Western Suburbs, North Central, North, Eastern Suburbs.
-  - Audit: `evaluation/mumbai/audit_live.json`.
+  - Audit: `docs/evidence/mumbai_audit_live.json`.
 - **Added for the pilot:**
   - Wikivoyage Mumbai/South Central and North Central.
   - 22 places from Wikipedia's "List of tourist attractions in Mumbai" and "Heritage structures in Mumbai".
@@ -469,7 +469,7 @@ checked by speakers). Mumbai scope, all kinds, direct cosine:
   Mumbai set was written by the team.
 - Hinglish is barely measured.
 - The no-match threshold could not be calibrated, so results are always "possible candidates".
-- Every index activation decision is recorded in `evaluation/index_decision_*.json`.
+- Every index activation decision is recorded in `docs/evidence/index_decision_*.json`.
 
 ---
 

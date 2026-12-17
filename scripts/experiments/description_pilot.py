@@ -15,7 +15,7 @@ invented or padded: places with little material simply stay short, and actual le
   L128, L512, L1024, L1800 : the same ordered material cut at each cap (English only)
   E_native                 : production text + Hindi / state-language Wikipedia lead (original language)
 
-Output: evaluation/description_length_ablation.json
+Output: docs/evidence/description_length_ablation.json
 """
 from __future__ import annotations
 
@@ -209,7 +209,7 @@ def main():
         out["variants"][vn] = {**{k: v for k, v in r.items() if k != "ranks"}, "all": m(r["ranks"]),
                                "by_language": {l: m([x for x, ll in zip(r["ranks"], langs) if ll == l]) for l in sorted(set(langs))},
                                "per_query": {d["q"]["id"]: x for d, x in zip(dev, r["ranks"])}}
-    (ROOT / "evaluation" / ("description_length_ablation_heldout.json" if HELDOUT else "description_length_ablation.json")).write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    (ROOT / "docs/evidence" / ("description_length_ablation_heldout.json" if HELDOUT else "description_length_ablation.json")).write_text(json.dumps(out, indent=1, ensure_ascii=False))
     for vn, r in out["variants"].items():
         print(f"{vn:13s} {r['all']} hubmax={r['hub_max']} share={r['hub_top10share']} "
               f"chars_med={r.get('chars_median')} reach={r.get('places_reaching_cap')} tokens={r.get('indexing_tokens_spent')}")

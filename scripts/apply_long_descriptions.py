@@ -1,7 +1,7 @@
 """Write the frozen L1024 place descriptions into a CANDIDATE database copy (never the live DB by default).
 
-Decision: evaluation/description_decision_frozen.json (dev pilot), confirmed on the held-out pilot
-(evaluation/description_length_ablation_heldout.json). The text is exactly the pilot's construction
+Decision: docs/evidence/description_decision_frozen.json (dev pilot), confirmed on the held-out pilot
+(docs/evidence/description_length_ablation_heldout.json). The text is exactly the pilot's construction
 (scripts/experiments/description_pilot.py: ordered_material + cut at 1024 tokens): verified source material in a fixed
 order, cut at a sentence boundary, nothing invented or padded. The previous (B) text is kept in ablation_texts as
 'B_short' for rollback, and a 'wikipedia_article' source row records the article revision used (CC BY-SA 4.0).

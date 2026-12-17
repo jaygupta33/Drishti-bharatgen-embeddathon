@@ -2,7 +2,7 @@
 
 Documented method (model card): keep the first N values of the 2048-d vector and re-normalise; applied to BOTH
 query and document vectors. Verified on the competition endpoint: the server's `dimensions=1024` output equals this
-prefix truncation exactly (evaluation/param2/endpoint_probe.json).
+prefix truncation exactly (docs/evidence/param2/endpoint_probe.json).
 
 Production state: production index + production query encoding (documented query instruction), product default
 filters, direct cosine, stable id tie-break. Dev and held-out splits are reported separately.
@@ -92,7 +92,7 @@ def main():
     full = out["dims"]["2048"]
     out["decision"] = ("keep 2048 (production default): smaller sizes are reported for reference; the index has "
                        f"{len(ids)} vectors ({full['index_bytes_float32'] / 1e6:.1f} MB), so memory and latency are not constraints")
-    (ROOT / "evaluation" / "dimension_ablation.json").write_text(json.dumps(out, indent=1))
+    (ROOT / "docs/evidence" / "dimension_ablation.json").write_text(json.dumps(out, indent=1))
     for d in DIMS:
         D = out["dims"][str(d)]
         print(f"{d:5d}  {D['index_bytes_float32'] / 1e6:6.1f} MB  {D['matmul_ms_per_query']:.3f} ms/q | dev {D['dev']['all']} | heldout {D['heldout']['all']}")

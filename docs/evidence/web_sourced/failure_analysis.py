@@ -20,7 +20,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 MANUAL = {  # query_id: (primary, secondary or None, reason)
     "web_re_003": ("insufficient_source_description", "generic_record_dominating",
                    "Target text is history/statistics; it never mentions the ferry across the creek, the golden spire or the lion gate."),
@@ -92,6 +92,6 @@ def main(per_query_path: str):
 
 if __name__ == "__main__":
     res = main(sys.argv[1])
-    dest = ROOT / "evaluation/web_sourced" / (sys.argv[2] if len(sys.argv) > 2 else "failure_analysis_v1.json")
+    dest = ROOT / "docs/evidence/web_sourced" / (sys.argv[2] if len(sys.argv) > 2 else "failure_analysis_v1.json")
     dest.write_text(json.dumps(res, indent=1, ensure_ascii=False))
     print(json.dumps({k: v for k, v in res.items() if k != "rows"}, indent=1, ensure_ascii=False))

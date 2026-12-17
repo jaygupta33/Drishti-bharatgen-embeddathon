@@ -8,7 +8,7 @@ Candidate set for every (length, position): 4 clue documents (each with a differ
 Queries: one per clue in English, Hindi, Marathi, Tamil and Hinglish (romanised Hindi), written by the assistant
 (constructed; clearly synthetic). Queries use the production instruction; documents use none (as in production).
 
-Outputs: evaluation/needle_results.json, evaluation/needle_heatmap.svg
+Outputs: docs/evidence/needle_results.json, docs/evidence/needle_heatmap.svg
 """
 from __future__ import annotations
 
@@ -159,8 +159,8 @@ def main():
            "by_language_length": {f"{l}/{L}": agg([x for x in results if x["lang"] == l and x["length"] == L])
                                   for l in langs for L in LENGTHS},
            "rows": results}
-    (ROOT / "evaluation" / "needle_results.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
-    svg_heatmap(grid, ROOT / "evaluation" / "needle_heatmap.svg")
+    (ROOT / "docs/evidence" / "needle_results.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    svg_heatmap(grid, ROOT / "docs/evidence" / "needle_heatmap.svg")
     for k in ("by_length", "by_position", "by_language"):
         print(k, json.dumps(out[k]))
     print("grid MRR", {f"{L}/{p}": round(v, 3) for (L, p), v in grid.items()})

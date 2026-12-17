@@ -1,5 +1,5 @@
 """22-language probe: two Mumbai queries per language, production ranking (Mumbai scope, default kinds, direct cosine).
-Writes evaluation/languages22/results.json. Query text is read from probe_queries.json and is not logged by the adapter."""
+Writes docs/evidence/languages22/results.json. Query text is read from probe_queries.json and is not logged by the adapter."""
 import json, sqlite3, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
@@ -27,4 +27,4 @@ for code, q in spec["queries"].items():
                      "top3": [names[p] for p in ranked[:3]]})
         print(code, key, rank, rows[-1]["top3"], flush=True)
 out = {"eligible": int(mask.sum()), "targets": {"q1": "Juhu Beach or Girgaon Chowpatty", "q2": "Haji Ali Dargah"}, "rows": rows}
-(ROOT / "evaluation/languages22/results.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))
+(ROOT / "docs/evidence/languages22/results.json").write_text(json.dumps(out, ensure_ascii=False, indent=1))

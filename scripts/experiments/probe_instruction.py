@@ -1,5 +1,5 @@
 """Priority 1a: does the competition endpoint accept / ignore / apply the documented query `instruction` field,
-and the documented `dimensions` field? Three single requests (no retries). Results -> evaluation/param2/endpoint_probe.json"""
+and the documented `dimensions` field? Three single requests (no retries). Results -> docs/evidence/param2/endpoint_probe.json"""
 import json, sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -24,5 +24,5 @@ if plain.get("vectors") and instr.get("vectors"):
 if plain.get("vectors") and dim.get("vectors"):
     tr = [v[:1024] / np.linalg.norm(v[:1024]) for v in plain["vectors"]]
     out["cos_server1024_vs_prefix_truncation"] = [round(float(a @ b), 6) for a, b in zip(tr, dim["vectors"])]
-(ROOT / "evaluation/param2/endpoint_probe.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+(ROOT / "docs/evidence/param2/endpoint_probe.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
 print(json.dumps(out, indent=1, ensure_ascii=False))

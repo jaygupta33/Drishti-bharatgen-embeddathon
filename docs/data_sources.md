@@ -29,4 +29,4 @@ added one by one.**
 
 ## What is not used
 No scraped reviews, no Google data, no proprietary maps, no machine translation, and no Reddit or other forum text in the
-product. Forum posts appear only as short assistant paraphrases in the evaluation set, with URLs (`evaluation/source_manifest.csv`).
+product. Forum posts appear only as short assistant paraphrases in the evaluation set, with URLs (`docs/evidence/source_manifest.csv`).

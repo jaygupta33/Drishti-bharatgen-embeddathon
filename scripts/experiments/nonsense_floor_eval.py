@@ -6,7 +6,7 @@ instruction. For each, records the top-1 cosine over the default Discover filter
 places + towns). No ranking change: this only measures where a "no match" floor could sit.
 
 Usage:  .venv/bin/python scripts/experiments/nonsense_floor_eval.py
-Output: evaluation/nonsense_floor_results.json   (query text is the test set itself, not user data)
+Output: docs/evidence/nonsense_floor_results.json   (query text is the test set itself, not user data)
 """
 from __future__ import annotations
 
@@ -27,7 +27,7 @@ from backend.app.services.input_check import check_query  # noqa: E402
 import eval_queries as EQ  # noqa: E402
 
 L22 = ROOT / "evaluation/languages22"
-OUT = ROOT / "evaluation/nonsense_floor_results.json"
+OUT = ROOT / "docs/evidence/nonsense_floor_results.json"
 
 SHORT_REAL = ["beach", "temple", "Juhu", "fort", "mandir", "dargah", "museum", "a quiet park", "koi dhyan karne ki jagha",
               "samudra kinara", "पुराना किला", "शांत मंदिर", "கடற்கரை", "गणपती मंदिर", "lake with crocodiles",
@@ -55,7 +55,7 @@ def real_queries():
         out += [("languages22", q) for q in qs]
     for lang, d in json.loads((L22 / "probe_queries.json").read_text())["queries"].items():
         out += [("probe", d[k]) for k in ("q1", "q2") if d.get(k)]
-    for lang, q in json.loads((L22 / "meditation_queries.json").read_text())["queries"].items():
+    for lang, q in json.loads((ROOT / "docs/evidence/languages22" / "meditation_queries.json").read_text())["queries"].items():
         out.append(("meditation", q))
     out += [("short_real", q) for q in SHORT_REAL]
     return out

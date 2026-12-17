@@ -119,7 +119,7 @@ def main(a):
     res["per_query_changes"] = sorted(((r["id"], r["lang"], r["rank_A"], r["rank_B"]) for r in inc if r["rank_A"] != r["rank_B"]),
                                       key=lambda x: x[0])
     tag = "heldout" if a.heldout else "dev"
-    out = ROOT / "evaluation" / "param2" / f"instruction_experiment_{tag}.json"
+    out = ROOT / "docs/evidence" / "param2" / f"instruction_experiment_{tag}.json"
     out.write_text(json.dumps(res, indent=1, ensure_ascii=False))
     print(json.dumps({k: v for k, v in res.items() if k != "per_query_changes"}, indent=1, ensure_ascii=False))
     print("changed ranks (id, lang, A, B):", res["per_query_changes"])

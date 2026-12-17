@@ -10,7 +10,7 @@ the query's language (no place names, no facts about any place; nothing taken fr
   clue_middle  : narrative + query + narrative
   clue_last    : narrative + query
 Production configuration: production index, documented query instruction, product default filters, direct cosine.
-Output: evaluation/long_memory_results.json
+Output: docs/evidence/long_memory_results.json
 """
 from __future__ import annotations
 
@@ -147,7 +147,7 @@ def main():
                                         for l in sorted({r["lang"] for r in rows})} for vn in vns},
            "median_chars": {vn: int(np.median([r["chars"] for r in rows if r["variant"] == vn])) for vn in vns},
            "rows": rows}
-    (ROOT / "evaluation" / "long_memory_results.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
+    (ROOT / "docs/evidence" / "long_memory_results.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     for vn in vns:
         print(f"{vn:17s} chars~{out['median_chars'][vn]:5d} {out['by_variant'][vn]}")
 

@@ -12,7 +12,7 @@ If cos(doc_island, doc_steps) == 1.0 the end of the text was not seen (truncated
 the final clue still influences the embedding at that length. Processing success is NOT taken as understanding.
 
 At most ONE request above the documented limit is sent (to observe reject vs. silent truncation).
-Results -> evaluation/context_length_results.json. Every call is logged (purpose experiment_context_length).
+Results -> docs/evidence/context_length_results.json. Every call is logged (purpose experiment_context_length).
 """
 from __future__ import annotations
 
@@ -84,7 +84,7 @@ def main():
            "clue_a": CLUE_A, "clue_b": CLUE_B, "rows": rows,
            "note": "Documents are real place descriptions from Drishti's index plus one synthetic clue sentence; this is a "
                    "diagnostic of the endpoint, not an evaluation of user queries."}
-    (ROOT / "evaluation" / "context_length_results.json").write_text(json.dumps(out, indent=1))
+    (ROOT / "docs/evidence" / "context_length_results.json").write_text(json.dumps(out, indent=1))
 
 
 if __name__ == "__main__":

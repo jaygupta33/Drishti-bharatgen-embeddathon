@@ -146,7 +146,7 @@ export const EXAMPLES: Record<'discover' | 'recall', { text: string; lang: strin
 }
 
 // Mumbai pilot examples (shown when the scope is "Mumbai pilot"). Each was run through the real API with Param 2 on
-// 17 Dec 2026 and returned a plausible place (Discover: Juhu Beach first, evaluation/languages22/handout_results.json).
+// 17 Dec 2026 and returned a plausible place (Discover: Juhu Beach first, docs/evidence/languages22/handout_results.json).
 // Showcase only, NOT evaluation data.
 export const EXAMPLES_MUMBAI = {
   discover: [

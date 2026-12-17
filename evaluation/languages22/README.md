@@ -48,7 +48,7 @@ same places. **Caveats:** queries were written by the team with AI help and not 
 Wikidata labels and aliases (CC0). The first fetch requested 15 of the 22 languages; on 17 Dec we fetched Bodo, Dogri, Kashmiri,
 Konkani, Maithili, Manipuri, Santali and Sindhi (`scripts/ingest/wikidata_more_names.py`, applied by `scripts/apply_more_names.py`;
 621 names). Names are used for lookup and place-name detection only; the embedded text and index are unchanged.
-Lookup test: up to 30 random Wikidata labels per language typed into name lookup (`name_lookup_results.json`).
+Lookup test: up to 30 random Wikidata labels per language typed into name lookup ([`name_lookup_results.json`](../../docs/evidence/languages22/name_lookup_results.json)).
 
 | Language | Places with a name | Lookup: right place first |
 |---|---|---|
@@ -92,4 +92,4 @@ Every query with its English meaning and top 3 results: [`QUERIES_AND_RESULTS.md
 
 ## 4. Earlier probe (2 queries per language)
 
-See `probe_queries.json` / `results.json`: target first in 33 of 44, top 3 in 42.
+See `probe_queries.json` / [`results.json`](../../docs/evidence/languages22/results.json): target first in 33 of 44, top 3 in 42.

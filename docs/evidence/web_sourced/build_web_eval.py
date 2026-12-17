@@ -11,8 +11,8 @@ Deterministic, no model calls. Steps:
     or that share a >= 40-character substring with it. Flagged queries are reported, never silently kept.
  4. Split dev / validation / test grouped so that records from the same source page AND records that share
     a target destination never straddle splits (union-find), balanced deterministically by sha256 order.
-Writes evaluation/web_sourced/queries_web_v1.jsonl, evaluation/source_manifest.csv,
-evaluation/web_sourced/leakage_report.json, evaluation/web_sourced/summary.json.
+Writes evaluation/web_sourced/queries_web_v1.jsonl, docs/evidence/source_manifest.csv,
+docs/evidence/web_sourced/leakage_report.json, docs/evidence/web_sourced/summary.json.
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ import unicodedata
 from collections import Counter, defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 HERE = Path(__file__).resolve().parent
 DB = ROOT / "data" / "pata.sqlite"
 STATES = {"Maharashtra", "Kerala", "Karnataka", "Tamil Nadu", "Rajasthan", "Uttarakhand", "Himachal Pradesh", "Goa"}
@@ -232,14 +232,14 @@ def main():
     for r in recs:
         r.pop("_src_key", None)
         r.pop("group_dest", None)
-    with open(HERE / "queries_web_v1.jsonl", "w") as f:
+    with open(ROOT / "evaluation/web_sourced/queries_web_v1.jsonl", "w") as f:
         for r in recs:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
     (HERE / "leakage_report.json").write_text(json.dumps({"threshold": LEAK_THRESHOLD, "lcs_chars": 40, "rows": leak}, indent=1, ensure_ascii=False))
 
     srcs = ann["sources"]
     used = Counter(r["source_url"] for r in recs)
-    with open(ROOT / "evaluation" / "source_manifest.csv", "w", newline="") as f:
+    with open(ROOT / "docs/evidence" / "source_manifest.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["source_key", "url", "site", "type", "language", "source_date", "access_date", "license_or_terms_note", "records_derived", "stored_content"])
         for key, s in srcs.items():

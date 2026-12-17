@@ -21,7 +21,7 @@ model.
 | Usage reporting | – | `usage.prompt_tokens` per request; `usage.cost` = 0.0001 per token |
 | Tokenizer | In the gated Hugging Face repo (licence acceptance needed) | Not downloaded. All token counts here are the **API's own** counts |
 
-Probe: `scripts/experiments/probe_instruction.py` → `evaluation/param2/endpoint_probe.json`. The adapter only accepts
+Probe: `scripts/experiments/probe_instruction.py` → `docs/evidence/param2/endpoint_probe.json`. The adapter only accepts
 the documented request fields (`instruction`, `dimensions`); anything else raises, and a test covers this.
 
 Measured characters per token (API counts, one request per script): English 3.36, Hindi 3.43, Marathi 3.53,
@@ -54,14 +54,14 @@ On dev, Tamil MRR fell (0.58 → 0.46, n=4).
 
 Median latency: plain 1,601 ms, with instruction 1,769 ms (shared endpoint; network-dominated).
 
-Files: `evaluation/param2/instruction_experiment_{dev,heldout}.json`.
+Files: `docs/evidence/param2/instruction_experiment_{dev,heldout}.json`.
 
 **Production change:** `PARAM2_QUERY_INSTRUCTION` defaults to the documented string, and Discover and Recall send it.
 Setting it to empty restores the old behaviour. Re-indexing was not needed.
 
 ## 3. Context length (Priority 2)
 
-Method: `scripts/experiments/test_context_length.py` → `evaluation/context_length_results.json`.
+Method: `scripts/experiments/test_context_length.py` → `docs/evidence/context_length_results.json`.
 - For each target length, two documents were built from the same prefix of real place text (neutral museum and park
   descriptions). They differ only in a final clue sentence: an island reached by ferry, or a hilltop reached by steps.
 - If the two vectors are identical, the end of the text was not read.
@@ -89,8 +89,8 @@ Findings:
 
 ## 4. Needle in a haystack (Priority 3): synthetic diagnostic
 
-Method: `scripts/experiments/needle_in_haystack.py` → `evaluation/needle_results.json`, heatmap
-`evaluation/needle_heatmap.svg`.
+Method: `scripts/experiments/needle_in_haystack.py` → `docs/evidence/needle_results.json`, heatmap
+`docs/evidence/needle_heatmap.svg`.
 - **Haystack:** real, licensed place descriptions on neutral topics (museums, parks), filtered so they contain no clue
   words.
 - **Needle:** one constructed sentence (mirror-covered ceiling; railway bridge in front of a waterfall; tidal island
@@ -144,7 +144,7 @@ Method: `scripts/experiments/description_pilot.py`.
 - Nothing is invented or padded. Places with little source material stay short: median 1,091 chars on dev, so many
   pilot places never reach the larger caps. Actual lengths are recorded.
 
-**Dev** (n = 22 queries; the decision was fixed in `evaluation/description_decision_frozen.json` before held-out):
+**Dev** (n = 22 queries; the decision was fixed in `docs/evidence/description_decision_frozen.json` before held-out):
 
 | Variant | Hit@1 | Hit@5 | Hit@10 | Hit@20 | MRR | Better / worse queries vs B | Indexing tokens (60 docs) |
 |---|---|---|---|---|---|---|---|
@@ -198,11 +198,11 @@ It was evaluated against the production index, both with the query instruction:
 - **Activated 17 Dec, 12:10 IST.** The previous index stays on disk for rollback.
 - **Regressions:** two Marathi Discover queries now lose to generic town records (Pune, Panhalekaji), and seed test
   Hit@20 fell slightly.
-- Record: `evaluation/index_decision_v20261217T063519Z.json`.
+- Record: `docs/evidence/index_decision_v20261217T063519Z.json`.
 
 ## 6. Embedding dimension (Priority 6): keep 2048
 
-Method: `scripts/experiments/dimension_ablation.py` → `evaluation/dimension_ablation.json`. Cached vectors only, with
+Method: `scripts/experiments/dimension_ablation.py` → `docs/evidence/dimension_ablation.json`. Cached vectors only, with
 **no model calls**. Query and document vectors are prefix-truncated and re-normalised, which matches the server's
 `dimensions` output exactly.
 
@@ -234,7 +234,7 @@ scale, so **2048 stays**.
   log.
 
 **Short vs detailed memories (synthetic diagnostic):** `scripts/experiments/long_memory_eval.py` →
-`evaluation/long_memory_results.json`.
+`docs/evidence/long_memory_results.json`.
 - No naturally long memories with ground truth were available: every web-sourced Recall query is a short paraphrase.
 - So each real Recall query (n = 47, all splits) was kept verbatim and surrounded with generic, place-neutral personal
   narrative written for this test in the query's language ("we went in the school holidays...", food, family). Nothing
