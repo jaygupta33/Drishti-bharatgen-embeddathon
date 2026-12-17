@@ -206,6 +206,16 @@ Detailed documents:
 - **Does not fix that exact query** (Dharavi and Mazagaon Court have no Wikidata ID); spelling correction or query
   rewriting would need another model, which the rules forbid.
 
+### 2.1c Tamil-script report and the city-name hint (17 Dec, ~15:40 IST)
+- **Report:** "ஏக் ஈஸி ஜகா ஜஹான் பே ஹம் தியான் கர் சாகே அவுர் மும்பை மை ஹோ" gave wrong results. That text is **Hindi written in
+  Tamil letters**, not Tamil; Param 2 can't read it (results: gymkhanas, art gallery). Real Tamil works.
+- **Second cause, all languages:** naming Mumbai in a Mumbai-scoped query pulls results to city pages. Measured:
+  "a quiet place to meditate in Mumbai" → North Mumbai, Tower of Silence; without it → Global Vipassana Pagoda, Chaitya
+  Bhoomi, Kanheri Caves. Same in Hindi ("मुंबई में …") and Tamil ("…, மும்பையில்" → North Mumbai; without → Pagoda).
+- **Fix (display only, ranking untouched):** in Mumbai scope, when location detection finds Mumbai, show a hint with a
+  "Remove it and search again" button that visibly removes the city word (and a linking word) from the box and searches.
+  The redundant "Search near Mumbai?" chip is hidden in that case. `frontend/src/components/CityNameHint.tsx`.
+
 ## 2.2 Nationwide list expansion: stopped
 The 1,650-place nationwide Wikipedia-list candidate was not activated and is no longer pursued, as the Mumbai brief
 asked. Only Greater Mumbai places from the lists were kept.

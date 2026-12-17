@@ -120,6 +120,11 @@ Before any search, Discover shows the places in the current scope.
   a note asks for one or two more details (what it looked like, what you did, what was nearby). It never changes the
   results. Example: "koi dhyan karne ki jagha" gave near-tied scores with Dharavi first; "dhyan karne ki shaant jagah"
   puts Global Vipassana Pagoda first.
+- **City-name hint (Mumbai scope):** if the description names Mumbai itself (in any script: "Mumbai", "Bombay",
+  "मुंबई", "மும்பை"), a note explains that the scope switch already does that and naming the city pulls results toward
+  general city pages. A **"Remove it and search again"** button deletes the city name (and a linking word like "in" or
+  "में") from the box, visibly, and searches again. Measured: "a quiet place to meditate in Mumbai" → North Mumbai first;
+  without "in Mumbai" → Global Vipassana Pagoda first. The same happens in Hindi and Tamil.
 - **Ranking note** under the results: "Ranked by direct cosine similarity among N of 2,179 indexed places that pass
   your confirmed filters."
 
@@ -495,6 +500,7 @@ Metrics, in plain words:
 | **Distances** | Straight-line, not road distance or time | No routing service | Self-hosted OSRM (§14) |
 | **Facts for questions** | Rule-based (name keywords, OSM proximity); can be wrong or missing | No model allowed to read text for facts | Curated facts; Wikidata properties |
 | **Photos** | 1,482 of 3,076 places have one | Only reusable licences are shown | More Commons matching |
+| **Transliterated text** | Hindi written in Tamil (or other non-native) script, e.g. "ஏக் ஈஸி ஜகா ஜஹான் பே ஹம் தியான் கர் சாகே", gives unrelated results | Param 2 reads Tamil script as Tamil; the words aren't Tamil. Transliteration models are not allowed | Write in Tamil, Hindi (Devanagari) or Hinglish (Latin letters) |
 | **Languages** | UI in 3 languages; Tamil, Kannada, Malayalam, Telugu, Bengali queries are untested or weak; Hinglish barely measured | Time and data | Native-speaker test sets |
 | **Evaluation** | No independent user study; paraphrased and team-written queries | Time | A volunteer study |
 | **OSM features** | 325 of 461 map cells fetched | Public Overpass servers overloaded | Refetch or a self-hosted extract |

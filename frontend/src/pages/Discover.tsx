@@ -3,6 +3,7 @@ import { api, ApiError } from '../api'
 import FilterBar, { emptyFilters, originOf, toApiFilters, type FilterState } from '../components/FilterBar'
 import Explore from '../components/Explore'
 import QueryHint from '../components/QueryHint'
+import CityNameHint, { mentionsScopeCity } from '../components/CityNameHint'
 import Results, { DetectedChips, StateBanner } from '../components/Results'
 import { EXAMPLES, EXAMPLES_MUMBAI, t, type Lang } from '../i18n'
 import { ScopeContext } from '../scope'
@@ -49,8 +50,10 @@ export default function Discover({ lang, coverage, onOpen, onSimilar, gate }: { 
       {!res && <Explore lang={lang} coverage={coverage} onOpen={onOpen} />}
       {res && <Results lang={lang} cards={res.results} origin={originOf(f)} onOpen={onOpen} onSimilar={onSimilar} onSearchArea={searchArea}
         header={<>
-          {!hideDetected && <DetectedChips lang={lang} found={res.detected_locations} onApply={applyDetected} onDismiss={() => setHideDetected(true)} />}
+          {!hideDetected && <DetectedChips lang={lang} found={(res.detected_locations || []).filter(d => d !== mentionsScopeCity(res.detected_locations, scope))} onApply={applyDetected} onDismiss={() => setHideDetected(true)} />}
           <StateBanner s={res} />
+          {mentionsScopeCity(res.detected_locations, scope) && <CityNameHint lang={lang} hit={mentionsScopeCity(res.detected_locations, scope)!} query={searched}
+            onFix={text => { setQ(text); run(text) }} />}
           <QueryHint lang={lang} query={searched} cards={res.results} />
           <p className="muted small">Ranked by direct cosine similarity among {res.eligible_count} of {res.indexed_count} indexed places that pass your confirmed filters. {res.distance_note ?? ''}</p>
         </>} />}

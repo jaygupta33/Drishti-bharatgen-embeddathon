@@ -2,6 +2,7 @@ import { useContext, useMemo, useState } from 'react'
 import { api, ApiError } from '../api'
 import FilterBar, { emptyFilters, toApiFilters, type FilterState } from '../components/FilterBar'
 import QueryHint from '../components/QueryHint'
+import CityNameHint, { mentionsScopeCity } from '../components/CityNameHint'
 import Results, { DetectedChips, StateBanner } from '../components/Results'
 import { EXAMPLES, EXAMPLES_MUMBAI, t, type Lang } from '../i18n'
 import { ScopeContext } from '../scope'
@@ -103,8 +104,10 @@ export default function Recall({ lang, coverage, onOpen, gate }: { lang: Lang; c
       {err && <p className="error" role="alert">{err}</p>}
       {res && <Results lang={lang} cards={res.results} onOpen={onOpen} qLabels={qLabels} onConfirm={pid => confirm(pid, 'this_is_the_place')} onSearchArea={searchArea}
         header={<>
-          {!hideDetected && !region && <DetectedChips lang={lang} found={res.detected_locations} onApply={applyDetected} onDismiss={() => setHideDetected(true)} />}
+          {!hideDetected && !region && <DetectedChips lang={lang} found={(res.detected_locations || []).filter(d => d !== mentionsScopeCity(res.detected_locations, scope))} onApply={applyDetected} onDismiss={() => setHideDetected(true)} />}
           <StateBanner s={res} />
+          {mentionsScopeCity(res.detected_locations, scope) && <CityNameHint lang={lang} hit={mentionsScopeCity(res.detected_locations, scope)!} query={searched}
+            onFix={text => { setQ(text); run(text) }} />}
           <QueryHint lang={lang} query={searched} cards={res.results} />
           <div className="refine">
             <p className="counts"><b>{res.remaining}</b> {t('candidates', lang)} in the top-{res.pool_size} pool

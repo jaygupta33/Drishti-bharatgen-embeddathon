@@ -1,6 +1,6 @@
 # Drishti (दृष्टि): everything in one file
 
-*Generated 17 Dec 2026, 15:37 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
+*Generated 17 Dec 2026, 15:44 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
 Part 2 is the current status and to-do list; Part 3 is how to run it; the appendices are the detailed documents
 copied verbatim. Drishti was called **Pata** until 17 Dec 2026, so older documents in the appendices use that name.*
 
@@ -131,6 +131,11 @@ Before any search, Discover shows the places in the current scope.
   a note asks for one or two more details (what it looked like, what you did, what was nearby). It never changes the
   results. Example: "koi dhyan karne ki jagha" gave near-tied scores with Dharavi first; "dhyan karne ki shaant jagah"
   puts Global Vipassana Pagoda first.
+- **City-name hint (Mumbai scope):** if the description names Mumbai itself (in any script: "Mumbai", "Bombay",
+  "मुंबई", "மும்பை"), a note explains that the scope switch already does that and naming the city pulls results toward
+  general city pages. A **"Remove it and search again"** button deletes the city name (and a linking word like "in" or
+  "में") from the box, visibly, and searches again. Measured: "a quiet place to meditate in Mumbai" → North Mumbai first;
+  without "in Mumbai" → Global Vipassana Pagoda first. The same happens in Hindi and Tamil.
 - **Ranking note** under the results: "Ranked by direct cosine similarity among N of 2,179 indexed places that pass
   your confirmed filters."
 
@@ -506,6 +511,7 @@ Metrics, in plain words:
 | **Distances** | Straight-line, not road distance or time | No routing service | Self-hosted OSRM (§14) |
 | **Facts for questions** | Rule-based (name keywords, OSM proximity); can be wrong or missing | No model allowed to read text for facts | Curated facts; Wikidata properties |
 | **Photos** | 1,482 of 3,076 places have one | Only reusable licences are shown | More Commons matching |
+| **Transliterated text** | Hindi written in Tamil (or other non-native) script, e.g. "ஏக் ஈஸி ஜகா ஜஹான் பே ஹம் தியான் கர் சாகே", gives unrelated results | Param 2 reads Tamil script as Tamil; the words aren't Tamil. Transliteration models are not allowed | Write in Tamil, Hindi (Devanagari) or Hinglish (Latin letters) |
 | **Languages** | UI in 3 languages; Tamil, Kannada, Malayalam, Telugu, Bengali queries are untested or weak; Hinglish barely measured | Time and data | Native-speaker test sets |
 | **Evaluation** | No independent user study; paraphrased and team-written queries | Time | A volunteer study |
 | **OSM features** | 325 of 461 map cells fetched | Public Overpass servers overloaded | Refetch or a self-hosted extract |
@@ -739,6 +745,16 @@ These are local routes, not provider endpoints.
 - **Change 2, hint:** fewer than 5 words, or top-5 scores within 0.02 → "add a detail or two" note. Display only.
 - **Does not fix that exact query** (Dharavi and Mazagaon Court have no Wikidata ID); spelling correction or query
   rewriting would need another model, which the rules forbid.
+
+### 2.1c Tamil-script report and the city-name hint (17 Dec, ~15:40 IST)
+- **Report:** "ஏக் ஈஸி ஜகா ஜஹான் பே ஹம் தியான் கர் சாகே அவுர் மும்பை மை ஹோ" gave wrong results. That text is **Hindi written in
+  Tamil letters**, not Tamil; Param 2 can't read it (results: gymkhanas, art gallery). Real Tamil works.
+- **Second cause, all languages:** naming Mumbai in a Mumbai-scoped query pulls results to city pages. Measured:
+  "a quiet place to meditate in Mumbai" → North Mumbai, Tower of Silence; without it → Global Vipassana Pagoda, Chaitya
+  Bhoomi, Kanheri Caves. Same in Hindi ("मुंबई में …") and Tamil ("…, மும்பையில்" → North Mumbai; without → Pagoda).
+- **Fix (display only, ranking untouched):** in Mumbai scope, when location detection finds Mumbai, show a hint with a
+  "Remove it and search again" button that visibly removes the city word (and a linking word) from the box and searches.
+  The redundant "Search near Mumbai?" chip is hidden in that case. `frontend/src/components/CityNameHint.tsx`.
 
 ## 2.2 Nationwide list expansion: stopped
 The 1,650-place nationwide Wikipedia-list candidate was not activated and is no longer pursued, as the Mumbai brief
