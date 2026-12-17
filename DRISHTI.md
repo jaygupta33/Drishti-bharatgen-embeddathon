@@ -1406,10 +1406,15 @@ Measured numbers are in [`evaluation/`](evaluation/README.md).
 |---|---|---|
 | **Coverage is partial** | 2,179 searchable places in 8 states, 185 in Greater Mumbai, all from open data; a place missing from the data is a clear no-match, never a guess | Most small local places (neighbourhood temples, markets, stalls) have no open description yet. This is the main limit (README section 4) |
 | **Small local places are under-described** | One whole-place description per place from Wikivoyage, Wikipedia and Wikidata | Open sources describe famous places in more detail than local ones |
+| **Similar places can outrank the target** | Results are shown as *possible candidates* with source text and photo, so users can check | e.g. Gateway of India vs the adjacent Ferry Wharf; Powai Lake vs Tulsi and Vihar lakes |
+| **Very short queries tie** | The site suggests adding details when a query is under 5 words or the top scores are within 0.02 | "A place to meditate" alone is ambiguous |
+| **Hinglish and romanised text** | The original text is sent unchanged | Barely measured; no transliteration (not allowed by the competition rules) |
 | **Gibberish detection is approximate** | Rule check + similarity floor 0.52 (0 of 305 real queries refused in testing); a "show anyway" button | Strings of Indian-script letters that are not words (e.g. "कखगघ चछजझ") can still score above the floor |
 | **No calibrated "no match" signal** | Results always say "possible candidates" | Needs more labelled queries to calibrate |
 | **Distances are straight-line** | Labelled as such, with a directions link | Road distance is a future plan |
+| **Evaluation is not independent** | Real numbers with per-language n; web queries leakage-checked | Test queries were written by the team with AI help; no user study yet |
 | **Photos** | Only CC0 / public domain / CC BY / CC BY-SA, with author and licence | Many places have no photo |
+| **Query text goes to the API** | A privacy note on every page says so; query text is never logged or stored; GPS never sent | The provider's own retention policy is not documented |
 
 ### Design decisions
 
