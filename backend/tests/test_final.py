@@ -292,3 +292,16 @@ def test_recall_accepts_multi_paragraph_memory_and_rejects_over_limit():
         main.RecallIn(query="x" * (config.MAX_RECALL_CHARS + 1))
     with __import__("pytest").raises(Exception):
         main.QueryIn(query="x" * (config.MAX_QUERY_CHARS + 1))  # Discover keeps the short limit
+
+
+def test_mumbai_boundary_scope():
+    from backend.app.services.geo_boundary import available, in_mumbai
+    if not available():
+        import pytest
+        pytest.skip("boundary file not present")
+    assert in_mumbai(18.922, 72.8347)          # Gateway of India
+    assert in_mumbai(18.951, 72.811)           # Girgaon Chowpatty (on the shore, within tolerance)
+    assert not in_mumbai(18.9633, 72.9315)     # Elephanta: separate nearby destination, outside Greater Mumbai
+    assert not in_mumbai(19.186, 72.975)       # Thane
+    assert not in_mumbai(19.077, 72.998)       # Vashi, Navi Mumbai
+    assert not in_mumbai(18.75, 73.40)         # Lonavala
