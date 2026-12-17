@@ -17,7 +17,7 @@ Measured numbers are in [`evaluation/`](../evaluation/README.md).
 | **Distances are straight-line** | Labelled as such, with a directions link | Road distance is a future plan |
 | **Evaluation is not independent** | Real numbers with per-language n; web queries leakage-checked | Test queries were written by the team with AI help; no user study yet |
 | **Photos** | Only CC0 / public domain / CC BY / CC BY-SA, with author and licence | Many places have no photo |
-| **Query text goes to the API** | Users acknowledge this before the first search; query text is never logged or stored; GPS never sent | The provider's own retention policy is not documented |
+| **Query text goes to the API** | A privacy note on every page says so; query text is never logged or stored; GPS never sent | The provider's own retention policy is not documented |
 
 ## Design decisions
 

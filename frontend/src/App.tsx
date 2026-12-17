@@ -24,8 +24,6 @@ export default function App() {
   const [health, setHealth] = useState<Awaited<ReturnType<typeof api.health>> | null>(null)
   const [detail, setDetail] = useState<string | null>(null)
   const [twinRef, setTwinRef] = useState<Card | null>(null)
-  const [ack, setAck] = useState(() => sessionStorage.getItem('pata.ack') === '1')
-  const [needAck, setNeedAck] = useState(false)
 
   useEffect(() => { localStorage.setItem('pata.lang', lang); document.documentElement.lang = lang }, [lang])
   useEffect(() => {
@@ -38,7 +36,7 @@ export default function App() {
   }, [])
 
   const twinOn = health?.features?.twin !== false  // organizer disable switch (server-side PATA_FEATURE_TWIN)
-  const gate = () => { if (ack) return true; setNeedAck(true); return false }
+  const gate = () => true  // no acknowledgement step: users can search straight away (privacy note shown below)
   const openSimilar = async (id: string) => {
     setDetail(null)
     try { const d = await api.place(id); setTwinRef(d); setTab('twin') } catch { /* ignore */ }
@@ -81,12 +79,6 @@ export default function App() {
           {!health.param2.configured && <>Param 2 API is not configured, so new semantic searches cannot run. Drishti has no fallback model.</>}
         </div>
       )}
-      {(!ack || needAck) && (
-        <div className={`privacy ${needAck ? 'attention' : ''}`} role="note">
-          <p>{t('privacy', lang)}</p>
-          <button onClick={() => { setAck(true); setNeedAck(false); sessionStorage.setItem('pata.ack', '1') }}>{t('understood', lang)}</button>
-        </div>
-      )}
       {(
         <div className="scope-row" role="radiogroup" aria-label={t('scopeLabel', lang)}>
           <span className="small muted">{t('scopeLabel', lang)}:</span>
@@ -110,7 +102,7 @@ export default function App() {
       </main>
       </ScopeContext.Provider>
       {detail && <PlaceDetail id={detail} lang={lang} onClose={() => setDetail(null)} onSimilar={twinOn ? openSimilar : undefined} />}
-      <footer>Drishti · BharatGen Embeddathon 2026 prototype · Data: Wikivoyage, Wikipedia (CC BY-SA), Wikidata (CC0), © OpenStreetMap contributors (ODbL), Wikimedia Commons · Distances are straight-line.</footer>
+      <footer><p className="privacy-note">{t('privacy', lang)}</p>Drishti · BharatGen Embeddathon 2026 prototype · Data: Wikivoyage, Wikipedia (CC BY-SA), Wikidata (CC0), © OpenStreetMap contributors (ODbL), Wikimedia Commons · Distances are straight-line.</footer>
     </div>
   )
 }

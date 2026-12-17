@@ -144,12 +144,13 @@ export const EXAMPLES: Record<'discover' | 'recall', { text: string; lang: strin
 }
 
 // Mumbai pilot examples (shown when the scope is "Mumbai pilot"). Each was run through the real API with Param 2 on
-// 17 Dec 2026 (docs/demo_examples_mumbai.md) and returned a plausible place. Showcase only, NOT evaluation data.
+// 17 Dec 2026 and returned a plausible place (Discover: Juhu Beach first, evaluation/languages22/handout_results.json).
+// Showcase only, NOT evaluation data.
 export const EXAMPLES_MUMBAI = {
   discover: [
-    { text: 'शाम को समुद्र किनारे टहलने की जगह, जहाँ लोग दीवार पर बैठकर सूरज डूबता देखते हैं', lang: 'Hindi' },
-    { text: 'A seaside promenade for an evening walk where people sit on the sea wall and watch the sunset', lang: 'English' },
-    { text: 'गॉथिक शैलीतील जुन्या दगडी इमारती आणि घड्याळाचा मनोरा', lang: 'Marathi' },
+    { text: 'एक मशहूर समुद्र तट जहाँ खाने के बहुत सारे स्टॉल हैं।', lang: 'Hindi' },
+    { text: 'பல உணவுக் கடைகள் உள்ள ஒரு பிரபலமான கடற்கரை.', lang: 'Tamil' },
+    { text: 'A popular beach with many food stalls.', lang: 'English' },
   ],
   recall: [
     { text: 'समुद्रात एक दर्गा होता, तिथे जायला अरुंद रस्ता होता आणि भरतीच्या वेळी तो पाण्याखाली जातो', lang: 'Marathi' },

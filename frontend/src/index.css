@@ -313,3 +313,5 @@ footer { border-top-color: var(--line); }
 .more-langs { font: inherit; font-size: .8rem; font-weight: 700; border: 1px solid var(--line); border-radius: 999px;
   padding: .2rem .4rem; background: var(--surface, #fff); color: var(--ink); max-width: 7.5rem; cursor: pointer; }
 .more-langs.on { background: var(--primary); color: #1c2026; border-color: var(--primary); }
+
+footer .privacy-note { margin: 0 0 .4rem; }

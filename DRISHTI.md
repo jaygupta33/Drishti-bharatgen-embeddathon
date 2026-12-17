@@ -99,7 +99,7 @@ Before any search, Discover shows the places in the current scope.
 ### 3.2 Discover: find places to experience
 - **Input:** a free-text description (up to 1,000 characters) in any language.
 - **Example chips** change with the scope:
-  - **Mumbai:** a Hindi seaside walk, an English sea-wall promenade, Marathi Gothic buildings. Each was checked with
+  - **Mumbai:** "a popular beach with many food stalls" in Hindi, Tamil and English (all return Juhu Beach first). Each was checked with
     real Param 2 calls.
   - **All regions:** nationwide examples.
 - **Filters you confirm** (nothing is inferred silently):
@@ -207,7 +207,7 @@ Opens from any card or marker and slides in from the right. It shows:
   - Keyboard focus rings, ARIA labels, and radio-group semantics for the scope switch.
   - The map zooms on scroll only after you click it, so scrolling the page never zooms the map.
 - **Mobile:** below 860 px a list/map toggle appears and the layout stacks.
-- **Privacy notice:** shown before the first search. It must be acknowledged once per browser session.
+- **Privacy notice:** shown at the foot of every page. It does not block searching.
 
 ### 3.8 Behaviour when things go wrong
 | Situation | What the user sees | What still works |
@@ -1320,7 +1320,7 @@ Measured numbers are in [`evaluation/`](evaluation/README.md).
 | **Distances are straight-line** | Labelled as such, with a directions link | Road distance is a future plan |
 | **Evaluation is not independent** | Real numbers with per-language n; web queries leakage-checked | Test queries were written by the team with AI help; no user study yet |
 | **Photos** | Only CC0 / public domain / CC BY / CC BY-SA, with author and licence | Many places have no photo |
-| **Query text goes to the API** | Users acknowledge this before the first search; query text is never logged or stored; GPS never sent | The provider's own retention policy is not documented |
+| **Query text goes to the API** | A privacy note on every page says so; query text is never logged or stored; GPS never sent | The provider's own retention policy is not documented |
 
 ### Design decisions
 

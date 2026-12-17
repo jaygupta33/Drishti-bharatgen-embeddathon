@@ -246,7 +246,7 @@ The database and index are not committed; the pipeline rebuilds them. To deploy 
 
 ## 11. Privacy
 
-Search text is sent to Param 2 to make an embedding, and users acknowledge this before their first search. It is never
+Search text is sent to Param 2 to make an embedding; a privacy note at the foot of every page says so. It is never
 logged or stored. GPS is optional, used only for distance filters, and never sent to the model. Map tiles and photos load
 from OpenStreetMap and Wikimedia. Feedback is anonymous and never changes the index. Only public places are included.
 
