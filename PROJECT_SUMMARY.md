@@ -1,6 +1,6 @@
 # Pata: project summary (done and to do)
 
-*Updated 17 Dec 2026, ~12:15 IST. Deadline: 17 Dec 2026, **18:00 IST**, when API access also ends. Feature freeze is
+*Updated 17 Dec 2026, ~13:05 IST. Deadline: 17 Dec 2026, **18:00 IST**, when API access also ends. Feature freeze is
 planned for about **15:00 IST**.*
 
 Pata is a BharatGen Embeddathon 2026 entry. It helps people find public places in India by **describing** them, in
@@ -120,15 +120,30 @@ Detailed documents:
 
 ---
 
-## 2. What is still to do
+## 2. Current status and what is still to do
 
-### 2.1 Done since the last update
-- The full index with ~1,024-token descriptions was built (945,914 tokens), evaluated against production and **activated**.
+### 2.1 Live right now (13:05 IST)
+- **Demo:** http://127.0.0.1:8765, healthy.
+- **Live index:** `v20261217T063519Z`, 2,129 searchable places with ~1,024-token descriptions, activated 12:10 IST.
+- **Rollback:** the previous index `v20261216T164408Z` and a database copy from before the switch are kept.
+- **Tests:** all 27 pass.
 
-### 2.2 Optional, only if time allows before the freeze
-- 464 searchable places still use short descriptions because their Wikipedia articles weren't downloaded in time
-  (the machine slept overnight). They could be fetched and re-embedded, re-embedding only the texts that changed,
-  followed by a re-evaluation.
+### 2.2 In progress (background jobs; the live demo is not touched)
+| Job | State | Purpose |
+|---|---|---|
+| Download the **464 missing Wikipedia articles** | ~375 / 464 done | Give those places the longer descriptions (they still use short text) |
+| **Wikipedia "List of ..." coverage** | Lists collected; fetching Wikidata details and intros | **1,650 new places** from 40 state-specific Wikipedia lists (temples, forts, monuments, caves, lakes, dams, peaks, beaches, museums, palaces) |
+
+By state: Maharashtra 416, Kerala 484, Tamil Nadu 257, Karnataka 221, Uttarakhand 99, Rajasthan 77, Goa 57,
+Himachal Pradesh 39.
+
+**Plan:**
+1. Rebuild the place records on a **copy** of the database.
+2. Write the longer descriptions where articles exist.
+3. Build a candidate index (dry-run cost first; estimate about 200–400k tokens).
+4. Evaluate it against the live index.
+5. **Activate only if end-to-end results improve, and only if this finishes by 14:30 IST.** Otherwise the current live
+   index stays for submission.
 
 ### 2.3 Before submission (by ~15:00 IST freeze)
 - Final test run and a manual browser walkthrough of Discover, Recall (short and long memory) and Twin.
@@ -138,7 +153,21 @@ Detailed documents:
   - Put the final competition key in `.env` if a new one is issued.
 - Optional: a real-phone check (touch, pinch zoom).
 
-### 2.4 Known open limitations (documented, not fixable before the deadline)
+### 2.4 Issues we are facing now
+| Issue | Impact | What we are doing |
+|---|---|---|
+| **The machine slept overnight**, twice (~05:00–06:20 and ~09:00–11:50 IST) | Downloads stopped for hours, so the long-description build was ~3.5 hours late and 464 places got short text | Keep the machine awake and online until submission |
+| **Wikipedia rate limits** | Full article text comes one page per request, ~6 s each; parallel jobs slow each other | Jobs run in sequence; places without articles keep short text |
+| **Wikidata query timeouts** (SPARQL) | Some state/category searches fail | Per-district fallback, and now Wikipedia list pages, which need no SPARQL |
+| **Most missing evaluation places are villages, towns or hills** (Kuldhara, Longewala, Diveagar, Kundadri, Venur, ...), which the category-based expansion skipped; ~8 are on no open source at all (Jivdani Mata temple, Khadshi waterfall, ...) | Coverage stays the main limit on Recall | Wikipedia lists add many monuments and temples, but not villages. Truly local places have no open, licensed source. Review sites (Google Maps, TripAdvisor) don't permit reuse |
+| **New places with short or thin text** (dams, minor peaks) can crowd out better matches | Earlier, adding short-text places raised coverage but lowered accuracy among found places | Every new index is evaluated against the live one before activation |
+| **Two regressions in the live index**: two Marathi Discover queries now lose to generic town pages; web test-split MRR 0.132 → 0.119 | Discover is slightly worse for some generic "near a town" queries | Documented; not fixable without re-ranking, which the rules forbid |
+| **Long, rambling memories** dilute the embedding (MRR 0.36 → 0.04–0.12 in a synthetic test) | Recall works best with short, distinctive details | UI tip; LLM clue extraction and fusion are not allowed |
+| **API key usage limits** | About 1.93M tokens used so far; running out would stop live searches | Each build re-embeds only changed text; dry-run cost check before every build |
+| **Organizer answers not received** (pre-start work, Twin's stored vectors, keeping vectors after the API window) | Compliance is disclosed but not confirmed | `docs/organizer_questions.md` must be sent by the team |
+| **Time:** freeze at 15:00 IST, deadline at 18:00 IST | Little room for new work | No new features; only the list coverage candidate, with a 14:30 go/no-go |
+
+### 2.5 Known open limitations (documented, not fixable before the deadline)
 - **No independent user evaluation.** All web queries are paraphrases written with model help.
 - **Hinglish is effectively unmeasured:** no natural Hinglish travel text was found on readable public sites.
 - **No-match calibration is unreliable** (too little dev data), so results stay "possible candidates".
