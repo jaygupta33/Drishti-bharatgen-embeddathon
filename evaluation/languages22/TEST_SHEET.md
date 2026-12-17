@@ -1,0 +1,367 @@
+# Drishti language test sheet (22 languages + English)
+
+**How to test:** open Drishti → Discover → select **Mumbai pilot** → set **Kind of result** to **Everything** → paste a query → Search.
+Write down where the expected place appears (1st, 2nd, 3rd, …). Our own results are in `QUERIES_AND_RESULTS.md`.
+
+Queries were written by the team with AI help and are **not yet checked by native speakers**. If you speak a language, please
+also note whether the query reads naturally (confidence: high / medium / low = how sure we are of the translation).
+
+## The 10 queries in English
+
+| # | English meaning | Expected place |
+|---|---|---|
+| A | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |
+| B | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |
+| C | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |
+| D | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |
+| E | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |
+| F | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |
+| G | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |
+| H | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |
+| P1 | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |
+| P2 | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |
+
+## English (en) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | A huge stone archway on the waterfront where tourist boats leave for an island. | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | An old house that is now a museum, where Gandhi used to stay. | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | A popular beach with many food stalls. | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Hindi (hi) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | शहर के अंदर जंगल में चट्टानों को काटकर बनी बौद्ध गुफाएँ, भिक्षुओं के कमरे और खंभों वाला एक बड़ा प्रार्थना कक्ष। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | समुद्र किनारे पत्थर का एक विशाल मेहराबदार द्वार, जहाँ से पर्यटकों की नावें एक द्वीप के लिए निकलती हैं। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | समुद्र के किनारे एक लंबी घुमावदार सड़क, जहाँ लोग शाम को समुद्री दीवार पर बैठते हैं; रात में स्ट्रीट लाइटें हार जैसी दिखती हैं। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | गणेश जी का एक बहुत प्रसिद्ध मंदिर, जहाँ लोग लंबी कतारों में खड़े रहते हैं, खासकर मंगलवार को। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | शहर में एक झील, चारों ओर हरी पहाड़ियाँ, पानी में मगरमच्छ और टहलने के लिए रास्ता। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | गुंबद वाली पुरानी इमारत में एक बड़ा संग्रहालय, प्राचीन मूर्तियाँ और लघु चित्र, चारों ओर बगीचा। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | तंग गलियों वाला बाज़ार, पुरानी चीज़ें, पुराने ग्रामोफ़ोन, पीतल का सामान और सेकंड-हैंड माल से भरा। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | एक पुराना घर जो अब संग्रहालय है, जहाँ गांधीजी ठहरा करते थे। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | एक मशहूर समुद्र तट जहाँ खाने के बहुत सारे स्टॉल हैं। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | समुद्र में एक सफ़ेद दरगाह, जहाँ एक सँकरे रास्ते से जाते हैं, जो ज्वार के समय पानी में डूब जाता है। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Marathi (mr) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | शहरातील जंगलात खडक कोरून केलेली बौद्ध लेणी, भिक्षूंच्या खोल्या आणि खांबांचे मोठे प्रार्थनागृह. | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | समुद्रकिनारी दगडाची एक भव्य कमान, जिथून पर्यटकांच्या बोटी एका बेटाकडे जातात. | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | समुद्रालगतचा लांब वळणदार रस्ता, जिथे लोक संध्याकाळी समुद्राच्या भिंतीवर बसतात; रात्री दिवे हारासारखे दिसतात. | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | गणपतीचे एक अतिशय प्रसिद्ध मंदिर, जिथे लोक लांब रांगेत उभे राहतात, विशेषतः मंगळवारी. | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | शहरातील एक तलाव, भोवती हिरव्या टेकड्या, पाण्यात मगरी आणि फिरण्यासाठी वाट. | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | घुमट असलेल्या जुन्या इमारतीतील मोठे संग्रहालय, प्राचीन शिल्पे आणि लघुचित्रे, भोवती बाग. | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | अरुंद गल्ल्यांचा बाजार, जुन्या वस्तू, जुने ग्रामोफोन, पितळेच्या वस्तू आणि सेकंड-हँड माल भरलेला. | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | एक जुने घर जे आता संग्रहालय आहे, जिथे गांधीजी राहत असत. | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | खाण्याचे अनेक स्टॉल असलेला एक लोकप्रिय समुद्रकिनारा. | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | समुद्रात एक पांढरा दर्गा, तिथे एका अरुंद वाटेने जातात, जी भरतीच्या वेळी पाण्याखाली जाते. | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Tamil (ta) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | நகரத்திற்குள் உள்ள காட்டில் பாறையைக் குடைந்து செய்த பௌத்த குகைகள், துறவிகளின் அறைகள் மற்றும் தூண்கள் கொண்ட பெரிய பிரார்த்தனை மண்டபம். | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | கடற்கரையில் உள்ள ஒரு பெரிய கல் வளைவு, அங்கிருந்து சுற்றுலாப் படகுகள் ஒரு தீவுக்குச் செல்கின்றன. | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | கடலோரம் உள்ள நீண்ட வளைந்த சாலை, மாலையில் மக்கள் கடல் சுவரில் அமர்வார்கள்; இரவில் தெருவிளக்குகள் ஒரு மாலை போலத் தெரியும். | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | மிகவும் பிரபலமான ஒரு விநாயகர் கோவில், அங்கு மக்கள் நீண்ட வரிசையில் நிற்கிறார்கள், குறிப்பாக செவ்வாய்க்கிழமைகளில். | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | நகரத்தில் உள்ள ஒரு ஏரி, சுற்றிலும் பச்சை மலைகள், நீரில் முதலைகள் மற்றும் நடப்பதற்கு ஒரு பாதை. | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | குவிமாடம் கொண்ட பழைய கட்டடத்தில் ஒரு பெரிய அருங்காட்சியகம், பழங்கால சிற்பங்கள் மற்றும் நுண்ணோவியங்கள், சுற்றிலும் தோட்டம். | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | குறுகிய சந்துகள் கொண்ட ஒரு சந்தை, பழம்பொருட்கள், பழைய கிராமபோன்கள், பித்தளைப் பொருட்கள் மற்றும் பழைய பொருட்கள் நிறைந்தது. | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | இப்போது அருங்காட்சியகமாக உள்ள ஒரு பழைய வீடு, காந்தி அங்கு தங்குவது வழக்கம். | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | பல உணவுக் கடைகள் உள்ள ஒரு பிரபலமான கடற்கரை. | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | கடலில் ஒரு வெள்ளை தர்கா, அங்கு ஒரு குறுகிய பாதை வழியாக செல்ல வேண்டும், அது அலை ஏற்றத்தின் போது நீரில் மூழ்கிவிடும். | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Telugu (te) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | నగరంలోని అడవిలో రాతిని తొలిచి చేసిన బౌద్ధ గుహలు, భిక్షువుల గదులు మరియు స్తంభాలతో కూడిన పెద్ద ప్రార్థనా మందిరం. | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | సముద్ర తీరంలో ఒక పెద్ద రాతి తోరణం, అక్కడి నుండి పర్యాటక పడవలు ఒక ద్వీపానికి బయలుదేరుతాయి. | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | సముద్రం పక్కన ఒక పొడవైన వంపు రోడ్డు, సాయంత్రం ప్రజలు సముద్రపు గోడపై కూర్చుంటారు; రాత్రి వీధి దీపాలు హారంలా కనిపిస్తాయి. | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | చాలా ప్రసిద్ధమైన వినాయకుడి గుడి, అక్కడ ప్రజలు పొడవైన వరుసలలో నిలబడతారు, ముఖ్యంగా మంగళవారాలు. | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | నగరంలో ఒక సరస్సు, చుట్టూ పచ్చని కొండలు, నీటిలో మొసళ్లు మరియు నడవడానికి ఒక దారి. | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | గుమ్మటం ఉన్న పాత భవనంలో ఒక పెద్ద మ్యూజియం, ప్రాచీన శిల్పాలు మరియు సూక్ష్మ చిత్రాలు, చుట్టూ తోట. | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | ఇరుకైన సందులతో కూడిన మార్కెట్, పురాతన వస్తువులు, పాత గ్రామఫోన్లు, ఇత్తడి వస్తువులు మరియు పాత సామాన్లతో నిండి ఉంటుంది. | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | ఇప్పుడు మ్యూజియంగా ఉన్న ఒక పాత ఇల్లు, అక్కడ గాంధీజీ బస చేసేవారు. | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | చాలా ఆహార దుకాణాలు ఉన్న ఒక ప్రసిద్ధ సముద్ర తీరం. | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | సముద్రంలో ఒక తెల్లని దర్గా, అక్కడికి ఒక ఇరుకైన దారి గుండా వెళ్ళాలి, అది ఆటుపోట్ల సమయంలో నీటిలో మునిగిపోతుంది. | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Kannada (kn) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | ನಗರದೊಳಗಿನ ಕಾಡಿನಲ್ಲಿ ಬಂಡೆಯನ್ನು ಕೊರೆದು ಮಾಡಿದ ಬೌದ್ಧ ಗುಹೆಗಳು, ಭಿಕ್ಷುಗಳ ಕೋಣೆಗಳು ಮತ್ತು ಕಂಬಗಳಿರುವ ದೊಡ್ಡ ಪ್ರಾರ್ಥನಾ ಮಂದಿರ. | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | ಸಮುದ್ರ ತೀರದಲ್ಲಿರುವ ದೊಡ್ಡ ಕಲ್ಲಿನ ಕಮಾನು, ಅಲ್ಲಿಂದ ಪ್ರವಾಸಿ ದೋಣಿಗಳು ಒಂದು ದ್ವೀಪಕ್ಕೆ ಹೊರಡುತ್ತವೆ. | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | ಸಮುದ್ರದ ಪಕ್ಕದ ಉದ್ದವಾದ ಬಾಗಿದ ರಸ್ತೆ, ಸಂಜೆ ಜನರು ಸಮುದ್ರದ ಗೋಡೆಯ ಮೇಲೆ ಕುಳಿತುಕೊಳ್ಳುತ್ತಾರೆ; ರಾತ್ರಿ ಬೀದಿ ದೀಪಗಳು ಹಾರದಂತೆ ಕಾಣುತ್ತವೆ. | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | ಬಹಳ ಪ್ರಸಿದ್ಧವಾದ ಗಣೇಶನ ದೇವಸ್ಥಾನ, ಅಲ್ಲಿ ಜನರು ಉದ್ದನೆಯ ಸಾಲುಗಳಲ್ಲಿ ನಿಲ್ಲುತ್ತಾರೆ, ವಿಶೇಷವಾಗಿ ಮಂಗಳವಾರ. | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | ನಗರದಲ್ಲಿರುವ ಒಂದು ಸರೋವರ, ಸುತ್ತಲೂ ಹಸಿರು ಬೆಟ್ಟಗಳು, ನೀರಿನಲ್ಲಿ ಮೊಸಳೆಗಳು ಮತ್ತು ನಡೆಯಲು ಒಂದು ದಾರಿ. | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | ಗುಮ್ಮಟವಿರುವ ಹಳೆಯ ಕಟ್ಟಡದಲ್ಲಿ ದೊಡ್ಡ ವಸ್ತುಸಂಗ್ರಹಾಲಯ, ಪ್ರಾಚೀನ ಶಿಲ್ಪಗಳು ಮತ್ತು ಕಿರುಚಿತ್ರಕಲೆಗಳು, ಸುತ್ತಲೂ ಉದ್ಯಾನ. | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | ಕಿರಿದಾದ ಓಣಿಗಳ ಮಾರುಕಟ್ಟೆ, ಪುರಾತನ ವಸ್ತುಗಳು, ಹಳೆಯ ಗ್ರಾಮಫೋನ್‌ಗಳು, ಹಿತ್ತಾಳೆ ವಸ್ತುಗಳು ಮತ್ತು ಹಳೆಯ ಸಾಮಾನುಗಳಿಂದ ತುಂಬಿದೆ. | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | ಈಗ ವಸ್ತುಸಂಗ್ರಹಾಲಯವಾಗಿರುವ ಒಂದು ಹಳೆಯ ಮನೆ, ಅಲ್ಲಿ ಗಾಂಧೀಜಿ ತಂಗುತ್ತಿದ್ದರು. | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | ಅನೇಕ ಆಹಾರ ಮಳಿಗೆಗಳಿರುವ ಜನಪ್ರಿಯ ಸಮುದ್ರ ತೀರ. | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | ಸಮುದ್ರದಲ್ಲಿರುವ ಬಿಳಿಯ ದರ್ಗಾ, ಅಲ್ಲಿಗೆ ಕಿರಿದಾದ ದಾರಿಯಲ್ಲಿ ಹೋಗಬೇಕು, ಅದು ಉಬ್ಬರದ ಸಮಯದಲ್ಲಿ ನೀರಿನಲ್ಲಿ ಮುಳುಗುತ್ತದೆ. | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Malayalam (ml) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | നഗരത്തിനുള്ളിലെ കാട്ടിൽ പാറ തുരന്നുണ്ടാക്കിയ ബുദ്ധ ഗുഹകൾ, സന്യാസിമാരുടെ മുറികളും തൂണുകളുള്ള വലിയ പ്രാർത്ഥനാ ഹാളും. | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | കടൽത്തീരത്ത് ഒരു വലിയ കൽകമാനം, അവിടെനിന്ന് വിനോദസഞ്ചാരികളുടെ ബോട്ടുകൾ ഒരു ദ്വീപിലേക്ക് പോകുന്നു. | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | കടലിനരികിലെ നീണ്ട വളഞ്ഞ റോഡ്, വൈകുന്നേരം ആളുകൾ കടൽഭിത്തിയിൽ ഇരിക്കും; രാത്രി തെരുവുവിളക്കുകൾ ഒരു മാല പോലെ കാണാം. | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | വളരെ പ്രശസ്തമായ ഒരു ഗണപതി ക്ഷേത്രം, അവിടെ ആളുകൾ നീണ്ട ക്യൂവിൽ നിൽക്കുന്നു, പ്രത്യേകിച്ച് ചൊവ്വാഴ്ചകളിൽ. | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | നഗരത്തിലെ ഒരു തടാകം, ചുറ്റും പച്ച കുന്നുകൾ, വെള്ളത്തിൽ മുതലകൾ, നടക്കാൻ ഒരു പാത. | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | താഴികക്കുടമുള്ള പഴയ കെട്ടിടത്തിൽ ഒരു വലിയ മ്യൂസിയം, പുരാതന ശില്പങ്ങളും മിനിയേച്ചർ ചിത്രങ്ങളും, ചുറ്റും പൂന്തോട്ടം. | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | ഇടുങ്ങിയ ഇടവഴികളുള്ള ഒരു ചന്ത, പുരാവസ്തുക്കൾ, പഴയ ഗ്രാമഫോണുകൾ, പിച്ചള സാധനങ്ങൾ, പഴയ സാധനങ്ങൾ നിറഞ്ഞത്. | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | ഇപ്പോൾ മ്യൂസിയമായ ഒരു പഴയ വീട്, അവിടെ ഗാന്ധിജി താമസിക്കാറുണ്ടായിരുന്നു. | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | ധാരാളം ഭക്ഷണശാലകളുള്ള ഒരു പ്രശസ്തമായ കടൽത്തീരം. | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | കടലിലുള്ള ഒരു വെളുത്ത ദർഗ, ഇടുങ്ങിയ ഒരു വഴിയിലൂടെ അവിടെ എത്താം, അത് വേലിയേറ്റ സമയത്ത് വെള്ളത്തിനടിയിലാകും. | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Bengali (bn) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | শহরের ভেতরের জঙ্গলে পাথর কেটে তৈরি বৌদ্ধ গুহা, ভিক্ষুদের ঘর আর স্তম্ভওয়ালা একটি বড় প্রার্থনা কক্ষ। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | সমুদ্রের ধারে পাথরের একটি বিশাল তোরণ, যেখান থেকে পর্যটকদের নৌকা একটি দ্বীপে যায়। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | সমুদ্রের ধারে একটি লম্বা বাঁকানো রাস্তা, সন্ধ্যায় লোকেরা সমুদ্রের দেয়ালে বসে; রাতে রাস্তার আলো হারের মতো দেখায়। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | গণেশের একটি খুব বিখ্যাত মন্দির, যেখানে লোকেরা লম্বা লাইনে দাঁড়ায়, বিশেষ করে মঙ্গলবারে। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | শহরের মধ্যে একটি হ্রদ, চারপাশে সবুজ পাহাড়, জলে কুমির আর হাঁটার জন্য একটি পথ। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | গম্বুজওয়ালা পুরোনো ভবনে একটি বড় জাদুঘর, প্রাচীন ভাস্কর্য আর ক্ষুদ্র চিত্রকলা, চারপাশে বাগান। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | সরু গলির একটি বাজার, পুরোনো জিনিস, পুরোনো গ্রামোফোন, পিতলের জিনিস আর পুরোনো মালপত্রে ভরা। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | একটি পুরোনো বাড়ি যা এখন জাদুঘর, যেখানে গান্ধীজি থাকতেন। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | অনেক খাবারের দোকানসহ একটি জনপ্রিয় সমুদ্রসৈকত। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | সমুদ্রের মধ্যে একটি সাদা দরগাহ, যেখানে একটি সরু পথ দিয়ে যেতে হয়, যা জোয়ারের সময় পানির নিচে ডুবে যায়। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Gujarati (gu) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | શહેરની અંદરના જંગલમાં ખડક કોતરીને બનાવેલી બૌદ્ધ ગુફાઓ, ભિક્ષુઓના ઓરડા અને થાંભલાવાળો મોટો પ્રાર્થના ખંડ. | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | દરિયાકિનારે પથ્થરનો એક વિશાળ કમાનવાળો દરવાજો, જ્યાંથી પ્રવાસીઓની હોડીઓ એક ટાપુ તરફ જાય છે. | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | દરિયા કિનારે એક લાંબો વળાંકવાળો રસ્તો, જ્યાં લોકો સાંજે દરિયાની દીવાલ પર બેસે છે; રાત્રે સ્ટ્રીટ લાઇટ હાર જેવી દેખાય છે. | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | ગણપતિનું એક ખૂબ પ્રખ્યાત મંદિર, જ્યાં લોકો લાંબી કતારમાં ઊભા રહે છે, ખાસ કરીને મંગળવારે. | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | શહેરમાં એક તળાવ, ચારે બાજુ લીલી ટેકરીઓ, પાણીમાં મગર અને ચાલવા માટે રસ્તો. | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | ઘુમ્મટવાળી જૂની ઇમારતમાં એક મોટું સંગ્રહાલય, પ્રાચીન શિલ્પો અને લઘુચિત્રો, આસપાસ બગીચો. | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | સાંકડી ગલીઓવાળું બજાર, એન્ટિક વસ્તુઓ, જૂના ગ્રામોફોન, પિત્તળની વસ્તુઓ અને જૂના સામાનથી ભરેલું. | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | એક જૂનું ઘર જે હવે સંગ્રહાલય છે, જ્યાં ગાંધીજી રોકાતા હતા. | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | ઘણા ખાણીપીણીના સ્ટોલ ધરાવતો એક લોકપ્રિય દરિયાકિનારો. | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | દરિયામાં એક સફેદ દરગાહ, જ્યાં સાંકડા રસ્તેથી જવાય છે, જે ભરતી વખતે પાણીમાં ડૂબી જાય છે. | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Punjabi (pa) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | ਸ਼ਹਿਰ ਦੇ ਅੰਦਰ ਜੰਗਲ ਵਿੱਚ ਚੱਟਾਨ ਕੱਟ ਕੇ ਬਣਾਈਆਂ ਬੋਧੀ ਗੁਫ਼ਾਵਾਂ, ਭਿਕਸ਼ੂਆਂ ਦੇ ਕਮਰੇ ਅਤੇ ਥੰਮ੍ਹਾਂ ਵਾਲਾ ਇੱਕ ਵੱਡਾ ਪ੍ਰਾਰਥਨਾ ਹਾਲ। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | ਸਮੁੰਦਰ ਕੰਢੇ ਪੱਥਰ ਦਾ ਇੱਕ ਵਿਸ਼ਾਲ ਮਹਿਰਾਬੀ ਦਰਵਾਜ਼ਾ, ਜਿੱਥੋਂ ਸੈਲਾਨੀਆਂ ਦੀਆਂ ਕਿਸ਼ਤੀਆਂ ਇੱਕ ਟਾਪੂ ਵੱਲ ਜਾਂਦੀਆਂ ਹਨ। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | ਸਮੁੰਦਰ ਦੇ ਨਾਲ ਇੱਕ ਲੰਮੀ ਮੁੜਵੀਂ ਸੜਕ, ਜਿੱਥੇ ਲੋਕ ਸ਼ਾਮ ਨੂੰ ਸਮੁੰਦਰੀ ਕੰਧ ਤੇ ਬੈਠਦੇ ਹਨ; ਰਾਤ ਨੂੰ ਗਲੀ ਦੀਆਂ ਬੱਤੀਆਂ ਹਾਰ ਵਰਗੀਆਂ ਲੱਗਦੀਆਂ ਹਨ। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | ਗਣੇਸ਼ ਜੀ ਦਾ ਇੱਕ ਬਹੁਤ ਮਸ਼ਹੂਰ ਮੰਦਰ, ਜਿੱਥੇ ਲੋਕ ਲੰਮੀਆਂ ਕਤਾਰਾਂ ਵਿੱਚ ਖੜ੍ਹੇ ਹੁੰਦੇ ਹਨ, ਖ਼ਾਸ ਕਰਕੇ ਮੰਗਲਵਾਰ ਨੂੰ। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | ਸ਼ਹਿਰ ਵਿੱਚ ਇੱਕ ਝੀਲ, ਆਲੇ-ਦੁਆਲੇ ਹਰੀਆਂ ਪਹਾੜੀਆਂ, ਪਾਣੀ ਵਿੱਚ ਮਗਰਮੱਛ ਅਤੇ ਤੁਰਨ ਲਈ ਇੱਕ ਰਸਤਾ। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | ਗੁੰਬਦ ਵਾਲੀ ਪੁਰਾਣੀ ਇਮਾਰਤ ਵਿੱਚ ਇੱਕ ਵੱਡਾ ਅਜਾਇਬ ਘਰ, ਪ੍ਰਾਚੀਨ ਮੂਰਤੀਆਂ ਅਤੇ ਛੋਟੇ ਚਿੱਤਰ, ਆਲੇ-ਦੁਆਲੇ ਬਾਗ਼। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | ਤੰਗ ਗਲੀਆਂ ਵਾਲਾ ਬਾਜ਼ਾਰ, ਪੁਰਾਣੀਆਂ ਚੀਜ਼ਾਂ, ਪੁਰਾਣੇ ਗ੍ਰਾਮੋਫ਼ੋਨ, ਪਿੱਤਲ ਦਾ ਸਮਾਨ ਅਤੇ ਸੈਕੰਡ-ਹੈਂਡ ਮਾਲ ਨਾਲ ਭਰਿਆ। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | ਇੱਕ ਪੁਰਾਣਾ ਘਰ ਜੋ ਹੁਣ ਅਜਾਇਬ ਘਰ ਹੈ, ਜਿੱਥੇ ਗਾਂਧੀ ਜੀ ਠਹਿਰਦੇ ਸਨ। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | ਬਹੁਤ ਸਾਰੇ ਖਾਣੇ ਦੇ ਸਟਾਲਾਂ ਵਾਲਾ ਇੱਕ ਮਸ਼ਹੂਰ ਸਮੁੰਦਰੀ ਕੰਢਾ। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | ਸਮੁੰਦਰ ਵਿੱਚ ਇੱਕ ਚਿੱਟੀ ਦਰਗਾਹ, ਜਿੱਥੇ ਇੱਕ ਤੰਗ ਰਸਤੇ ਰਾਹੀਂ ਜਾਂਦੇ ਹਨ, ਜੋ ਜਵਾਰ ਵੇਲੇ ਪਾਣੀ ਹੇਠ ਡੁੱਬ ਜਾਂਦਾ ਹੈ। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Odia (or) — translation confidence: medium
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | ସହର ଭିତରେ ଜଙ୍ଗଲରେ ପଥର କାଟି ତିଆରି ବୌଦ୍ଧ ଗୁମ୍ଫା, ଭିକ୍ଷୁମାନଙ୍କ ବଖରା ଏବଂ ସ୍ତମ୍ଭ ଥିବା ଏକ ବଡ଼ ପ୍ରାର୍ଥନା ହଲ୍। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | ସମୁଦ୍ର କୂଳରେ ପଥରର ଏକ ବିଶାଳ ତୋରଣ, ଯେଉଁଠାରୁ ପର୍ଯ୍ୟଟକଙ୍କ ଡଙ୍ଗା ଏକ ଦ୍ୱୀପକୁ ଯାଏ। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | ସମୁଦ୍ର କଡ଼ରେ ଏକ ଲମ୍ବା ବଙ୍କା ରାସ୍ତା, ସନ୍ଧ୍ୟାରେ ଲୋକମାନେ ସମୁଦ୍ର କାନ୍ଥ ଉପରେ ବସନ୍ତି; ରାତିରେ ରାସ୍ତା ଆଲୁଅ ହାର ପରି ଦେଖାଯାଏ। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | ଗଣେଶଙ୍କର ଏକ ବହୁତ ପ୍ରସିଦ୍ଧ ମନ୍ଦିର, ଯେଉଁଠି ଲୋକମାନେ ଲମ୍ବା ଧାଡ଼ିରେ ଠିଆ ହୁଅନ୍ତି, ବିଶେଷକରି ମଙ୍ଗଳବାର। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | ସହରରେ ଏକ ହ୍ରଦ, ଚାରିପାଖେ ସବୁଜ ପାହାଡ଼, ପାଣିରେ କୁମ୍ଭୀର ଏବଂ ଚାଲିବା ପାଇଁ ଏକ ରାସ୍ତା। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | ଗମ୍ବୁଜ ଥିବା ପୁରୁଣା କୋଠାରେ ଏକ ବଡ଼ ସଂଗ୍ରହାଳୟ, ପ୍ରାଚୀନ ମୂର୍ତ୍ତି ଏବଂ କ୍ଷୁଦ୍ର ଚିତ୍ର, ଚାରିପାଖେ ବଗିଚା। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | ସରୁ ଗଳି ଥିବା ଏକ ବଜାର, ପୁରାତନ ଜିନିଷ, ପୁରୁଣା ଗ୍ରାମୋଫୋନ୍, ପିତ୍ତଳ ଜିନିଷ ଓ ପୁରୁଣା ମାଲରେ ଭରା। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | ଏକ ପୁରୁଣା ଘର ଯାହା ଏବେ ସଂଗ୍ରହାଳୟ, ଯେଉଁଠି ଗାନ୍ଧିଜୀ ରହୁଥିଲେ। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | ଅନେକ ଖାଦ୍ୟ ଷ୍ଟଲ ଥିବା ଏକ ଲୋକପ୍ରିୟ ସମୁଦ୍ର କୂଳ। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | ସମୁଦ୍ର ମଧ୍ୟରେ ଏକ ଧଳା ଦରଗାହ, ଯେଉଁଠିକୁ ଏକ ସରୁ ରାସ୍ତାରେ ଯିବାକୁ ପଡ଼େ, ଯାହା ଜୁଆର ସମୟରେ ପାଣି ତଳେ ବୁଡ଼ିଯାଏ। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Assamese (as) — translation confidence: medium
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | চহৰৰ ভিতৰৰ হাবিত শিল কাটি নিৰ্মাণ কৰা বৌদ্ধ গুহা, ভিক্ষুসকলৰ কোঠা আৰু খুঁটা থকা এটা ডাঙৰ প্ৰাৰ্থনা কক্ষ। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | সাগৰৰ পাৰত শিলৰ এটা বিশাল তোৰণ, য'ৰ পৰা পৰ্যটকৰ নাওবোৰ এটা দ্বীপলৈ যায়। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | সাগৰৰ কাষত এটা দীঘল বেঁকা ৰাস্তা, সন্ধিয়া মানুহে সাগৰৰ দেৱালত বহে; ৰাতি পথৰ লাইটবোৰ হাৰৰ দৰে দেখা যায়। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | গণেশৰ এটা অতি বিখ্যাত মন্দিৰ, য'ত মানুহে দীঘল শাৰীত থিয় হয়, বিশেষকৈ মঙলবাৰে। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | চহৰৰ ভিতৰত এটা হ্ৰদ, চাৰিওফালে সেউজীয়া পাহাৰ, পানীত কুম্ভীৰ আৰু খোজ কাঢ়িবলৈ এটা পথ। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | গম্বুজ থকা পুৰণি অট্টালিকাত এটা ডাঙৰ সংগ্ৰহালয়, প্ৰাচীন ভাস্কৰ্য আৰু ক্ষুদ্ৰ চিত্ৰ, চাৰিওফালে বাগিচা। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | ঠেক গলিৰ এখন বজাৰ, পুৰণি সামগ্ৰী, পুৰণি গ্ৰামোফোন, পিতলৰ বস্তু আৰু পুৰণি মালেৰে ভৰা। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | এটা পুৰণি ঘৰ যিটো এতিয়া সংগ্ৰহালয়, য'ত গান্ধীজী থাকিছিল। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | বহুতো খাদ্যৰ দোকান থকা এখন জনপ্ৰিয় সাগৰৰ পাৰ। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | সাগৰৰ মাজত এটা বগা দৰগাহ, য'লৈ এটা ঠেক বাটেৰে যাব লাগে, যিটো জোৱাৰৰ সময়ত পানীৰ তলত ডুব যায়। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Nepali (ne) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | सहरभित्रको जङ्गलमा चट्टान काटेर बनाइएका बौद्ध गुफाहरू, भिक्षुहरूका कोठा र खम्बा भएको ठूलो प्रार्थना कक्ष। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | समुद्र किनारमा ढुङ्गाको एउटा विशाल तोरण, जहाँबाट पर्यटकका डुङ्गाहरू एउटा टापुतिर जान्छन्। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | समुद्रको छेउमा एउटा लामो घुमाउरो सडक, जहाँ मानिसहरू साँझ समुद्री पर्खालमा बस्छन्; रातमा सडकबत्तीहरू माला जस्तै देखिन्छन्। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | गणेशको एउटा धेरै प्रसिद्ध मन्दिर, जहाँ मानिसहरू लामो लाइनमा उभिन्छन्, विशेषगरी मङ्गलबार। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | सहरमा एउटा ताल, वरिपरि हरिया पहाडहरू, पानीमा गोही र हिँड्नका लागि बाटो। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | गुम्बज भएको पुरानो भवनमा एउटा ठूलो संग्रहालय, प्राचीन मूर्तिहरू र लघुचित्रहरू, वरिपरि बगैँचा। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | साँघुरा गल्लीहरू भएको बजार, पुराना सामान, पुराना ग्रामोफोन, पित्तलका सामान र सेकेन्ड-ह्यान्ड मालले भरिएको। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | एउटा पुरानो घर जुन अहिले संग्रहालय हो, जहाँ गान्धीजी बस्ने गर्थे। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | धेरै खानेकुराका पसलहरू भएको एउटा लोकप्रिय समुद्री किनार। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | समुद्रमा एउटा सेतो दरगाह, जहाँ साँघुरो बाटोबाट जानुपर्छ, जुन ज्वारभाटाको बेला पानीमुनि डुब्छ। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Urdu (ur) — translation confidence: high
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | شہر کے اندر جنگل میں چٹان کاٹ کر بنائی گئی بدھ غاریں، بھکشوؤں کے کمرے اور ستونوں والا ایک بڑا عبادت خانہ۔ | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | سمندر کے کنارے پتھر کا ایک بہت بڑا محرابی دروازہ، جہاں سے سیاحوں کی کشتیاں ایک جزیرے کی طرف جاتی ہیں۔ | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | سمندر کے ساتھ ایک لمبی خمدار سڑک، جہاں لوگ شام کو سمندری دیوار پر بیٹھتے ہیں؛ رات کو سڑک کی بتیاں ہار جیسی لگتی ہیں۔ | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | گنیش جی کا ایک بہت مشہور مندر، جہاں لوگ لمبی قطاروں میں کھڑے ہوتے ہیں، خاص طور پر منگل کو۔ | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | شہر میں ایک جھیل، چاروں طرف ہری پہاڑیاں، پانی میں مگرمچھ اور چلنے کے لیے ایک راستہ۔ | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | گنبد والی پرانی عمارت میں ایک بڑا عجائب گھر، قدیم مجسمے اور چھوٹی تصویریں، چاروں طرف باغ۔ | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | تنگ گلیوں والا بازار، نوادرات، پرانے گراموفون، پیتل کی چیزیں اور پرانے سامان سے بھرا ہوا۔ | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | ایک پرانا گھر جو اب عجائب گھر ہے، جہاں گاندھی جی ٹھہرا کرتے تھے۔ | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | ایک مشہور ساحل سمندر جہاں کھانے کے بہت سے اسٹال ہیں۔ | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | سمندر میں ایک سفید درگاہ، جہاں ایک تنگ راستے سے جاتے ہیں، جو جوار کے وقت پانی میں ڈوب جاتا ہے۔ | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Sanskrit (sa) — translation confidence: medium
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | नगरस्य अन्तः वने शिलां खनित्वा निर्मिताः बौद्धगुहाः, भिक्षूणां प्रकोष्ठाः स्तम्भयुक्तः महान् प्रार्थनाकक्षः च। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | समुद्रतटे शिलामयं विशालं तोरणम्, यतः पर्यटकानां नौकाः द्वीपं प्रति गच्छन्ति। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | समुद्रस्य समीपे दीर्घः वक्रः मार्गः, यत्र जनाः सायङ्काले समुद्रभित्तौ उपविशन्ति; रात्रौ मार्गदीपाः हारः इव दृश्यन्ते। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | गणेशस्य अतीव प्रसिद्धं मन्दिरम्, यत्र जनाः दीर्घपङ्क्तिषु तिष्ठन्ति, विशेषतः मङ्गलवासरे। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | नगरे एकः सरोवरः, परितः हरिताः पर्वताः, जले मकराः, भ्रमणाय मार्गः च। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | गुम्बजयुक्ते प्राचीने भवने महत् सङ्ग्रहालयम्, प्राचीनाः मूर्तयः लघुचित्राणि च, परितः उद्यानम्। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | सङ्कीर्णवीथीनाम् आपणः, पुरातनवस्तुभिः, प्राचीनग्रामोफोनैः, पित्तलवस्तुभिः पुरातनद्रव्यैः च पूर्णः। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | एकं प्राचीनं गृहं यत् इदानीं सङ्ग्रहालयम् अस्ति, यत्र गान्धिमहोदयः निवसति स्म। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | बहुभिः भोजनापणैः युक्तं प्रसिद्धं समुद्रतटम्। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | समुद्रे एकं श्वेतं दरगाहस्थानम्, यत्र सङ्कीर्णेन मार्गेण गम्यते, यः ज्वारकाले जले निमज्जति। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Konkani (gom) — translation confidence: medium
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | शारांतल्या रानांत फातर कोरून केल्लीं बौद्ध गुंफा, भिक्षूंच्यो कुडी आनी खांब आशिल्लो व्हडलो प्रार्थना सालो. | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | दर्यादेगेर फातराची एक व्हडली कमान, थंयच्यान पर्यटकांच्यो बोटी एका जुंव्याक वतात. | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | दर्या कुशीक एक लांब वळणाचो रस्तो, थंय लोक सांजेचे दर्याच्या वण्टीर बसतात; रातीं दिवे हारा सारके दिसतात. | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | गणपतीचें एक भोव प्रसिद्ध देवूळ, थंय लोक लांब रांगेंत उबे रावतात, खास करून मंगळारा. | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | शारांतलें एक तळें, भोंवतणी पाचवे दोंगर, उदकांत मगरी आनी भोंवपाक एक वाट. | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | घुमट आशिल्ल्या पोरन्या इमारतींत एक व्हडलें वस्तुसंग्रहालय, पुर्विल्ल्यो मूर्ती आनी ल्हान चित्रां, भोंवतणी बाग. | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | अरूंद गल्ल्यांचो बाजार, पोरन्यो वस्तू, पोरने ग्रामोफोन, पितळेच्यो वस्तू आनी जुनो माल हांणी भरिल्लो. | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | एक पोरनें घर जें आतां वस्तुसंग्रहालय आसा, थंय गांधीजी रावताले. | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | खूब खाणाचे स्टॉल आशिल्लें एक प्रसिद्ध दर्यादेगें. | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | दर्यांत एक धवो दर्गा, थंय एका अरूंद वाटेन वतात, जी भरतीच्या वेळार उदकाखाला बुडटा. | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Maithili (mai) — translation confidence: medium
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | शहरक भीतर जंगल मे पाथर काटि क' बनाओल बौद्ध गुफा, भिक्षु सभक कोठरी आ खम्भा बला एकटा पैघ प्रार्थना कक्ष। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | समुद्रक कात मे पाथरक एकटा विशाल तोरण, जतय सँ पर्यटकक नाव एकटा द्वीप दिस जाइत अछि। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | समुद्रक कात मे एकटा नमहर घुमावदार सड़क, जतय लोक साँझ मे समुद्रक देबाल पर बैसैत अछि; राति मे सड़कक बत्ती हार जकाँ देखाइत अछि। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | गणेशक एकटा बहुत प्रसिद्ध मंदिर, जतय लोक नमहर पाँती मे ठाढ़ रहैत अछि, खास क' मंगल दिन। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | शहर मे एकटा झील, चारू कात हरियर पहाड़ी, पानि मे घड़ियाल आ टहलबाक लेल एकटा बाट। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | गुम्बज बला पुरान भवन मे एकटा पैघ संग्रहालय, प्राचीन मूर्ति आ लघु चित्र, चारू कात बगीचा। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | पातर गली बला बजार, पुरान वस्तु, पुरान ग्रामोफोन, पीतरक समान आ पुरान माल सँ भरल। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | एकटा पुरान घर जे आब संग्रहालय अछि, जतय गांधीजी ठहरैत छलाह। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | एकटा प्रसिद्ध समुद्र तट जतय खाना-पीनाक बहुत रास दोकान अछि। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | समुद्र मे एकटा उज्जर दरगाह, जतय एकटा पातर बाट सँ जाइत छी, जे ज्वारक समय पानि मे डूबि जाइत अछि। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Dogri (doi) — translation confidence: medium
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | शैहर दे अंदर जंगल च पत्थर कट्टियै बनाई दियां बौद्ध गुफां, भिक्षुएं दे कमरे ते खंभें आह्ला इक बड्डा प्रार्थना हाल। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | समुंदर कंढै पत्थर दा इक बड्डा मेहराबी दरवाजा, जित्थुआं सैलानियें दियां किश्तियां इक टापू पासै जंदियां न। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | समुंदर दे कंढै इक लम्मी मुड़दी सड़क, जित्थै लोक संञां गी समुंदरी कंध उप्पर बौंदे न; रातीं सड़क दियां बत्तियां हार आंगर लगदियां न। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | गणेश जी दा इक बड़ा मशहूर मंदर, जित्थै लोक लम्मी कतारें च खड़ोंदे न, खास करियै मंगलवार गी। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | शैहर च इक झील, चौंह् पासै हरियां पहाड़ियां, पानी च मगरमच्छ ते टैह्लने आस्तै इक रस्ता। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | गुंबद आह्ली पराना इमारत च इक बड्डा अजायबघर, प्राचीन मूर्तियां ते निक्कियां तस्वीरां, चौंह् पासै बगीचा। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | भीड़ी गलियें आह्ला बजार, पराना समान, पराने ग्रामोफोन, पित्तल दियां चीजां ते पराने माल कन्नै भरोचे दा। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | इक पराना घर जेह्ड़ा हून अजायबघर ऐ, जित्थै गांधी जी ठैह्रदे हे। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | इक मशहूर समुंदरी कंढा जित्थै खाने दे मते स्टॉल न। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | समुंदर च इक चिट्टी दरगाह, जित्थै इक भीड़ी पगडंडी कन्नै जंदे न, जेह्ड़ी ज्वार बेल्लै पानी च डुब्बी जंदी ऐ। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Sindhi (sd) — translation confidence: medium
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | شهر جي اندر ٻيلي ۾ پٿر کوٽي ٺهيل ٻڌ غار، ڀڪشن جا ڪمرا ۽ ٿنڀن وارو هڪ وڏو عبادت هال. | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | سمنڊ جي ڪناري تي پٿر جو هڪ وڏو محراب وارو دروازو، جتان سياحن جون ٻيڙيون هڪ ٻيٽ ڏانهن وڃن ٿيون. | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | سمنڊ جي ڪناري هڪ ڊگهو ور وڪڙ وارو رستو، جتي ماڻهو شام جو سمنڊ جي ڀت تي ويهن ٿا؛ رات جو روڊ جون بتيون هار وانگر لڳن ٿيون. | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | گڻيش جو هڪ تمام مشهور مندر، جتي ماڻهو ڊگهين قطارن ۾ بيهن ٿا، خاص ڪري اڱاري تي. | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | شهر ۾ هڪ ڍنڍ، چوڌاري سائيون ٽڪريون، پاڻيءَ ۾ مانگر مڇ ۽ گهمڻ لاءِ هڪ رستو. | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | گنبذ واري پراڻي عمارت ۾ هڪ وڏو عجائب گهر، قديم مجسما ۽ ننڍيون تصويرون، چوڌاري باغ. | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | سوڙهين گهٽين وارو بازار، پراڻيون شيون، پراڻا گراموفون، پيتل جو سامان ۽ پراڻو مال سان ڀريل. | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | هڪ پراڻو گهر جيڪو هاڻي عجائب گهر آهي، جتي گانڌي جي رهندو هو. | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | گهڻن کاڌي جي اسٽالن وارو هڪ مشهور سمنڊ جو ڪنارو. | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | سمنڊ ۾ هڪ اڇي درگاهه، جتي هڪ سوڙهي رستي سان وڃبو آهي، جيڪو ڀرتيءَ وقت پاڻيءَ هيٺ ٻڏي ويندو آهي. | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Kashmiri (ks) — translation confidence: low
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | شہرٕ اندر جنگلس منٛز کٔنۍ ژٹِتھ بنیمژٕ بودھ غار، بِکشوَن ہٕنزٕ کُٹھ تہٕ تھمن وول اکھ بوڑ عبادت ہال۔ | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | سمندرٕ بٹھِ پیٹھ کٔنِہ ہُنٛد اکھ بوڑ محراب، یتہِ پیٹھٕ سیاحن ہٕنزٕ ناوٕ اکِس جزیرس کُن گژھان چھےٚ۔ | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | سمندرٕ کِنارِ اکھ زیٖٹھ وَلِتھ وَتھ، یتھ پیٹھ لُکھ شامس سمندرٕ دیوارِ پیٹھ بیہان چھِ؛ رٲژ ہٕنزٕ وَتِہ بَتِہ چھےٚ ہارٕ ہیوٚو باسان۔ | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | گنیشُن اکھ واریاہ مشہور مندر، یتھ منٛز لُکھ زیٖٹھن قطارن منٛز ووٚتھان چھِ، خاص کٔرِتھ بۄموارس۔ | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | شہرس منٛز اکھ نَاگ، چۄپارِ سبز پہاڑ، آبس منٛز نٔگرٕمٔچھ تہٕ پَکنہٕ خٲطرٕ اکھ وَتھ۔ | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | گنبدٕ والہِ پرانہِ عمارتس منٛز اکھ بوڑ عجائب گھر، قدیم مجسمہٕ تہٕ لۄکٕٹ تصویرٕ، چۄپارِ باغ۔ | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | تنگ گلین وول بازار، پرانہٕ چیز، پرانہٕ گراموفون، پیتلٕچ چیز تہٕ پرٲن سامان سٟتۍ بٔرِتھ۔ | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | اکھ پرون گرٕ یُس وۄنۍ عجائب گھر چھُ، یتھ منٛز گاندھی جی روزان اوس۔ | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | اکھ مشہور سمندری بٹھ یتھ پیٹھ کھیٚنہٕ چیٖزن ہٕنزٕ واریاہ دُکانہٕ چھےٚ۔ | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | سمندرس منٛز اکھ سفید درگاہ، یتھ تام اکھ تنگ وَتھ چھےٚ گژھان، یۄس جوارس وِزِ آبس منٛز ڈوبان چھےٚ۔ | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Bodo (brx) — translation confidence: low
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | नगरनि गेजेराव हाग्रायाव हाथायखौ खोमोर्नानै बानायनाय बौद्ध गुफाफोर, भिख्खुफोरनि खथाफोर आरो खाम्फा थानाय मोनसे गेदेर प्रार्थना खथा। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | सागोर बिथाव हाथायनि मोनसे गेदेर दरजा, जेराव निफ्राय फोरोमखां नावफोरा मोनसे द्वीपआव थांनो। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | सागोरनि बिथाव मोनसे गोलाव बेंखा लामा, जेराव सुबुंफोरा बेलासिनाव सागोरनि देवालआव जिरायो; हरनि समाव लामानि बात्तिफोरा माला बादि नुयो। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | गनेशनि मोनसे जोबोद मुंदांखा मन्दिर, जेराव सुबुंफोरा गोलाव सारियाव सोलोंयो, जोबोदनो मंगलबारआव। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | नगरआव मोनसे बिल, बिखौ गिदिंनानै गोथां हाजोफोर, दैयाव मोगोर आरो थाबायनो मोनसे लामा। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | गुम्बज थानाय गोजाम न'आव मोनसे गेदेर जादुघर, गोजाम मुर्तिफोर आरो फिसा सावगारिफोर, बिखौ गिदिंनानै बागान। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | गुसु गलिफोर थानाय मोनसे हाट, गोजाम मुवाफोर, गोजाम ग्रामोफोनफोर, पितलनि मुवाफोर आरो गोजाम मालफोरजों आबुं। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | मोनसे गोजाम न' जेवहा दा जादुघर, जेराव गान्धीजिआ थाखायो। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | गोबां जाहोनाय दोकान थानाय मोनसे मुंदांखा सागोर बिथा। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | सागोरनि गेजेराव मोनसे गुफुर दरगाह, जेरावनि गोसोम लामाजों थांनो जायो, जायखौ जोआर समाव दैनि सिंआव गोग्लैयो। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Manipuri (Bengali script) (mni) — translation confidence: low
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | সহরগী মনুংদা লৈবা লমদা নুং খাওদুনা শেমবা বৌদ্ধ গুহাশিং, ভিক্ষুশিংগী কোঠাশিং অমসুং য়ুম্ফম লৈবা অচৌবা প্রার্থনা হল অমা। | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | সমুদ্রগী মপানদা নুংগী অচৌবা তোরণ অমা, মফম অদুদগী পর্যটকশিংগী হিশিং দ্বীপ অমদা চৎলি। | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | সমুদ্রগী মনাক্তা লৈবা অশাংবা কোয়বা লম্বী অমা, মফম অদুদা মীয়াম্না নুমিদাংবৈরমদা সমুদ্রগী ফাকদা ফমগনি; অহিংদা লম্বীগী মমৈশিং লৈরাংগী মালা মান্নই। | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | গণেশগী য়াম্না মশকখ্রবা লাইশঙ অমা, মফম অদুদা মীয়াম্না অশাংবা লাইনদা লেপ্লি, খুদক্তা মঙ্গলবারদা। | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | সহরদা লৈবা পাত অমা, মরোমদা অশংবা চিংশিং, ঈশিংদা মগর অমসুং চৎনবগীদমক লম্বী অমা। | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | গম্বুজ লৈবা অরাইবা য়ুম অমদা অচৌবা মিউজিয়াম অমা, অরিবা মূর্তিশিং অমসুং অপিকপা লাইশিং, মরোমদা বাগান। | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | অপিকপা গলিশিং লৈবা কৈথেল অমা, অরিবা পোত্শক, অরিবা গ্রামোফোনশিং, পিতলগী পোত্শকশিং অমসুং অরিবা পোত্শকশিংনা থলবা। | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | হৌজিক মিউজিয়াম ওইরবা অরিবা য়ুম অমা, মফম অদুদা গান্ধীজীনা লৈরম্লি। | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | চিনজাক ফাওবা দুকান য়াম্না লৈবা, মীয়াম্না পাম্বা সমুদ্রগী মপান অমা। | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | সমুদ্রগী মনুংদা লৈবা অঙৌবা দরগাহ অমা, লম্বী অপিকপা অমনা চৎলি, মসি জোয়ারগী মতমদা ঈশিংগী মখাদা ডুবি। | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
+
+## Santali (Ol Chiki) (sat) — translation confidence: low
+
+| # | Query (copy this) | English meaning | Expected place | Your result |
+|---|---|---|---|---|
+| A | ᱱᱟᱜᱟᱨ ᱵᱷᱤᱛᱨᱤ ᱵᱤᱨ ᱨᱮ ᱫᱷᱤᱨᱤ ᱠᱚᱨᱚᱢ ᱛᱮ ᱵᱮᱱᱟᱣ ᱵᱩᱫᱷ ᱜᱩᱯᱷᱟ, ᱵᱷᱤᱠᱷᱭᱩ ᱠᱚᱣᱟᱜ ᱠᱩᱴᱤᱢ ᱟᱨ ᱠᱷᱟᱢᱵᱟ ᱢᱮᱱᱟᱜ ᱢᱤᱫᱴᱟᱹᱝ ᱢᱟᱨᱟᱝ ᱯᱨᱟᱨᱛᱷᱚᱱᱟ ᱦᱚᱞ | Buddhist caves cut into the rock inside a forest in the city, with monks' rooms and a big prayer hall with pillars. | Kanheri Caves |  |
+| B | ᱥᱟᱢᱩᱫᱽᱨᱚ ᱫᱷᱟᱨᱮ ᱨᱮ ᱫᱷᱤᱨᱤ ᱨᱮᱭᱟᱜ ᱢᱤᱫᱴᱟᱹᱝ ᱢᱟᱨᱟᱝ ᱫᱩᱣᱟᱨ, ᱚᱱᱰᱮ ᱠᱷᱚᱱ ᱯᱚᱨᱡᱚᱴᱚᱠ ᱠᱚᱣᱟᱜ ᱰᱚᱝᱜᱟ ᱢᱤᱫᱴᱟᱹᱝ ᱫᱤᱯ ᱛᱮ ᱥᱮᱱᱚᱜ ᱠᱟᱱᱟ | A huge stone archway on the waterfront where tourist boats leave for an island. | Gateway of India |  |
+| C | ᱥᱟᱢᱩᱫᱽᱨᱚ ᱫᱷᱟᱨᱮ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱡᱮᱞᱮᱧ ᱵᱟᱝᱠᱟ ᱦᱚᱨ, ᱚᱱᱰᱮ ᱦᱚᱲ ᱠᱚ ᱧᱤᱫᱟᱹ ᱥᱟᱢᱩᱫᱽᱨᱚ ᱵᱟᱹᱲᱤᱡ ᱨᱮ ᱫᱩᱲᱩᱯ ᱠᱟᱱᱟ ᱠᱚ; ᱧᱤᱫᱟᱹ ᱦᱚᱨ ᱵᱟᱛᱤ ᱦᱟᱨ ᱞᱮᱠᱟ ᱧᱮᱞᱚᱜ ᱠᱟᱱᱟ | A long curved road by the sea where people sit on the sea wall in the evening; at night the street lights look like a necklace. | Marine Drive |  |
+| D | ᱜᱚᱬᱮᱥ ᱨᱮᱭᱟᱜ ᱢᱤᱫᱴᱟᱹᱝ ᱟᱹᱰᱤ ᱧᱩᱛᱩᱢᱟᱱ ᱢᱚᱱᱫᱤᱨ, ᱚᱱᱰᱮ ᱦᱚᱲ ᱠᱚ ᱡᱮᱞᱮᱧ ᱛᱟᱹᱞᱤ ᱨᱮ ᱛᱤᱝᱜᱩ ᱠᱟᱱᱟ ᱠᱚ, ᱢᱟᱝᱜᱟᱞ ᱢᱟᱦᱟᱸ ᱨᱮ | A very famous Ganesh temple where people stand in long queues, especially on Tuesdays. | Shri Siddhivinayak Temple |  |
+| E | ᱱᱟᱜᱟᱨ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱫᱟᱦ, ᱜᱩᱴ ᱥᱮᱫ ᱦᱟᱹᱨᱭᱟᱹᱲ ᱵᱩᱨᱩ, ᱫᱟᱜ ᱨᱮ ᱠᱟᱹᱢᱵᱷᱤᱨ ᱟᱨ ᱥᱮᱱ ᱞᱟᱹᱜᱤᱫ ᱦᱚᱨ | A lake in the city with green hills around it, crocodiles in the water and a path for walking. | Powai Lake |  |
+| F | ᱜᱩᱢᱵᱚᱡ ᱢᱮᱱᱟᱜ ᱢᱟᱨᱮ ᱚᱲᱟᱜ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱢᱟᱨᱟᱝ ᱡᱟᱫᱩᱜᱷᱚᱨ, ᱢᱟᱨᱮ ᱢᱩᱨᱛᱤ ᱟᱨ ᱦᱩᱰᱤᱧ ᱪᱤᱛᱟᱹᱨ, ᱜᱩᱴ ᱥᱮᱫ ᱵᱟᱜᱟᱱ | A big museum in an old building with a dome, with ancient sculptures and miniature paintings, in a garden. | Chhatrapati Shivaji Maharaj Vastu Sangrahalaya |  |
+| G | ᱦᱤᱨᱤᱧ ᱜᱟᱞᱤ ᱢᱮᱱᱟᱜ ᱦᱟᱴ, ᱢᱟᱨᱮ ᱡᱤᱱᱤᱥ, ᱢᱟᱨᱮ ᱜᱽᱨᱟᱢᱚᱯᱷᱚᱱ, ᱯᱤᱛᱚᱞ ᱡᱤᱱᱤᱥ ᱟᱨ ᱢᱟᱨᱮ ᱢᱟᱞ ᱛᱮ ᱯᱮᱨᱮᱡ | A market of narrow lanes full of antiques, old gramophones, brass items and second-hand goods. | Chor Bazaar, Mumbai |  |
+| H | ᱢᱤᱫᱴᱟᱹᱝ ᱢᱟᱨᱮ ᱚᱲᱟᱜ ᱡᱟᱦᱟᱸ ᱫᱚ ᱱᱤᱛᱚᱜ ᱡᱟᱫᱩᱜᱷᱚᱨ, ᱚᱱᱰᱮ ᱜᱟᱸᱫᱷᱤ ᱡᱤ ᱛᱟᱦᱮᱸ ᱠᱟᱱ ᱛᱟᱦᱮᱸᱫ | An old house that is now a museum, where Gandhi used to stay. | Mani Bhavan Gandhi Sangrahalaya |  |
+| P1 | ᱟᱹᱰᱤ ᱡᱚᱢ ᱫᱚᱠᱟᱱ ᱢᱮᱱᱟᱜ-ᱟ ᱢᱤᱫᱴᱟᱹᱝ ᱧᱩᱛᱩᱢᱟᱱ ᱥᱟᱢᱩᱫᱽᱨᱚ ᱫᱷᱟᱨᱮ | A popular beach with many food stalls. | Juhu Beach or Girgaon Chowpatty |  |
+| P2 | ᱥᱟᱢᱩᱫᱽᱨᱚ ᱛᱟᱞᱟ ᱨᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱯᱩᱸᱰ ᱫᱚᱨᱜᱟᱦ, ᱚᱱᱰᱮ ᱢᱤᱫᱴᱟᱹᱝ ᱦᱤᱨᱤᱧ ᱦᱚᱨ ᱛᱮ ᱥᱮᱱᱚᱜ ᱠᱟᱱᱟ, ᱡᱟᱦᱟᱸ ᱫᱚ ᱡᱩᱣᱟᱨ ᱚᱠᱛᱚ ᱨᱮ ᱫᱟᱜ ᱞᱟᱛᱟᱨ ᱨᱮ ᱰᱩᱵᱟᱹᱜ ᱠᱟᱱᱟ | A white dargah in the sea, reached by a narrow walkway that goes under water at high tide. | Haji Ali Dargah |  |
