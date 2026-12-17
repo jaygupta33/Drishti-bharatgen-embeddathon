@@ -180,6 +180,10 @@ Detailed documents:
   system asks for it.
 - **No change** to search, filters, ranking or data. Checked in the browser in both themes (Discover and Recall); all
   29 tests pass.
+- **14:45 IST, at the user's request:**
+  - Removed the About & coverage page. Data credits stay in the footer and on every result.
+  - Restyled to the flat "paper" look from the team's redesign patches. Nunito is bundled with the app. The search box
+    is an index card, buttons are yellow and the header tabs are underlined.
 
 ### 2.2 Nationwide list expansion: stopped
 The 1,650-place nationwide Wikipedia-list candidate was not activated and is no longer pursued, as the Mumbai brief

@@ -48,10 +48,9 @@ export default function App() {
       <header>
         <div className="brand">
           <svg className="logo" viewBox="0 0 40 40" aria-hidden="true">
-            <defs><linearGradient id="dg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1f6f5c" /><stop offset=".55" stopColor="#2c8a6f" /><stop offset="1" stopColor="#d9692b" /></linearGradient></defs>
-            <path d="M20 2C11.7 2 5 8.5 5 16.6 5 27.5 20 38 20 38s15-10.5 15-21.4C35 8.5 28.3 2 20 2z" fill="url(#dg)" />
-            <path d="M9.5 16.5C12 12.2 15.8 10 20 10s8 2.2 10.5 6.5C28 20.8 24.2 23 20 23s-8-2.2-10.5-6.5z" fill="#fff" opacity=".95" />
-            <circle cx="20" cy="16.5" r="4.2" fill="#154d40" /><circle cx="21.4" cy="15.2" r="1.3" fill="#fff" />
+            <path d="M20 2.5C12 2.5 5.8 8.7 5.8 16.5 5.8 27 20 37.5 20 37.5S34.2 27 34.2 16.5C34.2 8.7 28 2.5 20 2.5z" fill="#ffd43b" stroke="#1c2026" strokeWidth="2.2" strokeLinejoin="round" />
+            <path d="M11 16.5c2.3-3.8 5.4-5.8 9-5.8s6.7 2 9 5.8c-2.3 3.8-5.4 5.8-9 5.8s-6.7-2-9-5.8z" fill="#fff" stroke="#1c2026" strokeWidth="1.8" />
+            <circle cx="20" cy="16.5" r="3.6" fill="#1c2026" /><circle cx="21.2" cy="15.3" r="1.1" fill="#fff" />
           </svg>
           <div><h1>Drishti<span className="dev" lang="hi">दृष्टि</span></h1><p>{t('tagline', lang)}</p></div>
         </div>

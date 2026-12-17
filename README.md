@@ -11,9 +11,13 @@ remember or want to experience, in English, Hindi, Marathi, Tamil or Hinglish.
 > cosine similarity, rules) and openly licensed data. No LLMs, translation, vision, speech or re-ranking models.
 > See [`docs/model_calls.md`](docs/model_calls.md) for every call.
 
-**Interface:** a light/dark theme toggle (it follows the system setting until you choose; the map tiles are darkened in
-dark mode while markers keep their colours), a glass header, a hero search panel and animated result cards. Animations
-are turned off when the system asks for reduced motion.
+**Interface:** a flat "paper" style, following a redesign shared by the team:
+- **Look:** Nunito font (bundled, no Google Fonts request), a light grey desk with white paper cards, yellow primary
+  buttons and a white header whose tabs are underlined.
+- **Search box:** an index card with a red rule and ruled lines.
+- **Theme:** a light/dark toggle that follows the system setting until you choose. Map tiles are darkened in dark mode;
+  index cards stay paper-white.
+- **Motion:** turned off when the system asks for reduced motion.
 
 **Ranking pipeline (unchanged):** user-confirmed eligibility filters → Param 2 embeddings → direct cosine similarity →
 stable ID tie-break. Results are always shown as *possible candidates*.
