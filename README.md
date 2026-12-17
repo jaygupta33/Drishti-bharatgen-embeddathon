@@ -1,5 +1,8 @@
 # Drishti (दृष्टि) — Describe the place. Discover where it is.
 
+**Live demo: [http://drishti.3.26.159.123.nip.io](http://drishti.3.26.159.123.nip.io)** (also at [http://3.26.159.123](http://3.26.159.123)).
+Searches run on BharatGen Param 2 while API access is available; browsing and place details work at any time.
+
 *Renamed from **Pata** on 17 Dec 2026. Git history, the repository folder and internal names (`PATA_*` environment
 variables, `scripts/`, the data-fetch User-Agent) keep the old name.*
 

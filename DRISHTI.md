@@ -1,6 +1,6 @@
 # Drishti (दृष्टि): everything in one file
 
-*Generated 17 Dec 2026, 16:54 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
+*Generated 17 Dec 2026, 18:08 IST by `scripts/combine_docs.py` from the project documents. Part 1 is the complete guide;
 Part 2 is the current status and to-do list; Part 3 is how to run it; the appendices are the detailed documents
 copied verbatim. Drishti was called **Pata** until 17 Dec 2026, so older documents in the appendices use that name.*
 
