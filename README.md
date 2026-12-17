@@ -2,7 +2,7 @@
 
 | | |
 |---|---|
-| **Project name** | Drishti (दृष्टि, "sight" or "vision"). Earlier working name: Pata. |
+| **Project name** | Drishti (दृष्टि, "sight" or "vision") |
 | **Live demo** | **[http://drishti.3.26.159.123.nip.io](http://drishti.3.26.159.123.nip.io)** (same site: [http://3.26.159.123](http://3.26.159.123)) |
 | **GitHub** | [github.com/jaygupta33/drishti-bharatgen-embeddathon](https://github.com/jaygupta33/drishti-bharatgen-embeddathon) |
 | **Languages tested on** | **All 22** scheduled languages of India, plus English ([results](evaluation/languages22/README.md)) |
