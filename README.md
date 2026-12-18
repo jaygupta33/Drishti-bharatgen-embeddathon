@@ -3,7 +3,7 @@
 | | |
 |---|---|
 | **Project name** | Drishti (दृष्टि, "sight" or "vision") |
-| **Live demo** | **[http://drishti.3.26.159.123.nip.io](http://drishti.3.26.159.123.nip.io)** (same site: [http://3.26.159.123](http://3.26.159.123)) |
+| **Live demo** | (New Link(older link submitted in the form is down so please use this one): [http://13.239.8.227](http://13.239.8.227)) |
 | **GitHub** | [github.com/jaygupta33/drishti-bharatgen-embeddathon](https://github.com/jaygupta33/drishti-bharatgen-embeddathon) |
 | **Languages tested on** | **All 22** scheduled languages of India, plus English ([results](evaluation/languages22/README.md)) |
 | **AI model** | **BharatGen Param 2 Embedding only.** No LLM, translation, speech, vision or re-ranking model ([every call](docs/model_calls.md)) |
